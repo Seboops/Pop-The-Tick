@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cdug42n8eo4md"]
+
+[ext_resource type="Shader" path="res://new_shader_material.gdshader" id="1_7wxe7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7wxe7")

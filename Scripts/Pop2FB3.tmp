@@ -1,0 +1,102 @@
+[gd_scene load_steps=8 format=3 uid="uid://01e6yy5hu7b5"]
+
+[ext_resource type="Texture2D" uid="uid://b0diiijroexi3" path="res://Sprites/Popper.png" id="1_vonuh"]
+
+[sub_resource type="GDScript" id="GDScript_l0hsy"]
+resource_name = "PopperScript"
+script/source = "extends Node2D
+var doMove = true
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+
+func _physics_process(delta):
+	if(doMove):
+		position = get_global_mouse_position()
+		
+	if(Input.get_axis(\"ui_accept\",\"ui_accept\") !=0 && doMove):
+		$PopTime.start(1)
+		$AnimatedSprite2D.play(\"ReadyPop\")
+func _pop():
+	$AnimatedSprite2D.play(\"Pop\")
+	
+	$EndlagTime.start(0.5)
+	
+
+func _RestoreMovement():
+	doMove = true
+	$AnimatedSprite2D.play(\"Idle\")
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7vu2"]
+atlas = ExtResource("1_vonuh")
+region = Rect2(0, 0, 47, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46xhk"]
+atlas = ExtResource("1_vonuh")
+region = Rect2(141, 0, 47, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxqq5"]
+atlas = ExtResource("1_vonuh")
+region = Rect2(47, 0, 47, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asoyp"]
+atlas = ExtResource("1_vonuh")
+region = Rect2(94, 0, 47, 47)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md3br"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7vu2")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46xhk")
+}],
+"loop": true,
+"name": &"Pop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxqq5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_asoyp")
+}],
+"loop": false,
+"name": &"ReadyPop",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Popper" type="Node2D" parent="."]
+script = SubResource("GDScript_l0hsy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Popper"]
+texture_filter = 1
+position = Vector2(13, -13)
+sprite_frames = SubResource("SpriteFrames_md3br")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="Marker2D" type="Marker2D" parent="Popper"]
+
+[node name="PopTime" type="Timer" parent="Popper"]
+
+[node name="EndlagTime" type="Timer" parent="Popper"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[connection signal="timeout" from="Popper/PopTime" to="Popper" method="_pop"]
+[connection signal="timeout" from="Popper/EndlagTime" to="Popper" method="_RestoreMovement"]
