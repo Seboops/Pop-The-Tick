@@ -1,0 +1,191 @@
+[gd_scene load_steps=14 format=3 uid="uid://01e6yy5hu7b5"]
+
+[ext_resource type="Texture2D" uid="uid://b0diiijroexi3" path="res://Sprites/Popper.png" id="1_ajnsn"]
+[ext_resource type="Texture2D" uid="uid://csejkdbygh8u6" path="res://Sprites/Lime.png" id="1_irkaf"]
+[ext_resource type="Script" path="res://Scripts/GameManager.gd" id="1_xny4h"]
+[ext_resource type="Material" uid="uid://cdug42n8eo4md" path="res://new_shader_material.tres" id="3_j73km"]
+[ext_resource type="PackedScene" uid="uid://b6qe70sytshr6" path="res://Ticks/normalTick.tscn" id="3_p2ggs"]
+[ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="4_rlw8p"]
+
+[sub_resource type="GDScript" id="GDScript_l0hsy"]
+resource_name = "PopperScript"
+script/source = "extends Node2D
+var doMove = true
+var allowPop = true
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+
+func _process(_delta):
+
+	if(doMove):
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	if(doMove):
+		position = get_global_mouse_position()
+
+		
+	if(Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) && allowPop):
+		allowPop = false
+		
+		
+		$PopTime.start()
+		$AnimatedSprite2D.play(\"ReadyPop\")
+func _pop():
+	doMove = false
+	$AnimatedSprite2D.play(\"Pop\")
+	print($Area2D.get_overlapping_areas())
+	print($Detector.get_collider())
+	for tick in $Area2D.get_overlapping_areas():
+		if(tick != null):
+			if(tick.get_parent().dead == false):
+				get_tree().current_scene.get_node(\"GameManager\")._onTickPopped()
+				tick.get_parent().get_node(\"AnimatedSprite2D\").play(\"die\")
+				tick.get_parent().dead = true
+			
+	$EndlagTime.start()
+	
+
+func _RestoreMovement():
+	doMove = true
+	allowPop = true
+	$AnimatedSprite2D.play(\"Idle\")
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7vu2"]
+atlas = ExtResource("1_ajnsn")
+region = Rect2(0, 0, 47, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gx5d"]
+atlas = ExtResource("1_ajnsn")
+region = Rect2(144, 0, 47, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q32bk"]
+atlas = ExtResource("1_ajnsn")
+region = Rect2(48, 0, 47, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysy3y"]
+atlas = ExtResource("1_ajnsn")
+region = Rect2(96, 0, 47, 47)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md3br"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7vu2")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gx5d")
+}],
+"loop": true,
+"name": &"Pop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q32bk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysy3y")
+}],
+"loop": false,
+"name": &"ReadyPop",
+"speed": 5.0
+}]
+
+[sub_resource type="SeparationRayShape2D" id="SeparationRayShape2D_aa8qd"]
+length = 0.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Control" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -143.0
+offset_top = -80.0
+offset_right = -103.0
+offset_bottom = -40.0
+
+[node name="Healthbar" type="Sprite2D" parent="UI/Control"]
+texture_filter = 1
+position = Vector2(20, 21)
+texture = ExtResource("1_irkaf")
+hframes = 5
+region_rect = Rect2(0, 0, 32, 33)
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("HealthBar")]
+script = ExtResource("1_xny4h")
+normalTick = ExtResource("3_p2ggs")
+HealthBar = NodePath("../UI/Control/Healthbar")
+
+[node name="Timer" type="Timer" parent="GameManager"]
+autostart = true
+
+[node name="Popper" type="Node2D" parent="."]
+position = Vector2(36, 0)
+script = SubResource("GDScript_l0hsy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Popper"]
+z_index = 10
+texture_filter = 1
+material = ExtResource("3_j73km")
+position = Vector2(14, -12)
+sprite_frames = SubResource("SpriteFrames_md3br")
+animation = &"ReadyPop"
+autoplay = "Idle"
+
+[node name="Marker2D" type="Marker2D" parent="Popper"]
+
+[node name="PopTime" type="Timer" parent="Popper"]
+one_shot = true
+
+[node name="EndlagTime" type="Timer" parent="Popper"]
+wait_time = 0.5
+one_shot = true
+
+[node name="Detector" type="RayCast2D" parent="Popper"]
+target_position = Vector2(0, 0)
+hit_from_inside = true
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Area2D" type="Area2D" parent="Popper"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Popper/Area2D"]
+shape = SubResource("SeparationRayShape2D_aa8qd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+
+[node name="TableTop" type="TextureRect" parent="Camera2D"]
+z_index = -2
+texture_filter = 1
+offset_left = -228.0
+offset_top = -111.0
+offset_right = 208.0
+offset_bottom = 128.0
+texture = ExtResource("4_rlw8p")
+stretch_mode = 1
+
+[node name="Tick" parent="." instance=ExtResource("3_p2ggs")]
+
+[connection signal="timeout" from="GameManager/Timer" to="GameManager" method="_spawnTick"]
+[connection signal="timeout" from="Popper/PopTime" to="Popper" method="_pop"]
+[connection signal="timeout" from="Popper/EndlagTime" to="Popper" method="_RestoreMovement"]

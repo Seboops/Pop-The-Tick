@@ -11,7 +11,7 @@ var moveProgress = 0
 var spawnRange = Vector2(100,100)
 
 var dead = false
-var maxSize = 10
+var maxSize = 5
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	targetPosition.x = round(randf_range(-100,100))
@@ -56,3 +56,4 @@ func _process(delta):
 	if(scale.x > maxSize):
 		dead = true
 		$AnimatedSprite2D.play("overeat")
+		get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)

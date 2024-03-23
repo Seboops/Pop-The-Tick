@@ -1,6 +1,5 @@
 res://Popper.tscn
-res://Scripts/Tick.gd
-res://Scripts/GameManager.gd
-res://Ticks/normalTick.tscn
-res://new_shader_material.tres
 res://new_shader_material.gdshader
+res://Ticks/normalTick.tscn
+res://Scripts/GameManager.gd
+res://Scripts/Tick.gd

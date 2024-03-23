@@ -1,6 +1,14 @@
-TextureRect
-CollisionShape2D
 Sprite2D
+VBoxContainer
+HBoxContainer
+BoxContainer
+MarginContainer
+Control
+CanvasLayer
+TextureRect
+AspectRatioContainer
+Container
+CollisionShape2D
 Area2D
 Timer
 Node

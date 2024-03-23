@@ -1,26 +1,32 @@
-[gd_scene load_steps=13 format=3 uid="uid://01e6yy5hu7b5"]
+[gd_scene load_steps=15 format=3 uid="uid://01e6yy5hu7b5"]
 
 [ext_resource type="Texture2D" uid="uid://b0diiijroexi3" path="res://Sprites/Popper.png" id="1_ajnsn"]
+[ext_resource type="Texture2D" uid="uid://csejkdbygh8u6" path="res://Sprites/Lime.png" id="1_irkaf"]
 [ext_resource type="Script" path="res://Scripts/GameManager.gd" id="1_xny4h"]
 [ext_resource type="Material" uid="uid://cdug42n8eo4md" path="res://new_shader_material.tres" id="3_j73km"]
 [ext_resource type="PackedScene" uid="uid://b6qe70sytshr6" path="res://Ticks/normalTick.tscn" id="3_p2ggs"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="4_rlw8p"]
+[ext_resource type="Texture2D" uid="uid://brhqx2u0ug6qp" path="res://Sprites/DeathTitle.png" id="7_ifqf5"]
 
 [sub_resource type="GDScript" id="GDScript_l0hsy"]
 resource_name = "PopperScript"
 script/source = "extends Node2D
 var doMove = true
 var allowPop = true
+var GameManager
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	GameManager = get_tree().current_scene.get_node(\"GameManager\")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _process(_delta):
-
+	if(GameManager.gameOver):
+		#Input.set_custom_mouse_cursor(BigCursor)
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		return
 	if(doMove):
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	else:
@@ -44,7 +50,7 @@ func _pop():
 	for tick in $Area2D.get_overlapping_areas():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
-				get_tree().current_scene.get_node(\"GameManager\")._onTickPopped()
+				GameManager._onTickPopped()
 				tick.get_parent().get_node(\"AnimatedSprite2D\").play(\"die\")
 				tick.get_parent().dead = true
 			
@@ -108,14 +114,27 @@ length = 0.0
 
 [node name="Node2D" type="Node2D"]
 
-[node name="GameManager" type="Node" parent="."]
+[node name="Healthbar" type="Sprite2D" parent="."]
+z_index = 5
+texture_filter = 1
+position = Vector2(-142, 1)
+texture = ExtResource("1_irkaf")
+centered = false
+hframes = 5
+frame = 4
+region_rect = Rect2(0, 0, 32, 33)
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("HealthBar", "LoseTitle")]
 script = ExtResource("1_xny4h")
 normalTick = ExtResource("3_p2ggs")
+HealthBar = NodePath("../Healthbar")
+LoseTitle = NodePath("../Camera2D/LoseTitle")
 
 [node name="Timer" type="Timer" parent="GameManager"]
 autostart = true
 
 [node name="Popper" type="Node2D" parent="."]
+position = Vector2(36, 0)
 script = SubResource("GDScript_l0hsy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Popper"]
@@ -150,15 +169,21 @@ shape = SubResource("SeparationRayShape2D_aa8qd")
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(4, 4)
 
-[node name="TextureRect" type="TextureRect" parent="Camera2D"]
+[node name="TableTop" type="TextureRect" parent="Camera2D"]
 z_index = -2
 texture_filter = 1
-offset_left = -228.0
-offset_top = -111.0
-offset_right = 208.0
-offset_bottom = 128.0
+offset_left = -215.0
+offset_top = -153.0
+offset_right = 231.0
+offset_bottom = 146.0
 texture = ExtResource("4_rlw8p")
 stretch_mode = 1
+
+[node name="LoseTitle" type="Sprite2D" parent="Camera2D"]
+z_index = 10
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_ifqf5")
 
 [node name="Tick" parent="." instance=ExtResource("3_p2ggs")]
 
