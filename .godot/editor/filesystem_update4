@@ -3,3 +3,5 @@ res://new_shader_material.gdshader
 res://Ticks/normalTick.tscn
 res://Scripts/GameManager.gd
 res://Scripts/Tick.gd
+res://Ticks/teleportTick.tscn
+res://Scripts/TeleportTick.gd

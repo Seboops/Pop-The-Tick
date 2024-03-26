@@ -18,6 +18,10 @@ func _ready():
 	targetPosition.y = round(randf_range(-100,100))
 	oldPosition = position
 
+func _onPop():
+	dead=true
+	$AnimatedSprite2D.play("die")
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if(dead):

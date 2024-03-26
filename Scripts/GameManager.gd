@@ -3,7 +3,13 @@ var ticksPopped = 0
 
 
 @export var normalTick : PackedScene
-var normalTickSpawnRate = 1
+@export var teleportTick : PackedScene
+
+#Tick SpawningVariables
+var ticksPerSpawnCycle = 1
+#Probability weights for each tick
+var normalWeight = 3
+var teleportWeight = 0
 
 @export var HealthBar : Sprite2D
 @export var LoseTitle : Sprite2D
@@ -24,29 +30,46 @@ func _process(_delta):
 		if(LoseTitle != null):
 			LoseTitle.visible = gameOver
 		
-	print(damage)
-	if(ticksPopped > 15):
-		normalTickSpawnRate = 2
-		$Timer.wait_time = 1.25
-	
+
+
 	
 	
 
+func _onTickPopped():
+	print("you Popped the Tick!")
+	ticksPopped += 1
+	
+	if(ticksPopped > 15):
+		ticksPerSpawnCycle = 2
+		$Timer.wait_time = 1.25
+	if(ticksPopped > 30):
+		teleportWeight = 1
+
+func _onHurtPlayer(dealDamage : int):
+	damage += dealDamage
+
 func _spawnTick():
-	print("tick")
-	for i in round(randf_range(1,normalTickSpawnRate)):
-		var spawnedTick = normalTick.instantiate()
+	
+	var tickOptions : Array[PackedScene]
+	
+	for i in normalWeight:
+		tickOptions.append(normalTick)
+	for i in teleportWeight:
+		tickOptions.append(teleportTick)
+	
+	for i in round(randf_range(1,ticksPerSpawnCycle)):
+		var chosenTick = tickOptions.pick_random()
+		
+		
+		
+		
+		var spawnedTick = chosenTick.instantiate()
 		get_tree().current_scene.add_child(spawnedTick)
 		
+		#remove this and program this into the tick code
 		var spawnPosition = Vector2.ZERO
 		spawnPosition.x = randf_range(-spawnedTick.spawnRange.x,spawnedTick.spawnRange.x)
 		spawnPosition.y = randf_range(-spawnedTick.spawnRange.y,spawnedTick.spawnRange.y)
 		spawnedTick.position = spawnPosition
 		spawnedTick.oldPosition = spawnPosition
-
-func _onTickPopped():
-	print("you Popped the Tick!")
-	ticksPopped += 1
-
-func _onHurtPlayer(dealDamage : int):
-	damage += dealDamage
+	

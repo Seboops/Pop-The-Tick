@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://01e6yy5hu7b5"]
+[gd_scene load_steps=16 format=3 uid="uid://01e6yy5hu7b5"]
 
 [ext_resource type="Texture2D" uid="uid://b0diiijroexi3" path="res://Sprites/Popper.png" id="1_ajnsn"]
 [ext_resource type="Texture2D" uid="uid://csejkdbygh8u6" path="res://Sprites/Lime.png" id="1_irkaf"]
@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://cdug42n8eo4md" path="res://new_shader_material.tres" id="3_j73km"]
 [ext_resource type="PackedScene" uid="uid://b6qe70sytshr6" path="res://Ticks/normalTick.tscn" id="3_p2ggs"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="4_rlw8p"]
+[ext_resource type="PackedScene" uid="uid://duhavwy4r7266" path="res://Ticks/teleportTick.tscn" id="4_uy5wy"]
 [ext_resource type="Texture2D" uid="uid://brhqx2u0ug6qp" path="res://Sprites/DeathTitle.png" id="7_ifqf5"]
 
 [sub_resource type="GDScript" id="GDScript_l0hsy"]
@@ -51,8 +52,7 @@ func _pop():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
 				GameManager._onTickPopped()
-				tick.get_parent().get_node(\"AnimatedSprite2D\").play(\"die\")
-				tick.get_parent().dead = true
+				tick.get_parent()._onPop()
 			
 	$EndlagTime.start()
 	
@@ -127,6 +127,7 @@ region_rect = Rect2(0, 0, 32, 33)
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("HealthBar", "LoseTitle")]
 script = ExtResource("1_xny4h")
 normalTick = ExtResource("3_p2ggs")
+teleportTick = ExtResource("4_uy5wy")
 HealthBar = NodePath("../Healthbar")
 LoseTitle = NodePath("../Camera2D/LoseTitle")
 
