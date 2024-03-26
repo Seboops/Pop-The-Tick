@@ -51,7 +51,6 @@ func _pop():
 	for tick in $Area2D.get_overlapping_areas():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
-				GameManager._onTickPopped()
 				tick.get_parent()._onPop()
 			
 	$EndlagTime.start()

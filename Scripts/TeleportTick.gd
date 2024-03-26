@@ -27,6 +27,7 @@ func _ready():
 func _onPop():
 	if(!teleported):
 		dead=true
+		get_tree().current_scene.GameManager._onTickPopped()
 		$AnimatedSprite2D.modulate.a = 1
 		$AnimatedSprite2D.play("die")
 
