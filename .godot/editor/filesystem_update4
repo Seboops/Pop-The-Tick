@@ -5,3 +5,4 @@ res://Scripts/GameManager.gd
 res://Scripts/Tick.gd
 res://Ticks/teleportTick.tscn
 res://Scripts/TeleportTick.gd
+res://Scripts/TeleportTick_.gd

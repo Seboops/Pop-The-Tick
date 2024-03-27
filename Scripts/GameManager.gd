@@ -12,7 +12,7 @@ var normalWeight = 3
 var teleportWeight = 0
 
 @export var HealthBar : Sprite2D
-@export var LoseTitle : Sprite2D
+@export var LoseTitle : TextureRect
 var damage = 0
 var gameOver = false
 
@@ -24,7 +24,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	if(HealthBar != null):
-		HealthBar.frame = clampi(damage,0,HealthBar.hframes)
+		HealthBar.frame = clampi(damage,0,HealthBar.hframes -1)
 
 		gameOver = damage >= HealthBar.hframes
 		if(LoseTitle != null):
@@ -42,7 +42,7 @@ func _onTickPopped():
 	if(ticksPopped > 15):
 		ticksPerSpawnCycle = 2
 		$Timer.wait_time = 1.25
-	if(ticksPopped > 30):
+	if(ticksPopped > 1):
 		teleportWeight = 1
 
 func _onHurtPlayer(dealDamage : int):

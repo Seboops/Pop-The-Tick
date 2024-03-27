@@ -113,10 +113,12 @@ length = 0.0
 
 [node name="Node2D" type="Node2D"]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="UI" type="Node" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI"]
 layer = -128
 
-[node name="TableTop" type="TextureRect" parent="CanvasLayer"]
+[node name="TableTop" type="TextureRect" parent="UI/CanvasLayer"]
 show_behind_parent = true
 z_index = -2
 z_as_relative = false
@@ -133,9 +135,9 @@ scale = Vector2(4, 4)
 texture = ExtResource("4_rlw8p")
 stretch_mode = 1
 
-[node name="OverlayUI" type="CanvasLayer" parent="."]
+[node name="OverlayUI" type="CanvasLayer" parent="UI"]
 
-[node name="Control" type="Control" parent="OverlayUI"]
+[node name="Control" type="Control" parent="UI/OverlayUI"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -145,7 +147,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HealthbarContainer" type="Control" parent="OverlayUI/Control"]
+[node name="HealthbarContainer" type="Control" parent="UI/OverlayUI/Control"]
 layout_mode = 1
 anchors_preset = 0
 offset_left = 16.0
@@ -154,7 +156,7 @@ offset_right = 56.0
 offset_bottom = 56.0
 scale = Vector2(4, 4)
 
-[node name="Healthbar" type="Sprite2D" parent="OverlayUI/Control/HealthbarContainer"]
+[node name="Healthbar" type="Sprite2D" parent="UI/OverlayUI/Control/HealthbarContainer"]
 z_index = 5
 texture_filter = 1
 texture = ExtResource("1_irkaf")
@@ -163,12 +165,30 @@ hframes = 5
 frame = 4
 region_rect = Rect2(0, 0, 32, 33)
 
+[node name="MarginContainer" type="MarginContainer" parent="UI/OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("7_ifqf5")
+stretch_mode = 5
+
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("HealthBar", "LoseTitle")]
 script = ExtResource("1_xny4h")
 normalTick = ExtResource("3_p2ggs")
 teleportTick = ExtResource("4_uy5wy")
-HealthBar = NodePath("../OverlayUI/Control/HealthbarContainer/Healthbar")
-LoseTitle = NodePath("../Camera2D/LoseTitle")
+HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer/Healthbar")
+LoseTitle = NodePath("../UI/OverlayUI/Control/MarginContainer/LoseTitle")
 
 [node name="Timer" type="Timer" parent="GameManager"]
 autostart = true
@@ -208,12 +228,6 @@ shape = SubResource("SeparationRayShape2D_aa8qd")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(4, 4)
-
-[node name="LoseTitle" type="Sprite2D" parent="Camera2D"]
-z_index = 10
-texture_filter = 1
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("7_ifqf5")
 
 [node name="Tick" parent="." instance=ExtResource("3_p2ggs")]
 
