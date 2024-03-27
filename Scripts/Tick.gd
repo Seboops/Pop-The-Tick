@@ -1,4 +1,5 @@
 extends Node2D
+var GameManager
 var targetPosition = Vector2.ZERO
 var oldPosition
 
@@ -14,13 +15,14 @@ var dead = false
 var maxSize = 5
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	GameManager = get_tree().current_scene.get_node("GameManager")
 	targetPosition.x = round(randf_range(-100,100))
 	targetPosition.y = round(randf_range(-100,100))
 	oldPosition = position
 
 func _onPop():
 	dead=true
-	get_tree().current_scene.GameManager._onTickPopped()
+	GameManager._onTickPopped()
 	$AnimatedSprite2D.play("die")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

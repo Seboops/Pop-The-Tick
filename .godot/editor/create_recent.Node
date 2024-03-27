@@ -1,11 +1,12 @@
+CanvasLayer
+Control
+Button
 Timer
 Sprite2D
 VBoxContainer
 HBoxContainer
 BoxContainer
 MarginContainer
-Control
-CanvasLayer
 TextureRect
 AspectRatioContainer
 Container

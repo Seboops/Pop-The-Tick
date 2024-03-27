@@ -113,10 +113,50 @@ length = 0.0
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Healthbar" type="Sprite2D" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -128
+
+[node name="TableTop" type="TextureRect" parent="CanvasLayer"]
+show_behind_parent = true
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+texture_repeat = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -799.0
+offset_bottom = -455.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+texture = ExtResource("4_rlw8p")
+stretch_mode = 1
+
+[node name="OverlayUI" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="OverlayUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HealthbarContainer" type="Control" parent="OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 56.0
+offset_bottom = 56.0
+scale = Vector2(4, 4)
+
+[node name="Healthbar" type="Sprite2D" parent="OverlayUI/Control/HealthbarContainer"]
 z_index = 5
 texture_filter = 1
-position = Vector2(-142, 1)
 texture = ExtResource("1_irkaf")
 centered = false
 hframes = 5
@@ -127,7 +167,7 @@ region_rect = Rect2(0, 0, 32, 33)
 script = ExtResource("1_xny4h")
 normalTick = ExtResource("3_p2ggs")
 teleportTick = ExtResource("4_uy5wy")
-HealthBar = NodePath("../Healthbar")
+HealthBar = NodePath("../OverlayUI/Control/HealthbarContainer/Healthbar")
 LoseTitle = NodePath("../Camera2D/LoseTitle")
 
 [node name="Timer" type="Timer" parent="GameManager"]
@@ -168,16 +208,6 @@ shape = SubResource("SeparationRayShape2D_aa8qd")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(4, 4)
-
-[node name="TableTop" type="TextureRect" parent="Camera2D"]
-z_index = -2
-texture_filter = 1
-offset_left = -215.0
-offset_top = -153.0
-offset_right = 231.0
-offset_bottom = 146.0
-texture = ExtResource("4_rlw8p")
-stretch_mode = 1
 
 [node name="LoseTitle" type="Sprite2D" parent="Camera2D"]
 z_index = 10
