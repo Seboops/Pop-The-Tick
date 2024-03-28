@@ -2,4 +2,3 @@ res://Popper.tscn
 res://new_shader_material.gdshader
 res://Ticks/normalTick.tscn
 res://Ticks/teleportTick.tscn
-res://Scripts/GameManager.gd
