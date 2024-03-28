@@ -12,7 +12,7 @@ var ticksPerSpawnCycle = 1
 #Probability weights for each tick
 var normalWeight = 3
 var teleportWeight = 0
-var armoredWeight = 2
+var armoredWeight = 0
 
 @export var HealthBar : Sprite2D
 @export var LoseTitle : TextureRect
