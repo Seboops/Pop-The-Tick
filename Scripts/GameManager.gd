@@ -42,7 +42,7 @@ func _onTickPopped():
 	if(ticksPopped > 15):
 		ticksPerSpawnCycle = 2
 		$Timer.wait_time = 1.25
-	if(ticksPopped > 1):
+	if(ticksPopped > 30):
 		teleportWeight = 1
 
 func _onHurtPlayer(dealDamage : int):
