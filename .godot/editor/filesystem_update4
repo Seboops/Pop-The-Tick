@@ -2,3 +2,7 @@ res://Popper.tscn
 res://new_shader_material.gdshader
 res://Ticks/normalTick.tscn
 res://Ticks/teleportTick.tscn
+res://Ticks/armoredTick.tscn
+res://Scripts/armoredTick.gd
+res://Scripts/GameManager.gd
+res://new_atlas_texture.tres

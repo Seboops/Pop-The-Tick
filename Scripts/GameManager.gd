@@ -4,12 +4,14 @@ var ticksPopped = 0
 
 @export var normalTick : PackedScene
 @export var teleportTick : PackedScene
+@export var armoredTick : PackedScene
 
 #Tick SpawningVariables
 var ticksPerSpawnCycle = 1
 #Probability weights for each tick
 var normalWeight = 3
 var teleportWeight = 0
+var armoredWeight = 0
 
 @export var HealthBar : Sprite2D
 @export var LoseTitle : TextureRect
@@ -39,11 +41,13 @@ func _onTickPopped():
 	print("you Popped the Tick!")
 	ticksPopped += 1
 	
-	if(ticksPopped > 15):
+	if(ticksPopped == 15):
 		ticksPerSpawnCycle = 2
 		$Timer.wait_time = 1.25
-	if(ticksPopped > 30):
+	if(ticksPopped == 30):
 		teleportWeight = 1
+	if(ticksPopped == 50):
+		armoredWeight = 1
 
 func _onHurtPlayer(dealDamage : int):
 	damage += dealDamage
@@ -56,6 +60,8 @@ func _spawnTick():
 		tickOptions.append(normalTick)
 	for i in teleportWeight:
 		tickOptions.append(teleportTick)
+	for i in armoredWeight:
+		tickOptions.append(armoredTick)
 	
 	for i in round(randf_range(1,ticksPerSpawnCycle)):
 		var chosenTick = tickOptions.pick_random()

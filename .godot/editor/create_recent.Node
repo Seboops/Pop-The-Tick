@@ -1,3 +1,6 @@
+Sprite2D
+CPUParticles2D
+GPUParticles2D
 Node
 MarginContainer
 Control
@@ -5,16 +8,7 @@ TextureRect
 CanvasLayer
 Button
 Timer
-Sprite2D
 VBoxContainer
 HBoxContainer
 BoxContainer
 AspectRatioContainer
-Container
-CollisionShape2D
-Area2D
-AnimatedSprite2D
-Node2D
-RayCast2D
-Camera2D
-Marker2D
