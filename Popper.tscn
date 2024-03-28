@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://01e6yy5hu7b5"]
+[gd_scene load_steps=19 format=3 uid="uid://01e6yy5hu7b5"]
 
 [ext_resource type="Texture2D" uid="uid://b0diiijroexi3" path="res://Sprites/Popper.png" id="1_ajnsn"]
 [ext_resource type="Texture2D" uid="uid://csejkdbygh8u6" path="res://Sprites/Lime.png" id="1_irkaf"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://duhavwy4r7266" path="res://Ticks/teleportTick.tscn" id="4_uy5wy"]
 [ext_resource type="Texture2D" uid="uid://brhqx2u0ug6qp" path="res://Sprites/DeathTitle.png" id="7_ifqf5"]
 [ext_resource type="PackedScene" uid="uid://btke4ju243jx4" path="res://Ticks/armoredTick.tscn" id="7_mlkoo"]
+[ext_resource type="Texture2D" uid="uid://bx7ym2he7biku" path="res://Sprites/BigCursor.png" id="8_yldl3"]
+[ext_resource type="Texture2D" uid="uid://ck6gy40iujo1q" path="res://Sprites/Cursor.png" id="9_a13xq"]
 
 [sub_resource type="GDScript" id="GDScript_l0hsy"]
 resource_name = "PopperScript"
@@ -115,6 +117,7 @@ length = 0.0
 [node name="Node2D" type="Node2D"]
 
 [node name="UI" type="Node" parent="."]
+process_mode = 3
 
 [node name="CanvasLayer" type="CanvasLayer" parent="UI"]
 layer = -128
@@ -185,12 +188,15 @@ texture = ExtResource("7_ifqf5")
 stretch_mode = 5
 
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("HealthBar", "LoseTitle")]
+process_mode = 3
 script = ExtResource("1_xny4h")
 normalTick = ExtResource("3_p2ggs")
 teleportTick = ExtResource("4_uy5wy")
 armoredTick = ExtResource("7_mlkoo")
 HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer/Healthbar")
 LoseTitle = NodePath("../UI/OverlayUI/Control/MarginContainer/LoseTitle")
+BigCursor = ExtResource("8_yldl3")
+SmallCursor = ExtResource("9_a13xq")
 
 [node name="Timer" type="Timer" parent="GameManager"]
 autostart = true

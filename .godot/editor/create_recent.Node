@@ -1,7 +1,8 @@
+Node2D
+Node
 Sprite2D
 CPUParticles2D
 GPUParticles2D
-Node
 MarginContainer
 Control
 TextureRect

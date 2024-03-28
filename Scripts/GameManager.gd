@@ -1,5 +1,6 @@
 extends Node
 var ticksPopped = 0
+var Game_Paused = false
 
 
 @export var normalTick : PackedScene
@@ -11,10 +12,12 @@ var ticksPerSpawnCycle = 1
 #Probability weights for each tick
 var normalWeight = 3
 var teleportWeight = 0
-var armoredWeight = 0
+var armoredWeight = 2
 
 @export var HealthBar : Sprite2D
 @export var LoseTitle : TextureRect
+@export var BigCursor : Texture2D
+@export var SmallCursor : Texture2D
 var damage = 0
 var gameOver = false
 
@@ -25,6 +28,17 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+	if(Input.is_action_just_pressed("Pause")):
+		print("paused")
+		Game_Paused = !Game_Paused
+		get_tree().paused = Game_Paused
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		if(Game_Paused):
+			Input.set_custom_mouse_cursor(BigCursor)
+		else:
+			Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
+
+		
 	if(HealthBar != null):
 		HealthBar.frame = clampi(damage,0,HealthBar.hframes -1)
 
@@ -53,6 +67,7 @@ func _onHurtPlayer(dealDamage : int):
 	damage += dealDamage
 
 func _spawnTick():
+	if(Game_Paused): return
 	
 	var tickOptions : Array[PackedScene]
 	

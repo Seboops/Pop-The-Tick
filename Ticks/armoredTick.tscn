@@ -168,7 +168,7 @@ texture_filter = 1
 position = Vector2(-6, 0)
 sprite_frames = SubResource("SpriteFrames_run81")
 autoplay = "default"
-frame_progress = 0.242945
+frame_progress = 0.768851
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = SubResource("ImageTexture_28mqc")
