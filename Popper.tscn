@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://01e6yy5hu7b5"]
+[gd_scene load_steps=20 format=3 uid="uid://01e6yy5hu7b5"]
 
 [ext_resource type="Texture2D" uid="uid://b0diiijroexi3" path="res://Sprites/Popper.png" id="1_ajnsn"]
 [ext_resource type="Texture2D" uid="uid://csejkdbygh8u6" path="res://Sprites/Lime.png" id="1_irkaf"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://btke4ju243jx4" path="res://Ticks/armoredTick.tscn" id="7_mlkoo"]
 [ext_resource type="Texture2D" uid="uid://bx7ym2he7biku" path="res://Sprites/BigCursor.png" id="8_yldl3"]
 [ext_resource type="Texture2D" uid="uid://ck6gy40iujo1q" path="res://Sprites/Cursor.png" id="9_a13xq"]
+[ext_resource type="PackedScene" uid="uid://blmtavxw0fdae" path="res://Ticks/massiveTick.tscn" id="12_xospm"]
 
 [sub_resource type="GDScript" id="GDScript_l0hsy"]
 resource_name = "PopperScript"
@@ -193,6 +194,7 @@ script = ExtResource("1_xny4h")
 normalTick = ExtResource("3_p2ggs")
 teleportTick = ExtResource("4_uy5wy")
 armoredTick = ExtResource("7_mlkoo")
+massiveTick = ExtResource("12_xospm")
 HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer/Healthbar")
 LoseTitle = NodePath("../UI/OverlayUI/Control/MarginContainer/LoseTitle")
 BigCursor = ExtResource("8_yldl3")

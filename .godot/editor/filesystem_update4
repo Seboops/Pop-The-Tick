@@ -1,8 +1,5 @@
 res://Popper.tscn
 res://new_shader_material.gdshader
-res://Ticks/normalTick.tscn
-res://Ticks/teleportTick.tscn
-res://Ticks/armoredTick.tscn
-res://Scripts/armoredTick.gd
+res://SpriteFrame Assets/Tick.tres
 res://Scripts/GameManager.gd
-res://new_atlas_texture.tres
+res://Ticks/massiveTick.tscn

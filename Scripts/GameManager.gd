@@ -6,6 +6,8 @@ var Game_Paused = false
 @export var normalTick : PackedScene
 @export var teleportTick : PackedScene
 @export var armoredTick : PackedScene
+@export var massiveTick : PackedScene
+
 
 #Tick SpawningVariables
 var ticksPerSpawnCycle = 1
@@ -13,6 +15,7 @@ var ticksPerSpawnCycle = 1
 var normalWeight = 3
 var teleportWeight = 0
 var armoredWeight = 0
+var massiveWeight = 0
 
 @export var HealthBar : Sprite2D
 @export var LoseTitle : TextureRect
@@ -47,10 +50,6 @@ func _process(_delta):
 			LoseTitle.visible = gameOver
 		
 
-
-	
-	
-
 func _onTickPopped():
 	print("you Popped the Tick!")
 	ticksPopped += 1
@@ -62,35 +61,41 @@ func _onTickPopped():
 		teleportWeight = 1
 	if(ticksPopped == 50):
 		armoredWeight = 1
+	if(ticksPopped == 100):
+		massiveWeight = 1
+		armoredWeight = 4
+		teleportWeight = 4
+		normalWeight = 10
 
 func _onHurtPlayer(dealDamage : int):
 	damage += dealDamage
 
-func _spawnTick():
+func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,100)), exclude = Array()):
 	if(Game_Paused): return
 	
 	var tickOptions : Array[PackedScene]
-	
 	for i in normalWeight:
 		tickOptions.append(normalTick)
 	for i in teleportWeight:
 		tickOptions.append(teleportTick)
 	for i in armoredWeight:
 		tickOptions.append(armoredTick)
+	for i in massiveWeight:
+		tickOptions.append(massiveTick)
+	
+	if(exclude.size() > 0):
+		tickOptions = tickOptions.filter(func(n): return !exclude.has(n))
 	
 	for i in round(randf_range(1,ticksPerSpawnCycle)):
+		
 		var chosenTick = tickOptions.pick_random()
 		
 		
 		
-		
 		var spawnedTick = chosenTick.instantiate()
-		get_tree().current_scene.add_child(spawnedTick)
+		get_tree().current_scene.add_child.call_deferred(spawnedTick)
 		
 		#remove this and program this into the tick code
-		var spawnPosition = Vector2.ZERO
-		spawnPosition.x = randf_range(-spawnedTick.spawnRange.x,spawnedTick.spawnRange.x)
-		spawnPosition.y = randf_range(-spawnedTick.spawnRange.y,spawnedTick.spawnRange.y)
 		spawnedTick.position = spawnPosition
 		spawnedTick.oldPosition = spawnPosition
 	
