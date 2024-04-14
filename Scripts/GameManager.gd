@@ -24,6 +24,12 @@ var massiveWeight = 0
 var damage = 0
 var gameOver = false
 
+var lemonPower = 5
+var lemons = 0
+@export var LemonMeter : Sprite2D
+@export var LemonCounter : Label
+
+@export var popper : PackedScene
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -44,15 +50,28 @@ func _process(_delta):
 		
 	if(HealthBar != null):
 		HealthBar.frame = clampi(damage,0,HealthBar.hframes -1)
-
 		gameOver = damage >= HealthBar.hframes
 		if(LoseTitle != null):
 			LoseTitle.visible = gameOver
+	
+	if(LemonMeter != null):
+		if(lemonPower < 0): lemonPower = 0
 		
+		if(lemonPower < 5 && lemons < 3): LemonMeter.modulate.a = 0.5
+		else: LemonMeter.modulate.a = 1
+		
+		
+		LemonMeter.frame = clampi(lemonPower,0,LemonMeter.hframes -1)
+		if(lemonPower > LemonMeter.hframes - 1):
+			lemons += 1
+			lemonPower -= LemonMeter.hframes
+		LemonCounter.text = str(lemons)
 
 func _onTickPopped():
 	print("you Popped the Tick!")
 	ticksPopped += 1
+	lemonPower += 1
+	print(lemonPower)
 	
 	if(ticksPopped == 15):
 		ticksPerSpawnCycle = 2
@@ -69,6 +88,7 @@ func _onTickPopped():
 
 func _onHurtPlayer(dealDamage : int):
 	damage += dealDamage
+	HealthBar.get_node("HurtSound").play()
 
 func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,100)), exclude = Array()):
 	if(Game_Paused): return

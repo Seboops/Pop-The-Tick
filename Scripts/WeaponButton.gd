@@ -1,0 +1,17 @@
+extends TextureButton
+@onready var GameManager = get_tree().current_scene.get_node("GameManager")
+@onready var weaponToSwitchTo = get_tree().current_scene.get_node("GameManager").popper
+@export var weapon : PackedScene #willberemovedlater
+@export var WeaponContainer : Node2D
+@export var lemonRequirement : int
+
+func ready():
+	pressed.connect(_switchWeapon)
+	weaponToSwitchTo = weapon #removelater
+
+func _process(delta):
+	visible = !(GameManager.lemons < lemonRequirement)
+
+func _switchWeapon():
+	if(GameManager.lemons < lemonRequirement): return
+	WeaponContainer.get_child(0)._switch_weapon(weapon)

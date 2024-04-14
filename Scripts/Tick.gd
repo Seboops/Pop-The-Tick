@@ -14,6 +14,8 @@ var spawnRange = Vector2(100,100)
 
 var dead = false
 var maxSize = 5
+@export var health = 1
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	targetPosition.x = round(randf_range(-100,100))
@@ -21,9 +23,14 @@ func _ready():
 	oldPosition = position
 
 func _onPop():
-	dead=true
-	GameManager._onTickPopped()
-	$AnimatedSprite2D.play("die")
+	health -= 1
+	die()
+
+func die():
+	if(health == 0):
+		dead=true
+		GameManager._onTickPopped()
+		$AnimatedSprite2D.play("die")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -64,3 +71,6 @@ func _process(delta):
 		dead = true
 		$AnimatedSprite2D.play("overeat")
 		get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)
+
+func _onFlamed():
+	_onPop()

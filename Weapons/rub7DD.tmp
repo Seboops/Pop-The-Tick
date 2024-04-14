@@ -1,0 +1,112 @@
+[gd_scene load_steps=12 format=3 uid="uid://buvgyo4uf4s8x"]
+
+[ext_resource type="Script" path="res://Scripts/RubberHammer.gd" id="1_2uuq8"]
+[ext_resource type="Texture2D" uid="uid://dacmcp67ostew" path="res://Sprites/HammerSheet.png" id="1_lrief"]
+[ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="2_3uun8"]
+[ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="3_5dq7p"]
+
+[sub_resource type="Shader" id="Shader_qi27n"]
+code = "shader_type spatial;
+
+void fragment() {
+	
+	
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gal0a"]
+render_priority = 0
+shader = SubResource("Shader_qi27n")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0p6b"]
+atlas = ExtResource("1_lrief")
+region = Rect2(0, 0, 44, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnmqa"]
+atlas = ExtResource("1_lrief")
+region = Rect2(88, 0, 44, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uefjx"]
+atlas = ExtResource("1_lrief")
+region = Rect2(44, 0, 44, 89)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r0sw2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0p6b")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnmqa")
+}],
+"loop": false,
+"name": &"Pop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uefjx")
+}],
+"loop": true,
+"name": &"ReadyPop",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1uy43"]
+radius = 15.0
+
+[node name="RubberHammer" type="Node2D"]
+position = Vector2(36, 0)
+script = ExtResource("1_2uuq8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 10
+texture_filter = 1
+material = SubResource("ShaderMaterial_gal0a")
+position = Vector2(0, 18)
+sprite_frames = SubResource("SpriteFrames_r0sw2")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="PopTime" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="EndlagTime" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="Detector" type="RayCast2D" parent="."]
+target_position = Vector2(0, 0)
+hit_from_inside = true
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_1uy43")
+
+[node name="LemonDepleteTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="miss" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_3uun8")
+volume_db = 24.0
+max_polyphony = 3
+
+[node name="pop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_5dq7p")
+max_polyphony = 3
+
+[connection signal="timeout" from="PopTime" to="." method="_pop"]
+[connection signal="timeout" from="EndlagTime" to="." method="_RestoreMovement"]
+[connection signal="timeout" from="LemonDepleteTimer" to="." method="_on_lemon_deplete"]

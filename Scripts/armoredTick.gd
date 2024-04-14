@@ -1,17 +1,9 @@
 extends Tick
-@export var armoredSprite : SpriteFrames
 @export var unArmoredSprite : SpriteFrames
 
-var armor = 1
-
 func _onPop():
-	if(armor == 0):
-		super._onPop()
-		return
-	
-	armor -= 1
-	
-	if(armor == 0):
+	super._onPop()
+	if(health == 1):
 		$HelmetParticle.process_material.scale_max = scale.x
 		$HelmetParticle.process_material.scale_min = scale.x
 	

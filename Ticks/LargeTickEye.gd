@@ -11,4 +11,5 @@ func _onPop():
 		dead = true
 		play("explode")
 	
-	
+func _onFlamed():
+	_onPop()

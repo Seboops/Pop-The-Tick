@@ -1,0 +1,103 @@
+extends Weapon
+var allowCharge = true
+var firing = false
+var charging = false
+var GameManager
+var removing = false
+
+var nextWeapon : PackedScene
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	GameManager = get_tree().current_scene.get_node("GameManager")
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+
+func _process(_delta):
+	if(GameManager.gameOver):
+		#Input.set_custom_mouse_cursor(BigCursor)
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		return
+	position = get_global_mouse_position()
+	if(mouseDown && allowCharge && !firing && !charging && GameManager.lemons >= 4):
+		$ChargeTime.start()
+		$Start.play()
+		$StartSoundTimout.start()
+		charging = true
+		$Body.play("charge")
+	
+	if(firing):
+		if(Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
+			_fire()
+		else:
+			_cooldown()
+
+func _fire():
+	$Body.play("fire")
+	for tick in $Area2D.get_overlapping_areas():
+		if(tick != null):
+			if(tick.get_parent().dead == false):
+				tick.get_parent()._onFlamed()
+			
+
+func _startFire():
+	charging = false
+	$Fire.play("fireUp")
+	firing = true
+
+func _cooldown():
+	firing = false
+	allowCharge = false
+	$Body.play("cooldown")
+	$Fire.play("cooldown")
+	$Cooldown.start()
+	$End.play()
+	$Continuous.stop()
+
+func _RestoreFirability():
+	allowCharge = true
+	$Body.play("idle")
+
+
+func _on_fire_animation_finished():
+	if($Fire.animation == "fireUp"):
+		$Fire.play("fire")
+
+
+func _on_start_sound_finished():
+	if(charging || firing):
+		$Continuous.play()
+	else:
+		$End.play()
+
+func _switch_weapon(newWeapon = GameManager.popper):
+	if($End.playing || firing || charging): removing = true; nextWeapon = newWeapon; return
+	var spawnedWeapon = newWeapon.instantiate()
+	get_parent().add_child.call_deferred(spawnedWeapon)
+	removing = true
+	queue_free()
+
+func _on_lemon_deplete():
+	if(GameManager.lemons >= 0):
+		GameManager.lemons -= 1
+	if(charging):
+		GameManager.lemons -= 1
+		
+	if(firing):
+		GameManager.lemons -= 2
+		
+		if(!GameManager.lemons >= 4):
+			print("noLemons")
+			print(GameManager.lemons)
+			_cooldown()
+	
+	GameManager.lemons = clampi(GameManager.lemons,0,GameManager.lemons)
+	if(GameManager.lemons == 0 && !$End.playing):
+		_switch_weapon(GameManager.popper)
+
+
+func _on_end_sound_finished():
+	if(removing):
+		_switch_weapon(nextWeapon)

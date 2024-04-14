@@ -1,7 +1,0 @@
-[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://dogounfyg3ha4"]
-
-[ext_resource type="Texture2D" uid="uid://765rdtll0cr4" path="res://Sprites/Lime-Atlas.png" id="1_bcb07"]
-
-[resource]
-atlas = ExtResource("1_bcb07")
-region = Rect2(0, 0, 32, 33)

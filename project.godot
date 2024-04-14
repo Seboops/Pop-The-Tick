@@ -11,14 +11,12 @@ config_version=5
 [application]
 
 config/name="Pop The Tick!"
-run/main_scene="res://Popper.tscn"
+run/main_scene="res://GameMain.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 config/icon="res://Sprites/BigCursor.png"
 
 [display]
 
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 window/vsync/vsync_mode=0
 mouse_cursor/custom_image="res://Sprites/Cursor.png"
 mouse_cursor/custom_image_hotspot=Vector2(0.5, 0.5)

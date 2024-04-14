@@ -1,0 +1,214 @@
+[gd_scene load_steps=23 format=3 uid="uid://dmewdaos7mbi7"]
+
+[ext_resource type="Script" path="res://Scripts/Flamethrower.gd" id="1_n0ftk"]
+[ext_resource type="Texture2D" uid="uid://dgrqvws1a01ic" path="res://Sprites/FlameThrower.png" id="2_6qymw"]
+[ext_resource type="Texture2D" uid="uid://dpmfrr1b02a2m" path="res://Sprites/FlameThrowerFire.png" id="3_sp4t1"]
+[ext_resource type="AudioStream" uid="uid://b5l6jumwscfjb" path="res://Sounds/FlameThrower/Startup.wav" id="4_a7mir"]
+[ext_resource type="AudioStream" uid="uid://djyvsutnb2tls" path="res://Sounds/FlameThrower/Continuous.wav" id="5_mj17c"]
+[ext_resource type="AudioStream" uid="uid://chb4dm45aa8gs" path="res://Sounds/FlameThrower/End.wav" id="6_yi6uc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7of0"]
+atlas = ExtResource("2_6qymw")
+region = Rect2(42, 0, 42, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3r15p"]
+atlas = ExtResource("2_6qymw")
+region = Rect2(84, 0, 42, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5j2a"]
+atlas = ExtResource("2_6qymw")
+region = Rect2(42, 0, 42, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1s5f"]
+atlas = ExtResource("2_6qymw")
+region = Rect2(84, 0, 42, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ns1m"]
+atlas = ExtResource("2_6qymw")
+region = Rect2(210, 0, 42, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_406cj"]
+atlas = ExtResource("2_6qymw")
+region = Rect2(252, 0, 42, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bylrg"]
+atlas = ExtResource("2_6qymw")
+region = Rect2(0, 0, 42, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pwyex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7of0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3r15p")
+}],
+"loop": true,
+"name": &"charge",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5j2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1s5f")
+}],
+"loop": true,
+"name": &"cooldown",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ns1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_406cj")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bylrg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qk1hr"]
+atlas = ExtResource("3_sp4t1")
+region = Rect2(56, 0, 28, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dechd"]
+atlas = ExtResource("3_sp4t1")
+region = Rect2(84, 0, 28, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uy515"]
+atlas = ExtResource("3_sp4t1")
+region = Rect2(0, 0, 28, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvur8"]
+atlas = ExtResource("3_sp4t1")
+region = Rect2(28, 0, 28, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbjra"]
+atlas = ExtResource("3_sp4t1")
+region = Rect2(84, 0, 28, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7sic"]
+atlas = ExtResource("3_sp4t1")
+region = Rect2(56, 0, 28, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vuftc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qk1hr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dechd")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"cooldown",
+"speed": 15.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uy515")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvur8")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbjra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7sic")
+}],
+"loop": false,
+"name": &"fireUp",
+"speed": 15.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gfdy1"]
+height = 56.0
+
+[node name="Flamethrower" type="Node2D"]
+process_priority = 10
+script = ExtResource("1_n0ftk")
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+z_index = 2
+texture_filter = 1
+position = Vector2(3, 25)
+sprite_frames = SubResource("SpriteFrames_pwyex")
+animation = &"charge"
+autoplay = "idle"
+
+[node name="Fire" type="AnimatedSprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_vuftc")
+animation = &"cooldown"
+autoplay = "default"
+frame = 2
+frame_progress = 1.0
+offset = Vector2(0, -19.5)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, -19)
+shape = SubResource("CapsuleShape2D_gfdy1")
+
+[node name="ChargeTime" type="Timer" parent="."]
+wait_time = 2.7
+one_shot = true
+
+[node name="Cooldown" type="Timer" parent="."]
+wait_time = 2.7
+one_shot = true
+
+[node name="Continuous" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_mj17c")
+
+[node name="End" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_yi6uc")
+
+[node name="Start" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_a7mir")
+
+[node name="StartSoundTimout" type="Timer" parent="."]
+wait_time = 3.5
+one_shot = true
+
+[node name="LemonDepleteTimer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="animation_finished" from="Fire" to="." method="_on_fire_animation_finished"]
+[connection signal="timeout" from="ChargeTime" to="." method="_startFire"]
+[connection signal="timeout" from="Cooldown" to="." method="_RestoreFirability"]
+[connection signal="finished" from="End" to="." method="_on_end_sound_finished"]
+[connection signal="timeout" from="StartSoundTimout" to="." method="_on_start_sound_finished"]
+[connection signal="timeout" from="LemonDepleteTimer" to="." method="_on_lemon_deplete"]

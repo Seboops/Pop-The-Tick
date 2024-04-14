@@ -1,5 +1,21 @@
 res://Popper.tscn
 res://new_shader_material.gdshader
 res://SpriteFrame Assets/Tick.tres
-res://Scripts/GameManager.gd
 res://Ticks/massiveTick.tscn
+res://Weapons/popper.tscn
+res://Scripts/Flamethrower.gd
+res://GameMain.tscn
+res://Ticks/normalTick.tscn
+res://Scripts/Tick.gd
+res://Weapons/flamethrower.tscn
+res://Ticks/LargeTickEye.gd
+res://Scripts/GameManager.gd
+res://Scripts/popper.gd
+res://Scripts/WeaponButton.gd
+res://Scripts/Weapon.gd
+res://Scripts/TeleportTick.gd
+res://Scripts/armoredTick.gd
+res://Ticks/armoredTick.tscn
+res://Weapons/hammer.tscn
+res://Weapons/rubberhammer.tscn
+res://Scripts/RubberHammer.gd
