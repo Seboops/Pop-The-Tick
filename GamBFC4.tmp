@@ -1,0 +1,370 @@
+[gd_scene load_steps=43 format=3 uid="uid://01e6yy5hu7b5"]
+
+[ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
+[ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
+[ext_resource type="Texture2D" uid="uid://ghoajjs7jvrj" path="res://Sprites/PopperIcon.png" id="2_b4xhj"]
+[ext_resource type="Texture2D" uid="uid://jkat7tybbcpi" path="res://Sprites/LemonMeter.png" id="2_n5m4i"]
+[ext_resource type="Texture2D" uid="uid://csejkdbygh8u6" path="res://Sprites/Lime.png" id="2_oy1tl"]
+[ext_resource type="Texture2D" uid="uid://brhqx2u0ug6qp" path="res://Sprites/DeathTitle.png" id="3_75ou1"]
+[ext_resource type="Script" path="res://Scripts/GameManager.gd" id="4_ge0pv"]
+[ext_resource type="PackedScene" uid="uid://b6qe70sytshr6" path="res://Ticks/normalTick.tscn" id="5_j4cnm"]
+[ext_resource type="AudioStream" uid="uid://dm5r20q7ruo4" path="res://Sounds/Splatter.wav" id="5_n0t46"]
+[ext_resource type="PackedScene" uid="uid://duhavwy4r7266" path="res://Ticks/teleportTick.tscn" id="6_wcrc6"]
+[ext_resource type="PackedScene" uid="uid://btke4ju243jx4" path="res://Ticks/armoredTick.tscn" id="7_gf2p4"]
+[ext_resource type="BitMap" uid="uid://cvkf1bk87jno1" path="res://Sprites/CircleClickMask.BMP" id="7_n3f7v"]
+[ext_resource type="Script" path="res://Scripts/WeaponButton.gd" id="8_3tfum"]
+[ext_resource type="Texture2D" uid="uid://cgoi83410us0n" path="res://Sprites/FlamethrowerIcon.png" id="8_13f15"]
+[ext_resource type="PackedScene" uid="uid://blmtavxw0fdae" path="res://Ticks/massiveTick.tscn" id="8_vscd4"]
+[ext_resource type="Texture2D" uid="uid://bx7ym2he7biku" path="res://Sprites/BigCursor.png" id="9_jlhln"]
+[ext_resource type="Texture2D" uid="uid://ck6gy40iujo1q" path="res://Sprites/Cursor.png" id="10_0o04k"]
+[ext_resource type="PackedScene" uid="uid://yp3gajjrfax0" path="res://Weapons/popper.tscn" id="11_xym2i"]
+[ext_resource type="PackedScene" uid="uid://dmewdaos7mbi7" path="res://Weapons/flamethrower.tscn" id="12_gmf7o"]
+[ext_resource type="Texture2D" uid="uid://bhe75tepu5j38" path="res://Sprites/HammerIcon.png" id="13_dcokg"]
+[ext_resource type="Texture2D" uid="uid://qpatmdtigm41" path="res://Sprites/RubberHammerIcon.png" id="13_ub6ib"]
+[ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
+[ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="23_evrdk"]
+[ext_resource type="PackedScene" uid="uid://h5xa8p12w0n8" path="res://Weapons/laser_cannon.tscn" id="24_rri1o"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
+font = ExtResource("2_6x8gx")
+font_size = 32
+shadow_size = 0
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hhpop"]
+font = ExtResource("2_6x8gx")
+font_size = 51
+
+[sub_resource type="GDScript" id="GDScript_wkewg"]
+resource_name = "EndGameTickCounterScript"
+script/source = "extends Label
+@onready var GameManager = get_tree().current_scene.get_node(\"GameManager\")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta):
+	text = \"Ticks Popped:\" + str(GameManager.ticksPopped)
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvwq7"]
+atlas = ExtResource("2_b4xhj")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqbqk"]
+atlas = ExtResource("2_b4xhj")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnvcr"]
+atlas = ExtResource("2_b4xhj")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4xht"]
+atlas = ExtResource("13_dcokg")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgixf"]
+atlas = ExtResource("13_dcokg")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xn8s"]
+atlas = ExtResource("13_dcokg")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj4y1"]
+atlas = ExtResource("13_ub6ib")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adnfy"]
+atlas = ExtResource("13_ub6ib")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwsrq"]
+atlas = ExtResource("13_ub6ib")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34n1y"]
+atlas = ExtResource("8_13f15")
+region = Rect2(0, 0, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdrl7"]
+atlas = ExtResource("8_13f15")
+region = Rect2(48, 0, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7s5by"]
+atlas = ExtResource("8_13f15")
+region = Rect2(24, 0, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aecfy"]
+atlas = ExtResource("8_13f15")
+region = Rect2(72, 0, 24, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppi6w"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_auj02"]
+size = Vector2(16, 184)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="UI" type="Node" parent="."]
+process_mode = 3
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI"]
+layer = -128
+
+[node name="TableTop" type="TextureRect" parent="UI/CanvasLayer"]
+show_behind_parent = true
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+texture_repeat = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -799.0
+offset_bottom = -455.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+texture = ExtResource("1_kwq1v")
+stretch_mode = 1
+
+[node name="OverlayUI" type="CanvasLayer" parent="UI"]
+
+[node name="Control" type="Control" parent="UI/OverlayUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="LemonMeterContainer" type="Control" parent="UI/OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -56.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 56.0
+grow_horizontal = 0
+scale = Vector2(4, 4)
+pivot_offset = Vector2(40, 0)
+mouse_filter = 1
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/LemonMeterContainer"]
+z_index = 1
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -23.0
+offset_right = 19.0
+offset_bottom = 7.0
+grow_vertical = 0
+text = "31"
+label_settings = SubResource("LabelSettings_vlbth")
+justification_flags = 160
+
+[node name="LemonMeter" type="Sprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer"]
+texture_filter = 1
+texture = ExtResource("2_n5m4i")
+centered = false
+hframes = 6
+
+[node name="HealthbarContainer" type="Control" parent="UI/OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 56.0
+offset_bottom = 56.0
+scale = Vector2(4, 4)
+mouse_filter = 1
+
+[node name="Healthbar" type="Sprite2D" parent="UI/OverlayUI/Control/HealthbarContainer"]
+z_index = 5
+texture_filter = 1
+texture = ExtResource("2_oy1tl")
+centered = false
+hframes = 5
+frame = 4
+region_rect = Rect2(0, 0, 32, 33)
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="UI/OverlayUI/Control/HealthbarContainer/Healthbar"]
+position = Vector2(240, 0)
+stream = ExtResource("5_n0t46")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 5
+size_flags_stretch_ratio = 11.45
+texture = ExtResource("3_75ou1")
+stretch_mode = 5
+
+[node name="TickPopCounter" type="Label" parent="UI/OverlayUI/Control/MarginContainer/LoseTitle"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Ticks Popped: 100"
+label_settings = SubResource("LabelSettings_hhpop")
+script = SubResource("GDScript_wkewg")
+
+[node name="WeaponButtonContainerContainer" type="Control" parent="UI/OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+layout_direction = 3
+layout_mode = 1
+offset_left = 508.0
+offset_top = 4.0
+offset_right = 616.0
+offset_bottom = 29.0
+scale = Vector2(4, 4)
+
+[node name="PopperButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 8
+texture_normal = SubResource("AtlasTexture_gvwq7")
+texture_pressed = SubResource("AtlasTexture_tqbqk")
+texture_hover = SubResource("AtlasTexture_rnvcr")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("11_xym2i")
+WeaponContainer = NodePath("../../../../../../WeaponContainer")
+
+[node name="HammerIcon" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 8
+texture_normal = SubResource("AtlasTexture_k4xht")
+texture_pressed = SubResource("AtlasTexture_tgixf")
+texture_hover = SubResource("AtlasTexture_6xn8s")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("20_ott56")
+WeaponContainer = NodePath("../../../../../../WeaponContainer")
+lemonRequirement = 2
+
+[node name="RubberHammerIcon2" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 8
+texture_normal = SubResource("AtlasTexture_xj4y1")
+texture_pressed = SubResource("AtlasTexture_adnfy")
+texture_hover = SubResource("AtlasTexture_vwsrq")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("23_evrdk")
+WeaponContainer = NodePath("../../../../../../WeaponContainer")
+lemonRequirement = 3
+
+[node name="FlamethrowerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 8
+texture_normal = SubResource("AtlasTexture_34n1y")
+texture_pressed = SubResource("AtlasTexture_gdrl7")
+texture_hover = SubResource("AtlasTexture_7s5by")
+texture_disabled = SubResource("AtlasTexture_aecfy")
+texture_focused = SubResource("AtlasTexture_7s5by")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("12_gmf7o")
+WeaponContainer = NodePath("../../../../../../WeaponContainer")
+lemonRequirement = 8
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("HealthBar", "LoseTitle", "LemonMeter", "LemonCounter")]
+process_mode = 3
+script = ExtResource("4_ge0pv")
+normalTick = ExtResource("5_j4cnm")
+teleportTick = ExtResource("6_wcrc6")
+armoredTick = ExtResource("7_gf2p4")
+massiveTick = ExtResource("8_vscd4")
+HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer/Healthbar")
+LoseTitle = NodePath("../UI/OverlayUI/Control/MarginContainer/LoseTitle")
+BigCursor = ExtResource("9_jlhln")
+SmallCursor = ExtResource("10_0o04k")
+LemonMeter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/LemonMeter")
+LemonCounter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/Label")
+popper = ExtResource("11_xym2i")
+
+[node name="Timer" type="Timer" parent="GameManager"]
+wait_time = 4.0
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="Tick" parent="." instance=ExtResource("5_j4cnm")]
+
+[node name="WeaponContainer" type="Node2D" parent="."]
+
+[node name="laserCannon" parent="WeaponContainer" instance=ExtResource("24_rri1o")]
+
+[node name="LaserBoundaries" type="Node2D" parent="."]
+
+[node name="Top-BottomLaserBoundaries" type="Area2D" parent="LaserBoundaries" groups=["Up-Down Reflections"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="TopBoundary" type="CollisionShape2D" parent="LaserBoundaries/Top-BottomLaserBoundaries"]
+position = Vector2(0, -72)
+shape = SubResource("RectangleShape2D_ppi6w")
+
+[node name="BottomBoundary" type="CollisionShape2D" parent="LaserBoundaries/Top-BottomLaserBoundaries"]
+position = Vector2(0, 76)
+shape = SubResource("RectangleShape2D_ppi6w")
+
+[node name="Left-RightLaserBoundaries" type="Area2D" parent="LaserBoundaries" groups=["Left-Right Reflections"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="LeftBoundary" type="CollisionShape2D" parent="LaserBoundaries/Left-RightLaserBoundaries"]
+position = Vector2(-152, 0)
+shape = SubResource("RectangleShape2D_auj02")
+
+[node name="RightBoundary" type="CollisionShape2D" parent="LaserBoundaries/Left-RightLaserBoundaries"]
+position = Vector2(152, 0)
+shape = SubResource("RectangleShape2D_auj02")
+
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerIcon" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerIcon" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerIcon2" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerIcon2" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton" method="_switchWeapon"]
+[connection signal="timeout" from="GameManager/Timer" to="GameManager" method="_spawnTick"]

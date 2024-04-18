@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://01e6yy5hu7b5"]
+[gd_scene load_steps=50 format=3 uid="uid://01e6yy5hu7b5"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
@@ -21,8 +21,10 @@
 [ext_resource type="PackedScene" uid="uid://dmewdaos7mbi7" path="res://Weapons/flamethrower.tscn" id="12_gmf7o"]
 [ext_resource type="Texture2D" uid="uid://bhe75tepu5j38" path="res://Sprites/HammerIcon.png" id="13_dcokg"]
 [ext_resource type="Texture2D" uid="uid://qpatmdtigm41" path="res://Sprites/RubberHammerIcon.png" id="13_ub6ib"]
+[ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/LaserCannonIcon.png" id="17_eya4y"]
 [ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
 [ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="23_evrdk"]
+[ext_resource type="PackedScene" uid="uid://h5xa8p12w0n8" path="res://Weapons/laser_cannon.tscn" id="24_rri1o"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
 font = ExtResource("2_6x8gx")
@@ -41,7 +43,7 @@ script/source = "extends Label
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	text = \"Ticks Popped:\" + str(GameManager.ticksPopped)
 "
 
@@ -83,19 +85,58 @@ region = Rect2(24, 0, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_34n1y"]
 atlas = ExtResource("8_13f15")
-region = Rect2(0, 0, 24, 25)
+region = Rect2(0, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gdrl7"]
 atlas = ExtResource("8_13f15")
-region = Rect2(48, 0, 24, 25)
+region = Rect2(48, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7s5by"]
 atlas = ExtResource("8_13f15")
-region = Rect2(24, 0, 24, 25)
+region = Rect2(24, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aecfy"]
 atlas = ExtResource("8_13f15")
-region = Rect2(72, 0, 24, 25)
+region = Rect2(72, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_go6qq"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(0, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prens"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(48, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1siwd"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(24, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngtex"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(24, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_61rdf"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jbopp"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pgyee"]
+normal = Vector2(-1, 0)
 
 [node name="Node2D" type="Node2D"]
 
@@ -243,16 +284,16 @@ mouse_filter = 1
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
 layout_direction = 3
 layout_mode = 1
-offset_left = 508.0
-offset_top = 4.0
-offset_right = 616.0
-offset_bottom = 29.0
+offset_left = 588.0
+offset_top = 1.0
+offset_right = 724.0
+offset_bottom = 31.0
 scale = Vector2(4, 4)
 
 [node name="PopperButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
 texture_filter = 1
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_vertical = 4
 texture_normal = SubResource("AtlasTexture_gvwq7")
 texture_pressed = SubResource("AtlasTexture_tqbqk")
 texture_hover = SubResource("AtlasTexture_rnvcr")
@@ -264,7 +305,7 @@ WeaponContainer = NodePath("../../../../../../WeaponContainer")
 [node name="HammerIcon" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
 texture_filter = 1
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_vertical = 4
 texture_normal = SubResource("AtlasTexture_k4xht")
 texture_pressed = SubResource("AtlasTexture_tgixf")
 texture_hover = SubResource("AtlasTexture_6xn8s")
@@ -277,7 +318,7 @@ lemonRequirement = 2
 [node name="RubberHammerIcon2" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
 texture_filter = 1
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_vertical = 4
 texture_normal = SubResource("AtlasTexture_xj4y1")
 texture_pressed = SubResource("AtlasTexture_adnfy")
 texture_hover = SubResource("AtlasTexture_vwsrq")
@@ -290,17 +331,29 @@ lemonRequirement = 3
 [node name="FlamethrowerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
 texture_filter = 1
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_vertical = 4
 texture_normal = SubResource("AtlasTexture_34n1y")
 texture_pressed = SubResource("AtlasTexture_gdrl7")
 texture_hover = SubResource("AtlasTexture_7s5by")
 texture_disabled = SubResource("AtlasTexture_aecfy")
-texture_focused = SubResource("AtlasTexture_7s5by")
 texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("12_gmf7o")
 WeaponContainer = NodePath("../../../../../../WeaponContainer")
 lemonRequirement = 8
+
+[node name="LaserCannon" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+texture_filter = 1
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_go6qq")
+texture_pressed = SubResource("AtlasTexture_prens")
+texture_hover = SubResource("AtlasTexture_1siwd")
+texture_focused = SubResource("AtlasTexture_ngtex")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("24_rri1o")
+WeaponContainer = NodePath("../../../../../../WeaponContainer")
+lemonRequirement = 14
 
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("HealthBar", "LoseTitle", "LemonMeter", "LemonCounter")]
 process_mode = 3
@@ -318,6 +371,7 @@ LemonCounter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/Label")
 popper = ExtResource("11_xym2i")
 
 [node name="Timer" type="Timer" parent="GameManager"]
+wait_time = 4.0
 autostart = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -327,10 +381,32 @@ zoom = Vector2(4, 4)
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 
-[node name="RubberHammer" parent="WeaponContainer" instance=ExtResource("23_evrdk")]
+[node name="Popper" parent="WeaponContainer" instance=ExtResource("11_xym2i")]
+position = Vector2(20.7643, -8.44581)
+
+[node name="LaserBoundaries" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="TopBoundary" type="CollisionShape2D" parent="LaserBoundaries"]
+position = Vector2(0, -96)
+shape = SubResource("WorldBoundaryShape2D_fygvp")
+
+[node name="BottomBoundary" type="CollisionShape2D" parent="LaserBoundaries"]
+position = Vector2(-4, 100)
+shape = SubResource("WorldBoundaryShape2D_61rdf")
+
+[node name="LeftBoundary" type="CollisionShape2D" parent="LaserBoundaries"]
+position = Vector2(-144, 0)
+shape = SubResource("WorldBoundaryShape2D_jbopp")
+
+[node name="Right Boundary" type="CollisionShape2D" parent="LaserBoundaries"]
+position = Vector2(144, 0)
+shape = SubResource("WorldBoundaryShape2D_pgyee")
 
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerIcon" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerIcon" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerIcon2" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerIcon2" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannon" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannon" method="_switchWeapon"]
 [connection signal="timeout" from="GameManager/Timer" to="GameManager" method="_spawnTick"]

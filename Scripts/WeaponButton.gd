@@ -9,7 +9,7 @@ func ready():
 	pressed.connect(_switchWeapon)
 	weaponToSwitchTo = weapon #removelater
 
-func _process(delta):
+func _process(_delta):
 	visible = !(GameManager.lemons < lemonRequirement)
 
 func _switchWeapon():

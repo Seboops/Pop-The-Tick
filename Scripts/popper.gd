@@ -2,10 +2,9 @@ extends Weapon
 class_name Popper
 var doMove = true
 var allowPop = true
-var GameManager
 var removing = false
 var nextWeapon : PackedScene
-var coyoteClick = true
+var coyoteClick = false
 
 func _switch_weapon(newWeapon = GameManager.popper):
 	if($AnimatedSprite2D.animation == "ReadyPop" || !doMove): removing = true; nextWeapon = newWeapon; return
@@ -15,9 +14,7 @@ func _switch_weapon(newWeapon = GameManager.popper):
 	queue_free()
 	
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	GameManager = get_tree().current_scene.get_node("GameManager")
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -36,8 +33,8 @@ func _process(_delta):
 	
 	if(doMove):
 		position = get_global_mouse_position()
-	if($EndlagTime.time_left < 0.1 && mouseDown): coyoteClick = true
-	if(mouseDown && allowPop):
+	if($EndlagTime.time_left < 0.1 && mouseDown && !$EndlagTime.is_stopped()): coyoteClick = true
+	if(mouseDown && allowPop && !coyoteClick):
 		
 		allowPop = false
 		

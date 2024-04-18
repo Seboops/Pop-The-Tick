@@ -2,14 +2,12 @@ extends Weapon
 var allowCharge = true
 var firing = false
 var charging = false
-var GameManager
 var removing = false
 
 var nextWeapon : PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	GameManager = get_tree().current_scene.get_node("GameManager")
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 

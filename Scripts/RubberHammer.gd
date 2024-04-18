@@ -1,7 +1,6 @@
 extends Weapon
 var doMove = true
 var allowPop = true
-var GameManager
 var removing = false
 var nextWeapon : PackedScene
 var bouncing = false
@@ -37,8 +36,8 @@ func _process(delta):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 	if(bouncing):
-		SpriteOffset -= SpriteVelocity
-		SpriteVelocity += 0.35 * delta
+		SpriteOffset -= SpriteVelocity * delta
+		SpriteVelocity += 95 * delta
 		
 		$Shadow.modulate.a = clampf(1 - (SpriteOffset * 0.01),0.1,1)
 		
@@ -50,6 +49,7 @@ func _process(delta):
 		SpriteVelocity *= -1.1
 		SpriteOffset = 0
 		
+		_pop()
 		_pop()
 		if(!mouseDown || removing):
 			bouncing = false
@@ -87,7 +87,7 @@ func _RestoreMovement():
 	doMove = true
 	allowPop = true
 	$HammerSprite.play("Idle")
-	#if(removing): _switch_weapon(nextWeapon); return
+	if(removing): _switch_weapon(nextWeapon); return
 
 func _on_lemon_deplete():
 	if(GameManager.lemons == 0): _switch_weapon(GameManager.popper)

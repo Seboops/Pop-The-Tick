@@ -18,11 +18,20 @@ func _pop():
 	$AnimatedSprite2D.play(\"Pop\")
 	print($Area2D.get_overlapping_areas())
 	print($Detector.get_collider())
+	
+	$miss.play()
+	
 	for tick in $Area2D.get_overlapping_areas():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
 				tick.get_parent()._onPop()
-			
+				$pop.play()
+	for tick in $Area2D.get_overlapping_areas():
+		if(tick != null):
+			if(tick.get_parent().dead == false):
+				tick.get_parent()._onPop()
+				$pop.play()
+	$EndlagTime.start()
 "
 
 [sub_resource type="Shader" id="Shader_qi27n"]
