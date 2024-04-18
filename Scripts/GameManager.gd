@@ -1,5 +1,5 @@
 extends Node
-var ticksPopped = 0
+var ticksPopped = 100
 var Game_Paused = false
 
 
@@ -13,9 +13,9 @@ var Game_Paused = false
 var ticksPerSpawnCycle = 1
 #Probability weights for each tick
 var normalWeight = 3
-var teleportWeight = 0
-var armoredWeight = 0
-var massiveWeight = 0
+var teleportWeight = 3
+var armoredWeight = 3
+var massiveWeight = 3
 
 @export var HealthBar : Sprite2D
 @export var LoseTitle : TextureRect
@@ -70,7 +70,6 @@ func _process(_delta):
 func _onTickPopped():
 	print("you Popped the Tick!")
 	ticksPopped += 1
-	lemonPower += 1
 	print(lemonPower)
 	
 	if(ticksPopped == 15):

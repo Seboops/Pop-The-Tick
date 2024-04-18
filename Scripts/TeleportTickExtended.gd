@@ -4,10 +4,10 @@ var teleported = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$TeleportCooldown.start(randf_range(3,5))
-func _onPop():
+func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	if(!teleported): 
 		$AnimatedSprite2D.modulate.a = 1
-		super._onPop()
+		super._onPop(lemonPowerIncrease,lemonsIncrease)
 
 func _teleportOut():
 	if(dead): return

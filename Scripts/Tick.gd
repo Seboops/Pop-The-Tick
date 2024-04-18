@@ -22,13 +22,17 @@ func _ready():
 	targetPosition.y = round(randf_range(-100,100))
 	oldPosition = position
 
-func _onPop():
+func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	health -= 1
-	die()
+	if(health == 0):
+		die()
+	
 
-func die():
+func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	if(health == 0):
 		dead=true
+		GameManager.lemonPower += lemonPowerIncrease
+		GameManager.lemons += lemonsIncrease
 		GameManager._onTickPopped()
 		$AnimatedSprite2D.play("die")
 

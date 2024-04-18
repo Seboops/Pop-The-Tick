@@ -10,3 +10,11 @@ res://Weapons/laser.tscn
 res://Scripts/laserCannon.gd
 res://Scripts/GameManager.gd
 res://Scripts/RubberHammer.gd
+res://Weapons/fusion_gun.tscn
+res://Scripts/fusion_gun.gd
+res://Scripts/Tick.gd
+res://Scripts/TeleportTickExtended.gd
+res://Ticks/armoredTick.tscn
+res://Scripts/armoredTick.gd
+res://Ticks/LargeTickEye.gd
+res://Ticks/teleportTick.tscn

@@ -157,7 +157,7 @@ autoplay = "default"
 frame = 3
 frame_progress = 1.0
 
-[node name="LeftEye" type="AnimatedSprite2D" parent="."]
+[node name="LeftEye" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("otherEye")]
 z_index = 1
 texture_filter = 1
 position = Vector2(-74, 40)
@@ -165,6 +165,7 @@ sprite_frames = SubResource("SpriteFrames_n17tf")
 animation = &"left"
 autoplay = "left"
 script = ExtResource("3_oyd13")
+otherEye = NodePath("../RightEye")
 
 [node name="Area2D" type="Area2D" parent="LeftEye"]
 position = Vector2(3, 3)
@@ -172,7 +173,7 @@ position = Vector2(3, 3)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftEye/Area2D"]
 shape = SubResource("CircleShape2D_xcenr")
 
-[node name="RightEye" type="AnimatedSprite2D" parent="."]
+[node name="RightEye" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("otherEye")]
 z_index = 1
 texture_filter = 1
 position = Vector2(-35, 75)
@@ -180,6 +181,7 @@ sprite_frames = SubResource("SpriteFrames_n17tf")
 animation = &"right"
 autoplay = "right"
 script = ExtResource("3_oyd13")
+otherEye = NodePath("../LeftEye")
 
 [node name="Area2D" type="Area2D" parent="RightEye"]
 position = Vector2(3, 3)

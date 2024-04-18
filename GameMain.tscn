@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3 uid="uid://01e6yy5hu7b5"]
+[gd_scene load_steps=51 format=3 uid="uid://01e6yy5hu7b5"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
 [ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="23_evrdk"]
 [ext_resource type="PackedScene" uid="uid://h5xa8p12w0n8" path="res://Weapons/laser_cannon.tscn" id="24_rri1o"]
+[ext_resource type="PackedScene" uid="uid://b4hh8bo1smael" path="res://Weapons/fusion_gun.tscn" id="26_bm88s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
 font = ExtResource("2_6x8gx")
@@ -381,8 +382,7 @@ zoom = Vector2(4, 4)
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 
-[node name="Popper" parent="WeaponContainer" instance=ExtResource("11_xym2i")]
-position = Vector2(20.7643, -8.44581)
+[node name="FusionGun" parent="WeaponContainer" instance=ExtResource("26_bm88s")]
 
 [node name="LaserBoundaries" type="Area2D" parent="."]
 collision_layer = 2

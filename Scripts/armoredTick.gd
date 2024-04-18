@@ -1,8 +1,8 @@
 extends Tick
 @export var unArmoredSprite : SpriteFrames
 
-func _onPop():
-	super._onPop()
+func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
+	super._onPop(lemonPowerIncrease,lemonsIncrease)
 	if(health == 1):
 		$HelmetParticle.process_material.scale_max = scale.x
 		$HelmetParticle.process_material.scale_min = scale.x
