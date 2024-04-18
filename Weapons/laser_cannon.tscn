@@ -187,7 +187,7 @@ texture_filter = 1
 position = Vector2(3, 1)
 sprite_frames = SubResource("SpriteFrames_yhfa2")
 autoplay = "default"
-frame_progress = 0.492834
+frame_progress = 0.375231
 
 [node name="cooldownTimer" type="Timer" parent="."]
 one_shot = true
@@ -209,7 +209,6 @@ shape = SubResource("SeparationRayShape2D_ctpa2")
 [node name="lemonDepleteTimer" type="Timer" parent="."]
 
 [node name="recurringLemonDepleteTimer" type="Timer" parent="."]
-autostart = true
 
 [node name="blastSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_i7lp2")
