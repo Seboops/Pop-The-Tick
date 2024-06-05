@@ -1,5 +1,5 @@
 extends Node
-var ticksPopped = 100
+var ticksPopped = 0
 var Game_Paused = false
 
 
