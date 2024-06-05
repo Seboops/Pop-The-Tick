@@ -1,0 +1,150 @@
+[gd_scene load_steps=21 format=3 uid="uid://c7luxergjkvge"]
+
+[ext_resource type="Script" path="res://Ticks/goldenTick.gd" id="1_jcwnc"]
+[ext_resource type="Texture2D" uid="uid://cbrv5iutl5s6r" path="res://Sprites/GoldenTick.png" id="2_0g5wi"]
+[ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="3_j3qry"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksj5v"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(0, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hai8r"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(45, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v2vk"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(90, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6inah"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(135, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b533"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(180, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6ftm"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(225, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg1hk"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(270, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbh4b"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(90, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qiec0"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(135, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7fsj"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(315, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfu8m"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(360, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahfxb"]
+atlas = ExtResource("2_0g5wi")
+region = Rect2(405, 0, 44, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ew3wx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksj5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hai8r")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v2vk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6inah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6b533")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6ftm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qg1hk")
+}],
+"loop": false,
+"name": &"die",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbh4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qiec0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7fsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfu8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahfxb")
+}],
+"loop": false,
+"name": &"overeat",
+"speed": 12.0
+}]
+
+[sub_resource type="Curve" id="Curve_7ik6h"]
+_data = [Vector2(0, 1), -0.924528, 0.0175702, 1, 0, Vector2(0.659091, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, -0.924528, 0, 1]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_qooxx"]
+curve = SubResource("Curve_7ik6h")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xoox4"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 2.0
+inherit_velocity_ratio = 1.0
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_qooxx")
+
+[node name="Tick" type="Node2D"]
+script = ExtResource("1_jcwnc")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_v8mly")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-6, 0)
+sprite_frames = SubResource("SpriteFrames_ew3wx")
+animation = &"overeat"
+autoplay = "default"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+texture_filter = 1
+amount = 4
+process_material = SubResource("ParticleProcessMaterial_xoox4")
+texture = ExtResource("3_j3qry")
+randomness = 0.18

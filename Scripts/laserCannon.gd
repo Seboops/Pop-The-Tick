@@ -10,6 +10,7 @@ var timeCharged = 0
 var reflectionPower = 50
 var raycast : RayCast2D
 var lemonDepleteTimer : Timer
+var depletionTimeMultiplier = 2
 var maxCharge = 6
 
 var removing = false
@@ -41,7 +42,7 @@ func _process(delta):
 	if(charging):
 		timeCharged += delta
 		var distanceToMouse = (position - get_global_mouse_position()).length()
-		lemonDepleteTimer.wait_time = clampf(1 / (distanceToMouse * 0.07),0.07,1)
+		lemonDepleteTimer.wait_time = clampf(1 / (distanceToMouse * 0.07),0.07,1) * depletionTimeMultiplier
 		#chargedPower += 1 / lemonDepleteTimer.wait_time * delta * 0.2
 		chargeProgress += delta * distanceToMouse * (1/timeToChargeToFull) * 0.01
 		chargeProgress = clampf(chargeProgress,0,1)

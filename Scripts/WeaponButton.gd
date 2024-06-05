@@ -4,6 +4,8 @@ extends TextureButton
 @export var weapon : PackedScene #willberemovedlater
 @export var WeaponContainer : Node2D
 @export var lemonRequirement : int
+@export var one_shot : bool
+@export var isDisabled = false
 
 func ready():
 	pressed.connect(_switchWeapon)
@@ -11,7 +13,10 @@ func ready():
 
 func _process(_delta):
 	visible = !(GameManager.lemons < lemonRequirement)
+	if(isDisabled): visible = false
 
 func _switchWeapon():
 	if(GameManager.lemons < lemonRequirement): return
 	WeaponContainer.get_child(0)._switch_weapon(weapon)
+	
+	if(one_shot): isDisabled = true

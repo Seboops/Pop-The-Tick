@@ -20,4 +20,3 @@ func _unhandled_input(event):
 			mouseDown = true
 		if(event.is_released()):
 			mouseDown = false
-		print(mouseDown)

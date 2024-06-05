@@ -25,7 +25,7 @@ func _ready():
 func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	health -= 1
 	if(health == 0):
-		die()
+		die(lemonPowerIncrease,lemonsIncrease)
 	
 
 func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
@@ -67,9 +67,12 @@ func _process(delta):
 	
 	#moveSpeed += delta * speedUpSpeed
 	moveSpeed = 1.5 - (scale.x/70)
-	
-	scale += Vector2.ONE * delta * growSpeed
 	rotation_degrees = rad_to_deg(position.angle_to_point(get_global_mouse_position())) + 180
+	grow(delta)
+
+
+func grow(delta):
+	scale += Vector2.ONE * delta * growSpeed
 	
 	if(scale.x > maxSize):
 		dead = true

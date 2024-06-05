@@ -187,7 +187,7 @@ texture_filter = 1
 position = Vector2(3, 1)
 sprite_frames = SubResource("SpriteFrames_yhfa2")
 autoplay = "default"
-frame_progress = 0.375231
+frame_progress = 0.431265
 
 [node name="cooldownTimer" type="Timer" parent="."]
 one_shot = true

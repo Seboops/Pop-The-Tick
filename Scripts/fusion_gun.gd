@@ -1,14 +1,25 @@
 extends Weapon
 @onready var ShockTimer1 = $ShockTimer
-@onready var ShockTimer2 = $ShockTimer
-@onready var ShockTimer3 = $ShockTimer
+@onready var ShockTimer2 = $ShockTimer2
+@onready var ShockTimer3 = $ShockTimer3
+@onready var chargeTimer = $chargeTimer
+@onready var unchargeTimer = $unchargeTimer
+
 
 var charging
 var removing
 
-var minTimerLength = 1
-var maxTimerLength = 5
-var lemonsIncrease
+var minTimerLength = 3
+var maxTimerLength = 8
+var lemonsIncrease = 1
+var level : int
+
+@onready var GunSprite = $GunSprite
+@export var AnimationNames = []
+
+@onready var ChargeSound = $ChargeSound
+@onready var electricitySound = $electricitySound
+var targetPitch = 0.5
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	ShockTimer1.start(randf_range(minTimerLength,maxTimerLength))
@@ -20,12 +31,29 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	charging = mouseDown
+	
+	targetPitch = 1 + level*0.5
+	
+	if(mouseDown):
+		GunSprite.speed_scale = 1
+		if(chargeTimer.is_stopped()): chargeTimer.start()
+		unchargeTimer.stop()
+	else: 
+		GunSprite.speed_scale = 0.5
+		chargeTimer.stop()
+		targetPitch = 0.5
+		if(unchargeTimer.is_stopped()): 
+			unchargeTimer.start()
 	position = get_global_mouse_position()
-
+	
+	ChargeSound.pitch_scale = move_toward(ChargeSound.pitch_scale,targetPitch,delta)
+	electricitySound.volume_db = -26 + (ChargeSound.pitch_scale * 4)
 
 
 
 func _shock():
+	if(!mouseDown): return
+	
 	var theTick : Node2D
 	for tick in $Area2D.get_overlapping_areas():
 		if(!tick.get_parent().dead): 
@@ -36,12 +64,14 @@ func _shock():
 	
 	if(!theTick): return
 	
-	var lightning : Sprite2D
-	lightning = $lightning
+	var lightning : AnimatedSprite2D
+	lightning = $Lightning
 	
-	$lightning.position = [$leftSpoke,$midSpoke,$rightSpoke].pick_random().position
-	$lightning.look_at(theTick.position)
-	$lightning.scale.x = ($lightning.global_position - theTick.global_position).length() / lightning.texture.get_width() 
+	lightning.position = [$leftSpoke,$midSpoke,$rightSpoke].pick_random().position
+	lightning.look_at(theTick.global_position)
+	lightning.play()
+	lightning.scale.x = (lightning.global_position - theTick.global_position).length() / lightning.sprite_frames.get_frame_texture(lightning.animation,lightning.frame_progress).get_width() 
+	
 
 
 
@@ -66,3 +96,19 @@ func _switch_weapon(newWeapon):
 	removing = true
 	queue_free()
 	
+
+
+func _charge_levelup():
+	if !(level < AnimationNames.size() - 1): return
+	level += 1
+	lemonsIncrease += 1
+	GunSprite.play(AnimationNames[level])
+	print(AnimationNames)
+
+
+func _uncharge():
+	print("uncharge")
+	if (level <= 0): return
+	level -= 1
+	GunSprite.play(AnimationNames[level])
+

@@ -1,20 +1,20 @@
-res://GameMain.tscn
-res://SpriteFrame Assets/Tick.tres
-res://Ticks/massiveTick.tscn
-res://Weapons/popper.tscn
-res://Weapons/flamethrower.tscn
-res://Weapons/hammer.tscn
-res://Weapons/rubberhammer.tscn
-res://Weapons/laser_cannon.tscn
-res://Weapons/laser.tscn
-res://Scripts/laserCannon.gd
-res://Scripts/GameManager.gd
-res://Scripts/RubberHammer.gd
 res://Weapons/fusion_gun.tscn
 res://Scripts/fusion_gun.gd
+res://Scripts/laserCannon.gd
+res://SpriteFrame Assets/Tick.tres
+res://GameMain.tscn
+res://Weapons/popper.tscn
+res://Weapons/laser_cannon.tscn
+res://Weapons/laser.tscn
+res://Weapons/hammer.tscn
+res://Ticks/armoredTick.tscn
+res://Ticks/massiveTick.tscn
+res://Ticks/teleportTick.tscn
 res://Scripts/Tick.gd
 res://Scripts/TeleportTickExtended.gd
-res://Ticks/armoredTick.tscn
-res://Scripts/armoredTick.gd
-res://Ticks/LargeTickEye.gd
-res://Ticks/teleportTick.tscn
+res://Scripts/RubberHammer.gd
+res://Scripts/Weapon.gd
+res://Ticks/goldenTick.tscn
+res://Ticks/goldenTick.gd
+res://Scripts/GameManager.gd
+res://Scripts/WeaponButton.gd

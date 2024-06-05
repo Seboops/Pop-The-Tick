@@ -7,15 +7,16 @@ var Game_Paused = false
 @export var teleportTick : PackedScene
 @export var armoredTick : PackedScene
 @export var massiveTick : PackedScene
-
+@export var goldenTick : PackedScene
 
 #Tick SpawningVariables
 var ticksPerSpawnCycle = 1
 #Probability weights for each tick
 var normalWeight = 3
-var teleportWeight = 3
-var armoredWeight = 3
-var massiveWeight = 3
+var teleportWeight = 0
+var armoredWeight = 0
+var massiveWeight = 0
+var goldenWeight = 0.005
 
 @export var HealthBar : Sprite2D
 @export var LoseTitle : TextureRect
@@ -30,6 +31,7 @@ var lemons = 0
 @export var LemonCounter : Label
 
 @export var popper : PackedScene
+@export var weaponButtonContainer : Control
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -109,7 +111,7 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		
 		var chosenTick = tickOptions.pick_random()
 		
-		
+		if(chosenTick == normalTick && round(randf_range(0,1/goldenWeight)) == 0): chosenTick = goldenTick
 		
 		var spawnedTick = chosenTick.instantiate()
 		get_tree().current_scene.add_child.call_deferred(spawnedTick)
@@ -117,4 +119,12 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		#remove this and program this into the tick code
 		spawnedTick.position = spawnPosition
 		spawnedTick.oldPosition = spawnPosition
+	
+	
+func _golden_tick_dead():
+	var action = randi_range(0,1)
+	
+	if action == 0: lemons += 5
+	if action == 1: weaponButtonContainer.get_node("FusionGunButton").isDisabled = false 
+	
 	
