@@ -52,7 +52,7 @@ func _process(delta):
 
 
 func _shock():
-	if(!mouseDown): return
+	if(!mouseDown || GameManager.gameOver): return
 	
 	var theTick : Node2D
 	for tick in $Area2D.get_overlapping_areas():

@@ -67,7 +67,7 @@ func _process(delta):
 	if(mouseDown&& !charging):
 		charging = true
 		
-	if(!mouseDown && charging):
+	if(!mouseDown && charging && !GameManager.gameOver):
 		_blast()
 	
 	$AnimatedSprite2D.speed_scale = clampf($AnimatedSprite2D.speed_scale,1,$AnimatedSprite2D.speed_scale)
