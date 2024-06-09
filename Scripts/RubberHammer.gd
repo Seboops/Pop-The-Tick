@@ -6,6 +6,8 @@ var nextWeapon : PackedScene
 var bouncing = false
 var SpriteVelocity = 0
 var SpriteOffset = 0
+
+var didPopTicks = false
 @onready var OriginalSpritePosition = $HammerSprite.position
 
 func _switch_weapon(newWeapon = GameManager.popper):
@@ -24,6 +26,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _process(delta):
+	didPopTicks = false
 	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
 		
 	if(GameManager.gameOver):
@@ -51,7 +54,7 @@ func _process(delta):
 		
 		_pop()
 		_pop()
-		if(!mouseDown || removing):
+		if(!mouseDown || removing) && !didPopTicks:
 			bouncing = false
 			#_switch_weapon(nextWeapon) #uncomment if you want to make it come back as soon as lemons are out
 			$EndlagTime.start()
@@ -79,6 +82,7 @@ func _pop():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
 				tick.get_parent()._onPop()
+				didPopTicks = true
 				$pop.play()
 			
 	

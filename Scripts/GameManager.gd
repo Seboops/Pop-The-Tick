@@ -44,12 +44,12 @@ func _process(_delta):
 		Game_Paused = !Game_Paused
 		get_tree().paused = Game_Paused
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		if(Game_Paused):
-			Input.set_custom_mouse_cursor(BigCursor)
-		else:
-			Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
-
-		
+		if(!Game_Paused): Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
+	
+	if(Game_Paused || gameOver):
+		Input.set_custom_mouse_cursor(BigCursor)
+	
+	
 	if(HealthBar != null):
 		HealthBar.frame = clampi(damage,0,HealthBar.hframes -1)
 		gameOver = damage >= HealthBar.hframes

@@ -279,6 +279,7 @@ script = ExtResource("1_q8t8c")
 AnimationNames = ["default", "Level1", "Level2", "Level3", "Level4"]
 
 [node name="GunSprite" type="AnimatedSprite2D" parent="."]
+z_index = 10
 texture_filter = 1
 position = Vector2(0, 16)
 sprite_frames = SubResource("SpriteFrames_aaja0")
@@ -287,6 +288,7 @@ autoplay = "default"
 frame_progress = 0.189281
 
 [node name="Lightning" type="AnimatedSprite2D" parent="."]
+z_index = 10
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_y6eue")
 frame = 9

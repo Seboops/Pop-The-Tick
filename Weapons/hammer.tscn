@@ -125,6 +125,7 @@ position = Vector2(0, 8)
 shape = SubResource("CircleShape2D_1uy43")
 
 [node name="LemonDepleteTimer" type="Timer" parent="."]
+wait_time = 1.75
 autostart = true
 
 [node name="miss" type="AudioStreamPlayer" parent="."]

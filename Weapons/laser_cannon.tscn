@@ -179,6 +179,7 @@ animations = [{
 }]
 
 [node name="laserCannon" type="Node2D"]
+z_index = 10
 script = ExtResource("1_pgm6e")
 laserObject = ExtResource("2_4ooc8")
 

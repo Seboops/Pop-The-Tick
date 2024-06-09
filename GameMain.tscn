@@ -1,4 +1,4 @@
-[gd_scene load_steps=61 format=3 uid="uid://01e6yy5hu7b5"]
+[gd_scene load_steps=62 format=3 uid="uid://01e6yy5hu7b5"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
@@ -56,6 +56,10 @@ atlas = ExtResource("7_tvhp5")
 region = Rect2(0, 0, 22, 23)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4a8pq"]
+atlas = ExtResource("7_tvhp5")
+region = Rect2(44, 0, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xq0j"]
 atlas = ExtResource("7_tvhp5")
 region = Rect2(22, 0, 22, 23)
 
@@ -310,7 +314,7 @@ text = "Ticks Popped: 100"
 label_settings = SubResource("LabelSettings_hhpop")
 script = SubResource("GDScript_wkewg")
 
-[node name="TextureButton" type="TextureButton" parent="UI/OverlayUI/Control/MarginContainer/LoseTitle"]
+[node name="restartButton" type="TextureButton" parent="UI/OverlayUI/Control/MarginContainer/LoseTitle"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -326,6 +330,7 @@ grow_vertical = 0
 scale = Vector2(4, 4)
 texture_normal = SubResource("AtlasTexture_suko0")
 texture_pressed = SubResource("AtlasTexture_4a8pq")
+texture_hover = SubResource("AtlasTexture_1xq0j")
 script = SubResource("GDScript_l6fnw")
 
 [node name="WeaponButtonContainerContainer" type="Control" parent="UI/OverlayUI/Control"]
@@ -476,7 +481,7 @@ shape = SubResource("WorldBoundaryShape2D_jbopp")
 position = Vector2(144, 0)
 shape = SubResource("WorldBoundaryShape2D_pgyee")
 
-[connection signal="pressed" from="UI/OverlayUI/Control/MarginContainer/LoseTitle/TextureButton" to="UI/OverlayUI/Control/MarginContainer/LoseTitle/TextureButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/OverlayUI/Control/MarginContainer/LoseTitle/restartButton" to="UI/OverlayUI/Control/MarginContainer/LoseTitle/restartButton" method="_on_pressed"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" method="_switchWeapon"]
