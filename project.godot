@@ -11,19 +11,21 @@ config_version=5
 [application]
 
 config/name="Pop The Tick!"
-run/main_scene="res://GameMain.tscn"
+config/description="It's the Simply Sensationally Satisfying Squashing making your parents sick, it's Pop the Tick!"
+run/main_scene="res://Title.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 config/icon="res://Sprites/BigCursor.png"
 
 [autoload]
 
-FullscreenHandler="*res://Scripts/fullscreen_handler.gd"
+FullscreenHandler="res://Scripts/fullscreen_handler.gd"
+SaveManager="*res://Scripts/save_manager.gd"
+CursorManager="*res://Scripts/cursor_manager.gd"
 
 [display]
 
 window/vsync/vsync_mode=0
-mouse_cursor/custom_image="res://Sprites/Cursor.png"
-mouse_cursor/custom_image_hotspot=Vector2(0.5, 0.5)
+mouse_cursor/custom_image="res://Sprites/BigCursor.png"
 
 [input]
 

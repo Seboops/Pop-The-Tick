@@ -136,6 +136,7 @@ animations = [{
 }]
 
 [node name="laser" type="Node2D"]
+z_index = 10
 script = SubResource("GDScript_bw8ms")
 laserObject = "res://Weapons/laser.tscn"
 

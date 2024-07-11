@@ -28,6 +28,7 @@ func _process(_delta):
 		return
 	if(doMove):
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+		Input.set_custom_mouse_cursor(GameManager.SmallCursor)
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	

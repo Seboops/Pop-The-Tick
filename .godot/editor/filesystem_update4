@@ -1,8 +1,8 @@
-res://GameMain.tscn
+res://Title.tscn
 res://Scripts/fusion_gun.gd
 res://Scripts/laserCannon.gd
 res://SpriteFrame Assets/Tick.tres
-res://Scripts/GameManager.gd
+res://GameMain.tscn
 res://Weapons/popper.tscn
 res://Weapons/fusion_gun.tscn
 res://Ticks/teleportTick.tscn
@@ -10,5 +10,3 @@ res://Ticks/goldenTick.tscn
 res://Weapons/hammer.tscn
 res://Weapons/laser_cannon.tscn
 res://Weapons/laser.tscn
-res://Scripts/RubberHammer.gd
-res://Scripts/fullscreen_handler.gd

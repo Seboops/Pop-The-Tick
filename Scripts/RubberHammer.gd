@@ -54,7 +54,7 @@ func _process(delta):
 		
 		_pop()
 		_pop()
-		if(!mouseDown || removing) && !didPopTicks:
+		if(!mouseDown || (removing && !didPopTicks)):
 			bouncing = false
 			#_switch_weapon(nextWeapon) #uncomment if you want to make it come back as soon as lemons are out
 			$EndlagTime.start()

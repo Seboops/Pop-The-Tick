@@ -1,26 +1,34 @@
 fc8a56933c4b1c8d796fdb8f7a9f9475
-::res://::1717681812
-export_presets.cfg::TextFile::-1::1717613519::0::1::::<><>::
-GameMain.tscn::PackedScene::1808694439147431056::1717681812::0::1::::<><>::uid://dfonhiy5jgqng::::res://Sprites/TableOutline.png<>uid://fkvcguochjbs::::res://ThaleahFat.ttf<>uid://ghoajjs7jvrj::::res://Sprites/PopperIcon.png<>uid://jkat7tybbcpi::::res://Sprites/LemonMeter.png<>uid://csejkdbygh8u6::::res://Sprites/Lime.png<>uid://brhqx2u0ug6qp::::res://Sprites/DeathTitle.png<>res://Scripts/GameManager.gd<>uid://b6qe70sytshr6::::res://Ticks/normalTick.tscn<>uid://dm5r20q7ruo4::::res://Sounds/Splatter.wav<>uid://duhavwy4r7266::::res://Ticks/teleportTick.tscn<>uid://btke4ju243jx4::::res://Ticks/armoredTick.tscn<>uid://cvkf1bk87jno1::::res://Sprites/CircleClickMask.BMP<>uid://b0rn1rykqqekn::::res://Sprites/RestartButton.png<>res://Scripts/WeaponButton.gd<>uid://cgoi83410us0n::::res://Sprites/FlamethrowerIcon.png<>uid://blmtavxw0fdae::::res://Ticks/massiveTick.tscn<>uid://bx7ym2he7biku::::res://Sprites/BigCursor.png<>uid://ck6gy40iujo1q::::res://Sprites/Cursor.png<>uid://yp3gajjrfax0::::res://Weapons/popper.tscn<>uid://dmewdaos7mbi7::::res://Weapons/flamethrower.tscn<>uid://bhe75tepu5j38::::res://Sprites/HammerIcon.png<>uid://qpatmdtigm41::::res://Sprites/RubberHammerIcon.png<>uid://b0ro13dmbgexf::::res://Sprites/LaserCannonIcon.png<>uid://4sehryuqyqq3::::res://Sprites/FusionGunIcon.png<>uid://dvmg14he51qn8::::res://Weapons/hammer.tscn<>uid://buvgyo4uf4s8x::::res://Weapons/rubberhammer.tscn<>uid://h5xa8p12w0n8::::res://Weapons/laser_cannon.tscn<>uid://b4hh8bo1smael::::res://Weapons/fusion_gun.tscn<>uid://c7luxergjkvge::::res://Ticks/goldenTick.tscn
+::res://::1720734469
+export_presets.cfg::TextFile::-1::1717980430::0::1::::<><>::
+GameMain.tscn::PackedScene::1808694439147431056::1720183228::0::1::::<><>::uid://dfonhiy5jgqng::::res://Sprites/TableOutline.png<>uid://fkvcguochjbs::::res://ThaleahFat.ttf<>uid://ghoajjs7jvrj::::res://Sprites/PopperIcon.png<>uid://jkat7tybbcpi::::res://Sprites/LemonMeter.png<>uid://csejkdbygh8u6::::res://Sprites/Lime.png<>uid://brhqx2u0ug6qp::::res://Sprites/DeathTitle.png<>res://Scripts/GameManager.gd<>uid://b6qe70sytshr6::::res://Ticks/normalTick.tscn<>uid://dm5r20q7ruo4::::res://Sounds/Splatter.wav<>uid://duhavwy4r7266::::res://Ticks/teleportTick.tscn<>uid://btke4ju243jx4::::res://Ticks/armoredTick.tscn<>uid://cvkf1bk87jno1::::res://Sprites/CircleClickMask.BMP<>uid://b0rn1rykqqekn::::res://Sprites/RestartButton.png<>res://Scripts/WeaponButton.gd<>uid://cgoi83410us0n::::res://Sprites/FlamethrowerIcon.png<>uid://blmtavxw0fdae::::res://Ticks/massiveTick.tscn<>uid://bx7ym2he7biku::::res://Sprites/BigCursor.png<>uid://ck6gy40iujo1q::::res://Sprites/Cursor.png<>uid://yp3gajjrfax0::::res://Weapons/popper.tscn<>uid://dmewdaos7mbi7::::res://Weapons/flamethrower.tscn<>uid://bhe75tepu5j38::::res://Sprites/HammerIcon.png<>uid://qpatmdtigm41::::res://Sprites/RubberHammerIcon.png<>uid://b0ro13dmbgexf::::res://Sprites/LaserCannonIcon.png<>uid://4sehryuqyqq3::::res://Sprites/FusionGunIcon.png<>uid://dvmg14he51qn8::::res://Weapons/hammer.tscn<>uid://buvgyo4uf4s8x::::res://Weapons/rubberhammer.tscn<>uid://h5xa8p12w0n8::::res://Weapons/laser_cannon.tscn<>uid://b4hh8bo1smael::::res://Weapons/fusion_gun.tscn<>uid://c7luxergjkvge::::res://Ticks/goldenTick.tscn
 icon.svg::CompressedTexture2D::49501410440225481::1711035397::1711035413::1::::<><>::
+LoadGame.gd::GDScript::-1::1718647647::0::1::::<>Node<>::
 ThaleahFat.ttf::FontFile::372866970841908592::1550418722::1712875364::1::::<><>::
+Title.tscn::PackedScene::1261175810285347641::1720183229::0::1::::<><>::res://TitleLettersParent.gd<>uid://dx8a8uqjqdbat::::res://Sprites/Title Screen/Letters/P.png<>uid://d30rciq3ctqne::::res://Sprites/Title Screen/Letters/O.png<>uid://dp0f24c7rp38h::::res://Sounds/BalloonPop.wav<>uid://d3kytq6gmltvn::::res://Sprites/Title Screen/Letters/T.png<>uid://b0rn1rykqqekn::::res://Sprites/RestartButton.png<>res://TitleLetter.gd<>uid://fkvcguochjbs::::res://ThaleahFat.ttf<>uid://07ncg3dy5dxm::::res://Sprites/Title Screen/Letters/H.png<>res://LoadGame.gd<>uid://01e6yy5hu7b5::::res://GameMain.tscn<>uid://d0gp0yln66gvq::::res://Sprites/Title Screen/Letters/E.png<>uid://dfonhiy5jgqng::::res://Sprites/TableOutline.png<>uid://c37oic0tpxpqe::::res://Sprites/Title Screen/Letters/i.png<>uid://76mci4fahi7h::::res://Sprites/Title Screen/Letters/C.png
+TitleLetter.gd::GDScript::-1::1718802278::0::1::::<>Button<>::
+TitleLettersParent.gd::GDScript::-1::1718646385::0::1::::<>Control<>::
 WeaponContainer.gd::GDScript::-1::1712956834::0::1::::<>Node2D<>::
-::res://Scripts/::1717681807
+::res://Scripts/::1720134457
 armoredTick.gd::GDScript::-1::1713472961::0::1::::<>Tick<>::
+cursor_manager.gd::GDScript::-1::1718802603::0::1::::<>Node<>::
 Flamethrower.gd::GDScript::-1::1713365906::0::1::::<>Weapon<>::
-fusion_gun.gd::GDScript::-1::1717681687::0::1::::<>Weapon<>::
-GameManager.gd::GDScript::-1::1717681806::0::1::::<>Node<>::
-laserCannon.gd::GDScript::-1::1717681687::0::1::::<>Weapon<>::
-popper.gd::GDScript::-1::1713365930::0::1::::Popper<>Weapon<>::
-RubberHammer.gd::GDScript::-1::1717602310::0::1::::<>Weapon<>::
+fullscreen_handler.gd::GDScript::-1::1718016868::0::1::::<>Node<>::
+fusion_gun.gd::GDScript::-1::1720134456::0::1::::<>Weapon<>::
+GameManager.gd::GDScript::-1::1718652284::0::1::::<>Node<>::
+laserCannon.gd::GDScript::-1::1720134456::0::1::::<>Weapon<>::
+popper.gd::GDScript::-1::1718802509::0::1::::Popper<>Weapon<>::
+RubberHammer.gd::GDScript::-1::1717978072::0::1::::<>Weapon<>::
+save_manager.gd::GDScript::-1::1718650621::0::1::::<>Node<>::
 TeleportTick.gd::GDScript::-1::1713028711::0::1::::<>Node2D<>::
 TeleportTickExtended.gd::GDScript::-1::1717601911::0::1::::<>Tick<>::
 Tick.gd::GDScript::-1::1717610880::0::1::::Tick<>Node2D<>::
 Weapon.gd::GDScript::-1::1717603033::0::1::::Weapon<>Node2D<>::
 WeaponButton.gd::GDScript::-1::1717609391::0::1::::<>TextureButton<>::
-::res://Sounds/::1717601057
+::res://Sounds/::1718654621
 91916__filipe-chagas__lemonsqueezesquishyfruit.wav::AudioStreamWAV::3667313478070970767::1713022200::1713024903::1::::<><>::
 666969__niittymaa__squeezing-a-slime-ball.wav::AudioStreamWAV::8608571239015396106::1713021087::1713021558::1::::<><>::
+BalloonPop.wav::AudioStreamWAV::8264057478644585185::1718458712::1718458822::1::::<><>::
 FusionGun.wav::AudioStreamWAV::8319340184995824349::1717600920::1717600945::1::::<><>::
 FusionGunElectricity.wav::AudioStreamWAV::3992451627485700825::1717601044::1717601057::1::::<><>::
 LaserBlast.wav::AudioStreamWAV::7208859095172629387::1713371118::1713371120::1::::<><>::
@@ -38,9 +46,9 @@ Empty.wav::AudioStreamWAV::5236424663902402217::1712878999::1712879004::1::::<><
 End.wav::AudioStreamWAV::5267994477221061602::1712857174::1712857179::1::::<><>::
 Startup.wav::AudioStreamWAV::4516693517078008503::1712857122::1712862240::1::::<><>::
 vacuum.wav::AudioStreamWAV::6096783839086314667::1712853988::1712855401::1::::<><>::
-::res://SpriteFrame Assets/::1717681687
-Tick.tres::SpriteFrames::6589015819857300119::1717681687::0::1::::<><>::uid://d0pmpfbcheudc::::res://Sprites/Tick.png
-::res://Sprites/::1717681637
+::res://SpriteFrame Assets/::1720134457
+Tick.tres::SpriteFrames::6589015819857300119::1720134457::0::1::::<><>::uid://d0pmpfbcheudc::::res://Sprites/Tick.png
+::res://Sprites/::1718017868
 ArmoredTick.png::CompressedTexture2D::2493144904007229268::1711661640::1711662093::1::::<><>::
 ArmoredTickArmorChunk.png::CompressedTexture2D::9140703048441007409::1711658030::1711658010::1::::<><>::
 BigCursor.png::CompressedTexture2D::4068304242019650768::1711667538::1711667541::1::::<><>::
@@ -54,7 +62,7 @@ FlamethrowerIcon.png::CompressedTexture2D::5223421901580895831::1713027632::1713
 FusionGun.png::CompressedTexture2D::3040767078150722096::1717594789::1717594794::1::::<><>::
 FusionGunIcon.png::CompressedTexture2D::2072891564507725884::1717604346::1717604354::1::::<><>::
 FusionLightning.png::CompressedTexture2D::4028375229792988770::1717595599::1717595602::1::::<><>::
-GoldenTick.png::CompressedTexture2D::4879453715470556535::1717606842::1717606849::1::::<><>::
+GoldenTick.png::CompressedTexture2D::4879453715470556535::1717983112::1717983470::1::::<><>::
 HammerIcon.png::CompressedTexture2D::2887997622593559565::1713050233::1713050241::1::::<><>::
 HammerShadow.png::CompressedTexture2D::2452268524700808762::1713053772::1713053778::1::::<><>::
 HammerSheet.png::CompressedTexture2D::7164123819300991002::1713047663::1713047451::1::::<><>::
@@ -99,21 +107,38 @@ laser5.png::CompressedTexture2D::7998751235888081553::1713390056::1713390058::1:
 laser6.png::CompressedTexture2D::2938660585612203998::1713390056::1713390058::1::::<><>::
 laser7.png::CompressedTexture2D::160545925518297211::1713390056::1713390058::1::::<><>::
 laser8.png::CompressedTexture2D::5720339903965241061::1713390056::1713390058::1::::<><>::
-::res://Ticks/::1717681813
+::res://Sprites/Title Screen/::1718017872
+::res://Sprites/Title Screen/Letters/::1720738369
+C.png::CompressedTexture2D::2310771347507488511::1720134444::1720134448::1::::<><>::
+E.png::CompressedTexture2D::8927326086480155834::1718812240::1718812242::1::::<><>::
+H.png::CompressedTexture2D::1821574430138682486::1718678633::1718678637::1::::<><>::
+i.png::CompressedTexture2D::6805053546182042024::1718906200::1718906216::1::::<><>::
+K.png::CompressedTexture2D::5018877034759825571::1720738369::1720738372::1::::<><>::
+O.png::CompressedTexture2D::9177195323439846070::1718490376::1718633272::1::::<><>::
+P.png::CompressedTexture2D::8841789927451174991::1718460876::1718460937::1::::<><>::
+T.png::CompressedTexture2D::9146685476947038651::1718639247::1718639256::1::::<><>::
+::res://Sprites/Title Screen/Letters/P/::1718018236
+1.png::CompressedTexture2D::8116307745643822844::1718018235::1718018236::1::::<><>::
+2.png::CompressedTexture2D::6769705951361236403::1718018235::1718018236::1::::<><>::
+3.png::CompressedTexture2D::8104672726227126847::1718018235::1718018236::1::::<><>::
+4.png::CompressedTexture2D::7558185250922276018::1718018235::1718018236::1::::<><>::
+5.png::CompressedTexture2D::549906332188518526::1718018235::1718018236::1::::<><>::
+6.png::CompressedTexture2D::8020773682039517426::1718018235::1718018236::1::::<><>::
+::res://Ticks/::1720183229
 armoredTick.tscn::PackedScene::3740947651223483487::1717609394::0::1::::<><>::res://Scripts/armoredTick.gd<>uid://d0pmpfbcheudc::::res://Sprites/Tick.png<>uid://c041el3onefvj::::res://SpriteFrame Assets/Tick.tres<>uid://bbrxy5s7gukmu::::res://Sprites/ArmoredTick.png<>uid://d3h3bqs63030h::::res://Sprites/ArmoredTickArmorChunk.png
 goldenTick.gd::GDScript::-1::1717609219::0::1::::<>Tick<>::
-goldenTick.tscn::PackedScene::7042848168853170564::1717681813::0::1::::<><>::res://Ticks/goldenTick.gd<>uid://cbrv5iutl5s6r::::res://Sprites/GoldenTick.png<>uid://ben06rpt5jywn::::res://Sprites/sparkle.png
+goldenTick.tscn::PackedScene::7042848168853170564::1720183229::0::1::::<><>::res://Ticks/goldenTick.gd<>uid://cbrv5iutl5s6r::::res://Sprites/GoldenTick.png<>uid://ben06rpt5jywn::::res://Sprites/sparkle.png
 LargeTickEye.gd::GDScript::-1::1713474125::0::1::::<>AnimatedSprite2D<>::
 massiveTick.gd::GDScript::-1::1711803385::0::1::::<>Node2D<>::
 massiveTick.tscn::PackedScene::3184425259176779720::1717609394::0::1::::<><>::uid://bqflapr1m27mx::::res://Sprites/MassiveTick.png<>res://Ticks/massiveTick.gd<>uid://cxa0cudiergnb::::res://Sprites/EyeBigTick.png<>res://Ticks/LargeTickEye.gd
 normalTick.tscn::PackedScene::4595606235919873725::1713027764::0::1::::<><>::res://Scripts/Tick.gd<>uid://d0pmpfbcheudc::::res://Sprites/Tick.png
-teleportTick.tscn::PackedScene::8577528263721016281::1717681813::0::1::::<><>::res://Scripts/TeleportTickExtended.gd<>uid://c4uq8vkltbud1::::res://Sprites/TeleportTick.png
-::res://Weapons/::1717681813
+teleportTick.tscn::PackedScene::8577528263721016281::1720183229::0::1::::<><>::res://Scripts/TeleportTickExtended.gd<>uid://c4uq8vkltbud1::::res://Sprites/TeleportTick.png
+::res://Weapons/::1720183229
 flamethrower.tscn::PackedScene::8011126839462843092::1713390677::0::1::::<><>::res://Scripts/Flamethrower.gd<>uid://dgrqvws1a01ic::::res://Sprites/FlameThrower.png<>uid://dpmfrr1b02a2m::::res://Sprites/FlameThrowerFire.png<>uid://b5l6jumwscfjb::::res://Sounds/FlameThrower/Startup.wav<>uid://djyvsutnb2tls::::res://Sounds/FlameThrower/Continuous.wav<>uid://chb4dm45aa8gs::::res://Sounds/FlameThrower/End.wav
-fusion_gun.tscn::PackedScene::4436831818979144275::1717681813::0::1::::<><>::res://Scripts/fusion_gun.gd<>uid://bjk78v46g4fqu::::res://Sprites/FusionGun.png<>uid://d0bf0crxgev71::::res://Sprites/FusionGun/FusionGunLevel1.png<>uid://bxnm0syib3oyk::::res://Sprites/FusionLightning.png<>uid://dw11d4b1wjp2::::res://Sprites/FusionGun/FusionGunLevel2.png<>uid://daya4du8flyc6::::res://Sounds/LaserBlast.wav<>uid://cphbouttr0jc8::::res://Sprites/FusionGun/FusionGunLevel3.png<>uid://cout8mnx2l2no::::res://Sprites/FusionGun/FusionGunLevel4.png<>uid://dqr7k15fcijfp::::res://Sounds/FusionGun.wav<>uid://bw48dh25gw1c4::::res://Sounds/FusionGunElectricity.wav
-hammer.tscn::PackedScene::8658412567338484363::1717681813::0::1::::<><>::uid://dacmcp67ostew::::res://Sprites/HammerSheet.png<>uid://s6tvc5l7wphi::::res://Sounds/MissPopper.wav<>uid://8gcdm56hjd6e::::res://Sounds/pop.wav
-laser.tscn::PackedScene::3384725903715126976::1717681813::0::1::::<><>::uid://boomsyvdrcedb::::res://Sprites/LaserDebug.png<>uid://bg00l23rf6opp::::res://Sprites/laser/laser1.png<>uid://be0355s8j5d0y::::res://Sprites/laser/laser3.png<>uid://djecbl0qaiowi::::res://Sprites/laser/laser2.png<>uid://bpos78mi0ke4m::::res://Sprites/laser/laser4.png<>uid://dl7wi8patkdcb::::res://Sprites/laser/laser5.png<>uid://bh4rks67en45g::::res://Sprites/laser/laser6.png<>uid://cj1fyeutnjq6::::res://Sprites/laser/laser7.png<>uid://c7onme0hg7ge5::::res://Sprites/LaserContactBall.png<>uid://cnq8fr2toe3vl::::res://Sprites/laser/laser8.png
-laser_cannon.tscn::PackedScene::554651486582565791::1717681813::0::1::::<><>::res://Scripts/laserCannon.gd<>uid://boht68606sys3::::res://Weapons/laser.tscn<>uid://cka31nrc3f4ie::::res://Sprites/LaserCannon.png<>uid://daya4du8flyc6::::res://Sounds/LaserBlast.wav<>uid://xpyqjea2kj0c::::res://Sounds/LaserCharge.wav<>uid://bg00l23rf6opp::::res://Sprites/laser/laser1.png<>uid://be0355s8j5d0y::::res://Sprites/laser/laser3.png<>uid://djecbl0qaiowi::::res://Sprites/laser/laser2.png<>uid://bpos78mi0ke4m::::res://Sprites/laser/laser4.png<>uid://dl7wi8patkdcb::::res://Sprites/laser/laser5.png<>uid://bh4rks67en45g::::res://Sprites/laser/laser6.png<>uid://cj1fyeutnjq6::::res://Sprites/laser/laser7.png<>uid://c7onme0hg7ge5::::res://Sprites/LaserContactBall.png<>uid://cnq8fr2toe3vl::::res://Sprites/laser/laser8.png
-popper.tscn::PackedScene::1717208718519637823::1717681813::0::1::::<><>::res://Scripts/popper.gd<>uid://b0diiijroexi3::::res://Sprites/Popper.png<>uid://8gcdm56hjd6e::::res://Sounds/pop.wav<>uid://s6tvc5l7wphi::::res://Sounds/MissPopper.wav
+fusion_gun.tscn::PackedScene::4436831818979144275::1720183229::0::1::::<><>::res://Scripts/fusion_gun.gd<>uid://bjk78v46g4fqu::::res://Sprites/FusionGun.png<>uid://d0bf0crxgev71::::res://Sprites/FusionGun/FusionGunLevel1.png<>uid://bxnm0syib3oyk::::res://Sprites/FusionLightning.png<>uid://dw11d4b1wjp2::::res://Sprites/FusionGun/FusionGunLevel2.png<>uid://daya4du8flyc6::::res://Sounds/LaserBlast.wav<>uid://cphbouttr0jc8::::res://Sprites/FusionGun/FusionGunLevel3.png<>uid://cout8mnx2l2no::::res://Sprites/FusionGun/FusionGunLevel4.png<>uid://dqr7k15fcijfp::::res://Sounds/FusionGun.wav<>uid://bw48dh25gw1c4::::res://Sounds/FusionGunElectricity.wav
+hammer.tscn::PackedScene::8658412567338484363::1720183229::0::1::::<><>::uid://dacmcp67ostew::::res://Sprites/HammerSheet.png<>uid://s6tvc5l7wphi::::res://Sounds/MissPopper.wav<>uid://8gcdm56hjd6e::::res://Sounds/pop.wav
+laser.tscn::PackedScene::3384725903715126976::1720183229::0::1::::<><>::uid://boomsyvdrcedb::::res://Sprites/LaserDebug.png<>uid://bg00l23rf6opp::::res://Sprites/laser/laser1.png<>uid://be0355s8j5d0y::::res://Sprites/laser/laser3.png<>uid://djecbl0qaiowi::::res://Sprites/laser/laser2.png<>uid://bpos78mi0ke4m::::res://Sprites/laser/laser4.png<>uid://dl7wi8patkdcb::::res://Sprites/laser/laser5.png<>uid://bh4rks67en45g::::res://Sprites/laser/laser6.png<>uid://cj1fyeutnjq6::::res://Sprites/laser/laser7.png<>uid://c7onme0hg7ge5::::res://Sprites/LaserContactBall.png<>uid://cnq8fr2toe3vl::::res://Sprites/laser/laser8.png
+laser_cannon.tscn::PackedScene::554651486582565791::1720183229::0::1::::<><>::res://Scripts/laserCannon.gd<>uid://boht68606sys3::::res://Weapons/laser.tscn<>uid://cka31nrc3f4ie::::res://Sprites/LaserCannon.png<>uid://daya4du8flyc6::::res://Sounds/LaserBlast.wav<>uid://xpyqjea2kj0c::::res://Sounds/LaserCharge.wav<>uid://bg00l23rf6opp::::res://Sprites/laser/laser1.png<>uid://be0355s8j5d0y::::res://Sprites/laser/laser3.png<>uid://djecbl0qaiowi::::res://Sprites/laser/laser2.png<>uid://bpos78mi0ke4m::::res://Sprites/laser/laser4.png<>uid://dl7wi8patkdcb::::res://Sprites/laser/laser5.png<>uid://bh4rks67en45g::::res://Sprites/laser/laser6.png<>uid://cj1fyeutnjq6::::res://Sprites/laser/laser7.png<>uid://c7onme0hg7ge5::::res://Sprites/LaserContactBall.png<>uid://cnq8fr2toe3vl::::res://Sprites/laser/laser8.png
+popper.tscn::PackedScene::1717208718519637823::1720183229::0::1::::<><>::res://Scripts/popper.gd<>uid://b0diiijroexi3::::res://Sprites/Popper.png<>uid://8gcdm56hjd6e::::res://Sounds/pop.wav<>uid://s6tvc5l7wphi::::res://Sounds/MissPopper.wav
 rubberhammer.tscn::PackedScene::3833957431342102329::1713390677::0::1::::<><>::res://Scripts/RubberHammer.gd<>uid://s6tvc5l7wphi::::res://Sounds/MissPopper.wav<>uid://dueicgxfi5g36::::res://Sprites/RubberHammerSheet.png<>uid://ba65re83gif7g::::res://Sprites/HammerShadow.png<>uid://8gcdm56hjd6e::::res://Sounds/pop.wav
 unchargeTimer.gd::GDScript::-1::1717603108::0::1::::<>Timer<>::

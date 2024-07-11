@@ -36,6 +36,10 @@ var lemons = 0
 func _ready():
 	pass # Replace with function body.
 
+func _gameOver():
+	gameOver = true
+	if(SaveManager.scores[0] < ticksPopped):
+		SaveManager._save_score(0,ticksPopped)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -52,7 +56,8 @@ func _process(_delta):
 	
 	if(HealthBar != null):
 		HealthBar.frame = clampi(damage,0,HealthBar.hframes -1)
-		gameOver = damage >= HealthBar.hframes
+		if damage >= HealthBar.hframes:
+			_gameOver()
 		if(LoseTitle != null):
 			LoseTitle.visible = gameOver
 	
