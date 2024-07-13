@@ -15,7 +15,7 @@ func _ready():
 	for i in children.size():
 		numbers[i] = i
 		positions[i] = children[i].position
-		Zindeces[i] = children[i].z_index
+		Zindeces[i] = children[i].get_children()[0].z_index
 
 
 func _shuffle():
@@ -27,4 +27,4 @@ func _shuffle():
 		children[i].moveSpeed = rearrangeSpeed
 		children[i]._shuffle(positions[positionID])
 		if children[i].popped != true:
-			children[i].z_index = Zindeces[positionID]
+			children[i].get_children()[0].z_index = Zindeces[positionID]

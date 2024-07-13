@@ -10,3 +10,5 @@ res://Ticks/goldenTick.tscn
 res://Weapons/hammer.tscn
 res://Weapons/laser_cannon.tscn
 res://Weapons/laser.tscn
+res://TitleLettersParent.gd
+res://TitleLetter.gd

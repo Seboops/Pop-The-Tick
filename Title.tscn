@@ -691,120 +691,164 @@ offset_bottom = 116.0
 grow_horizontal = 2
 script = ExtResource("1_488di")
 
-[node name="P" type="Button" parent="CanvasLayer/Title/Name"]
-self_modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = -444.0
-offset_top = -36.0
-offset_right = -416.0
-offset_bottom = 4.0
-scale = Vector2(4, 4)
+[node name="P" type="Control" parent="CanvasLayer/Title/Name"]
+anchors_preset = 0
+offset_left = -448.0
+offset_top = -60.0
+offset_right = -324.0
+offset_bottom = 180.0
 script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/P"]
+[node name="P" type="Button" parent="CanvasLayer/Title/Name/P"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 24.0
+offset_right = 32.0
+offset_bottom = 64.0
+scale = Vector2(4, 4)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/P/P"]
 texture_filter = 1
 position = Vector2(-13, -10)
 sprite_frames = SubResource("SpriteFrames_6un67")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/P"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/P/P"]
 stream = ExtResource("3_kbg8e")
 
-[node name="O" type="Button" parent="CanvasLayer/Title/Name"]
+[node name="O" type="Control" parent="CanvasLayer/Title/Name"]
+anchors_preset = 0
+offset_left = -388.0
+offset_top = -44.0
+offset_right = -264.0
+offset_bottom = 196.0
+script = ExtResource("7_tldsh")
+
+[node name="O" type="Button" parent="CanvasLayer/Title/Name/O"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = -376.0
-offset_top = 36.0
-offset_right = -352.0
-offset_bottom = 61.0
+offset_left = 12.0
+offset_top = 80.0
+offset_right = 36.0
+offset_bottom = 105.0
 scale = Vector2(4, 4)
-script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/O"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/O/O"]
 texture_filter = 1
 position = Vector2(-12, -15)
 sprite_frames = SubResource("SpriteFrames_ex21n")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/O"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/O/O"]
 stream = ExtResource("3_kbg8e")
 
-[node name="P2" type="Button" parent="CanvasLayer/Title/Name"]
-self_modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = -308.0
-offset_top = 20.0
-offset_right = -280.0
-offset_bottom = 60.0
-scale = Vector2(4, 4)
+[node name="P2" type="Control" parent="CanvasLayer/Title/Name"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -316.0
+offset_top = -60.0
+offset_right = -192.0
+offset_bottom = 180.0
 script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/P2"]
+[node name="P2" type="Button" parent="CanvasLayer/Title/Name/P2"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 80.0
+offset_right = 36.0
+offset_bottom = 120.0
+scale = Vector2(4, 4)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/P2/P2"]
 texture_filter = 1
 position = Vector2(-13, -10)
 sprite_frames = SubResource("SpriteFrames_6un67")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/P2"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/P2/P2"]
 stream = ExtResource("3_kbg8e")
 
-[node name="T" type="Button" parent="CanvasLayer/Title/Name"]
-self_modulate = Color(1, 1, 1, 0)
-layout_mode = 0
+[node name="T" type="Control" parent="CanvasLayer/Title/Name"]
+layout_mode = 3
+anchors_preset = 0
 offset_left = -172.0
-offset_top = -36.0
-offset_right = -141.0
-offset_bottom = -1.0
-scale = Vector2(4, 4)
+offset_top = -60.0
+offset_right = -48.0
+offset_bottom = 180.0
 script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/T"]
+[node name="T" type="Button" parent="CanvasLayer/Title/Name/T"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 24.0
+offset_right = 31.0
+offset_bottom = 59.0
+scale = Vector2(4, 4)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/T/T"]
 texture_filter = 1
 position = Vector2(-5, -7)
 sprite_frames = SubResource("SpriteFrames_qiuwq")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/T"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/T/T"]
 stream = ExtResource("3_kbg8e")
 
-[node name="H" type="Button" parent="CanvasLayer/Title/Name"]
+[node name="H" type="Control" parent="CanvasLayer/Title/Name"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -96.0
+offset_top = -60.0
+offset_right = 28.0
+offset_bottom = 180.0
+script = ExtResource("7_tldsh")
+
+[node name="H" type="Button" parent="CanvasLayer/Title/Name/H"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = -76.0
-offset_top = -60.0
-offset_right = -54.0
-offset_bottom = -18.0
+offset_left = 20.0
+offset_right = 42.0
+offset_bottom = 42.0
 scale = Vector2(4, 4)
-script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/H"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/H/H"]
 texture_filter = 1
 position = Vector2(-22, -11)
 sprite_frames = SubResource("SpriteFrames_fx71r")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/H"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/H/H"]
 stream = ExtResource("3_kbg8e")
 
-[node name="E" type="Button" parent="CanvasLayer/Title/Name"]
+[node name="E" type="Control" parent="CanvasLayer/Title/Name"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -4.0
+offset_top = -60.0
+offset_right = 120.0
+offset_bottom = 180.0
+script = ExtResource("7_tldsh")
+
+[node name="E" type="Button" parent="CanvasLayer/Title/Name/E"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = -8.0
-offset_top = -12.0
-offset_right = 23.0
-offset_bottom = 20.0
+offset_left = -4.0
+offset_top = 48.0
+offset_right = 27.0
+offset_bottom = 80.0
 scale = Vector2(4, 4)
-script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/E"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/E/E"]
 z_index = 1
 texture_filter = 1
 position = Vector2(-5, -3)
@@ -812,89 +856,122 @@ sprite_frames = SubResource("SpriteFrames_v3a6y")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/E"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/E/E"]
 stream = ExtResource("3_kbg8e")
 
-[node name="T2" type="Button" parent="CanvasLayer/Title/Name"]
-self_modulate = Color(1, 1, 1, 0)
-layout_mode = 0
+[node name="T2" type="Control" parent="CanvasLayer/Title/Name"]
+layout_mode = 3
+anchors_preset = 0
 offset_left = 132.0
-offset_right = 163.0
-offset_bottom = 35.0
-scale = Vector2(4, 4)
+offset_top = -60.0
+offset_right = 256.0
+offset_bottom = 180.0
 script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/T2"]
+[node name="T2" type="Button" parent="CanvasLayer/Title/Name/T2"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 60.0
+offset_right = 31.0
+offset_bottom = 95.0
+scale = Vector2(4, 4)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/T2/T2"]
 texture_filter = 1
 position = Vector2(-5, -7)
 sprite_frames = SubResource("SpriteFrames_qiuwq")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/T2"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/T2/T2"]
 stream = ExtResource("3_kbg8e")
 
-[node name="i" type="Button" parent="CanvasLayer/Title/Name"]
+[node name="I" type="Control" parent="CanvasLayer/Title/Name"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 196.0
+offset_top = -60.0
+offset_right = 320.0
+offset_bottom = 180.0
+script = ExtResource("7_tldsh")
+
+[node name="i" type="Button" parent="CanvasLayer/Title/Name/I"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = 228.0
-offset_top = -40.0
-offset_right = 244.0
-offset_bottom = 7.0
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 48.0
+offset_bottom = 67.0
 scale = Vector2(4, 4)
-script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/i"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/I/i"]
 texture_filter = 1
 position = Vector2(-11, -8)
 sprite_frames = SubResource("SpriteFrames_06nea")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/i"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/I/i"]
 stream = ExtResource("3_kbg8e")
 
-[node name="C" type="Button" parent="CanvasLayer/Title/Name"]
+[node name="C" type="Control" parent="CanvasLayer/Title/Name"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 264.0
+offset_top = -60.0
+offset_right = 388.0
+offset_bottom = 180.0
+script = ExtResource("7_tldsh")
+
+[node name="C" type="Button" parent="CanvasLayer/Title/Name/C"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = 280.0
-offset_top = 52.0
-offset_right = 303.0
-offset_bottom = 78.0
+offset_left = 16.0
+offset_top = 112.0
+offset_right = 39.0
+offset_bottom = 138.0
 scale = Vector2(4, 4)
-script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/C"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/C/C"]
 texture_filter = 1
 position = Vector2(-8, -6)
 sprite_frames = SubResource("SpriteFrames_ctbu6")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/C"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/C/C"]
 stream = ExtResource("3_kbg8e")
 
-[node name="C2" type="Button" parent="CanvasLayer/Title/Name"]
+[node name="K" type="Control" parent="CanvasLayer/Title/Name"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 352.0
+offset_top = -60.0
+offset_right = 476.0
+offset_bottom = 180.0
+mouse_filter = 2
+script = ExtResource("7_tldsh")
+
+[node name="K" type="Button" parent="CanvasLayer/Title/Name/K"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = 360.0
-offset_top = -8.0
-offset_right = 387.0
-offset_bottom = 34.0
+offset_left = 8.0
+offset_top = 52.0
+offset_right = 35.0
+offset_bottom = 94.0
 scale = Vector2(4, 4)
-script = ExtResource("7_tldsh")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/C2"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/K/K"]
 texture_filter = 1
 position = Vector2(-9, -8)
 sprite_frames = SubResource("SpriteFrames_fyapk")
 autoplay = "default"
 centered = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/C2"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/K/K"]
 stream = ExtResource("3_kbg8e")
 
 [node name="Play" type="Button" parent="CanvasLayer/Title"]
@@ -937,6 +1014,14 @@ script = SubResource("GDScript_utsh6")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(4, 4)
+
+[node name="P3" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -448.0
+offset_top = -60.0
+offset_right = -324.0
+offset_bottom = 180.0
 
 [connection signal="pressed" from="CanvasLayer/Title/shuffle" to="CanvasLayer/Title/Name" method="_shuffle"]
 [connection signal="pressed" from="CanvasLayer/Title/Play" to="CanvasLayer/Title/Play" method="_load"]

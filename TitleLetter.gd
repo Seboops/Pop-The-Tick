@@ -1,4 +1,4 @@
-extends Button
+extends Control
 
 const OG_MoveSpeed = 10
 const soundVolume = -10
@@ -6,8 +6,9 @@ const doHover = false
 
 @onready var target_position = position
 @onready var original_position = position
-@onready var sprite = $AnimatedSprite2D
-@onready var popSound = $AudioStreamPlayer
+@onready var button = get_children()[0]
+@onready var sprite = button.get_node("AnimatedSprite2D")
+@onready var popSound = button.get_node("AudioStreamPlayer")
 
 var popped = false
 var hovered = false
@@ -17,7 +18,7 @@ func _ready():
 	popSound.volume_db = soundVolume
 	mouse_entered.connect(hover)
 	mouse_exited.connect(hoverLeave)
-	pressed.connect(_pop)
+	button.pressed.connect(_pop)
 
 func hover():
 	hovered = true
