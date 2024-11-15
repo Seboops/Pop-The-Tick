@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://dvmg14he51qn8"]
 
-[ext_resource type="Texture2D" uid="uid://dacmcp67ostew" path="res://Sprites/HammerSheet.png" id="2_y1max"]
+[ext_resource type="Texture2D" uid="uid://dacmcp67ostew" path="res://Sprites/Weapons/HammerSheet.png" id="2_y1max"]
 [ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="3_csig7"]
 [ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="4_80xi3"]
 

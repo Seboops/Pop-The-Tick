@@ -1,3 +1,4 @@
+class_name GameManagerClass
 extends Node
 var ticksPopped = 0
 var Game_Paused = false
@@ -16,7 +17,7 @@ var normalWeight = 3
 var teleportWeight = 0
 var armoredWeight = 0
 var massiveWeight = 0
-var goldenWeight = 0.005
+var goldenWeight = 0.5
 
 @export var HealthBar : Sprite2D
 @export var LoseTitle : TextureRect
@@ -32,6 +33,8 @@ var lemons = 0
 
 @export var popper : PackedScene
 @export var weaponButtonContainer : Control
+
+@export var splatDir : Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -116,7 +119,7 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		
 		var chosenTick = tickOptions.pick_random()
 		
-		if(chosenTick == normalTick && round(randf_range(0,1/goldenWeight)) == 0): chosenTick = goldenTick
+		if(randf_range(0,100) < goldenWeight ): chosenTick = goldenTick
 		
 		var spawnedTick = chosenTick.instantiate()
 		get_tree().current_scene.add_child.call_deferred(spawnedTick)
@@ -127,9 +130,12 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 	
 	
 func _golden_tick_dead():
-	var action = randi_range(0,1)
+	var action = randi_range(0,3)
 	
-	if action == 0: lemons += 5
+	if action == 0: lemons += 10
 	if action == 1: weaponButtonContainer.get_node("FusionGunButton").isDisabled = false 
+	if action == 2: weaponButtonContainer.get_node("LaserCannonButton").isDisabled = false 
+	if action == 3: damage -= 1
+
 	
 	

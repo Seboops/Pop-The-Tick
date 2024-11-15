@@ -1,7 +1,7 @@
 [gd_scene load_steps=21 format=3 uid="uid://c7luxergjkvge"]
 
 [ext_resource type="Script" path="res://Ticks/goldenTick.gd" id="1_jcwnc"]
-[ext_resource type="Texture2D" uid="uid://cbrv5iutl5s6r" path="res://Sprites/GoldenTick.png" id="2_0g5wi"]
+[ext_resource type="Texture2D" uid="uid://cbrv5iutl5s6r" path="res://Sprites/Ticks/GoldenTick.png" id="2_0g5wi"]
 [ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="3_j3qry"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]

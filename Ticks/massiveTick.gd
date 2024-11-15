@@ -43,4 +43,3 @@ func _process(delta):
 	position = Vector2(sin(rot)*1.5,cos(rot)) * 120
 	rotation_degrees = rad_to_deg(position.angle_to_point(Vector2.ZERO)) + 45 + 180
 	
-

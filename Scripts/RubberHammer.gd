@@ -96,4 +96,3 @@ func _RestoreMovement():
 func _on_lemon_deplete():
 	if(GameManager.lemons == 0): _switch_weapon(GameManager.popper)
 	else: GameManager.lemons -= 1
-

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/laserCannon.gd" id="1_pgm6e"]
 [ext_resource type="PackedScene" uid="uid://boht68606sys3" path="res://Weapons/laser.tscn" id="2_4ooc8"]
-[ext_resource type="Texture2D" uid="uid://cka31nrc3f4ie" path="res://Sprites/LaserCannon.png" id="3_kersi"]
+[ext_resource type="Texture2D" uid="uid://cka31nrc3f4ie" path="res://Sprites/Weapons/LaserCannon.png" id="3_kersi"]
 [ext_resource type="AudioStream" uid="uid://daya4du8flyc6" path="res://Sounds/LaserBlast.wav" id="5_i7lp2"]
 [ext_resource type="AudioStream" uid="uid://xpyqjea2kj0c" path="res://Sounds/LaserCharge.wav" id="5_ws5ha"]
 [ext_resource type="Texture2D" uid="uid://bg00l23rf6opp" path="res://Sprites/laser/laser1.png" id="7_r41ih"]
@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dl7wi8patkdcb" path="res://Sprites/laser/laser5.png" id="11_dqdi1"]
 [ext_resource type="Texture2D" uid="uid://bh4rks67en45g" path="res://Sprites/laser/laser6.png" id="12_ik4lc"]
 [ext_resource type="Texture2D" uid="uid://cj1fyeutnjq6" path="res://Sprites/laser/laser7.png" id="13_e6okr"]
-[ext_resource type="Texture2D" uid="uid://c7onme0hg7ge5" path="res://Sprites/LaserContactBall.png" id="14_pyhxk"]
+[ext_resource type="Texture2D" uid="uid://c7onme0hg7ge5" path="res://Sprites/Weapons/LaserContactBall.png" id="14_pyhxk"]
 [ext_resource type="Texture2D" uid="uid://cnq8fr2toe3vl" path="res://Sprites/laser/laser8.png" id="14_yp260"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5tgn5"]

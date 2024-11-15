@@ -76,5 +76,3 @@ func _RestoreMovement():
 
 func _on_lemon_deplete():
 	GameManager.lemonPower -= 1
-
-

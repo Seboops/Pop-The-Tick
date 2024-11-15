@@ -9,8 +9,8 @@ extends Weapon
 var charging
 var removing
 
-var minTimerLength = 3
-var maxTimerLength = 8
+@export var minTimerLength = 3
+@export var maxTimerLength = 8
 var lemonsIncrease = 1
 var level : int
 
@@ -111,4 +111,3 @@ func _uncharge():
 	if (level <= 0): return
 	level -= 1
 	GunSprite.play(AnimationNames[level])
-

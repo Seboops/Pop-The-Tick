@@ -6,13 +6,14 @@ extends TextureButton
 @export var lemonRequirement : int
 @export var one_shot : bool
 @export var isDisabled = false
-
+@export var showOnLemonRequirementUnfulfilled := false
 func ready():
 	pressed.connect(_switchWeapon)
 	weaponToSwitchTo = weapon #removelater
 
 func _process(_delta):
-	visible = !(GameManager.lemons < lemonRequirement)
+	visible = !(GameManager.lemons < lemonRequirement) or showOnLemonRequirementUnfulfilled
+	disabled = showOnLemonRequirementUnfulfilled and GameManager.lemons < lemonRequirement
 	if(isDisabled): visible = false
 
 func _switchWeapon():

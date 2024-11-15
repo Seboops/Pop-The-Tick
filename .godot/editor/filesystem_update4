@@ -1,8 +1,11 @@
-res://Title.tscn
-res://Scripts/fusion_gun.gd
-res://Scripts/laserCannon.gd
-res://SpriteFrame Assets/Tick.tres
 res://GameMain.tscn
+res://Scripts/fullscreen_handler.gd
+res://SpriteFrame Assets/Tick.tres
+res://Scripts/laserCannon.gd
+res://Scripts/fusion_gun.gd
+res://Scripts/GameManager.gd
+res://DefaultSplat.tscn
+res://Title.tscn
 res://Weapons/popper.tscn
 res://Weapons/fusion_gun.tscn
 res://Ticks/teleportTick.tscn
@@ -10,5 +13,6 @@ res://Ticks/goldenTick.tscn
 res://Weapons/hammer.tscn
 res://Weapons/laser_cannon.tscn
 res://Weapons/laser.tscn
-res://TitleLettersParent.gd
-res://TitleLetter.gd
+res://Ticks/armoredTick.tscn
+res://Ticks/frog.tscn
+res://Ticks/normalTick.tscn

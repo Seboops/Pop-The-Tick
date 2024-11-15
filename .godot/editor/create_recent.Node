@@ -1,3 +1,6 @@
+Timer
+Sprite2D
+Node2D
 Control
 TextureRect
 Button
@@ -6,9 +9,6 @@ TextureButton
 AudioStreamPlayer
 CanvasLayer
 SubViewport
-Node2D
 Camera2D
 AnimatedSprite2D
 GPUParticles2D
-Timer
-AudioStreamPlayer3D

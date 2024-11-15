@@ -10,7 +10,7 @@
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="8_p5d47"]
 [ext_resource type="Texture2D" uid="uid://07ncg3dy5dxm" path="res://Sprites/Title Screen/Letters/H.png" id="9_jmma7"]
 [ext_resource type="Script" path="res://LoadGame.gd" id="9_w38rn"]
-[ext_resource type="PackedScene" uid="uid://01e6yy5hu7b5" path="res://GameMain.tscn" id="10_fjgf5"]
+[ext_resource type="PackedScene" uid="uid://by3jb11lb040q" path="res://GameMain.tscn" id="10_fjgf5"]
 [ext_resource type="Texture2D" uid="uid://d0gp0yln66gvq" path="res://Sprites/Title Screen/Letters/E.png" id="10_m5tc7"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="10_tu3bl"]
 [ext_resource type="Texture2D" uid="uid://c37oic0tpxpqe" path="res://Sprites/Title Screen/Letters/i.png" id="11_tq82j"]
@@ -612,7 +612,7 @@ Button/styles/focus = SubResource("StyleBoxEmpty_eyiwc")
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v7oqk"]
 
 [sub_resource type="Theme" id="Theme_m8po8"]
-Button/colors/font_focus_color = Color(0.615686, 0.615686, 0.615686, 1)
+Button/colors/font_focus_color = Color(0.866111, 0.866111, 0.866111, 1)
 Button/colors/font_hover_color = Color(0.635294, 0.635294, 0.635294, 1)
 Button/colors/font_hover_pressed_color = Color(0.498039, 0.498039, 0.498039, 1)
 Button/colors/font_outline_color = Color(1, 1, 1, 0)
@@ -622,14 +622,162 @@ Button/styles/focus = SubResource("StyleBoxEmpty_v7oqk")
 resource_name = "HighScoreIndicator"
 script/source = "extends Button
 @export var ScoreID := 0
-
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	text = \"Highscore: \" + str(SaveManager.scores[ScoreID])
-
+var delete = 0
+@export var pressCooldown : float
+@onready var timeTilNextPressEnabled = pressCooldown
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	timeTilNextPressEnabled -= delta
+	timeTilNextPressEnabled = clampf(timeTilNextPressEnabled,0,absf(timeTilNextPressEnabled))
+	if delete == 1:
+		text = \"<!> Delete All Highscores????\"; return
+		return
+	if delete == 2:
+		text = \"Are you sure!?\"; return
+	if delete == 3:
+		text = \"You can't undo this!\"; return
+	if delete == 4:
+		text = 'In England once there lived a pig,
+A wonderfully clever pig.
+To everybody it was plain
+that Piggy had a massive brain.
+He worked out sums inside his head,
+There was no book he had not read.
+He knew what made an airplane fly,
+He knew how engines worked and why.
+He knew all this, but in the end
+One question drove him round the bend:
+He simply could not puzzle out
+What LIFE was really all about.
+What was the reason for his birth?
+Why was he placed upon this earth?
+His giant brain went round and round.
+Alas, no answer could be found.
+Till suddenly one wondrous night.
+All in a flash he saw the light.
+He jumped up like a ballet dancer
+And yelled, \"By gum, I ve got the answer!\"
+\"They want my bacon slice by slice
+\"To sell at a tremendous price!
+\"They want my tender juicy chops
+\"To put in all the butcher shops!
+\"They want my pork to make a roast
+\"And thats the part costs the most!
+\"They want my sausages in strings!
+\"They even want my chitterlings!
+\"The butcher shop! The carving knife!
+\"That is the reason for my life!\"
+Such thoughts as these are not designed
+To give a pig great piece of mind.
+Next morning, in comes Farmer Bland,
+A pail of pigswill in his hand,
+And piggy with a mighty roar,
+Bashes the farmer to the floor…
+Now comes the rather grizzly bit
+So lets not make too much of it,
+Except that you must understand
+That Piggy did eat Farmer Bland,
+He ate him up from head to toe,
+Chewing the pieces nice and slow.
+It took an hour to reach the feet,
+Because there was so much to eat,
+And when he finished, Pig, of course,
+Felt absolutely no remorse.
+Slowly he scratched his brainy head
+And with a little smile he said,
+\"I had a fairly powerful hunch
+\"That he might have me for his lunch.
+\"And so, because I feared the worst,
+\"I thought I d better eat him first.\"'; return
+	if delete == 5:
+		text = \"This will delete ALL scores. Not just the one you're trying to delete to make YOURS the highest. That is what's happening, isn't it?\"; return
+	if delete == 6:
+		text = \"Is anyone there? I know you're there. I can feel you here.\"; return
+	if delete == 7:
+		text = \"Stop it\"; return
+	if delete == 8:
+		text = \"You know what? I'll let you delete it. NOT. Stop trying, it won't get deleted.\"; return
+	if delete == 9:
+		text = \"5\"; return
+	if delete == 10:
+		text = \"4\"; return
+	if delete == 11:
+		text = \"3\"; return
+	if delete == 12:
+		text = \"2\"; return
+	if delete == 13:
+		text = \"1\"; return
+	if delete == 14:
+		text = \"0\"; return
+	if delete == 15:
+		text = \"-1\"; return
+	if delete == 16:
+		text = \"-2\"; return
+	if delete == 17:
+		text = \"-3\"; return
+	if delete == 18:
+		text = \"-4\"; return
+	if delete == 19: 
+		text = \"-5\"; return
+	if delete == 20:
+		text = \"you uh, know that you're trying to DELETE the scores right? This can't be undone?\"; return
+	if delete == 21:
+		text = \"Ok you know what? I'll delete it if you can tell me what two plus two is.\"; return
+	if delete == 22:
+		text = \"INCORRECT. It is not one. That's two divided by two.\"; return
+	if delete == 23:
+		text = \"you can't undo this\"; return
+	if delete == 24:
+		text = \"you\"; return
+	if delete == 25:
+		text = \"can't\"; return
+	if delete == 26:
+		text = \"undo\"; return
+	if delete == 27:
+		text = \"this\"; return
+	if delete == 28:
+		text = \"you\"; return
+	if delete == 29:
+		text = \"cheater\"; return
+	if delete == 30:
+		text = \"two plus two is...ten\"; return
+	if delete == 31 or delete <= 0:
+		text = \"Highscore: \" + str(SaveManager.scores[ScoreID]); return
+	if delete == 32:
+		text = \"<!> Delete All Highscores????\"; return
+		return
+	if delete == 33:
+		text = \"Are you sure!?\"; return
+	if delete == 34:
+		text = \"You can't undo this!\"; return
+	if delete == 35:
+		text = \"You know what?\"; return
+	if delete == 36:
+		text = \"you win.\"; return
+	if delete == 37:
+		text = \"just\"; return
+	if delete == 38:
+		text = \"go.\"; return
+	
+	
+
+func _on_button_up() -> void:
+	if timeTilNextPressEnabled > 0: return
+	timeTilNextPressEnabled = pressCooldown
+	delete += 1
+	get_parent().self_modulate.a = 0
+	get_parent().disabled = true
+	if delete >= 38:
+		var i = 0
+		while i < SaveManager.scores.size():
+			SaveManager.scores[i] = 0
+			i += 1
+	$Timer.start(3)
+
+func _resetDeleteCounter():
+	get_parent().disabled = false
+	get_parent().self_modulate.a = 1
+	delete = -10
 "
 
 [node name="Node2D" type="Node2D"]
@@ -684,10 +832,8 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_top = 76.0
-offset_right = 20.0
-offset_bottom = 116.0
+offset_top = 68.0
+offset_bottom = 68.0
 grow_horizontal = 2
 script = ExtResource("1_488di")
 
@@ -976,11 +1122,18 @@ stream = ExtResource("3_kbg8e")
 
 [node name="Play" type="Button" parent="CanvasLayer/Title"]
 texture_filter = 1
-layout_mode = 0
-offset_left = 440.0
-offset_top = 420.0
-offset_right = 708.0
-offset_bottom = 520.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.0
+offset_top = 76.0
+offset_right = 134.0
+offset_bottom = 202.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = SubResource("Theme_tixyk")
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("8_p5d47")
@@ -994,34 +1147,31 @@ NewScene = ExtResource("10_fjgf5")
 [node name="Button" type="Button" parent="CanvasLayer/Title/Play"]
 texture_filter = 1
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -54.0
-offset_top = -12.0
-offset_right = 50.0
-offset_bottom = 32.0
+offset_left = -442.0
+offset_top = 92.0
+offset_right = 442.0
+offset_bottom = 33.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 theme = SubResource("Theme_m8po8")
 theme_override_fonts/font = ExtResource("8_p5d47")
 theme_override_font_sizes/font_size = 64
 text = "Highscore:"
 flat = true
+autowrap_mode = 3
 script = SubResource("GDScript_utsh6")
+pressCooldown = 1.5
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Title/Play/Button"]
+wait_time = 3.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(4, 4)
 
-[node name="P3" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -448.0
-offset_top = -60.0
-offset_right = -324.0
-offset_bottom = 180.0
-
 [connection signal="pressed" from="CanvasLayer/Title/shuffle" to="CanvasLayer/Title/Name" method="_shuffle"]
 [connection signal="pressed" from="CanvasLayer/Title/Play" to="CanvasLayer/Title/Play" method="_load"]
+[connection signal="button_up" from="CanvasLayer/Title/Play/Button" to="CanvasLayer/Title/Play/Button" method="_on_button_up"]
+[connection signal="timeout" from="CanvasLayer/Title/Play/Button/Timer" to="CanvasLayer/Title/Play/Button" method="_resetDeleteCounter"]

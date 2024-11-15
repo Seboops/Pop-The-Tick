@@ -1,8 +1,8 @@
 [gd_scene load_steps=23 format=3 uid="uid://blmtavxw0fdae"]
 
-[ext_resource type="Texture2D" uid="uid://bqflapr1m27mx" path="res://Sprites/MassiveTick.png" id="1_ewwcq"]
+[ext_resource type="Texture2D" uid="uid://bqflapr1m27mx" path="res://Sprites/Ticks/MassiveTick.png" id="1_ewwcq"]
 [ext_resource type="Script" path="res://Ticks/massiveTick.gd" id="1_gxw87"]
-[ext_resource type="Texture2D" uid="uid://cxa0cudiergnb" path="res://Sprites/EyeBigTick.png" id="2_f4k6u"]
+[ext_resource type="Texture2D" uid="uid://cxa0cudiergnb" path="res://Sprites/Ticks/EyeBigTick.png" id="2_f4k6u"]
 [ext_resource type="Script" path="res://Ticks/LargeTickEye.gd" id="3_oyd13"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cdc3g"]

@@ -1,6 +1,6 @@
 extends Node2D
 class_name Tick
-@onready var GameManager = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
 var targetPosition = Vector2.ZERO
 var oldPosition
 
@@ -16,6 +16,7 @@ var dead = false
 var maxSize = 5
 @export var health = 1
 
+var splatObject : PackedScene = load("res://DefaultSplat.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	targetPosition.x = round(randf_range(-100,100))
@@ -26,7 +27,8 @@ func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	health -= 1
 	if(health == 0):
 		die(lemonPowerIncrease,lemonsIncrease)
-	
+	if randf_range(scale.x,7) > 6.5:
+		_splat()
 
 func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	if(health == 0):
@@ -81,3 +83,10 @@ func grow(delta):
 
 func _onFlamed():
 	_onPop()
+	
+func _splat():
+	var splat : Node2D = splatObject.instantiate()
+	var splatDir = GameManager.splatDir
+	splatDir.add_child(splat)
+	splat.position = global_position
+	splat.endScale = scale

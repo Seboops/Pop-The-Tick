@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://Scripts/RubberHammer.gd" id="1_2uuq8"]
 [ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="2_3uun8"]
-[ext_resource type="Texture2D" uid="uid://dueicgxfi5g36" path="res://Sprites/RubberHammerSheet.png" id="2_8q5br"]
-[ext_resource type="Texture2D" uid="uid://ba65re83gif7g" path="res://Sprites/HammerShadow.png" id="2_y6vyv"]
+[ext_resource type="Texture2D" uid="uid://dueicgxfi5g36" path="res://Sprites/Weapons/RubberHammerSheet.png" id="2_8q5br"]
+[ext_resource type="Texture2D" uid="uid://ba65re83gif7g" path="res://Sprites/Weapons/HammerShadow.png" id="2_y6vyv"]
 [ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="3_5dq7p"]
 
 [sub_resource type="Shader" id="Shader_qi27n"]
