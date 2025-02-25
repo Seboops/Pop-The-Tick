@@ -1,6 +1,6 @@
 extends Control
 
-const OG_MoveSpeed = 10
+const OG_MoveSpeed = 5
 const soundVolume = -10
 const doHover = false
 
@@ -12,7 +12,7 @@ const doHover = false
 
 var popped = false
 var hovered = false
-var moveSpeed = 10
+var moveSpeed = 5
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	popSound.volume_db = soundVolume

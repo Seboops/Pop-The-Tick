@@ -21,11 +21,18 @@ config/icon="res://Sprites/BigCursor.png"
 FullscreenHandler="res://Scripts/fullscreen_handler.gd"
 SaveManager="*res://Scripts/save_manager.gd"
 CursorManager="*res://Scripts/cursor_manager.gd"
+SettingsManager="*res://settings_manager.gd"
 
 [display]
 
+window/stretch/mode="viewport"
+window/stretch/scale=4.0
 window/vsync/vsync_mode=0
 mouse_cursor/custom_image="res://Sprites/BigCursor.png"
+
+[editor]
+
+movie_writer/movie_file="C:/Users/slsch/Documents/Pop the Tick Website/movie.avi"
 
 [input]
 

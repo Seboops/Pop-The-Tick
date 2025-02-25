@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://p27at2lfmjs2"
+path="res://.godot/imported/THIS IS POP THE TICK.wav-0e9b265613c44221209a4761be04c82e.sample"
+
+[deps]
+
+source_file="res://Songs/THIS IS POP THE TICK.wav"
+dest_files=["res://.godot/imported/THIS IS POP THE TICK.wav-0e9b265613c44221209a4761be04c82e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

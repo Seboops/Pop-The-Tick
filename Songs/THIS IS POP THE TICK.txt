@@ -1,0 +1,505 @@
+/** SiON MML flavor. Exported from Bosca Ceoil Blue */
+
+/* BOSCA INSTRUMENTS */
+
+// #1 Slap Bass 1
+#MA@0{3 3 // SlapBas1
+00 15 07 02 03 02 14 1 2 01 0 2
+00 15 06 06 06 04 21 1 0 09 0 2
+00 12 09 02 06 02 24 1 2 01 0 2
+00 15 02 15 08 15 03 1 0 01 0 2};
+
+// #2 Dual Saw
+#AL@1;
+
+// #3 Acoustic Code #3
+#OPN@2{4 7 // Acoustic Code #3
+31 00 00 00 00 28 0 04 3 0
+31 10 00 07 01 00 0 08 3 0
+31 00 00 00 00 21 0 04 7 0
+31 10 00 07 01 00 0 04 7 0};
+
+// #4.1 Bass Drum 2
+#OPN@300{0 0 // Bass Drum 2
+30 26 00 13 15 26 0 01 0 0
+30 28 00 14 15 37 0 15 3 0
+30 16 00 08 15 05 0 00 0 0
+29 16 00 08 15 00 0 00 0 0};
+
+// #4.2 Bass Drum 3
+#OPN@301{2 5 // Bass Drum 3 (o1f)
+24 19 00 00 15 30 0 01 3 0
+31 18 13 14 15 30 0 00 0 0
+31 19 13 08 15 05 0 01 7 0
+31 16 15 12 15 00 0 01 0 0};
+
+// #4.3 Cho-Cho 3
+#OPN@302{4 2 // Cho-Cho 3 (o2e)
+18 18 00 14 15 00 0 04 7 0
+17 17 00 14 15 00 0 02 3 0
+18 18 00 14 15 00 0 04 3 0
+17 17 00 14 15 00 0 02 7 0};
+
+// #4.4 Closed Hi-Hat 5
+#OPN@303{4 7 // Closed Hi-Hat 5
+31 00 00 00 00 00 0 15 7 0
+21 18 18 13 05 00 0 00 7 0
+31 00 00 14 00 00 0 08 3 0
+31 17 13 09 15 05 0 15 3 0};
+
+// #4.5 Rim Shot #1
+#OPN@304{0 7 // Rim Shot #1 (o3c)
+31 11 00 15 15 37 0 15 1 0
+31 12 00 15 15 40 0 10 2 0
+31 17 00 15 15 13 0 00 3 0
+31 16 00 15 15 00 0 00 7 0};
+
+// #4.6 Snare Drum (Light)
+#OPN@305{4 7 // Snare Drum (light)
+31 00 00 07 00 00 0 15 0 0
+31 15 15 09 02 00 0 15 0 0
+31 21 00 15 11 10 0 04 1 0
+31 19 17 09 02 00 0 00 7 0};
+
+// #4.7 Synth Tom #3
+#OPN@306{1 7 // Synth Tom #3
+31 18 10 00 01 00 0 15 3 0
+31 15 10 06 05 00 0 05 3 0
+31 17 12 12 06 37 0 01 7 0
+31 14 04 12 01 00 0 00 7 0};
+
+// #4.8 Metal Hi-Hat #7
+#OPN@307{4 7 // Metal Hi-Hat #7 (o3-6)
+31 16 10 08 10 00 0 15 3 0
+31 18 07 12 15 00 0 01 3 0
+31 10 10 06 10 02 0 15 7 0
+21 18 07 12 15 00 0 00 7 0};
+
+// #4.9 Open Hi-Hat #4
+#OPN@308{4 6 // Open Hi-Hat #4 (o4f)
+31 15 00 09 01 00 0 15 0 0
+31 20 05 14 05 03 0 04 0 0
+31 10 09 09 01 00 0 10 0 0
+31 22 05 14 05 00 0 07 0 0};
+
+// #4.10 Snare Drum 808
+#OPN@309{4 7 // Snare Drum 808 (o2-o3)
+31 00 00 00 00 05 0 15 7 0
+31 18 17 15 01 00 0 09 3 0
+31 19 00 15 15 00 0 00 7 0
+26 21 16 15 15 00 0 00 3 0};
+
+// #4.11 Old Tom
+#OPN@310{4 7 // Old Tom
+31 11 00 01 15 00 0 15 3 0
+31 20 14 15 05 00 0 01 3 0
+31 16 15 05 15 48 0 00 7 0
+31 11 15 15 15 00 0 00 7 0};
+
+/* BOSCA CHANNEL #1 */
+
+/* Sequence #1 */
+
+t120 l16
+
+%6@2 v15 @f128,0
+o4f+   f    c+   f+   r    f    r    f+   r    f    c+   f    f+   f    c+   f  
+%6@2 v15 @f128,0
+o4f+   f    c+   f+   r    f    r    f+   r    f    c+   f    f+   f    c+   f  
+%6@2 v15 @f128,0
+o4g+   f+ > b  < g+   r    f+   r    g+   r    f+ > b  < f+   g+   f+ > b  < f+ 
+%6@2 v15 @f128,0
+o4g+   f+ > b  < g+   r    f+   r    g+   r    f+ > b  < f+   g+   f+ > b  < f+ 
+%6@2 v15 @f128,0
+o4f+   f    c+   f+   r    f    r    f+   r    f    c+   f    f+   f    c+   f  
+%6@2 v15 @f128,0
+o4f+   f    c+   f+   r    f    r    f+   r    f    c+   f    f+   f    c+   f  
+%6@2 v15 @f128,0
+o4g+   f+ > b  < g+   r    f+   r    g+   r    f+ > b  < f+   g+   f+ > b  < f+ 
+%6@2 v15 @f128,0
+o4g+   f+ > b  < g+   r    f+   r    g+   r    f+ > b  < f+   b    a+   f+   c+ 
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* BOSCA CHANNEL #2 */
+
+/* BOSCA CHANNEL #3 */
+
+/* Sequence #1 */
+
+t120 l16
+
+%6@0 v15 @f128,0
+o2f+   r    r    r    r    e    r    f+   r    r    r    r    r    r    r    f+ 
+%6@0 v15 @f128,0
+o2f+   r    r    r    r    e    r    f+   r    r    r    r    r    r    r    f+ 
+%6@0 v15 @f128,0
+o2e    r    r    r    r    d    r    e    r    r    r    r    r    r    r    e  
+%6@0 v15 @f128,0
+o2e    r    r    r    r    d    r    e    r    r    r    r    r    r    r    e  
+%6@0 v15 @f128,0
+o2f+   r    r    r    r    e    r    f+   r    r    r    r    r    r    r    f+ 
+%6@0 v15 @f128,0
+o2f+   r    r    r    r    e    r    f+   r    r    r    r    r    r    r    f+ 
+%6@0 v15 @f128,0
+o2e    r    r    r    r    d    r    e    r    r    r    r    r    r    r    e  
+%6@0 v15 @f128,0
+o2e    r    r    r    r    d    r    e    r    r    r    r    r    r    r    e  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* BOSCA CHANNEL #4 */
+
+/* Sequence #1 */
+
+t120 l16
+
+%6@1 v15 @f128,0
+o3c+   r    c+   c+   r    c+   r    c+&  c+&  c+   r    r    c+   r    c+   r  
+%6@1 v15 @f128,0
+o3c+   r    c+   c+   r    c+   r    c+&  c+&  c+   r    r    c+   r    c+   r  
+%6@1 v15 @f128,0
+o3c+   r    c+   c+   r    c+   r    c+&  c+&  c+   r    r    c+   r    c+   r  
+%6@1 v15 @f128,0
+o3c+   r    c+   c+   r    c+   r    c+&  c+&  c+   r    r    c+   r    c+   r  
+%6@1 v15 @f128,0
+o3c+   r    c+   c+   r    c+   r    c+&  c+&  c+   r    r    c+   r    c+   r  
+%6@1 v15 @f128,0
+o3c+   r    c+   c+   r    c+   r    c+&  c+&  c+   r    r    c+   r    c+   r  
+%6@1 v15 @f128,0
+o3c+   r    c+   c+   r    c+   r    c+&  c+&  c+   r    r    c+   r    c+   r  
+%6@1 v15 @f128,0
+o3c+   r    c+   c+   r    c+   r    c+&  c+&  c+   r    r    c+   r    c+   r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #2 */
+
+t120 l16
+
+%6@1 v15 @f128,0
+o3f+   r    f+   f+   r    f+   r    f+&  f+&  f+   r    r    f+   r    f+   r  
+%6@1 v15 @f128,0
+o3f+   r    f+   f+   r    f+   r    f+&  f+&  f+   r    r    f+   r    f+   r  
+%6@1 v15 @f128,0
+o3e    r    e    e    r    e    r    e &  e &  e    r    r    e    r    e    r  
+%6@1 v15 @f128,0
+o3e    r    e    e    r    e    r    e &  e &  e    r    r    e    r    e    r  
+%6@1 v15 @f128,0
+o3f+   r    f+   f+   r    f+   r    f+&  f+&  f+   r    r    f+   r    f+   r  
+%6@1 v15 @f128,0
+o3f+   r    f+   f+   r    f+   r    f+&  f+&  f+   r    r    f+   r    f+   r  
+%6@1 v15 @f128,0
+o3e    r    e    e    r    e    r    e &  e &  e    r    r    e    r    e    r  
+%6@1 v15 @f128,0
+o3e    r    e    e    r    e    r    e &  e &  e    r    r    e    r    e    r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #3 */
+
+t120 l16
+
+%6@1 v15 @f128,0
+o3a+   r    a+   a+   r    a+   r    a+&  a+&  a+   r    r    a+   r    a+   r  
+%6@1 v15 @f128,0
+o3a+   r    a+   a+   r    a+   r    a+&  a+&  a+   r    r    a+   r    a+   r  
+%6@1 v15 @f128,0
+o3g+   r    g+   g+   r    g+   r    g+&  g+&  g+   r    r    g+   r    g+   r  
+%6@1 v15 @f128,0
+o3g+   r    g+   g+   r    g+   r    g+&  g+&  g+   r    r    g+   r    g+   r  
+%6@1 v15 @f128,0
+o3a+   r    a+   a+   r    a+   r    a+&  a+&  a+   r    r    a+   r    a+   r  
+%6@1 v15 @f128,0
+o3a+   r    a+   a+   r    a+   r    a+&  a+&  a+   r    r    a+   r    a+   r  
+%6@1 v15 @f128,0
+o3g+   r    g+   g+   r    g+   r    g+&  g+&  g+   r    r    g+   r    g+   r  
+%6@1 v15 @f128,0
+o3g+   r    g+   g+   r    g+   r    g+&  g+&  g+   r    r    g+   r    g+   r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* BOSCA CHANNEL #5 */
+
+/* Sequence #1 */
+
+t120 l16
+
+%6@300 v15 @f128,0
+o2f+   r    r    r    f+   r    r    r    f+   r    r    r    f+   r    r    f+ 
+%6@300 v15 @f128,0
+o2f+   r    r    r    f+   r    r    r    f+   r    r    r    f+   r    r    f+ 
+%6@300 v15 @f128,0
+o2f+   r    r    r    f+   r    r    r    f+   r    r    r    f+   r    r    f+ 
+%6@300 v15 @f128,0
+o2f+   r    r    r    f+   r    r    r    f+   r    r    r    f+   r    r    f+ 
+%6@300 v15 @f128,0
+o2f+   r    r    r    f+   r    r    r    f+   r    r    r    f+   r    r    f+ 
+%6@300 v15 @f128,0
+o2f+   r    r    r    f+   r    r    r    f+   r    r    r    f+   r    r    f+ 
+%6@300 v15 @f128,0
+o2f+   r    r    r    f+   r    r    r    f+   r    r    r    f+   r    r    f+ 
+%6@300 v15 @f128,0
+o2f+   r    r    r    f+   r    r    r    f+   r    r    r    f+   r    r    f+ 
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #2 */
+
+t120 l16
+
+%6@301 v15 @f128,0
+o5c    r    r    r    c    r    r    r    c    r    r    r    c    r    r    c  
+%6@301 v15 @f128,0
+o5c    r    r    r    c    r    r    r    c    r    r    r    c    r    r    c  
+%6@301 v15 @f128,0
+o5c    r    r    r    c    r    r    r    c    r    r    r    c    r    r    c  
+%6@301 v15 @f128,0
+o5c    r    r    r    c    r    r    r    c    r    r    r    c    r    r    c  
+%6@301 v15 @f128,0
+o5c    r    r    r    c    r    r    r    c    r    r    r    c    r    r    c  
+%6@301 v15 @f128,0
+o5c    r    r    r    c    r    r    r    c    r    r    r    c    r    r    c  
+%6@301 v15 @f128,0
+o5c    r    r    r    c    r    r    r    c    r    r    r    c    r    r    c  
+%6@301 v15 @f128,0
+o5c    r    r    r    c    r    r    r    c    r    r    r    c    r    r    c  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #3 */
+
+t120 l16
+
+%6@302 v15 @f128,0
+  r    r    r    r    r    r    r    r    r    r    r    r    r  o5c    r    r  
+%6@302 v15 @f128,0
+  r    r    r    r    r    r    r    r    r    r    r    r    r  o5c    r    r  
+%6@302 v15 @f128,0
+  r    r    r    r    r    r    r    r    r    r    r    r    r  o5c    r    r  
+%6@302 v15 @f128,0
+  r    r    r    r    r    r    r    r    r    r    r    r    r  o5c    r    r  
+%6@302 v15 @f128,0
+  r    r    r    r    r    r    r    r    r    r    r    r    r  o5c    r    r  
+%6@302 v15 @f128,0
+  r    r    r    r    r    r    r    r    r    r    r    r    r  o5c    r    r  
+%6@302 v15 @f128,0
+  r    r    r    r    r    r    r    r    r    r    r    r    r  o5c    r    r  
+%6@302 v15 @f128,0
+  r    r    r    r    r    r    r    r    r    r    r    r    r  o5c    r    r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #4 */
+
+t120 l16
+
+%6@303 v15 @f128,0
+o5c    c    c    c    c    c    c    c    c    c    c    c    c    c    r    c  
+%6@303 v15 @f128,0
+o5c    c    c    c    c    c    c    c    c    c    c    c    c    c    r    c  
+%6@303 v15 @f128,0
+o5c    c    c    c    c    c    c    c    c    c    c    c    c    c    r    c  
+%6@303 v15 @f128,0
+o5c    c    c    c    c    c    c    c    c    c    c    c    c    c    r    c  
+%6@303 v15 @f128,0
+o5c    c    c    c    c    c    c    c    c    c    c    c    c    c    r    c  
+%6@303 v15 @f128,0
+o5c    c    c    c    c    c    c    c    c    c    c    c    c    c    r    c  
+%6@303 v15 @f128,0
+o5c    c    c    c    c    c    c    c    c    c    c    c    c    c    r    c  
+%6@303 v15 @f128,0
+o5c    c    c    c    c    c    c    c    c    c    c    c    c    c    r    c  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #5 */
+
+t120 l16
+
+%6@304 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    c    c  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #6 */
+
+t120 l16
+
+%6@305 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@305 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@305 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@305 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@305 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@305 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@305 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    r    r  
+%6@305 v15 @f128,0
+  r    r    r    r  o5c    r    r    r    r    r    r    r    c    r    c    c  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #7 */
+
+t120 l16
+
+%6@306 v15 @f128,0
+o5c    r    r    r    r    r    r    r    c    r    r    r    r    r    r    r  
+%6@306 v15 @f128,0
+o5c    r    r    r    r    r    r    r    c    r    r    r    r    r    r    r  
+%6@306 v15 @f128,0
+o5c    r    r    r    r    r    r    r    c    r    r    r    r    r    r    r  
+%6@306 v15 @f128,0
+o5c    r    r    r    r    r    r    r    c    r    r    r    r    r    r    r  
+%6@306 v15 @f128,0
+o5c    r    r    r    r    r    r    r    c    r    r    r    r    r    r    r  
+%6@306 v15 @f128,0
+o5c    r    r    r    r    r    r    r    c    r    r    r    r    r    r    r  
+%6@306 v15 @f128,0
+o5c    r    r    r    r    r    r    r    c    r    r    r    r    r    r    r  
+%6@306 v15 @f128,0
+o5c    r    r    r    r    r    r    r    c    r    r    r    r    r    r    r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* BOSCA CHANNEL #6 */
+
+/* Sequence #1 */
+
+t120 l16
+
+%6@307 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@307 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@307 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@307 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@307 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@307 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@307 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@307 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #2 */
+
+t120 l16
+
+%6@308 v15 @f128,0
+o5c    c    c    r    r    c    r    c    r    c    c    c    r    r    c    r  
+%6@308 v15 @f128,0
+o5c    c    c    r    r    c    r    c    r    c    c    c    r    r    c    r  
+%6@308 v15 @f128,0
+o5c    c    c    r    r    c    r    c    r    c    c    c    r    r    c    r  
+%6@308 v15 @f128,0
+o5c    c    c    r    r    c    r    c    r    c    c    c    r    r    c    r  
+%6@308 v15 @f128,0
+o5c    c    c    r    r    c    r    c    r    c    c    c    r    r    c    r  
+%6@308 v15 @f128,0
+o5c    c    c    r    r    c    r    c    r    c    c    c    r    r    c    r  
+%6@308 v15 @f128,0
+o5c    c    c    r    r    c    r    c    r    c    c    c    r    r    c    r  
+%6@308 v15 @f128,0
+o5c    c    c    r    r    c    r    c    r    c    c    c    r    r    c    r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #3 */
+
+t120 l16
+
+%6@304 v15 @f128,0
+  r    r    r  o5c    r    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r  o5c    r    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r  o5c    r    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r  o5c    r    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r  o5c    r    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r  o5c    r    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r  o5c    r    r    r    r    r    r    r    r    c    r    r    r  
+%6@304 v15 @f128,0
+  r    r    r  o5c    r    r    r    r    r    r    r    r    c    r    r    r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #4 */
+
+t120 l16
+
+%6@309 v15 @f128,0
+  r    r    r    r    r    r    r  o1g+   r    g+   g+   g+   r    r    g+   r  
+%6@309 v15 @f128,0
+  r    r    r    r    r    r    r  o1g+   r    g+   g+   g+   r    r    g+   r  
+%6@309 v15 @f128,0
+  r    r    r    r    r    r    r  o1g+   r    g+   g+   g+   r    r    g+   r  
+%6@309 v15 @f128,0
+  r    r    r    r    r    r    r  o1g+   r    g+   g+   g+   r    r    g+   r  
+%6@309 v15 @f128,0
+  r    r    r    r    r    r    r  o1g+   r    g+   g+   g+   r    r    g+   r  
+%6@309 v15 @f128,0
+  r    r    r    r    r    r    r  o1g+   r    g+   g+   g+   r    r    g+   r  
+%6@309 v15 @f128,0
+  r    r    r    r    r    r    r  o1g+   r    g+   g+   g+   r    r    g+   r  
+%6@309 v15 @f128,0
+  r    r    r    r    r    r    r  o1g+   r    g+   g+   g+   r    r    g+   r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* Sequence #5 */
+
+t120 l16
+
+%6@310 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@310 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@310 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@310 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@310 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@310 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@310 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+%6@310 v15 @f128,0
+o5c    r    c    r    r    r    r    r    r    c    r    c    r    r    r    r  
+  r    r    r    r    r    r    r    r    r    r    r    r    r    r    r    r  
+;
+
+/* BOSCA CHANNEL #7 */
+
+/* BOSCA CHANNEL #8 */
+

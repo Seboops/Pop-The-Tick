@@ -3,9 +3,10 @@ res://Scripts/fullscreen_handler.gd
 res://SpriteFrame Assets/Tick.tres
 res://Scripts/laserCannon.gd
 res://Scripts/fusion_gun.gd
-res://Scripts/GameManager.gd
-res://DefaultSplat.tscn
+res://canvasManager.gd
+res://PixelCamera.gdshader
 res://Title.tscn
+res://Ticks/Splats/DefaultSplat.tscn
 res://Weapons/popper.tscn
 res://Weapons/fusion_gun.tscn
 res://Ticks/teleportTick.tscn
@@ -16,3 +17,6 @@ res://Weapons/laser.tscn
 res://Ticks/armoredTick.tscn
 res://Ticks/frog.tscn
 res://Ticks/normalTick.tscn
+res://Ticks/Splats/OvereatSplat.tscn
+res://Scripts/GameManager.gd
+res://TitleLetter.gd

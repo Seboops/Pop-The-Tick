@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://waei1ex7o7w6"]
+
+[ext_resource type="Script" path="res://Scripts/splatScript.gd" id="1_prf5l"]
+[ext_resource type="Texture2D" uid="uid://dligjk13vlxlv" path="res://Sprites/Splats/NormalSplats.png" id="2_q8owh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80uea"]
+atlas = ExtResource("2_q8owh")
+region = Rect2(0, 39, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ja6y"]
+atlas = ExtResource("2_q8owh")
+region = Rect2(78, 39, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdd0x"]
+atlas = ExtResource("2_q8owh")
+region = Rect2(39, 39, 38, 38)
+
+[node name="DefaultSplat" type="Node2D"]
+z_index = 210
+script = ExtResource("1_prf5l")
+sprites = Array[Texture2D]([SubResource("AtlasTexture_80uea"), SubResource("AtlasTexture_7ja6y"), SubResource("AtlasTexture_xdd0x")])
+spread = 15.0
+splats = 3
+scaleSpeed = 20.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]

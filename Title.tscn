@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=3 uid="uid://r76m73adnov6"]
+[gd_scene load_steps=95 format=3 uid="uid://r76m73adnov6"]
 
 [ext_resource type="Script" path="res://TitleLettersParent.gd" id="1_488di"]
 [ext_resource type="Texture2D" uid="uid://dx8a8uqjqdbat" path="res://Sprites/Title Screen/Letters/P.png" id="2_6l3bs"]
@@ -600,23 +600,23 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eyiwc"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rxceg"]
 
 [sub_resource type="Theme" id="Theme_tixyk"]
 Button/colors/font_hover_color = Color(0.635294, 0.635294, 0.635294, 1)
 Button/colors/font_hover_pressed_color = Color(0.498039, 0.498039, 0.498039, 1)
 Button/colors/font_outline_color = Color(1, 1, 1, 0)
 Button/colors/icon_hover_color = Color(0.92549, 0.92549, 0.92549, 1)
-Button/styles/focus = SubResource("StyleBoxEmpty_eyiwc")
+Button/styles/focus = SubResource("StyleBoxEmpty_rxceg")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v7oqk"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8xrk7"]
 
 [sub_resource type="Theme" id="Theme_m8po8"]
 Button/colors/font_focus_color = Color(0.866111, 0.866111, 0.866111, 1)
 Button/colors/font_hover_color = Color(0.635294, 0.635294, 0.635294, 1)
 Button/colors/font_hover_pressed_color = Color(0.498039, 0.498039, 0.498039, 1)
 Button/colors/font_outline_color = Color(1, 1, 1, 0)
-Button/styles/focus = SubResource("StyleBoxEmpty_v7oqk")
+Button/styles/focus = SubResource("StyleBoxEmpty_8xrk7")
 
 [sub_resource type="GDScript" id="GDScript_utsh6"]
 resource_name = "HighScoreIndicator"
@@ -780,6 +780,8 @@ func _resetDeleteCounter():
 	delete = -10
 "
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_chfjm"]
+
 [node name="Node2D" type="Node2D"]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -791,6 +793,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Title"]
 z_index = -50
@@ -802,7 +807,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(4, 4)
 mouse_filter = 2
 texture = ExtResource("10_tu3bl")
 expand_mode = 1
@@ -816,13 +820,12 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -88.0
-offset_top = -92.0
-offset_right = -66.0
-offset_bottom = -69.0
+offset_left = -25.0
+offset_top = -26.0
+offset_right = -3.0
+offset_bottom = -3.0
 grow_horizontal = 0
 grow_vertical = 0
-scale = Vector2(4, 4)
 texture_normal = SubResource("AtlasTexture_g2coh")
 texture_pressed = SubResource("AtlasTexture_2m46m")
 texture_hover = SubResource("AtlasTexture_3yr5q")
@@ -832,27 +835,28 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_top = 68.0
-offset_bottom = 68.0
+offset_left = -1.0
+offset_top = 21.0
+offset_right = -1.0
+offset_bottom = 21.0
 grow_horizontal = 2
 script = ExtResource("1_488di")
 
 [node name="P" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
-offset_left = -448.0
-offset_top = -60.0
-offset_right = -324.0
-offset_bottom = 180.0
+offset_left = -111.0
+offset_top = -15.0
+offset_right = -80.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="P" type="Button" parent="CanvasLayer/Title/Name/P"]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 4.0
-offset_top = 24.0
-offset_right = 32.0
-offset_bottom = 64.0
-scale = Vector2(4, 4)
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 29.0
+offset_bottom = 41.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/P/P"]
 texture_filter = 1
@@ -866,21 +870,20 @@ stream = ExtResource("3_kbg8e")
 
 [node name="O" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
-offset_left = -388.0
-offset_top = -44.0
-offset_right = -264.0
-offset_bottom = 196.0
+offset_left = -94.0
+offset_top = -15.0
+offset_right = -63.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="O" type="Button" parent="CanvasLayer/Title/Name/O"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = 12.0
-offset_top = 80.0
-offset_right = 36.0
-offset_bottom = 105.0
-scale = Vector2(4, 4)
+offset_left = 3.0
+offset_top = 20.0
+offset_right = 27.0
+offset_bottom = 45.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/O/O"]
 texture_filter = 1
@@ -895,20 +898,18 @@ stream = ExtResource("3_kbg8e")
 [node name="P2" type="Control" parent="CanvasLayer/Title/Name"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -316.0
-offset_top = -60.0
-offset_right = -192.0
-offset_bottom = 180.0
+offset_left = -70.0
+offset_top = -15.0
+offset_right = -39.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="P2" type="Button" parent="CanvasLayer/Title/Name/P2"]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 8.0
-offset_top = 80.0
-offset_right = 36.0
-offset_bottom = 120.0
-scale = Vector2(4, 4)
+offset_top = 2.0
+offset_right = 28.0
+offset_bottom = 42.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/P2/P2"]
 texture_filter = 1
@@ -923,19 +924,18 @@ stream = ExtResource("3_kbg8e")
 [node name="T" type="Control" parent="CanvasLayer/Title/Name"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -172.0
-offset_top = -60.0
-offset_right = -48.0
-offset_bottom = 180.0
+offset_left = -43.0
+offset_top = -15.0
+offset_right = -12.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="T" type="Button" parent="CanvasLayer/Title/Name/T"]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_top = 24.0
+offset_top = 6.0
 offset_right = 31.0
-offset_bottom = 59.0
-scale = Vector2(4, 4)
+offset_bottom = 41.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/T/T"]
 texture_filter = 1
@@ -950,20 +950,18 @@ stream = ExtResource("3_kbg8e")
 [node name="H" type="Control" parent="CanvasLayer/Title/Name"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -96.0
-offset_top = -60.0
-offset_right = 28.0
-offset_bottom = 180.0
+offset_left = -24.0
+offset_top = -15.0
+offset_right = 7.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="H" type="Button" parent="CanvasLayer/Title/Name/H"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = 20.0
-offset_right = 42.0
+offset_right = 22.0
 offset_bottom = 42.0
-scale = Vector2(4, 4)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/H/H"]
 texture_filter = 1
@@ -978,21 +976,20 @@ stream = ExtResource("3_kbg8e")
 [node name="E" type="Control" parent="CanvasLayer/Title/Name"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -4.0
-offset_top = -60.0
-offset_right = 120.0
-offset_bottom = 180.0
+offset_left = -1.0
+offset_top = -15.0
+offset_right = 30.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="E" type="Button" parent="CanvasLayer/Title/Name/E"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = -4.0
-offset_top = 48.0
-offset_right = 27.0
-offset_bottom = 80.0
-scale = Vector2(4, 4)
+offset_left = -1.0
+offset_top = 12.0
+offset_right = 30.0
+offset_bottom = 44.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/E/E"]
 z_index = 1
@@ -1008,19 +1005,18 @@ stream = ExtResource("3_kbg8e")
 [node name="T2" type="Control" parent="CanvasLayer/Title/Name"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 132.0
-offset_top = -60.0
-offset_right = 256.0
-offset_bottom = 180.0
+offset_left = 33.0
+offset_top = -15.0
+offset_right = 64.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="T2" type="Button" parent="CanvasLayer/Title/Name/T2"]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_top = 60.0
+offset_top = 15.0
 offset_right = 31.0
-offset_bottom = 95.0
-scale = Vector2(4, 4)
+offset_bottom = 50.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/T2/T2"]
 texture_filter = 1
@@ -1035,21 +1031,20 @@ stream = ExtResource("3_kbg8e")
 [node name="I" type="Control" parent="CanvasLayer/Title/Name"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 196.0
-offset_top = -60.0
-offset_right = 320.0
-offset_bottom = 180.0
+offset_left = 49.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="i" type="Button" parent="CanvasLayer/Title/Name/I"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = 32.0
-offset_top = 20.0
-offset_right = 48.0
-offset_bottom = 67.0
-scale = Vector2(4, 4)
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 24.0
+offset_bottom = 52.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/I/i"]
 texture_filter = 1
@@ -1064,21 +1059,20 @@ stream = ExtResource("3_kbg8e")
 [node name="C" type="Control" parent="CanvasLayer/Title/Name"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 264.0
-offset_top = -60.0
-offset_right = 388.0
-offset_bottom = 180.0
+offset_left = 66.0
+offset_top = -15.0
+offset_right = 97.0
+offset_bottom = 45.0
 script = ExtResource("7_tldsh")
 
 [node name="C" type="Button" parent="CanvasLayer/Title/Name/C"]
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = 16.0
-offset_top = 112.0
-offset_right = 39.0
-offset_bottom = 138.0
-scale = Vector2(4, 4)
+offset_left = 4.0
+offset_top = 28.0
+offset_right = 36.0
+offset_bottom = 60.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/C/C"]
 texture_filter = 1
@@ -1093,10 +1087,10 @@ stream = ExtResource("3_kbg8e")
 [node name="K" type="Control" parent="CanvasLayer/Title/Name"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 352.0
-offset_top = -60.0
-offset_right = 476.0
-offset_bottom = 180.0
+offset_left = 88.0
+offset_top = -15.0
+offset_right = 119.0
+offset_bottom = 45.0
 mouse_filter = 2
 script = ExtResource("7_tldsh")
 
@@ -1104,11 +1098,10 @@ script = ExtResource("7_tldsh")
 self_modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 0
-offset_left = 8.0
-offset_top = 52.0
-offset_right = 35.0
-offset_bottom = 94.0
-scale = Vector2(4, 4)
+offset_left = 2.0
+offset_top = 13.0
+offset_right = 34.0
+offset_bottom = 53.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Title/Name/K/K"]
 texture_filter = 1
@@ -1128,16 +1121,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -134.0
-offset_top = 76.0
-offset_right = 134.0
-offset_bottom = 202.0
+offset_left = -43.0
+offset_top = -10.0
+offset_right = 43.0
+offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_tixyk")
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("8_p5d47")
-theme_override_font_sizes/font_size = 128
+theme_override_font_sizes/font_size = 32
 text = "Play
 "
 flat = true
@@ -1150,15 +1143,15 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -442.0
-offset_top = 92.0
-offset_right = 442.0
-offset_bottom = 33.0
+offset_left = -75.0
+offset_top = 23.0
+offset_right = 81.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_m8po8")
 theme_override_fonts/font = ExtResource("8_p5d47")
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 16
 text = "Highscore:"
 flat = true
 autowrap_mode = 3
@@ -1169,7 +1162,7 @@ pressCooldown = 1.5
 wait_time = 3.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(4, 4)
+material = SubResource("CanvasItemMaterial_chfjm")
 
 [connection signal="pressed" from="CanvasLayer/Title/shuffle" to="CanvasLayer/Title/Name" method="_shuffle"]
 [connection signal="pressed" from="CanvasLayer/Title/Play" to="CanvasLayer/Title/Play" method="_load"]

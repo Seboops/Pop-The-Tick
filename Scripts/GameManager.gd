@@ -3,6 +3,7 @@ extends Node
 var ticksPopped = 0
 var Game_Paused = false
 
+@export var music : DynamicMusic
 
 @export var normalTick : PackedScene
 @export var teleportTick : PackedScene
@@ -83,17 +84,27 @@ func _onTickPopped():
 	print(lemonPower)
 	
 	if(ticksPopped == 15):
+		music.MusicLevel = 2
 		ticksPerSpawnCycle = 2
 		$Timer.wait_time = 1.25
 	if(ticksPopped == 30):
+		music.MusicLevel = 3
 		teleportWeight = 1
 	if(ticksPopped == 50):
+		music.MusicLevel = 4
 		armoredWeight = 1
 	if(ticksPopped == 100):
+		music.MusicLevel = 5
 		massiveWeight = 1
 		armoredWeight = 4
 		teleportWeight = 4
 		normalWeight = 10
+	if(ticksPopped == 175):
+		music.MusicLevel = 6
+		massiveWeight = 2
+		armoredWeight = 5
+		teleportWeight = 5
+		normalWeight = 6
 
 func _onHurtPlayer(dealDamage : int):
 	damage += dealDamage

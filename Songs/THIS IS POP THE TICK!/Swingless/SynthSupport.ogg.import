@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bknbxb0qddu0u"
+path="res://.godot/imported/SynthSupport.ogg-0e4130f8ffea938d306f9fca7ac2c4fc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Songs/THIS IS POP THE TICK!/Swingless/SynthSupport.ogg"
+dest_files=["res://.godot/imported/SynthSupport.ogg-0e4130f8ffea938d306f9fca7ac2c4fc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

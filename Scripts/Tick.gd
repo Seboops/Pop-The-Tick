@@ -13,10 +13,12 @@ var moveProgress = 0
 var spawnRange = Vector2(100,100)
 
 var dead = false
+var flaming = false
 var maxSize = 5
 @export var health = 1
 
-var splatObject : PackedScene = load("res://DefaultSplat.tscn")
+var splatObject : PackedScene = load("res://Ticks/Splats/DefaultSplat.tscn")
+var overeatSplatObject : PackedScene = load("res://Ticks/Splats/OvereatSplat.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	targetPosition.x = round(randf_range(-100,100))
@@ -27,8 +29,7 @@ func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	health -= 1
 	if(health == 0):
 		die(lemonPowerIncrease,lemonsIncrease)
-	if randf_range(scale.x,7) > 6.5:
-		_splat()
+
 
 func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	if(health == 0):
@@ -37,6 +38,8 @@ func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
 		GameManager.lemons += lemonsIncrease
 		GameManager._onTickPopped()
 		$AnimatedSprite2D.play("die")
+		if randf_range(scale.x,7) > 6.5:
+			_splat()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -77,9 +80,18 @@ func grow(delta):
 	scale += Vector2.ONE * delta * growSpeed
 	
 	if(scale.x > maxSize):
-		dead = true
-		$AnimatedSprite2D.play("overeat")
-		get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)
+		_overeat()
+		
+
+func _overeat():
+	dead = true
+	$AnimatedSprite2D.play("overeat")
+	get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)
+	var splat : Node2D = overeatSplatObject.instantiate()
+	var splatDir = GameManager.splatDir
+	splatDir.add_child(splat)
+	splat.position = global_position
+	splat.endScale = scale
 
 func _onFlamed():
 	_onPop()
