@@ -55,6 +55,7 @@ func _shuffle(newPosition:Vector2):
 
 func _pop():
 	if !popped:
+		get_child(0).mouse_filter = MouseFilter.MOUSE_FILTER_IGNORE
 		popSound.play()
 		sprite.z_index = -10
 		sprite.play("pop")

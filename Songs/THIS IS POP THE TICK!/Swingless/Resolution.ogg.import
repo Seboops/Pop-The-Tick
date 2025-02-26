@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckosv85qxmjk2"
+path="res://.godot/imported/Resolution.ogg-7b4b3fd85abddb31fe4dfe55a794f024.oggvorbisstr"
+
+[deps]
+
+source_file="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg"
+dest_files=["res://.godot/imported/Resolution.ogg-7b4b3fd85abddb31fe4dfe55a794f024.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

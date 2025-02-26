@@ -26,7 +26,8 @@ SettingsManager="*res://settings_manager.gd"
 [display]
 
 window/stretch/mode="viewport"
-window/stretch/scale=4.0
+window/stretch/aspect="expand"
+window/stretch/scale=3.0
 window/vsync/vsync_mode=0
 mouse_cursor/custom_image="res://Sprites/BigCursor.png"
 

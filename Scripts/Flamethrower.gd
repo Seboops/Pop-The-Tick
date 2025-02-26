@@ -37,7 +37,8 @@ func _fire():
 	for tick in $Area2D.get_overlapping_areas():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
-				tick.get_parent()._onFlamed()
+				if(randi_range(0,20) == 0):
+					tick.get_parent()._onFlamed()
 			
 
 func _startFire():

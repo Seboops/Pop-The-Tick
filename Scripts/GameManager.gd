@@ -10,6 +10,7 @@ var Game_Paused = false
 @export var armoredTick : PackedScene
 @export var massiveTick : PackedScene
 @export var goldenTick : PackedScene
+@export var splitterTick : PackedScene
 
 #Tick SpawningVariables
 var ticksPerSpawnCycle = 1
@@ -18,10 +19,12 @@ var normalWeight = 3
 var teleportWeight = 0
 var armoredWeight = 0
 var massiveWeight = 0
+var splitterWeight = 0
+
 var goldenWeight = 0.5
 
 @export var HealthBar : Sprite2D
-@export var LoseTitle : TextureRect
+@export var LoseTitle : Control
 @export var BigCursor : Texture2D
 @export var SmallCursor : Texture2D
 var damage = 0
@@ -105,6 +108,53 @@ func _onTickPopped():
 		armoredWeight = 5
 		teleportWeight = 5
 		normalWeight = 6
+	if(ticksPopped == 250):
+		music.MusicLevel = 1
+		music._resolve()
+		massiveWeight = 0
+		armoredWeight = 0
+		teleportWeight = 0
+		normalWeight = 3
+		splitterWeight = 1
+	if(ticksPopped == 380):
+		music.MusicLevel = 2
+		massiveWeight = 0
+		armoredWeight = 1
+		teleportWeight = 1
+		normalWeight = 3
+		splitterWeight = 3
+	if(ticksPopped == 410):
+		music.MusicLevel = 3
+		massiveWeight = 2
+		armoredWeight = 9
+		teleportWeight = 9
+		normalWeight = 27
+		splitterWeight = 27
+	if(ticksPopped == 500):
+		music.MusicLevel = 4
+		massiveWeight = 2
+		armoredWeight = 3
+		teleportWeight = 3
+		normalWeight = 2
+		splitterWeight = 4
+	if(ticksPopped == 600):
+		music.MusicLevel = 5
+		massiveWeight = 3
+		armoredWeight = 4
+		teleportWeight = 4
+		normalWeight = 1
+		splitterWeight = 5
+		goldenWeight = 0.2
+	if(ticksPopped == 850):
+		music.MusicLevel = 6
+		ticksPerSpawnCycle = 3
+		$Timer.wait_time = 1.1
+		massiveWeight = 4
+		armoredWeight = 4
+		teleportWeight = 4
+		normalWeight = 1
+		splitterWeight = 6
+		goldenWeight = 0.2
 
 func _onHurtPlayer(dealDamage : int):
 	damage += dealDamage
@@ -122,6 +172,8 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		tickOptions.append(armoredTick)
 	for i in massiveWeight:
 		tickOptions.append(massiveTick)
+	for i in splitterWeight:
+		tickOptions.append(splitterTick)
 	
 	if(exclude.size() > 0):
 		tickOptions = tickOptions.filter(func(n): return !exclude.has(n))
@@ -147,6 +199,6 @@ func _golden_tick_dead():
 	if action == 1: weaponButtonContainer.get_node("FusionGunButton").isDisabled = false 
 	if action == 2: weaponButtonContainer.get_node("LaserCannonButton").isDisabled = false 
 	if action == 3: damage -= 1
-
+	
 	
 	

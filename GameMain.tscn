@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=73 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" path="res://DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -30,6 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://otbp835noj3p" path="res://Songs/THIS IS POP THE TICK!/Swingless/HeavySynth.ogg" id="15_7amnu"]
 [ext_resource type="AudioStream" uid="uid://co0f41njymknm" path="res://Songs/THIS IS POP THE TICK!/Swingless/Bass.ogg" id="16_48lfp"]
 [ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
+[ext_resource type="AudioStream" uid="uid://ckosv85qxmjk2" path="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg" id="18_0sckc"]
 [ext_resource type="Texture2D" uid="uid://4sehryuqyqq3" path="res://Sprites/Weapons/Icons/FusionGunIcon.png" id="19_au6pd"]
 [ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
 [ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="23_evrdk"]
@@ -37,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://b4hh8bo1smael" path="res://Weapons/fusion_gun.tscn" id="26_bm88s"]
 [ext_resource type="PackedScene" uid="uid://c7luxergjkvge" path="res://Ticks/goldenTick.tscn" id="26_qq2te"]
 [ext_resource type="Script" path="res://CameraManager.gd" id="28_vju87"]
+[ext_resource type="PackedScene" uid="uid://cfn422rddvnex" path="res://Ticks/splitterTick.tscn" id="38_6dxic"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
 font = ExtResource("2_6x8gx")
@@ -46,7 +48,6 @@ shadow_offset = Vector2(2, 2)
 
 [sub_resource type="LabelSettings" id="LabelSettings_hhpop"]
 font = ExtResource("2_6x8gx")
-font_size = 24
 
 [sub_resource type="GDScript" id="GDScript_wkewg"]
 resource_name = "EndGameTickCounterScript"
@@ -207,8 +208,9 @@ teleportTick = ExtResource("6_wcrc6")
 armoredTick = ExtResource("7_gf2p4")
 massiveTick = ExtResource("8_vscd4")
 goldenTick = ExtResource("26_qq2te")
+splitterTick = ExtResource("38_6dxic")
 HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer/Healthbar")
-LoseTitle = NodePath("../UI/OverlayUI/Control/MarginContainer/LoseTitle")
+LoseTitle = NodePath("../UI/OverlayUI/Control/Control")
 BigCursor = ExtResource("9_jlhln")
 SmallCursor = ExtResource("10_0o04k")
 LemonMeter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/LemonMeter")
@@ -248,6 +250,9 @@ autoplay = true
 [node name="Bass" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("16_48lfp")
 autoplay = true
+
+[node name="Resolution" type="AudioStreamPlayer" parent="Music"]
+stream = ExtResource("18_0sckc")
 
 [node name="UI" type="Node" parent="."]
 process_mode = 3
@@ -342,27 +347,36 @@ region_rect = Rect2(0, 0, 32, 33)
 position = Vector2(240, 0)
 stream = ExtResource("5_n0t46")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/OverlayUI/Control"]
+[node name="Control" type="Control" parent="UI/OverlayUI/Control"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+mouse_filter = 1
 
-[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/MarginContainer"]
+[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/Control"]
 texture_filter = 1
-layout_mode = 2
-size_flags_vertical = 5
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.5
+offset_top = -36.5
+offset_right = 184.5
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 size_flags_stretch_ratio = 11.45
 texture = ExtResource("3_75ou1")
 stretch_mode = 5
 
-[node name="TickPopCounter" type="Label" parent="UI/OverlayUI/Control/MarginContainer/LoseTitle"]
+[node name="TickPopCounter" type="Label" parent="UI/OverlayUI/Control/Control"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 3
@@ -370,17 +384,20 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -204.0
-offset_top = -20.0
-offset_right = -28.0
-offset_bottom = 2.0
+offset_left = -140.0
+offset_top = -16.0
+offset_right = -23.0
+offset_bottom = -1.0
 grow_horizontal = 0
 grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
 text = "Ticks Popped: 100"
 label_settings = SubResource("LabelSettings_hhpop")
 script = SubResource("GDScript_wkewg")
 
-[node name="restartButton" type="TextureButton" parent="UI/OverlayUI/Control/MarginContainer/LoseTitle"]
+[node name="restartButton" type="TextureButton" parent="UI/OverlayUI/Control/Control"]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -391,6 +408,8 @@ offset_left = -22.0
 offset_top = -23.0
 grow_horizontal = 0
 grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
 texture_normal = SubResource("AtlasTexture_suko0")
 texture_pressed = SubResource("AtlasTexture_4a8pq")
 texture_hover = SubResource("AtlasTexture_1xq0j")
@@ -538,13 +557,8 @@ position = Vector2(144, 0)
 shape = SubResource("WorldBoundaryShape2D_pgyee")
 
 [connection signal="timeout" from="GameManager/Timer" to="GameManager" method="_spawnTick"]
-[connection signal="finished" from="Music/Lead" to="Music/Lead" method="play"]
-[connection signal="finished" from="Music/SynthSupport" to="Music/SynthSupport" method="play"]
-[connection signal="finished" from="Music/SupportDrums" to="Music/SupportDrums" method="play"]
-[connection signal="finished" from="Music/UpbeatDrums" to="Music/UpbeatDrums" method="play"]
-[connection signal="finished" from="Music/HeavySynth" to="Music/HeavySynth" method="play"]
-[connection signal="finished" from="Music/Bass" to="Music/Bass" method="play"]
-[connection signal="pressed" from="UI/OverlayUI/Control/MarginContainer/LoseTitle/restartButton" to="UI/OverlayUI/Control/MarginContainer/LoseTitle/restartButton" method="_on_pressed"]
+[connection signal="finished" from="Music/Resolution" to="Music" method="_on_resolution_finished"]
+[connection signal="pressed" from="UI/OverlayUI/Control/Control/restartButton" to="UI/OverlayUI/Control/Control/restartButton" method="_on_pressed"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" method="_switchWeapon"]

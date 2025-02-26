@@ -51,7 +51,6 @@ func _destroy_laser():
 	queue_free()
 	#else: $Sprite2D.visible = true
 	#$RayCast2D.visible = false
-
 "
 
 [sub_resource type="SeparationRayShape2D" id="SeparationRayShape2D_0ij2v"]

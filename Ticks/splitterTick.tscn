@@ -1,0 +1,173 @@
+[gd_scene load_steps=21 format=3 uid="uid://cfn422rddvnex"]
+
+[ext_resource type="Script" path="res://Ticks/splitter_tick.gd" id="1_6y6af"]
+[ext_resource type="Texture2D" uid="uid://dfvtg4t7kyt7i" path="res://Sprites/Ticks/SplitterTick.png" id="2_vfvtl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_waetp"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(0, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pivas"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(45, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20nix"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(90, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omnvk"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(135, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmok7"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(180, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6lsj"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(225, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opy7l"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(270, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34r7r"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(90, 32, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cti4f"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(135, 32, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aaxj8"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(180, 32, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dckq6"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(225, 32, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mk8w5"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(90, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edaa6"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(135, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcr0s"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(315, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upehs"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(360, 0, 44, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdrsq"]
+atlas = ExtResource("2_vfvtl")
+region = Rect2(405, 0, 44, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ew3wx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_waetp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pivas")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20nix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omnvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmok7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6lsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opy7l")
+}],
+"loop": false,
+"name": &"die",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34r7r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cti4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aaxj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dckq6")
+}],
+"loop": false,
+"name": &"duplicate",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mk8w5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edaa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcr0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upehs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdrsq")
+}],
+"loop": false,
+"name": &"overeat",
+"speed": 12.0
+}]
+
+[node name="SplitterTick" type="Node2D"]
+script = ExtResource("1_6y6af")
+
+[node name="SplitTimer" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_v8mly")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-6, 0)
+sprite_frames = SubResource("SpriteFrames_ew3wx")
+animation = &"duplicate"
+autoplay = "default"
+frame = 3
+frame_progress = 1.0
+
+[node name="TopTickSpawnPosition" type="Marker2D" parent="."]
+position = Vector2(0, -7)
+
+[node name="BottomTickSpawnPosition" type="Marker2D" parent="."]
+position = Vector2(0, 6)
+
+[connection signal="timeout" from="SplitTimer" to="." method="_on_split_timer_timeout"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

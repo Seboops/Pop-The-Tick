@@ -1,12 +1,12 @@
-Node2D
+Control
 AudioStreamPlayer
-SiONDriver
+Timer
+Marker2D
+Node2D
 ColorRect
 CanvasLayer
 CanvasGroup
-Timer
 Sprite2D
-Control
 TextureRect
 Button
 TextEdit
