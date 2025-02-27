@@ -15,6 +15,8 @@ func _process(_delta):
 	visible = !(GameManager.lemons < lemonRequirement) or showOnLemonRequirementUnfulfilled
 	disabled = showOnLemonRequirementUnfulfilled and GameManager.lemons < lemonRequirement
 	if(isDisabled): visible = false
+	if(DebugModeHandler.enableDebug && DebugModeHandler.allWeaponsEnabled):
+		isDisabled = false
 
 func _switchWeapon():
 	if(GameManager.lemons < lemonRequirement): return

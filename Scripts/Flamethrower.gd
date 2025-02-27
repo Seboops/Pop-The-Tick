@@ -13,7 +13,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
-func _process(_delta):
+func _process(delta):
 	if(GameManager.gameOver):
 		#Input.set_custom_mouse_cursor(BigCursor)
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -28,16 +28,19 @@ func _process(_delta):
 	
 	if(firing):
 		if(Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
-			_fire()
+			_fire(delta)
 		else:
 			_cooldown()
 
-func _fire():
+func _fire(delta):
 	$Body.play("fire")
 	for tick in $Area2D.get_overlapping_areas():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
-				if(randi_range(0,20) == 0):
+				
+				var targetSuccessProbabilityPerSecond = 0.9 #these two lines try to make the probability of hitting a tick in one second the same (or at least close to it) no matter what framerate you are on
+				#print((1-pow(1-targetSuccessProbabilityPerSecond,delta))) #this is just for debugging it doesn't count in the "these two lines"
+				if randf_range(0,1) <= (1-pow(1-targetSuccessProbabilityPerSecond,delta)): #Delta here represents 1/1/delta because it's trying to be a square root, showing how many times per second this function will happen.
 					tick.get_parent()._onFlamed()
 			
 

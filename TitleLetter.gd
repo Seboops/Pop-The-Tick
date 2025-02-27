@@ -10,6 +10,8 @@ const doHover = false
 @onready var sprite = button.get_node("AnimatedSprite2D")
 @onready var popSound = button.get_node("AudioStreamPlayer")
 
+@export var letterType : String
+
 var popped = false
 var hovered = false
 var moveSpeed = 5
@@ -60,4 +62,5 @@ func _pop():
 		sprite.z_index = -10
 		sprite.play("pop")
 		popped = true
+		get_parent().PoppedLetters += letterType
 	

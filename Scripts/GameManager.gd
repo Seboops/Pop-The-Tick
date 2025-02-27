@@ -1,6 +1,6 @@
 class_name GameManagerClass
 extends Node
-var ticksPopped = 14
+var ticksPopped = 0
 var Game_Paused = false
 
 @export var music : DynamicMusic
@@ -31,7 +31,7 @@ var damage = 0
 var gameOver = false
 
 var lemonPower = 5
-var lemons = 8000
+var lemons = 0
 @export var LemonMeter : Sprite2D
 @export var LemonCounter : Label
 
@@ -41,15 +41,20 @@ var lemons = 8000
 @export var splatDir : Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	if(DebugModeHandler.enableDebug):
+		_debugSetup()
 
 func _gameOver():
 	gameOver = true
+	if DebugModeHandler.enableDebug: return
 	if(SaveManager.scores[0] < ticksPopped):
 		SaveManager._save_score(0,ticksPopped)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+	if DebugModeHandler.enableDebug:
+		_debugProcess()
+	
 	if(Input.is_action_just_pressed("Pause")):
 		print("paused")
 		Game_Paused = !Game_Paused
@@ -82,6 +87,8 @@ func _process(_delta):
 		LemonCounter.text = str(lemons)
 
 func _onTickPopped():
+	if DebugModeHandler.enableDebug && DebugModeHandler.DisableDifficultyChanges: return
+	
 	print("you Popped the Tick!")
 	ticksPopped += 1
 	print(lemonPower)
@@ -159,6 +166,9 @@ func _onTickPopped():
 		goldenWeight = 0.2
 
 func _onHurtPlayer(dealDamage : int):
+	#check invincible cheat
+	if DebugModeHandler.invincible == DebugModeHandler.enableDebug == true: return
+	#decrease damage and play hurt sound
 	damage += dealDamage
 	HealthBar.get_node("HurtSound").play()
 
@@ -176,6 +186,7 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		tickOptions.append(massiveTick)
 	for i in splitterWeight:
 		tickOptions.append(splitterTick)
+	if(tickOptions.size() <= 0): return
 	
 	if(exclude.size() > 0):
 		tickOptions = tickOptions.filter(func(n): return !exclude.has(n))
@@ -202,5 +213,25 @@ func _golden_tick_dead():
 	if action == 2: weaponButtonContainer.get_node("LaserCannonButton").isDisabled = false 
 	if action == 3: damage -= 1
 	
+func _debugSetup():
+	if DebugModeHandler.infiniteLemons:
+		lemons = 9999999999
+	if DebugModeHandler.ChangeTickWeights:
+		print("changing weights")
+		var dbWeights = DebugModeHandler.tickWeights
+		var ids := DebugModeHandler.tickID
+		normalWeight = dbWeights[ids.normal]
+		teleportWeight = dbWeights[ids.teleport]
+		armoredWeight = dbWeights[ids.armored]
+		massiveWeight = dbWeights[ids.giant]
+		splitterWeight = dbWeights[ids.splitter]
+		goldenWeight = dbWeights[ids.golden]
+	if DebugModeHandler.changeSpawnTime:
+		$Timer.wait_time = DebugModeHandler.tickSpawnTime
+	for i in range(DebugModeHandler.poppedTicks):
+		_onTickPopped()
+	lemons = DebugModeHandler.lemonsStartOutWith
 	
-	
+func _debugProcess():
+	if DebugModeHandler.infiniteLemons:
+		lemons = 9999999999

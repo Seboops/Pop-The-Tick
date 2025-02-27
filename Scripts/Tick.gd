@@ -5,6 +5,7 @@ var targetPosition = Vector2.ZERO
 var oldPosition
 
 var moveSpeed = 1
+var speedMultiplier = 1 # so far only used for flamethrower.
 var growSpeed = 0.1
 var speedUpSpeed = 0.2
 
@@ -69,11 +70,12 @@ func _process(delta):
 
 
 func grow(delta):
+	if(DebugModeHandler.enableDebug && DebugModeHandler.ticksGrowFast):
+		growSpeed += delta*5
 	scale += Vector2.ONE * delta * growSpeed
-	
+
 	if(scale.x > maxSize):
 		_overeat()
-		
 
 func _overeat():
 	dead = true
@@ -100,7 +102,7 @@ func _move(delta):
 	var newPosition = position
 	newPosition.x = lerpf(oldPosition.x,targetPosition.x,moveProgress)
 	newPosition.y = lerpf(oldPosition.y,targetPosition.y,moveProgress)
-	moveProgress += (1.0/moveSpeed) * delta
+	moveProgress += ((1.0/moveSpeed) * delta) * speedMultiplier
 	position = newPosition
 	
 	#moveSpeed += delta * speedUpSpeed
@@ -115,13 +117,15 @@ func _preprocessPostDeathCheck(delta):
 	pass
 
 func _onFire(delta):
-	modulate.g -= delta
-	modulate.b -= delta
+	speedMultiplier += delta
+	modulate.g -= delta / 3
+	modulate.b -= delta / 3
 	health -= delta / 3
 	_checkDamage(fireLemonJuiceIncrease,fireLemonsIncrease)
 	print(name)
 	print(health)
-	if randi_range(0,20) == 0:
+	var targetSuccessProbabilityPerSecond = 0.9
+	if randf_range(0,1) <= (1-pow(1-targetSuccessProbabilityPerSecond,delta)): #check flamethrower script for explanation for delta
 		_flame_ticks_in_area($Area2D,null)
 
 func _flame_ticks_in_area(area :Area2D, sound : AudioStreamPlayer):

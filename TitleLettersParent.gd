@@ -6,6 +6,10 @@ var children
 var numbers = []
 var tempNumbers = []
 var rearrangeSpeed = 50
+
+var PoppedLetters = ""
+@export var DebugAudioStream : AudioStreamPlayer
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	children = get_children()
@@ -28,3 +32,9 @@ func _shuffle():
 		children[i]._shuffle(positions[positionID])
 		if children[i].popped != true:
 			children[i].get_children()[0].z_index = Zindeces[positionID]
+	
+	print(PoppedLetters)
+	if PoppedLetters == "toetip":
+		print("Debug Mode Enabled!")
+		DebugModeHandler.enableDebug = true
+		DebugAudioStream.play()

@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Pop The Tick!"
 config/description="It's the Simply Sensationally Satisfying Squashing making your parents sick, it's Pop the Tick!"
-run/main_scene="res://Title.tscn"
+run/main_scene="res://Game Scenes/Title.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://Sprites/BigCursor.png"
 
@@ -22,6 +22,7 @@ FullscreenHandler="res://Scripts/fullscreen_handler.gd"
 SaveManager="*res://Scripts/save_manager.gd"
 CursorManager="*res://Scripts/cursor_manager.gd"
 SettingsManager="*res://settings_manager.gd"
+DebugModeHandler="*res://debug_mode_handler.gd"
 
 [display]
 
@@ -56,3 +57,4 @@ renderer/rendering_method="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.623529, 0.32549, 0, 1)
 2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true

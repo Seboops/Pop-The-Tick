@@ -1,0 +1,1104 @@
+[gd_scene load_steps=49 format=3 uid="uid://dhyxj74pynfah"]
+
+[ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_86lsj"]
+[ext_resource type="Script" path="res://LoadGame.gd" id="3_03p7o"]
+[ext_resource type="PackedScene" uid="uid://by3jb11lb040q" path="res://Game Scenes/GameMain.tscn" id="4_fh84x"]
+[ext_resource type="Texture2D" uid="uid://bbrxy5s7gukmu" path="res://Sprites/Ticks/ArmoredTick.png" id="5_7lswn"]
+[ext_resource type="Texture2D" uid="uid://d0pmpfbcheudc" path="res://Sprites/Ticks/Tick.png" id="5_ekns3"]
+[ext_resource type="Texture2D" uid="uid://cah43oagxkkk5" path="res://Sprites/NavigationArrows.png" id="6_0q0ud"]
+[ext_resource type="Texture2D" uid="uid://c4uq8vkltbud1" path="res://Sprites/Ticks/TeleportTick.png" id="6_tansk"]
+[ext_resource type="Texture2D" uid="uid://cxa0cudiergnb" path="res://Sprites/Ticks/EyeBigTick.png" id="8_8elgh"]
+[ext_resource type="Texture2D" uid="uid://dfvtg4t7kyt7i" path="res://Sprites/Ticks/SplitterTick.png" id="9_q6g0p"]
+[ext_resource type="Texture2D" uid="uid://cbrv5iutl5s6r" path="res://Sprites/Ticks/GoldenTick.png" id="10_21s5v"]
+[ext_resource type="Texture2D" uid="uid://bqx5vjmn5f83e" path="res://Sprites/DebugX.png" id="11_4xsmp"]
+[ext_resource type="Texture2D" uid="uid://b7ukgbb2x0sy3" path="res://Sprites/DebugClock.png" id="13_ngs64"]
+[ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="14_bvqa7"]
+[ext_resource type="Texture2D" uid="uid://jkat7tybbcpi" path="res://Sprites/LemonMeter.png" id="14_i0ww4"]
+[ext_resource type="AudioStream" uid="uid://daya4du8flyc6" path="res://Sounds/LaserBlast.wav" id="17_10plx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o6nkq"]
+
+[sub_resource type="Theme" id="Theme_tixyk"]
+Button/colors/font_hover_color = Color(0.635294, 0.635294, 0.635294, 1)
+Button/colors/font_hover_pressed_color = Color(0.498039, 0.498039, 0.498039, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 0)
+Button/colors/icon_hover_color = Color(0.92549, 0.92549, 0.92549, 1)
+Button/styles/focus = SubResource("StyleBoxEmpty_o6nkq")
+
+[sub_resource type="GDScript" id="GDScript_aan8j"]
+resource_name = "InfiniteLemons"
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if DebugModeHandler.infiniteLemons:
+		text = \"infinite Lemons: Enabled\"
+	else:
+		text = \"infinite Lemons: Disabled\"
+
+
+func _on_pressed() -> void:
+	DebugModeHandler.infiniteLemons = !DebugModeHandler.infiniteLemons
+"
+
+[sub_resource type="GDScript" id="GDScript_unrxs"]
+resource_name = "TicksGrowFastToggle"
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if DebugModeHandler.ticksGrowFast:
+		text = \"Ticks Grow Fast: Enabled\"
+	else:
+		text = \"Ticks Grow Fast: Disabled\"
+
+
+func _on_pressed() -> void:
+	DebugModeHandler.ticksGrowFast = !DebugModeHandler.ticksGrowFast
+"
+
+[sub_resource type="GDScript" id="GDScript_bcnix"]
+resource_name = "AllWeaponsToggle"
+script/source = "extends Button
+
+
+func _process(delta: float) -> void:
+	if DebugModeHandler.allWeaponsEnabled:
+		text = \"All Weapons Cheat: Enabled\"
+	else:
+		text = \"All Weapons Cheat: Disabled\"
+
+
+func _on_pressed() -> void:
+	DebugModeHandler.allWeaponsEnabled = !DebugModeHandler.allWeaponsEnabled
+"
+
+[sub_resource type="GDScript" id="GDScript_vu3j8"]
+resource_name = "Invincible"
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+func _process(delta: float) -> void:
+	if DebugModeHandler.invincible:
+		text = \"Invincible: Enabled\"
+	else:
+		text = \"Invincible: Disabled\"
+
+
+func _on_pressed() -> void:
+	DebugModeHandler.invincible = !DebugModeHandler.invincible
+"
+
+[sub_resource type="GDScript" id="GDScript_i2qe7"]
+resource_name = "DisableDifficultyChanges"
+script/source = "extends Button
+
+
+func _process(delta: float) -> void:
+	if DebugModeHandler.DisableDifficultyChanges:
+		text = \"Disable Difficulty Changes: Enabled\"
+	else:
+		text = \"Disable Difficulty Changes: Disabled\"
+
+
+func _on_pressed() -> void:
+	DebugModeHandler.DisableDifficultyChanges = !DebugModeHandler.DisableDifficultyChanges
+"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rxceg"]
+
+[sub_resource type="Theme" id="Theme_i3lq1"]
+Button/colors/font_hover_color = Color(0.635294, 0.635294, 0.635294, 1)
+Button/colors/font_hover_pressed_color = Color(0.498039, 0.498039, 0.498039, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 0)
+Button/colors/icon_hover_color = Color(0.92549, 0.92549, 0.92549, 1)
+Button/styles/focus = SubResource("StyleBoxEmpty_rxceg")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8xrk7"]
+
+[sub_resource type="Theme" id="Theme_4da5q"]
+Button/colors/font_focus_color = Color(0.866111, 0.866111, 0.866111, 1)
+Button/colors/font_hover_color = Color(0.635294, 0.635294, 0.635294, 1)
+Button/colors/font_hover_pressed_color = Color(0.498039, 0.498039, 0.498039, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 0)
+Button/styles/focus = SubResource("StyleBoxEmpty_8xrk7")
+
+[sub_resource type="GDScript" id="GDScript_8wes3"]
+resource_name = "HighScoreIndicator"
+script/source = "extends Button
+@export var ScoreID := 0
+var delete = 0
+@export var pressCooldown : float
+@onready var timeTilNextPressEnabled = pressCooldown
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	timeTilNextPressEnabled -= delta
+	timeTilNextPressEnabled = clampf(timeTilNextPressEnabled,0,absf(timeTilNextPressEnabled))
+	if delete == 1:
+		text = \"<!> Delete All Highscores????\"; return
+		return
+	if delete == 2:
+		text = \"Are you sure!?\"; return
+	if delete == 3:
+		text = \"You can't undo this!\"; return
+	if delete == 4:
+		text = 'In England once there lived a pig,
+A wonderfully clever pig.
+To everybody it was plain
+that Piggy had a massive brain.
+He worked out sums inside his head,
+There was no book he had not read.
+He knew what made an airplane fly,
+He knew how engines worked and why.
+He knew all this, but in the end
+One question drove him round the bend:
+He simply could not puzzle out
+What LIFE was really all about.
+What was the reason for his birth?
+Why was he placed upon this earth?
+His giant brain went round and round.
+Alas, no answer could be found.
+Till suddenly one wondrous night.
+All in a flash he saw the light.
+He jumped up like a ballet dancer
+And yelled, \"By gum, I ve got the answer!\"
+\"They want my bacon slice by slice
+\"To sell at a tremendous price!
+\"They want my tender juicy chops
+\"To put in all the butcher shops!
+\"They want my pork to make a roast
+\"And thats the part costs the most!
+\"They want my sausages in strings!
+\"They even want my chitterlings!
+\"The butcher shop! The carving knife!
+\"That is the reason for my life!\"
+Such thoughts as these are not designed
+To give a pig great piece of mind.
+Next morning, in comes Farmer Bland,
+A pail of pigswill in his hand,
+And piggy with a mighty roar,
+Bashes the farmer to the floor…
+Now comes the rather grizzly bit
+So lets not make too much of it,
+Except that you must understand
+That Piggy did eat Farmer Bland,
+He ate him up from head to toe,
+Chewing the pieces nice and slow.
+It took an hour to reach the feet,
+Because there was so much to eat,
+And when he finished, Pig, of course,
+Felt absolutely no remorse.
+Slowly he scratched his brainy head
+And with a little smile he said,
+\"I had a fairly powerful hunch
+\"That he might have me for his lunch.
+\"And so, because I feared the worst,
+\"I thought I d better eat him first.\"'; return
+	if delete == 5:
+		text = \"This will delete ALL scores. Not just the one you're trying to delete to make YOURS the highest. That is what's happening, isn't it?\"; return
+	if delete == 6:
+		text = \"Is anyone there? I know you're there. I can feel you here.\"; return
+	if delete == 7:
+		text = \"Stop it\"; return
+	if delete == 8:
+		text = \"You know what? I'll let you delete it. NOT. Stop trying, it won't get deleted.\"; return
+	if delete == 9:
+		text = \"5\"; return
+	if delete == 10:
+		text = \"4\"; return
+	if delete == 11:
+		text = \"3\"; return
+	if delete == 12:
+		text = \"2\"; return
+	if delete == 13:
+		text = \"1\"; return
+	if delete == 14:
+		text = \"0\"; return
+	if delete == 15:
+		text = \"-1\"; return
+	if delete == 16:
+		text = \"-2\"; return
+	if delete == 17:
+		text = \"-3\"; return
+	if delete == 18:
+		text = \"-4\"; return
+	if delete == 19: 
+		text = \"-5\"; return
+	if delete == 20:
+		text = \"you uh, know that you're trying to DELETE the scores right? This can't be undone?\"; return
+	if delete == 21:
+		text = \"Ok you know what? I'll delete it if you can tell me what two plus two is.\"; return
+	if delete == 22:
+		text = \"INCORRECT. It is not one. That's two divided by two.\"; return
+	if delete == 23:
+		text = \"you can't undo this\"; return
+	if delete == 24:
+		text = \"you\"; return
+	if delete == 25:
+		text = \"can't\"; return
+	if delete == 26:
+		text = \"undo\"; return
+	if delete == 27:
+		text = \"this\"; return
+	if delete == 28:
+		text = \"you\"; return
+	if delete == 29:
+		text = \"cheater\"; return
+	if delete == 30:
+		text = \"two plus two is...ten\"; return
+	if delete == 31 or delete <= 0:
+		text = \"Highscore: \" + str(SaveManager.scores[ScoreID]); return
+	if delete == 32:
+		text = \"<!> Delete All Highscores????\"; return
+		return
+	if delete == 33:
+		text = \"Are you sure!?\"; return
+	if delete == 34:
+		text = \"You can't undo this!\"; return
+	if delete == 35:
+		text = \"You know what?\"; return
+	if delete == 36:
+		text = \"you win.\"; return
+	if delete == 37:
+		text = \"just\"; return
+	if delete == 38:
+		text = \"go.\"; return
+	
+	
+
+func _on_button_up() -> void:
+	if timeTilNextPressEnabled > 0: return
+	timeTilNextPressEnabled = pressCooldown
+	delete += 1
+	get_parent().self_modulate.a = 0
+	get_parent().disabled = true
+	if delete >= 38:
+		var i = 0
+		while i < SaveManager.scores.size():
+			SaveManager.scores[i] = 0
+			i += 1
+	$Timer.start(3)
+
+func _resetDeleteCounter():
+	get_parent().disabled = false
+	get_parent().self_modulate.a = 1
+	delete = -10
+"
+
+[sub_resource type="GDScript" id="GDScript_itep8"]
+resource_name = "TicksPoppedModifier"
+script/source = "extends Label
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	text = \"Popped Ticks: \" + str(DebugModeHandler.poppedTicks)
+
+
+func decrease_one() -> void:
+	DebugModeHandler.poppedTicks -= 1
+
+
+func decrease_ten() -> void:
+	DebugModeHandler.poppedTicks -= 10
+
+
+func decrease_hundred() -> void:
+	DebugModeHandler.poppedTicks -= 100
+
+
+func increase_one() -> void:
+	DebugModeHandler.poppedTicks += 1
+
+
+func increase_ten() -> void:
+	DebugModeHandler.poppedTicks += 10
+
+
+func increase_hundred() -> void:
+	DebugModeHandler.poppedTicks += 100
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8aj5"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(0, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfh4j"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(18, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fitd1"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(9, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us8fs"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(9, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjlap"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(0, 16, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6atwq"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(18, 16, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfkxa"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(9, 16, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rga20"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(9, 16, 9, 16)
+
+[sub_resource type="GDScript" id="GDScript_brvfb"]
+resource_name = "WeightsEditor"
+script/source = "extends Control
+
+@export var imageArray : Array[Texture2D]
+
+@export var tickDisplay : TextureRect
+@export var amountLabel : Label
+
+@onready var maxSize = DebugModeHandler.tickWeights.size() - 1
+var state := -1
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	DebugModeHandler.ChangeTickWeights = (state != -1)
+	tickDisplay.texture = imageArray[state+1]
+	var displayText := \"\"
+	if state == -1:
+		displayText = \"OFF\"
+	else:
+		displayText = str(DebugModeHandler.tickWeights[state])
+	amountLabel.text = str(displayText)
+
+func _State_Less() -> void:
+	state -= 1
+	if state < -1: state = maxSize
+
+func _State_More() -> void:
+	state += 1
+	if state > maxSize: state = -1
+
+func _Weight_More():
+	modifyWeight(1)
+
+func _Weight_Less():
+	modifyWeight(-1)
+
+func modifyWeight(amount : int):
+	match state:
+		-1:
+			pass
+		DebugModeHandler.tickID.golden:
+			DebugModeHandler.tickWeights[state] = (DebugModeHandler.tickWeights[state] + float(amount)/20)
+			print(DebugModeHandler.tickWeights[state] + 0.1)
+			if DebugModeHandler.tickWeights[state] < 0: DebugModeHandler.tickWeights[state] = 100
+			if DebugModeHandler.tickWeights[state] > 100 : DebugModeHandler.tickWeights = 0
+		_:
+			DebugModeHandler.tickWeights[state] += amount
+			if DebugModeHandler.tickWeights[state] < 0: DebugModeHandler.tickWeights[state] = 0
+
+	
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swvmm"]
+atlas = ExtResource("5_ekns3")
+region = Rect2(18, 0, 21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3lhu"]
+atlas = ExtResource("6_tansk")
+region = Rect2(18, 0, 21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ym8d"]
+atlas = ExtResource("5_7lswn")
+region = Rect2(18, 0, 21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahy4y"]
+atlas = ExtResource("8_8elgh")
+region = Rect2(6, 7, 29, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm27u"]
+atlas = ExtResource("9_q6g0p")
+region = Rect2(18, 0, 21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mv8e6"]
+atlas = ExtResource("10_21s5v")
+region = Rect2(18, 0, 21, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_048cd"]
+
+[sub_resource type="GDScript" id="GDScript_6mg1j"]
+resource_name = "SpawnTimeModifier"
+script/source = "extends TextureRect
+var direction = 0
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	DebugModeHandler.tickSpawnTime += delta * direction
+	if DebugModeHandler.tickSpawnTime <= 0.1:
+		DebugModeHandler.tickSpawnTime = 0.1
+	$Label.text = str(DebugModeHandler.tickSpawnTime).left(4)
+
+
+func _on_right_button_button_down() -> void:
+	direction = 1
+
+
+func _on_left_button_button_down() -> void:
+	direction = -1
+
+
+func _on_up() -> void:
+	direction = 0
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ev8ve"]
+atlas = ExtResource("14_i0ww4")
+region = Rect2(185, 0, 37, 33)
+
+[sub_resource type="GDScript" id="GDScript_p2c78"]
+resource_name = "LemonModifier"
+script/source = "extends TextureRect
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$Label.text = str(DebugModeHandler.lemonsStartOutWith)
+
+
+func _on_right_button_pressed() -> void:
+	DebugModeHandler.lemonsStartOutWith += 1
+
+
+func _on_left_button_pressed() -> void:
+	DebugModeHandler.lemonsStartOutWith -= 1
+	if DebugModeHandler.lemonsStartOutWith < 0:
+		DebugModeHandler.lemonsStartOutWith = 0
+"
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_chfjm"]
+
+[node name="Node2D" type="Node2D"]
+texture_filter = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Control" parent="CanvasLayer"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Title"]
+z_index = -50
+z_as_relative = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_86lsj")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="InfiniteLemonsToggle" type="Button" parent="CanvasLayer/Title"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -41.0
+offset_right = 261.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme = SubResource("Theme_tixyk")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+theme_override_font_sizes/font_size = 32
+text = "infinite Lemons: Disabled"
+flat = true
+script = SubResource("GDScript_aan8j")
+
+[node name="FastGrowTicksToggle" type="Button" parent="CanvasLayer/Title"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -62.0
+offset_right = 261.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme = SubResource("Theme_tixyk")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+theme_override_font_sizes/font_size = 32
+text = "Ticks Grow Fast: Disabled"
+flat = true
+script = SubResource("GDScript_unrxs")
+
+[node name="AllWeaponsToggle" type="Button" parent="CanvasLayer/Title"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -79.0
+offset_right = 302.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme = SubResource("Theme_tixyk")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+theme_override_font_sizes/font_size = 32
+text = "All Weapons Cheat: Disabled"
+flat = true
+script = SubResource("GDScript_bcnix")
+
+[node name="Invincible" type="Button" parent="CanvasLayer/Title"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -97.0
+offset_right = 302.0
+offset_bottom = -59.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme = SubResource("Theme_tixyk")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+theme_override_font_sizes/font_size = 32
+text = "Invincible: Disabled"
+flat = true
+script = SubResource("GDScript_vu3j8")
+
+[node name="DisableDifficultyChanges" type="Button" parent="CanvasLayer/Title"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = 36.0
+offset_right = 396.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme = SubResource("Theme_tixyk")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+theme_override_font_sizes/font_size = 32
+text = "Disable Difficulty Changes: Disabled"
+flat = true
+script = SubResource("GDScript_i2qe7")
+
+[node name="Play" type="Button" parent="CanvasLayer/Title"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -10.0
+offset_right = 43.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_i3lq1")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+theme_override_font_sizes/font_size = 32
+text = "Play
+"
+flat = true
+script = ExtResource("3_03p7o")
+NewScene = ExtResource("4_fh84x")
+DebugScene = ExtResource("4_fh84x")
+
+[node name="Button" type="Button" parent="CanvasLayer/Title/Play"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = 23.0
+offset_right = 81.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4da5q")
+theme_override_fonts/font = ExtResource("14_bvqa7")
+theme_override_font_sizes/font_size = 16
+text = "Highscore:"
+flat = true
+autowrap_mode = 3
+script = SubResource("GDScript_8wes3")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Title/Play/Button"]
+wait_time = 3.0
+
+[node name="TicksPopped" type="Label" parent="CanvasLayer/Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.5
+offset_top = 58.0
+offset_right = 55.5
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("14_bvqa7")
+text = "TICKS POPPED"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_itep8")
+
+[node name="LeftButton" type="TextureButton" parent="CanvasLayer/Title/TicksPopped"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 1.0
+offset_bottom = 8.0
+grow_vertical = 2
+pivot_offset = Vector2(9, -0.125)
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="LeftButton2" type="TextureButton" parent="CanvasLayer/Title/TicksPopped/LeftButton"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -8.0
+offset_right = -7.0
+offset_bottom = 8.0
+grow_vertical = 2
+pivot_offset = Vector2(10, 10)
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="LeftButton3" type="TextureButton" parent="CanvasLayer/Title/TicksPopped/LeftButton/LeftButton2"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = -11.0
+offset_bottom = 8.0
+grow_vertical = 2
+pivot_offset = Vector2(10, 10)
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/TicksPopped"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="RightButton2" type="TextureButton" parent="CanvasLayer/Title/TicksPopped/RightButton"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -8.0
+offset_right = 25.0
+offset_bottom = 8.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="RightButton3" type="TextureButton" parent="CanvasLayer/Title/TicksPopped/RightButton/RightButton2"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 11.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="Weights" type="Control" parent="CanvasLayer/Title" node_paths=PackedStringArray("tickDisplay", "amountLabel")]
+texture_filter = 1
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 16.0
+offset_right = 64.0
+offset_bottom = 68.0
+script = SubResource("GDScript_brvfb")
+imageArray = [ExtResource("11_4xsmp"), SubResource("AtlasTexture_swvmm"), SubResource("AtlasTexture_c3lhu"), SubResource("AtlasTexture_7ym8d"), SubResource("AtlasTexture_ahy4y"), SubResource("AtlasTexture_lm27u"), SubResource("AtlasTexture_mv8e6")]
+tickDisplay = NodePath("TickDisplay")
+amountLabel = NodePath("TickDisplay/NumberEdit/AmountLabel")
+
+[node name="TickDisplay" type="TextureRect" parent="CanvasLayer/Title/Weights"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_048cd")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="NumberEdit" type="Control" parent="CanvasLayer/Title/Weights/TickDisplay"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -24.5
+offset_right = 24.5
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LeftButton" type="TextureButton" parent="CanvasLayer/Title/Weights/TickDisplay/NumberEdit"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -8.0
+offset_right = 9.0
+offset_bottom = 8.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/Weights/TickDisplay/NumberEdit"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="AmountLabel" type="Label" parent="CanvasLayer/Title/Weights/TickDisplay/NumberEdit"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -7.5
+offset_right = 20.0
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("14_bvqa7")
+text = "5
+"
+horizontal_alignment = 1
+
+[node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/Weights/TickDisplay"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -8.0
+offset_right = 9.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="LeftButton" type="TextureButton" parent="CanvasLayer/Title/Weights/TickDisplay"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -8.0
+offset_bottom = 8.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="SpawnTime" type="TextureRect" parent="CanvasLayer/Title"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -54.0
+offset_top = 5.0
+offset_right = -22.0
+offset_bottom = 37.0
+grow_horizontal = 0
+pivot_offset = Vector2(40, 0)
+texture = ExtResource("13_ngs64")
+script = SubResource("GDScript_6mg1j")
+
+[node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/SpawnTime"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -8.0
+offset_right = 13.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="LeftButton" type="TextureButton" parent="CanvasLayer/Title/SpawnTime"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -8.0
+offset_right = -4.0
+offset_bottom = 8.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="Label" type="Label" parent="CanvasLayer/Title/SpawnTime"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+
+[node name="Lemon" type="TextureRect" parent="CanvasLayer/Title"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_top = 61.0
+offset_right = -21.0
+offset_bottom = 94.0
+grow_horizontal = 0
+pivot_offset = Vector2(40, 0)
+texture = SubResource("AtlasTexture_ev8ve")
+script = SubResource("GDScript_p2c78")
+
+[node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/Lemon"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -8.0
+offset_right = 13.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="LeftButton" type="TextureButton" parent="CanvasLayer/Title/Lemon"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -8.0
+offset_right = -4.0
+offset_bottom = 8.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="Label" type="Label" parent="CanvasLayer/Title/Lemon"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+material = SubResource("CanvasItemMaterial_chfjm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_10plx")
+
+[connection signal="pressed" from="CanvasLayer/Title/InfiniteLemonsToggle" to="CanvasLayer/Title/InfiniteLemonsToggle" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/FastGrowTicksToggle" to="CanvasLayer/Title/FastGrowTicksToggle" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/AllWeaponsToggle" to="CanvasLayer/Title/AllWeaponsToggle" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/Invincible" to="CanvasLayer/Title/Invincible" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/DisableDifficultyChanges" to="CanvasLayer/Title/DisableDifficultyChanges" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/Play" to="CanvasLayer/Title/Play" method="_load"]
+[connection signal="button_up" from="CanvasLayer/Title/Play/Button" to="CanvasLayer/Title/Play/Button" method="_on_button_up"]
+[connection signal="timeout" from="CanvasLayer/Title/Play/Button/Timer" to="CanvasLayer/Title/Play/Button" method="_resetDeleteCounter"]
+[connection signal="pressed" from="CanvasLayer/Title/TicksPopped/LeftButton" to="CanvasLayer/Title/TicksPopped" method="decrease_one"]
+[connection signal="pressed" from="CanvasLayer/Title/TicksPopped/LeftButton/LeftButton2" to="CanvasLayer/Title/TicksPopped" method="decrease_ten"]
+[connection signal="pressed" from="CanvasLayer/Title/TicksPopped/LeftButton/LeftButton2/LeftButton3" to="CanvasLayer/Title/TicksPopped" method="decrease_hundred"]
+[connection signal="pressed" from="CanvasLayer/Title/TicksPopped/RightButton" to="CanvasLayer/Title/TicksPopped" method="increase_one"]
+[connection signal="pressed" from="CanvasLayer/Title/TicksPopped/RightButton/RightButton2" to="CanvasLayer/Title/TicksPopped" method="increase_ten"]
+[connection signal="pressed" from="CanvasLayer/Title/TicksPopped/RightButton/RightButton2/RightButton3" to="CanvasLayer/Title/TicksPopped" method="increase_hundred"]
+[connection signal="pressed" from="CanvasLayer/Title/Weights/TickDisplay/NumberEdit/LeftButton" to="CanvasLayer/Title/Weights" method="_Weight_Less"]
+[connection signal="pressed" from="CanvasLayer/Title/Weights/TickDisplay/NumberEdit/RightButton" to="CanvasLayer/Title/Weights" method="_Weight_More"]
+[connection signal="pressed" from="CanvasLayer/Title/Weights/TickDisplay/RightButton" to="CanvasLayer/Title/Weights" method="_State_More"]
+[connection signal="pressed" from="CanvasLayer/Title/Weights/TickDisplay/LeftButton" to="CanvasLayer/Title/Weights" method="_State_Less"]
+[connection signal="button_down" from="CanvasLayer/Title/SpawnTime/RightButton" to="CanvasLayer/Title/SpawnTime" method="_on_right_button_button_down"]
+[connection signal="button_up" from="CanvasLayer/Title/SpawnTime/RightButton" to="CanvasLayer/Title/SpawnTime" method="_on_up"]
+[connection signal="button_down" from="CanvasLayer/Title/SpawnTime/LeftButton" to="CanvasLayer/Title/SpawnTime" method="_on_left_button_button_down"]
+[connection signal="button_up" from="CanvasLayer/Title/SpawnTime/LeftButton" to="CanvasLayer/Title/SpawnTime" method="_on_up"]
+[connection signal="pressed" from="CanvasLayer/Title/Lemon/RightButton" to="CanvasLayer/Title/Lemon" method="_on_right_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/Lemon/LeftButton" to="CanvasLayer/Title/Lemon" method="_on_left_button_pressed"]
