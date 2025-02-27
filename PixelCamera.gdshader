@@ -12,5 +12,5 @@ void fragment() {
 
         COLOR = textureLod(screen_texture,uv,0.0);
 		//COLOR = vec4(uv.x,uv.y,0,1);
-		
+
 }

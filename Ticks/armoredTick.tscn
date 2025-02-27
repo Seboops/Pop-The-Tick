@@ -154,12 +154,14 @@ scale_curve = SubResource("CurveTexture_fle6q")
 atlas = ExtResource("5_2ic6h")
 region = Rect2(0, 0, 7, 8)
 
-[node name="Tick" type="Node2D"]
+[node name="ArmoredTick" type="Node2D"]
 script = ExtResource("1_rvxa0")
 unArmoredSprite = ExtResource("2_gw13a")
 health = 2
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_layer = 5
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_v8mly")

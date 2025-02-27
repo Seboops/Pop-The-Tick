@@ -521,8 +521,6 @@ texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("26_bm88s")
 WeaponContainer = NodePath("../../../../../../WeaponContainer")
-lemonRequirement = 2
-isDisabled = true
 showOnLemonRequirementUnfulfilled = true
 
 [node name="Camera2D" type="Camera2D" parent="."]

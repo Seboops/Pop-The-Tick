@@ -17,12 +17,9 @@ func _resolve():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
-	
 	if(fmod($Lead.get_playback_position(),changeFrequency) > fmod(lastSoundPoint, changeFrequency)):
-		internalMusicLevel = MusicLevel
-		if(wantToResolve): 
-			$Resolution.play()
-			wantToResolve = false
+		_updateMusicLevel()
+		
 	$Lead.volume_db = -80
 	$SynthSupport.volume_db = -80
 	$SupportDrums.volume_db = -80
@@ -31,7 +28,6 @@ func _process(delta: float) -> void:
 	$Bass.volume_db = -80
 	
 	if $Resolution.playing: return
-	#$Resolution.volume_db = lerp(0,-80,$Resolution.get_playback_position() + AudioServer.get_time_since_last_mix() / $Resolution.stream._get_length())
 	match internalMusicLevel:
 		1:
 			$Bass.volume_db = 0
@@ -80,3 +76,10 @@ func _on_lead_finished() -> void:
 	$SynthSupport.play()
 	$UpbeatDrums.play()
 	$HeavySynth.play()
+	
+
+func _updateMusicLevel() -> void:
+	internalMusicLevel = MusicLevel
+	if(wantToResolve): 
+		$Resolution.play()
+		wantToResolve = false

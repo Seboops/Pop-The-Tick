@@ -35,17 +35,12 @@ func _teleportIn():
 	$TeleportCooldown.start(randf_range(4,5))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	if(dead):
-		super._process(delta)
-		return
-	
-	if(teleported):
+func _preprocessPostDeathCheck(delta):
+	if(teleported): 
 		$AnimatedSprite2D.modulate.a = clampf($AnimatedSprite2D.modulate.a - 0.5*delta,0,1)
 	else:
 		$AnimatedSprite2D.modulate.a = clampf($AnimatedSprite2D.modulate.a + 0.5*delta,0,1)
-		
-	super._process(delta)
+	
 
 func _onAnimationFinished():
 	if($AnimatedSprite2D.animation == "teleport" && !teleported):

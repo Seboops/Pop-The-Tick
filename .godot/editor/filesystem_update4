@@ -5,7 +5,6 @@ res://Scripts/laserCannon.gd
 res://Scripts/fusion_gun.gd
 res://canvasManager.gd
 res://PixelCamera.gdshader
-res://Ticks/Splats/DefaultSplat.tscn
 res://Weapons/popper.tscn
 res://GameMain.tscn
 res://Weapons/hammer.tscn
@@ -16,6 +15,8 @@ res://Ticks/frog.tscn
 res://Ticks/normalTick.tscn
 res://Ticks/Splats/OvereatSplat.tscn
 res://Ticks/splitterTick.tscn
-res://DynamicMusic.gd
-res://Scripts/GameManager.gd
-res://TitleLetter.gd
+res://Weapons/fusion_gun.tscn
+res://Ticks/teleportTick.tscn
+res://Ticks/goldenTick.tscn
+res://Ticks/massiveTick.tscn
+res://Scripts/Tick.gd

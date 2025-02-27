@@ -76,17 +76,17 @@ func _shock():
 
 
 func _on_shockTimer1_timeout():
-	ShockTimer1.start(randf_range(minTimerLength,maxTimerLength))
+	ShockTimer1.start(randf_range(minTimerLength,maxTimerLength)/(level+1))
 	_shock()
 
 
 func _on_shockTimer2_timeout():
-	ShockTimer2.start(randf_range(minTimerLength,maxTimerLength))
+	ShockTimer2.start(randf_range(minTimerLength,maxTimerLength)/(level+1))
 	_shock()
 
 
 func _on_shockTimer3_timeout():
-	ShockTimer3.start(randf_range(minTimerLength,maxTimerLength))
+	ShockTimer3.start(randf_range(minTimerLength,maxTimerLength)/(level+1))
 	_shock()
 
 func _switch_weapon(newWeapon):

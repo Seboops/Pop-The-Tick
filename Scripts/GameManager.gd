@@ -1,6 +1,6 @@
 class_name GameManagerClass
 extends Node
-var ticksPopped = 0
+var ticksPopped = 14
 var Game_Paused = false
 
 @export var music : DynamicMusic
@@ -31,7 +31,7 @@ var damage = 0
 var gameOver = false
 
 var lemonPower = 5
-var lemons = 0
+var lemons = 8000
 @export var LemonMeter : Sprite2D
 @export var LemonCounter : Label
 
@@ -111,6 +111,7 @@ func _onTickPopped():
 	if(ticksPopped == 250):
 		music.MusicLevel = 1
 		music._resolve()
+		$Timer.wait_time = 3
 		massiveWeight = 0
 		armoredWeight = 0
 		teleportWeight = 0
@@ -118,6 +119,7 @@ func _onTickPopped():
 		splitterWeight = 1
 	if(ticksPopped == 380):
 		music.MusicLevel = 2
+		$Timer.wait_time = 1.5
 		massiveWeight = 0
 		armoredWeight = 1
 		teleportWeight = 1

@@ -13,7 +13,10 @@ var moveProgress = 0
 var spawnRange = Vector2(100,100)
 
 var dead = false
-var flaming = false
+var flaming := false
+var fireLemonJuiceIncrease = 2
+var fireLemonsIncrease = 0
+
 var maxSize = 5
 @export var health = 1
 
@@ -27,19 +30,21 @@ func _ready():
 
 func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	health -= 1
-	if(health == 0):
+	_checkDamage(lemonPowerIncrease,lemonsIncrease)
+
+func _checkDamage(lemonPowerIncrease = 1, lemonsIncrease = 0):
+	if(health <= 0):
 		die(lemonPowerIncrease,lemonsIncrease)
 
-
 func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
-	if(health == 0):
-		dead=true
-		GameManager.lemonPower += lemonPowerIncrease
-		GameManager.lemons += lemonsIncrease
-		GameManager._onTickPopped()
-		$AnimatedSprite2D.play("die")
-		if randf_range(scale.x,7) > 6.5:
-			_splat()
+	
+	dead=true
+	GameManager.lemonPower += lemonPowerIncrease
+	GameManager.lemons += lemonsIncrease
+	GameManager._onTickPopped()
+	$AnimatedSprite2D.play("die")
+	if randf_range(scale.x,7) > 6.5:
+		_splat()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -51,29 +56,16 @@ func _process(delta):
 		if($AnimatedSprite2D.modulate.a == 0):
 			queue_free()
 		return
+	if flaming:
+		_onFire(delta)
 	
-	if(is_equal_approx(targetPosition.x,position.x) && is_equal_approx(targetPosition.y,position.y) || moveProgress >= 1):
-		targetPosition.x = randf_range(-spawnRange.x,spawnRange.x)
-		targetPosition.y = randf_range(-spawnRange.y,spawnRange.y)
-		oldPosition = position
-		moveProgress = 0
+	_preprocessPostDeathCheck(delta)
 	
-
-	
-	var newPosition = position
-
 	#newPosition.x = move_toward(position.x,targetPosition.x,moveSpeed * delta)
 	#newPosition.y = move_toward(position.y, targetPosition.y,moveSpeed * delta)
-	
-	newPosition.x = lerpf(oldPosition.x,targetPosition.x,moveProgress)
-	newPosition.y = lerpf(oldPosition.y,targetPosition.y,moveProgress)
-	moveProgress += (1.0/moveSpeed) * delta
-	position = newPosition
-	
-	#moveSpeed += delta * speedUpSpeed
-	moveSpeed = 1.5 - (scale.x/70)
-	rotation_degrees = rad_to_deg(position.angle_to_point(get_global_mouse_position())) + 180
+	_move(delta)
 	grow(delta)
+	_postProcess(delta)
 
 
 func grow(delta):
@@ -94,8 +86,53 @@ func _overeat():
 	splat.endScale = scale
 
 func _onFlamed():
-	_onPop()
+	flaming = true
+
+func _move(delta):
 	
+	if(is_equal_approx(targetPosition.x,position.x) && is_equal_approx(targetPosition.y,position.y) || moveProgress >= 1):
+		targetPosition.x = randf_range(-spawnRange.x,spawnRange.x)
+		targetPosition.y = randf_range(-spawnRange.y,spawnRange.y)
+		oldPosition = position
+		moveProgress = 0
+	
+	
+	var newPosition = position
+	newPosition.x = lerpf(oldPosition.x,targetPosition.x,moveProgress)
+	newPosition.y = lerpf(oldPosition.y,targetPosition.y,moveProgress)
+	moveProgress += (1.0/moveSpeed) * delta
+	position = newPosition
+	
+	#moveSpeed += delta * speedUpSpeed
+	moveSpeed = 1.5 - (scale.x/70)
+	rotation_degrees = rad_to_deg(position.angle_to_point(get_global_mouse_position())) + 180
+
+func _postProcess(delta):
+	pass
+	
+
+func _preprocessPostDeathCheck(delta):
+	pass
+
+func _onFire(delta):
+	modulate.g -= delta
+	modulate.b -= delta
+	health -= delta / 3
+	_checkDamage(fireLemonJuiceIncrease,fireLemonsIncrease)
+	print(name)
+	print(health)
+	if randi_range(0,20) == 0:
+		_flame_ticks_in_area($Area2D,null)
+
+func _flame_ticks_in_area(area :Area2D, sound : AudioStreamPlayer):
+	for tick in area.get_overlapping_areas():
+		if(tick != null):
+			if tick.get_parent():
+				if(tick.get_parent().dead == false):
+					tick.get_parent()._onFlamed()
+					if(sound):
+						sound.play()
+
 func _splat():
 	var splat : Node2D = splatObject.instantiate()
 	var splatDir = GameManager.splatDir
