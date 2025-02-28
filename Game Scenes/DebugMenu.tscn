@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://dhyxj74pynfah"]
+[gd_scene load_steps=55 format=3 uid="uid://dhyxj74pynfah"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_86lsj"]
 [ext_resource type="Script" path="res://LoadGame.gd" id="3_03p7o"]
@@ -307,6 +307,8 @@ script/source = "extends Label
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if DebugModeHandler.poppedTicks < 0:
+		DebugModeHandler.poppedTicks = 0
 	text = \"Popped Ticks: \" + str(DebugModeHandler.poppedTicks)
 
 
@@ -448,11 +450,30 @@ region = Rect2(18, 0, 21, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_048cd"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lenfi"]
+atlas = ExtResource("13_ngs64")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vk41l"]
+atlas = ExtResource("13_ngs64")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scuvh"]
+atlas = ExtResource("13_ngs64")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1247"]
+atlas = ExtResource("13_ngs64")
+region = Rect2(32, 32, 32, 32)
+
 [sub_resource type="GDScript" id="GDScript_6mg1j"]
 resource_name = "SpawnTimeModifier"
-script/source = "extends TextureRect
+script/source = "extends TextureButton
 var direction = 0
-
+@export var pressedFocused : Texture2D
+@export var pressedHover : Texture2D
+@onready var normalFocused = texture_focused
+@onready var normalHover = texture_hover
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -460,6 +481,15 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	DebugModeHandler.changeSpawnTime = !button_pressed
+	
+	if button_pressed:
+		texture_focused = pressedFocused
+		texture_hover = pressedHover
+	else:
+		texture_focused = normalFocused
+		texture_hover = normalHover
+	
 	DebugModeHandler.tickSpawnTime += delta * direction
 	if DebugModeHandler.tickSpawnTime <= 0.1:
 		DebugModeHandler.tickSpawnTime = 0.1
@@ -477,6 +507,14 @@ func _on_left_button_button_down() -> void:
 func _on_up() -> void:
 	direction = 0
 "
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igwqw"]
+atlas = ExtResource("13_ngs64")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22v6a"]
+atlas = ExtResource("13_ngs64")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ev8ve"]
 atlas = ExtResource("14_i0ww4")
@@ -946,7 +984,7 @@ texture_pressed = SubResource("AtlasTexture_kfh4j")
 texture_hover = SubResource("AtlasTexture_fitd1")
 texture_focused = SubResource("AtlasTexture_us8fs")
 
-[node name="SpawnTime" type="TextureRect" parent="CanvasLayer/Title"]
+[node name="SpawnTime" type="TextureButton" parent="CanvasLayer/Title"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -957,8 +995,14 @@ offset_right = -22.0
 offset_bottom = 37.0
 grow_horizontal = 0
 pivot_offset = Vector2(40, 0)
-texture = ExtResource("13_ngs64")
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_lenfi")
+texture_pressed = SubResource("AtlasTexture_vk41l")
+texture_hover = SubResource("AtlasTexture_scuvh")
+texture_focused = SubResource("AtlasTexture_l1247")
 script = SubResource("GDScript_6mg1j")
+pressedFocused = SubResource("AtlasTexture_igwqw")
+pressedHover = SubResource("AtlasTexture_22v6a")
 
 [node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/SpawnTime"]
 texture_filter = 1
