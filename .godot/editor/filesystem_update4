@@ -24,3 +24,8 @@ res://Scripts/GameManager.gd
 res://Scripts/WeaponButton.gd
 res://debug_mode_handler.gd
 res://Scripts/Tick.gd
+res://Ticks/tick_fire.tscn
+res://Ticks/goldenTick.gd
+res://Ticks/massiveTick.tscn
+res://Ticks/LargeTickEye.gd
+res://Scripts/Flamethrower.gd

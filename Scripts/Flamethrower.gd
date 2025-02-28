@@ -5,6 +5,7 @@ var charging = false
 var removing = false
 
 var nextWeapon : PackedScene
+var chainAmount = 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -41,7 +42,7 @@ func _fire(delta):
 				var targetSuccessProbabilityPerSecond = 0.9 #these two lines try to make the probability of hitting a tick in one second the same (or at least close to it) no matter what framerate you are on
 				#print((1-pow(1-targetSuccessProbabilityPerSecond,delta))) #this is just for debugging it doesn't count in the "these two lines"
 				if randf_range(0,1) <= (1-pow(1-targetSuccessProbabilityPerSecond,delta)): #Delta here represents 1/1/delta because it's trying to be a square root, showing how many times per second this function will happen.
-					tick.get_parent()._onFlamed()
+					tick.get_parent()._onFlamed(chainAmount)
 			
 
 func _startFire():

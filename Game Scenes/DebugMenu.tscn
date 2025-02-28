@@ -996,6 +996,7 @@ offset_bottom = 37.0
 grow_horizontal = 0
 pivot_offset = Vector2(40, 0)
 toggle_mode = true
+button_pressed = true
 texture_normal = SubResource("AtlasTexture_lenfi")
 texture_pressed = SubResource("AtlasTexture_vk41l")
 texture_hover = SubResource("AtlasTexture_scuvh")
@@ -1052,6 +1053,7 @@ offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("14_bvqa7")
+text = "1"
 
 [node name="Lemon" type="TextureRect" parent="CanvasLayer/Title"]
 layout_mode = 1
@@ -1115,6 +1117,7 @@ offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("14_bvqa7")
+text = "0"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 material = SubResource("CanvasItemMaterial_chfjm")

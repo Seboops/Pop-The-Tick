@@ -15,12 +15,15 @@ var spawnRange = Vector2(100,100)
 
 var dead = false
 var flaming := false
+var instantiatedFire : Node2D
 var fireLemonJuiceIncrease = 2
 var fireLemonsIncrease = 0
+var fireChainsLeft = 0
 
 var maxSize = 5
 @export var health = 1
 
+var fireObject : PackedScene = load("res://Ticks/tick_fire.tscn")
 var splatObject : PackedScene = load("res://Ticks/Splats/DefaultSplat.tscn")
 var overeatSplatObject : PackedScene = load("res://Ticks/Splats/OvereatSplat.tscn")
 # Called when the node enters the scene tree for the first time.
@@ -38,7 +41,8 @@ func _checkDamage(lemonPowerIncrease = 1, lemonsIncrease = 0):
 		die(lemonPowerIncrease,lemonsIncrease)
 
 func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
-	
+	if instantiatedFire:
+		instantiatedFire.queue_free()
 	dead=true
 	GameManager.lemonPower += lemonPowerIncrease
 	GameManager.lemons += lemonsIncrease
@@ -87,7 +91,13 @@ func _overeat():
 	splat.position = global_position
 	splat.endScale = scale
 
-func _onFlamed():
+func _onFlamed(chainAmount : int) -> void:
+	if dead: return
+	if fireChainsLeft < chainAmount:
+		fireChainsLeft = chainAmount
+	if !flaming:
+		instantiatedFire = fireObject.instantiate()
+		add_child(instantiatedFire)
 	flaming = true
 
 func _move(delta):
@@ -107,6 +117,7 @@ func _move(delta):
 	
 	#moveSpeed += delta * speedUpSpeed
 	moveSpeed = 1.5 - (scale.x/70)
+	if instantiatedFire: instantiatedFire.global_rotation = 0
 	rotation_degrees = rad_to_deg(position.angle_to_point(get_global_mouse_position())) + 180
 
 func _postProcess(delta):
@@ -118,22 +129,19 @@ func _preprocessPostDeathCheck(delta):
 
 func _onFire(delta):
 	speedMultiplier += delta
-	modulate.g -= delta / 3
-	modulate.b -= delta / 3
 	health -= delta / 3
 	_checkDamage(fireLemonJuiceIncrease,fireLemonsIncrease)
-	print(name)
-	print(health)
 	var targetSuccessProbabilityPerSecond = 0.9
 	if randf_range(0,1) <= (1-pow(1-targetSuccessProbabilityPerSecond,delta)): #check flamethrower script for explanation for delta
 		_flame_ticks_in_area($Area2D,null)
 
 func _flame_ticks_in_area(area :Area2D, sound : AudioStreamPlayer):
+	if(fireChainsLeft <= 0): return
 	for tick in area.get_overlapping_areas():
 		if(tick != null):
 			if tick.get_parent():
 				if(tick.get_parent().dead == false):
-					tick.get_parent()._onFlamed()
+					tick.get_parent()._onFlamed(fireChainsLeft - 1)
 					if(sound):
 						sound.play()
 

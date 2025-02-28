@@ -22,6 +22,6 @@ func _deathCheck(lemonPowerIncrease = 1, lemonsIncrease = 0):
 			GameManager.lemonPower += lemonPowerIncrease
 		play("explode")
 
-func _onFlamed():
+func _onFlamed(_chainAmount:int):
 	health -= 0.1
 	_deathCheck(fireLemonJuiceIncrease,fireLemonIncrease)

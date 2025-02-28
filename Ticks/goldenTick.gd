@@ -1,9 +1,8 @@
 extends Tick
 
 func die(_lemonPowerIncrease = 1, _lemonsIncrease = 0):
+	super.die(_lemonPowerIncrease, _lemonsIncrease)
 	GameManager._golden_tick_dead()
-	dead = true
-	$AnimatedSprite2D.play("die")
 	$GPUParticles2D.queue_free()
 
 

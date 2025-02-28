@@ -228,6 +228,7 @@ func _debugSetup():
 		goldenWeight = dbWeights[ids.golden]
 	if DebugModeHandler.changeSpawnTime:
 		$Timer.wait_time = DebugModeHandler.tickSpawnTime
+		$Timer.start()
 	for i in range(DebugModeHandler.poppedTicks):
 		_onTickPopped()
 	lemons = DebugModeHandler.lemonsStartOutWith
@@ -235,3 +236,5 @@ func _debugSetup():
 func _debugProcess():
 	if DebugModeHandler.infiniteLemons:
 		lemons = 9999999999
+	if DebugModeHandler.changeSpawnTime:
+		$Timer.wait_time = DebugModeHandler.tickSpawnTime
