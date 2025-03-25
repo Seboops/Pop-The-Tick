@@ -70,12 +70,7 @@ func _on_resolution_finished() -> void:
 
 
 func _on_lead_finished() -> void:
-	$Bass.play()
-	$SupportDrums.play()
-	$Lead.play()
-	$SynthSupport.play()
-	$UpbeatDrums.play()
-	$HeavySynth.play()
+	_updateMusicLevel()
 	
 
 func _updateMusicLevel() -> void:

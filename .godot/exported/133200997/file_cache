@@ -1,19 +1,21 @@
-res://Ticks/normalTick.tscn::539e18ec302c2ad21067d85e2b4c3b15::1740533309::res://.godot/exported/133200997/export-9528b5d98b2dd13ac899bea4a3560a16-normalTick.scn
-res://Ticks/teleportTick.tscn::e77da3775bc22dfc4174647664c3e2d5::1740492203::res://.godot/exported/133200997/export-46c724a70aea28b94c972190904f8edc-teleportTick.scn
-res://SpriteFrame Assets/Tick.tres::b1fd9a6b9a98ce8b784e83e36f759e49::1740512242::res://.godot/exported/133200997/export-f3c892c5151e870bcb4adfd9a9122828-Tick.res
-res://Ticks/armoredTick.tscn::c0e4547ccfdb3c4999293236aff93b6d::1740533309::res://.godot/exported/133200997/export-70fb3f24d5f9ba498876e56fe1812088-armoredTick.scn
-res://Ticks/massiveTick.tscn::f9dc26b579e199cdfc018627427685a4::1731433696::res://.godot/exported/133200997/export-02246bd41765a05742b567ae30e52f39-massiveTick.scn
-res://Weapons/popper.tscn::6554737b6fdfebf4759c158ee5b17036::1740533308::res://.godot/exported/133200997/export-2593087a56bb511bc47b3d54f88e3719-popper.scn
+res://Ticks/normalTick.tscn::4136b493c5150111abe4c223b99800a7::1740775257::res://.godot/exported/133200997/export-9528b5d98b2dd13ac899bea4a3560a16-normalTick.scn
+res://Ticks/teleportTick.tscn::a78ca295c9303248ef1e46c759c4c12b::1740624781::res://.godot/exported/133200997/export-46c724a70aea28b94c972190904f8edc-teleportTick.scn
+res://SpriteFrame Assets/Tick.tres::b1fd9a6b9a98ce8b784e83e36f759e49::1740775066::res://.godot/exported/133200997/export-f3c892c5151e870bcb4adfd9a9122828-Tick.res
+res://Ticks/armoredTick.tscn::f8ce071c0885787f4f48f10f86fcfebe::1740775257::res://.godot/exported/133200997/export-70fb3f24d5f9ba498876e56fe1812088-armoredTick.scn
+res://Ticks/massiveTick.tscn::36ad796079270a17fe7088b66b96ae4c::1740775260::res://.godot/exported/133200997/export-02246bd41765a05742b567ae30e52f39-massiveTick.scn
+res://Weapons/popper.tscn::6554737b6fdfebf4759c158ee5b17036::1740775256::res://.godot/exported/133200997/export-2593087a56bb511bc47b3d54f88e3719-popper.scn
 res://Weapons/flamethrower.tscn::b2f75b61529dc36685c0c828ffaa4ba3::1731433765::res://.godot/exported/133200997/export-d5e6a944935a04c0a572ecd0ef03a3ff-flamethrower.scn
-res://GameMain.tscn::8b48594426581e9a4b9fa70dddae7a79::1740533308::res://.godot/exported/133200997/export-139276ac473264803c3a56b5d2668d3f-GameMain.scn
-res://Weapons/hammer.tscn::33065872cb656074bba3d3c3c3b9efab::1740533308::res://.godot/exported/133200997/export-c48a084480712830e12fca94661cabd9-hammer.scn
+res://Weapons/hammer.tscn::33065872cb656074bba3d3c3c3b9efab::1740775256::res://.godot/exported/133200997/export-c48a084480712830e12fca94661cabd9-hammer.scn
 res://Weapons/rubberhammer.tscn::9a71213aeb65c314d57b0cb28ed6dbed::1731433765::res://.godot/exported/133200997/export-be4882aa1994fd451cc33d780371f6f8-rubberhammer.scn
-res://Weapons/laser.tscn::fa0233b7634945c672f735e97093887d::1740533308::res://.godot/exported/133200997/export-fe44c343c44d8994bed267550f61afa3-laser.scn
-res://Weapons/laser_cannon.tscn::755f4cfa464c8c8998c1aeb4d139be2f::1740533308::res://.godot/exported/133200997/export-4fc6aed23507cc999c6fce616ddbcbde-laser_cannon.scn
-res://Ticks/goldenTick.tscn::9be28dd8a9e0b9b70bebcd5d978bc82a::1740492204::res://.godot/exported/133200997/export-aab5aa3a25571c9f3bbb1e4429d743f3-goldenTick.scn
+res://Weapons/laser.tscn::fa0233b7634945c672f735e97093887d::1740775257::res://.godot/exported/133200997/export-fe44c343c44d8994bed267550f61afa3-laser.scn
+res://Weapons/laser_cannon.tscn::755f4cfa464c8c8998c1aeb4d139be2f::1740775257::res://.godot/exported/133200997/export-4fc6aed23507cc999c6fce616ddbcbde-laser_cannon.scn
+res://Ticks/goldenTick.tscn::f48dfb9dc27c7de2826a5fbeeefe69f6::1740624781::res://.godot/exported/133200997/export-aab5aa3a25571c9f3bbb1e4429d743f3-goldenTick.scn
 res://Weapons/fusion_gun.tscn::e20602ea04c8e2443e235efff0cba48d::1740492203::res://.godot/exported/133200997/export-f14ff782a907fe6491afd114c1032cfa-fusion_gun.scn
-res://Ticks/frog.tscn::d4bb9a1db21f2bdd1fb52a89a8b88e92::1740533309::res://.godot/exported/133200997/export-df69fac8a182435ed33bdc35b5c01b6c-frog.scn
-res://Title.tscn::d3852e1e8358ba0471596508bc640ff8::1740533307::res://.godot/exported/133200997/export-b839ba87d9c2087c79084f793faed024-Title.scn
-res://Ticks/Splats/DefaultSplat.tscn::4cf421c1f21f3bb0cf305afc6de328bc::1740533307::res://.godot/exported/133200997/export-4da087fc6292b8af643551c87656c6f5-DefaultSplat.scn
-res://Ticks/Splats/OvereatSplat.tscn::b5c314d079189fa93724dbbf584eea67::1740533309::res://.godot/exported/133200997/export-a4d55e6621792a01d5c71bac2523bff7-OvereatSplat.scn
-res://Ticks/splitterTick.tscn::cfc63eeea3c48e81a0de4b7a96fa5c2b::1740533309::res://.godot/exported/133200997/export-745a53537846385453662d94ca2342c9-splitterTick.scn
+res://Ticks/frog.tscn::d4bb9a1db21f2bdd1fb52a89a8b88e92::1740775257::res://.godot/exported/133200997/export-df69fac8a182435ed33bdc35b5c01b6c-frog.scn
+res://Ticks/Splats/DefaultSplat.tscn::4cf421c1f21f3bb0cf305afc6de328bc::1740775256::res://.godot/exported/133200997/export-4da087fc6292b8af643551c87656c6f5-DefaultSplat.scn
+res://Ticks/Splats/OvereatSplat.tscn::b5c314d079189fa93724dbbf584eea67::1740775257::res://.godot/exported/133200997/export-a4d55e6621792a01d5c71bac2523bff7-OvereatSplat.scn
+res://Ticks/splitterTick.tscn::712dd71fffcdbccbc1d73f5a32294d14::1740775258::res://.godot/exported/133200997/export-745a53537846385453662d94ca2342c9-splitterTick.scn
+res://Game Scenes/DebugMenu.tscn::f3b66a1bfe69e3e4aa388d805f179701::1740775258::res://.godot/exported/133200997/export-9bdbe346f86e4afa469fa366a6baf4ed-DebugMenu.scn
+res://Game Scenes/GameMain.tscn::a2262ce6ff871388f3347538b3bf3ae4::1740779256::res://.godot/exported/133200997/export-d4a6f43a502a6c89126f1e35b91ed93e-GameMain.scn
+res://Game Scenes/Title.tscn::0c4766864d0a92d403cb544701089c41::1740775256::res://.godot/exported/133200997/export-eaca67889436fd5fd50b524ee14da732-Title.scn
+res://Ticks/tick_fire.tscn::3bf578ae478fa66c3a9b728b3da26628::1740775258::res://.godot/exported/133200997/export-5a4cc960cf93c0ced57ba53cb0e4b904-tick_fire.scn

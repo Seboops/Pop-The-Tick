@@ -557,6 +557,7 @@ position = Vector2(144, 0)
 shape = SubResource("WorldBoundaryShape2D_pgyee")
 
 [connection signal="timeout" from="GameManager/Timer" to="GameManager" method="_spawnTick"]
+[connection signal="finished" from="Music/Lead" to="Music" method="_on_lead_finished"]
 [connection signal="finished" from="Music/Resolution" to="Music" method="_on_resolution_finished"]
 [connection signal="pressed" from="UI/OverlayUI/Control/Control/restartButton" to="UI/OverlayUI/Control/Control/restartButton" method="_on_pressed"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]

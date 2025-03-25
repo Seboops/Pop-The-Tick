@@ -167,7 +167,7 @@ func _onTickPopped():
 
 func _onHurtPlayer(dealDamage : int):
 	#check invincible cheat
-	if DebugModeHandler.invincible == DebugModeHandler.enableDebug == true: return
+	if DebugModeHandler.invincible && DebugModeHandler.enableDebug: return
 	#decrease damage and play hurt sound
 	damage += dealDamage
 	HealthBar.get_node("HurtSound").play()

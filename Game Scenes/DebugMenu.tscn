@@ -868,7 +868,7 @@ offset_top = 16.0
 offset_right = 64.0
 offset_bottom = 68.0
 script = SubResource("GDScript_brvfb")
-imageArray = [ExtResource("11_4xsmp"), SubResource("AtlasTexture_swvmm"), SubResource("AtlasTexture_c3lhu"), SubResource("AtlasTexture_7ym8d"), SubResource("AtlasTexture_ahy4y"), SubResource("AtlasTexture_lm27u"), SubResource("AtlasTexture_mv8e6")]
+imageArray = Array[Texture2D]([ExtResource("11_4xsmp"), SubResource("AtlasTexture_swvmm"), SubResource("AtlasTexture_c3lhu"), SubResource("AtlasTexture_7ym8d"), SubResource("AtlasTexture_ahy4y"), SubResource("AtlasTexture_lm27u"), SubResource("AtlasTexture_mv8e6")])
 tickDisplay = NodePath("TickDisplay")
 amountLabel = NodePath("TickDisplay/NumberEdit/AmountLabel")
 
