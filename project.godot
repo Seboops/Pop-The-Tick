@@ -13,7 +13,7 @@ config_version=5
 config/name="Pop The Tick!"
 config/description="It's the Simply Sensationally Satisfying Squashing making your parents sick, it's Pop the Tick!"
 run/main_scene="res://Game Scenes/Title.tscn"
-config/features=PackedStringArray("4.3", "Forward Plus")
+config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://Sprites/BigCursor.png"
 
 [autoload]
@@ -26,6 +26,8 @@ DebugModeHandler="*res://debug_mode_handler.gd"
 
 [display]
 
+window/size/viewport_width=3456
+window/size/viewport_height=1944
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/stretch/scale=3.0

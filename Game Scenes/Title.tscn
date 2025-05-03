@@ -1,23 +1,36 @@
-[gd_scene load_steps=97 format=3 uid="uid://r76m73adnov6"]
+[gd_scene load_steps=110 format=3 uid="uid://r76m73adnov6"]
 
-[ext_resource type="Script" path="res://TitleLettersParent.gd" id="1_488di"]
+[ext_resource type="Texture2D" uid="uid://dhyphkmtoacl8" path="res://Sprites/Title Screen/Modes/TitleScreenBackground/Background1/BG.png" id="1_3r8jp"]
+[ext_resource type="AudioStream" uid="uid://c8jnfjhkh0gb8" path="res://Songs/THIS IS POP THE TICK!/Swingless/SupportDrums.ogg" id="1_6numo"]
+[ext_resource type="Script" uid="uid://ckt4qb2rlcme0" path="res://TitleLettersParent.gd" id="1_488di"]
+[ext_resource type="AudioStream" uid="uid://cta7xb3hmuuxe" path="res://Songs/THIS IS POP THE TICK!/Swingless/UpbeatDrums.ogg" id="2_3r8jp"]
 [ext_resource type="Texture2D" uid="uid://dx8a8uqjqdbat" path="res://Sprites/Title Screen/Letters/P.png" id="2_6l3bs"]
+[ext_resource type="Texture2D" uid="uid://dts5pyj3i3xoo" path="res://Sprites/Title Screen/Modes/TitleScreenBackground/Background1/Serene.png" id="3_6numo"]
 [ext_resource type="Texture2D" uid="uid://d30rciq3ctqne" path="res://Sprites/Title Screen/Letters/O.png" id="3_14tb7"]
 [ext_resource type="AudioStream" uid="uid://dp0f24c7rp38h" path="res://Sounds/BalloonPop.wav" id="3_kbg8e"]
 [ext_resource type="Texture2D" uid="uid://d3kytq6gmltvn" path="res://Sprites/Title Screen/Letters/T.png" id="5_h0pqq"]
 [ext_resource type="Texture2D" uid="uid://b0rn1rykqqekn" path="res://Sprites/RestartButton.png" id="7_33cqh"]
-[ext_resource type="Script" path="res://TitleLetter.gd" id="7_tldsh"]
+[ext_resource type="Script" uid="uid://dwabpnma2yncp" path="res://TitleLetter.gd" id="7_tldsh"]
 [ext_resource type="Texture2D" uid="uid://07ncg3dy5dxm" path="res://Sprites/Title Screen/Letters/H.png" id="9_jmma7"]
 [ext_resource type="Texture2D" uid="uid://d0gp0yln66gvq" path="res://Sprites/Title Screen/Letters/E.png" id="10_m5tc7"]
-[ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="10_tu3bl"]
 [ext_resource type="Texture2D" uid="uid://c37oic0tpxpqe" path="res://Sprites/Title Screen/Letters/i.png" id="11_tq82j"]
 [ext_resource type="Texture2D" uid="uid://76mci4fahi7h" path="res://Sprites/Title Screen/Letters/C.png" id="12_qtvku"]
 [ext_resource type="Texture2D" uid="uid://cdrgf3ipposa2" path="res://Sprites/Title Screen/Letters/K.png" id="13_mk2hr"]
 [ext_resource type="AudioStream" uid="uid://daya4du8flyc6" path="res://Sounds/LaserBlast.wav" id="14_f0u3q"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="14_lxqjq"]
-[ext_resource type="Script" path="res://LoadGame.gd" id="15_78keb"]
+[ext_resource type="Texture2D" uid="uid://c5br4kk8lqhbq" path="res://Sprites/Title Screen/Modes/InfestationModeSign1.png" id="14_vi0yd"]
+[ext_resource type="Script" uid="uid://bcksi3a5kut5s" path="res://LoadGame.gd" id="15_78keb"]
+[ext_resource type="Texture2D" uid="uid://bxna0ah87yrag" path="res://Sprites/Title Screen/Modes/InfestationModeSign2.png" id="15_c168n"]
+[ext_resource type="Texture2D" uid="uid://c3ia1aaues615" path="res://Sprites/Title Screen/Modes/InfestationModeSign4.png" id="15_ecje1"]
+[ext_resource type="Texture2D" uid="uid://bg2t2tgpnn6gi" path="res://Sprites/Title Screen/Modes/InfestationModeSign3.png" id="16_1jsg8"]
+[ext_resource type="Texture2D" uid="uid://qop7liys37h5" path="res://Sprites/Title Screen/Modes/InfestationModeSign5.png" id="16_2gu62"]
 [ext_resource type="PackedScene" uid="uid://by3jb11lb040q" path="res://Game Scenes/GameMain.tscn" id="16_o76xw"]
+[ext_resource type="Texture2D" uid="uid://dqlxswot11xr6" path="res://Sprites/Title Screen/Modes/InfestationModeSign6.png" id="17_mnhea"]
 [ext_resource type="PackedScene" uid="uid://dhyxj74pynfah" path="res://Game Scenes/DebugMenu.tscn" id="17_xudqg"]
+[ext_resource type="Texture2D" uid="uid://cuctxmmnxddyp" path="res://Sprites/Title Screen/Modes/InfestationModeSign7.png" id="18_rdm6u"]
+[ext_resource type="Texture2D" uid="uid://damikad72mdj7" path="res://Sprites/Title Screen/Modes/InfestationModeSign8.png" id="19_6numo"]
+[ext_resource type="Script" uid="uid://ch3s3awhaw3rr" path="res://Game Scenes/splatButtton.gd" id="22_k1auk"]
+[ext_resource type="AudioStream" uid="uid://2sbccemia6ff" path="res://Sounds/Splatter.ogg" id="27_mnhea"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2coh"]
 atlas = ExtResource("7_33cqh")
@@ -602,14 +615,27 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hm71b"]
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_4o367"]
+frames = 2
+frame_0/texture = ExtResource("15_c168n")
+frame_0/duration = 0.2
+frame_1/texture = ExtResource("16_1jsg8")
+frame_1/duration = 0.2
 
-[sub_resource type="Theme" id="Theme_8t0qm"]
-Button/colors/font_hover_color = Color(0.635294, 0.635294, 0.635294, 1)
-Button/colors/font_hover_pressed_color = Color(0.498039, 0.498039, 0.498039, 1)
-Button/colors/font_outline_color = Color(1, 1, 1, 0)
-Button/colors/icon_hover_color = Color(0.92549, 0.92549, 0.92549, 1)
-Button/styles/focus = SubResource("StyleBoxEmpty_hm71b")
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_k1auk"]
+frames = 5
+pause = true
+one_shot = true
+frame_0/texture = ExtResource("15_ecje1")
+frame_0/duration = 0.12
+frame_1/texture = ExtResource("16_2gu62")
+frame_1/duration = 0.05
+frame_2/texture = ExtResource("17_mnhea")
+frame_2/duration = 0.03
+frame_3/texture = ExtResource("18_rdm6u")
+frame_3/duration = 0.05
+frame_4/texture = ExtResource("19_6numo")
+frame_4/duration = 0.05
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8cupx"]
 
@@ -789,6 +815,7 @@ func _resetDeleteCounter():
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Title" type="Control" parent="CanvasLayer"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -799,20 +826,55 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Title"]
-z_index = -50
-z_as_relative = false
-texture_filter = 1
+[node name="Control" type="Control" parent="CanvasLayer/Title"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("10_tu3bl")
-expand_mode = 1
+
+[node name="Grass" type="TextureRect" parent="CanvasLayer/Title/Control"]
+z_index = -51
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3r8jp")
 stretch_mode = 1
+
+[node name="BG" type="TextureRect" parent="CanvasLayer/Title/Control"]
+z_index = -50
+z_as_relative = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3_6numo")
+stretch_mode = 1
+
+[node name="TitleAudioController" type="Control" parent="CanvasLayer/Title"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/TitleAudioController"]
+stream = ExtResource("1_6numo")
+volume_db = -10.0
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="CanvasLayer/Title/TitleAudioController"]
+stream = ExtResource("2_3r8jp")
+volume_db = -10.0
+autoplay = true
 
 [node name="shuffle" type="TextureButton" parent="CanvasLayer/Title"]
 texture_filter = 1
@@ -1146,41 +1208,35 @@ centered = false
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/K/K"]
 stream = ExtResource("3_kbg8e")
 
-[node name="Play" type="Button" parent="CanvasLayer/Title"]
-texture_filter = 1
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/Title"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -43.0
-offset_top = -10.0
-offset_right = 43.0
-offset_bottom = 28.0
+offset_left = -76.0
+offset_top = -14.0
+offset_right = 76.0
+offset_bottom = 34.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_8t0qm")
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("14_lxqjq")
-theme_override_font_sizes/font_size = 32
-text = "Play
-"
-flat = true
-script = ExtResource("15_78keb")
-NewScene = ExtResource("16_o76xw")
-DebugScene = ExtResource("17_xudqg")
+toggle_mode = true
+texture_normal = ExtResource("14_vi0yd")
+texture_hover = SubResource("AnimatedTexture_4o367")
+script = ExtResource("22_k1auk")
+splatTex = SubResource("AnimatedTexture_k1auk")
 
-[node name="Button" type="Button" parent="CanvasLayer/Title/Play"]
+[node name="Button" type="Button" parent="CanvasLayer/Title/TextureButton"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -75.0
-offset_top = 23.0
-offset_right = 81.0
-offset_bottom = 8.0
+offset_left = -78.0
+offset_top = 48.0
+offset_right = 78.0
+offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_fru6m")
@@ -1191,8 +1247,19 @@ flat = true
 autowrap_mode = 3
 script = SubResource("GDScript_46dse")
 
-[node name="Timer" type="Timer" parent="CanvasLayer/Title/Play/Button"]
+[node name="Timer" type="Timer" parent="CanvasLayer/Title/TextureButton/Button"]
 wait_time = 3.0
+
+[node name="SceneLoader" type="Node" parent="CanvasLayer/Title/TextureButton"]
+script = ExtResource("15_78keb")
+NewScene = ExtResource("16_o76xw")
+DebugScene = ExtResource("17_xudqg")
+
+[node name="WaitTilLoad" type="Timer" parent="CanvasLayer/Title/TextureButton"]
+one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/TextureButton"]
+stream = ExtResource("27_mnhea")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 material = SubResource("CanvasItemMaterial_chfjm")
@@ -1201,6 +1268,9 @@ material = SubResource("CanvasItemMaterial_chfjm")
 stream = ExtResource("14_f0u3q")
 
 [connection signal="pressed" from="CanvasLayer/Title/shuffle" to="CanvasLayer/Title/Name" method="_shuffle"]
-[connection signal="pressed" from="CanvasLayer/Title/Play" to="CanvasLayer/Title/Play" method="_load"]
-[connection signal="button_up" from="CanvasLayer/Title/Play/Button" to="CanvasLayer/Title/Play/Button" method="_on_button_up"]
-[connection signal="timeout" from="CanvasLayer/Title/Play/Button/Timer" to="CanvasLayer/Title/Play/Button" method="_resetDeleteCounter"]
+[connection signal="pressed" from="CanvasLayer/Title/TextureButton" to="CanvasLayer/Title/TextureButton" method="_splat"]
+[connection signal="pressed" from="CanvasLayer/Title/TextureButton" to="CanvasLayer/Title/TextureButton/WaitTilLoad" method="start"]
+[connection signal="pressed" from="CanvasLayer/Title/TextureButton" to="CanvasLayer/Title/TextureButton/AudioStreamPlayer" method="play"]
+[connection signal="button_up" from="CanvasLayer/Title/TextureButton/Button" to="CanvasLayer/Title/TextureButton/Button" method="_on_button_up"]
+[connection signal="timeout" from="CanvasLayer/Title/TextureButton/Button/Timer" to="CanvasLayer/Title/TextureButton/Button" method="_resetDeleteCounter"]
+[connection signal="timeout" from="CanvasLayer/Title/TextureButton/WaitTilLoad" to="CanvasLayer/Title/TextureButton/SceneLoader" method="_load"]

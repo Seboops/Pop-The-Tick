@@ -1,6 +1,6 @@
 [gd_scene load_steps=33 format=3 uid="uid://h5xa8p12w0n8"]
 
-[ext_resource type="Script" path="res://Scripts/laserCannon.gd" id="1_pgm6e"]
+[ext_resource type="Script" uid="uid://pw8osnv4ixt6" path="res://Scripts/laserCannon.gd" id="1_pgm6e"]
 [ext_resource type="PackedScene" uid="uid://boht68606sys3" path="res://Weapons/laser.tscn" id="2_4ooc8"]
 [ext_resource type="Texture2D" uid="uid://cka31nrc3f4ie" path="res://Sprites/Weapons/LaserCannon.png" id="3_kersi"]
 [ext_resource type="AudioStream" uid="uid://daya4du8flyc6" path="res://Sounds/LaserBlast.wav" id="5_i7lp2"]
@@ -79,7 +79,7 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_x3pvd"]
 _data = {
-"Laser": SubResource("Animation_2l7ft")
+&"Laser": SubResource("Animation_2l7ft")
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ydk02"]
@@ -236,7 +236,7 @@ stretch_mode = 1
 
 [node name="laserAnimator" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_x3pvd")
+&"": SubResource("AnimationLibrary_x3pvd")
 }
 speed_scale = 2.0
 

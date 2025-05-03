@@ -1,6 +1,6 @@
 [gd_scene load_steps=27 format=3 uid="uid://duhavwy4r7266"]
 
-[ext_resource type="Script" path="res://Scripts/TeleportTickExtended.gd" id="1_unacc"]
+[ext_resource type="Script" uid="uid://b62mhqpbfwd7g" path="res://Scripts/TeleportTickExtended.gd" id="1_unacc"]
 [ext_resource type="Texture2D" uid="uid://c4uq8vkltbud1" path="res://Sprites/Ticks/TeleportTick.png" id="2_eltlx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]

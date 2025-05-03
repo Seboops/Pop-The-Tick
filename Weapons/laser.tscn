@@ -74,7 +74,7 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_x3pvd"]
 _data = {
-"Laser": SubResource("Animation_2l7ft")
+&"Laser": SubResource("Animation_2l7ft")
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ydk02"]
@@ -177,7 +177,7 @@ stretch_mode = 1
 
 [node name="laserAnimator" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_x3pvd")
+&"": SubResource("AnimationLibrary_x3pvd")
 }
 speed_scale = 2.0
 

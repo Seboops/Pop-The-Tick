@@ -1,6 +1,6 @@
 [gd_scene load_steps=43 format=3 uid="uid://b4hh8bo1smael"]
 
-[ext_resource type="Script" path="res://Scripts/fusion_gun.gd" id="1_q8t8c"]
+[ext_resource type="Script" uid="uid://d1n7vapttkwi7" path="res://Scripts/fusion_gun.gd" id="1_q8t8c"]
 [ext_resource type="Texture2D" uid="uid://bjk78v46g4fqu" path="res://Sprites/Weapons/FusionGun.png" id="1_wg2po"]
 [ext_resource type="Texture2D" uid="uid://d0bf0crxgev71" path="res://Sprites/FusionGun/FusionGunLevel1.png" id="2_jg3ey"]
 [ext_resource type="Texture2D" uid="uid://bxnm0syib3oyk" path="res://Sprites/Weapons/FusionLightning.png" id="2_xmy6g"]

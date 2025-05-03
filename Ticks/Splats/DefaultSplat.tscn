@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://ck2uqdqsbbrqv"]
 
-[ext_resource type="Script" path="res://Scripts/splatScript.gd" id="1_ko7wt"]
+[ext_resource type="Script" uid="uid://pi58jdklk47j" path="res://Scripts/splatScript.gd" id="1_ko7wt"]
 [ext_resource type="Texture2D" uid="uid://dligjk13vlxlv" path="res://Sprites/Splats/NormalSplats.png" id="2_xbu3j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_80uea"]

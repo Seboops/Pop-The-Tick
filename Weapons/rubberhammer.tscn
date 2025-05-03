@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://buvgyo4uf4s8x"]
 
-[ext_resource type="Script" path="res://Scripts/RubberHammer.gd" id="1_2uuq8"]
+[ext_resource type="Script" uid="uid://dyesydlwcteay" path="res://Scripts/RubberHammer.gd" id="1_2uuq8"]
 [ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="2_3uun8"]
 [ext_resource type="Texture2D" uid="uid://dueicgxfi5g36" path="res://Sprites/Weapons/RubberHammerSheet.png" id="2_8q5br"]
 [ext_resource type="Texture2D" uid="uid://ba65re83gif7g" path="res://Sprites/Weapons/HammerShadow.png" id="2_y6vyv"]
