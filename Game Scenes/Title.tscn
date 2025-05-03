@@ -1,11 +1,11 @@
 [gd_scene load_steps=110 format=3 uid="uid://r76m73adnov6"]
 
-[ext_resource type="Texture2D" uid="uid://dhyphkmtoacl8" path="res://Sprites/Title Screen/Modes/TitleScreenBackground/Background1/BG.png" id="1_3r8jp"]
+[ext_resource type="Texture2D" uid="uid://dhyphkmtoacl8" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/BG.png" id="1_3r8jp"]
 [ext_resource type="AudioStream" uid="uid://c8jnfjhkh0gb8" path="res://Songs/THIS IS POP THE TICK!/Swingless/SupportDrums.ogg" id="1_6numo"]
 [ext_resource type="Script" uid="uid://ckt4qb2rlcme0" path="res://TitleLettersParent.gd" id="1_488di"]
 [ext_resource type="AudioStream" uid="uid://cta7xb3hmuuxe" path="res://Songs/THIS IS POP THE TICK!/Swingless/UpbeatDrums.ogg" id="2_3r8jp"]
+[ext_resource type="Texture2D" uid="uid://bhp8ugdna4xr8" path="res://Sprites/Title Screen/TitleScreenBG_Serene_Animated_Texture.tres" id="2_4j3us"]
 [ext_resource type="Texture2D" uid="uid://dx8a8uqjqdbat" path="res://Sprites/Title Screen/Letters/P.png" id="2_6l3bs"]
-[ext_resource type="Texture2D" uid="uid://dts5pyj3i3xoo" path="res://Sprites/Title Screen/Modes/TitleScreenBackground/Background1/Serene.png" id="3_6numo"]
 [ext_resource type="Texture2D" uid="uid://d30rciq3ctqne" path="res://Sprites/Title Screen/Letters/O.png" id="3_14tb7"]
 [ext_resource type="AudioStream" uid="uid://dp0f24c7rp38h" path="res://Sounds/BalloonPop.wav" id="3_kbg8e"]
 [ext_resource type="Texture2D" uid="uid://d3kytq6gmltvn" path="res://Sprites/Title Screen/Letters/T.png" id="5_h0pqq"]
@@ -858,7 +858,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-texture = ExtResource("3_6numo")
+texture = ExtResource("2_4j3us")
 stretch_mode = 1
 
 [node name="TitleAudioController" type="Control" parent="CanvasLayer/Title"]
