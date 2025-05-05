@@ -657,15 +657,15 @@ var delete = 0
 func _process(delta):
 	timeTilNextPressEnabled -= delta
 	timeTilNextPressEnabled = clampf(timeTilNextPressEnabled,0,absf(timeTilNextPressEnabled))
-	if delete == 1:
-		text = \"<!> Delete All Highscores????\"; return
-		return
-	if delete == 2:
-		text = \"Are you sure!?\"; return
-	if delete == 3:
-		text = \"You can't undo this!\"; return
-	if delete == 4:
-		text = 'In England once there lived a pig,
+	match delete:
+		1:
+			text = \"<!> Delete All Highscores????\"
+		2:
+			text = \"Are you sure!?\"
+		3:
+			text = \"You can't undo this!\"; return
+		4:
+			text = 'In England once there lived a pig,
 A wonderfully clever pig.
 To everybody it was plain
 that Piggy had a massive brain.
@@ -716,76 +716,75 @@ And with a little smile he said,
 \"I had a fairly powerful hunch
 \"That he might have me for his lunch.
 \"And so, because I feared the worst,
-\"I thought I d better eat him first.\"'; return
-	if delete == 5:
-		text = \"This will delete ALL scores. Not just the one you're trying to delete to make YOURS the highest. That is what's happening, isn't it?\"; return
-	if delete == 6:
-		text = \"Is anyone there? I know you're there. I can feel you here.\"; return
-	if delete == 7:
-		text = \"Stop it\"; return
-	if delete == 8:
-		text = \"You know what? I'll let you delete it. NOT. Stop trying, it won't get deleted.\"; return
-	if delete == 9:
-		text = \"5\"; return
-	if delete == 10:
-		text = \"4\"; return
-	if delete == 11:
-		text = \"3\"; return
-	if delete == 12:
-		text = \"2\"; return
-	if delete == 13:
-		text = \"1\"; return
-	if delete == 14:
-		text = \"0\"; return
-	if delete == 15:
-		text = \"-1\"; return
-	if delete == 16:
-		text = \"-2\"; return
-	if delete == 17:
-		text = \"-3\"; return
-	if delete == 18:
-		text = \"-4\"; return
-	if delete == 19: 
-		text = \"-5\"; return
-	if delete == 20:
-		text = \"you uh, know that you're trying to DELETE the scores right? This can't be undone?\"; return
-	if delete == 21:
-		text = \"Ok you know what? I'll delete it if you can tell me what two plus two is.\"; return
-	if delete == 22:
-		text = \"INCORRECT. It is not one. That's two divided by two.\"; return
-	if delete == 23:
-		text = \"you can't undo this\"; return
-	if delete == 24:
-		text = \"you\"; return
-	if delete == 25:
-		text = \"can't\"; return
-	if delete == 26:
-		text = \"undo\"; return
-	if delete == 27:
-		text = \"this\"; return
-	if delete == 28:
-		text = \"you\"; return
-	if delete == 29:
-		text = \"cheater\"; return
-	if delete == 30:
-		text = \"two plus two is...ten\"; return
-	if delete == 31 or delete <= 0:
-		text = \"Highscore: \" + str(SaveManager.scores[ScoreID]); return
-	if delete == 32:
-		text = \"<!> Delete All Highscores????\"; return
-		return
-	if delete == 33:
-		text = \"Are you sure!?\"; return
-	if delete == 34:
-		text = \"You can't undo this!\"; return
-	if delete == 35:
-		text = \"You know what?\"; return
-	if delete == 36:
-		text = \"you win.\"; return
-	if delete == 37:
-		text = \"just\"; return
-	if delete == 38:
-		text = \"go.\"; return
+\"I thought I d better eat him first.\"'
+		5:
+			text = \"This will delete ALL scores. Not just the one you're trying to delete to make YOURS the highest. That is what's happening, isn't it?\"
+		6:
+			text = \"Is anyone there? I know you're there. I can feel you here.\"
+		7:
+			text = \"Stop it\"
+		8:
+			text = \"You know what? I'll let you delete it. NOT. Stop trying, it won't get deleted.\"
+		9:
+			text = \"5\"
+		10:
+			text = \"4\"
+		11:
+			text = \"3\"
+		12:
+			text = \"2\"
+		13:
+			text = \"1\"
+		14:
+			text = \"0\"
+		15:
+			text = \"-1\"
+		16:
+			text = \"-2\"
+		17:
+			text = \"-3\"
+		18:
+			text = \"-4\"
+		19: 
+			text = \"-5\"
+		20:
+			text = \"you uh, know that you're trying to DELETE the scores right? This can't be undone?\"
+		21:
+			text = \"Ok you know what? I'll delete it if you can tell me what two plus two is.\"
+		22:
+			text = \"INCORRECT. It is not one. That's two divided by two.\"
+		23:
+			text = \"you can't undo this\"
+		24:
+			text = \"you\"
+		25:
+			text = \"can't\"
+		26:
+			text = \"undo\"
+		27:
+			text = \"this\"
+		28:
+			text = \"you\"
+		29:
+			text = \"cheater\"
+		30:
+			text = \"two plus two is...ten\"
+		31:
+			text = \"Highscore: \" + str(SaveManager.scores[ScoreID])
+		32:
+			text = \"<!> Delete All Highscores????\"
+		33:
+			text = \"Are you sure!?\"
+		34:
+			text = \"You can't undo this!\"
+		35:
+			text = \"You know what?\"
+		36:
+			text = \"you win.\"
+		37:
+			text = \"just\"
+		38:
+			text = \"go.\"
 	
 	
 
@@ -855,11 +854,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -240.0
+offset_right = 220.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 texture = ExtResource("2_4j3us")
-stretch_mode = 1
+stretch_mode = 2
 
 [node name="TitleAudioController" type="Control" parent="CanvasLayer/Title"]
 anchors_preset = 0

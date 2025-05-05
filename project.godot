@@ -26,8 +26,6 @@ DebugModeHandler="*res://debug_mode_handler.gd"
 
 [display]
 
-window/size/viewport_width=3456
-window/size/viewport_height=1944
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/stretch/scale=3.0

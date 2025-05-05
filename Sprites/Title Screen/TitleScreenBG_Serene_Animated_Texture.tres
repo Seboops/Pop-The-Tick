@@ -1,4 +1,4 @@
-[gd_resource type="AnimatedTexture" load_steps=78 format=3 uid="uid://bhp8ugdna4xr8"]
+[gd_resource type="AnimatedTexture" load_steps=81 format=3 uid="uid://bhp8ugdna4xr8"]
 
 [ext_resource type="Texture2D" uid="uid://drnp4y2u5o3ab" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene1.png" id="1_01v4x"]
 [ext_resource type="Texture2D" uid="uid://4ynfo2l1pba4" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene2.png" id="2_oasbi"]
@@ -75,11 +75,15 @@
 [ext_resource type="Texture2D" uid="uid://bs8ciov52grgo" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene75.png" id="73_v564f"]
 [ext_resource type="Texture2D" uid="uid://455f2id6wb50" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene76.png" id="74_7psoj"]
 [ext_resource type="Texture2D" uid="uid://s2ngtc3aj4p" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene77.png" id="75_f4mt1"]
+[ext_resource type="Texture2D" uid="uid://x6tuanckyg3c" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene78.png" id="76_2o7rx"]
 [ext_resource type="Texture2D" uid="uid://dc1vl2msykycc" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene9.png" id="76_skg1f"]
 [ext_resource type="Texture2D" uid="uid://dnktqq4hud5wn" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene10.png" id="77_4osd1"]
+[ext_resource type="Texture2D" uid="uid://guwvn2l2w5pp" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene79.png" id="77_ocxxg"]
+[ext_resource type="Texture2D" uid="uid://w4tftvkkk6pb" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/Individual Images/TitleBGSerene80.png" id="78_i21k2"]
 
 [resource]
-frames = 77
+frames = 80
+speed_scale = 5.0
 frame_0/texture = ExtResource("1_01v4x")
 frame_1/texture = ExtResource("2_oasbi")
 frame_1/duration = 1.0
@@ -233,3 +237,9 @@ frame_75/texture = ExtResource("74_7psoj")
 frame_75/duration = 1.0
 frame_76/texture = ExtResource("75_f4mt1")
 frame_76/duration = 1.0
+frame_77/texture = ExtResource("76_2o7rx")
+frame_77/duration = 1.0
+frame_78/texture = ExtResource("77_ocxxg")
+frame_78/duration = 1.0
+frame_79/texture = ExtResource("78_i21k2")
+frame_79/duration = 1.0

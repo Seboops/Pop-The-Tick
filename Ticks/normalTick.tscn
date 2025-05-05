@@ -1,6 +1,6 @@
 [gd_scene load_steps=17 format=3 uid="uid://b6qe70sytshr6"]
 
-[ext_resource type="Script" uid="uid://4bvf28uy0tw5" path="res://Scripts/Tick.gd" id="1_30ad2"]
+[ext_resource type="Script" uid="uid://4bvf28uy0tw5" path="res://Scripts/Ticks/Tick.gd" id="1_30ad2"]
 [ext_resource type="Texture2D" uid="uid://d0pmpfbcheudc" path="res://Sprites/Ticks/Tick.png" id="2_7y5gj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]
