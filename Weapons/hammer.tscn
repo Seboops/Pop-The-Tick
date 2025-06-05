@@ -90,7 +90,6 @@ animations = [{
 radius = 15.0
 
 [node name="Hammer" type="Node2D"]
-position = Vector2(36, 0)
 script = SubResource("GDScript_xfoif")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

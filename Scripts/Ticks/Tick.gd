@@ -45,7 +45,7 @@ func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
 		instantiatedFire.queue_free()
 	dead=true
 	GameManager.lemonPower += lemonPowerIncrease
-	GameManager.lemons += lemonsIncrease
+	GameManager._increase_lemons(lemonsIncrease)
 	GameManager._onTickPopped()
 	$AnimatedSprite2D.play("die")
 	if randf_range(scale.x,7) > 6.5:

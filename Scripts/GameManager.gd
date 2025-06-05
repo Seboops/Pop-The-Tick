@@ -5,6 +5,7 @@ var Game_Paused = false
 
 @export var music : DynamicMusic
 
+
 @export var normalTick : PackedScene
 @export var teleportTick : PackedScene
 @export var armoredTick : PackedScene
@@ -34,6 +35,7 @@ var lemonPower = 5
 var lemons = 0
 @export var LemonMeter : Sprite2D
 @export var LemonCounter : Label
+@export var LemonSounder : PackedScene
 
 @export var popper : PackedScene
 @export var weaponButtonContainer : Control
@@ -82,16 +84,17 @@ func _process(_delta):
 		
 		LemonMeter.frame = clampi(lemonPower,0,LemonMeter.hframes -1)
 		if(lemonPower > LemonMeter.hframes - 1):
-			lemons += 1
+			_increase_lemons(1)
 			lemonPower -= LemonMeter.hframes
 		LemonCounter.text = str(lemons)
+	
+	
 
 func _onTickPopped():
 	if DebugModeHandler.enableDebug && DebugModeHandler.DisableDifficultyChanges: return
 	
 	print("you Popped the Tick!")
 	ticksPopped += 1
-	print(lemonPower)
 	
 	if(ticksPopped == 15):
 		music.MusicLevel = 2
@@ -165,6 +168,19 @@ func _onTickPopped():
 		splitterWeight = 6
 		goldenWeight = 0.2
 
+func _increase_lemons(amount : int):
+	print("Increasing Lemons:" + str(amount))
+	if amount < 0: 
+		lemons += amount
+		return
+	var sfx : AudioStreamPlayer = LemonSounder.instantiate()
+	add_child.call_deferred(sfx)
+	sfx.amount = amount
+	sfx.finished.connect(_on_lemon_sounder_played_sound)
+func _on_lemon_sounder_played_sound():
+	print("new Lemon")
+	lemons += 1
+
 func _onHurtPlayer(dealDamage : int):
 	#check invincible cheat
 	if DebugModeHandler.invincible && DebugModeHandler.enableDebug: return
@@ -206,13 +222,25 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 	
 	
 func _golden_tick_dead():
-	var action = randi_range(0,3)
+	var availableActions = range(4)
 	
+	if weaponButtonContainer.get_node("FusionGunButton").isDisabled == false: 
+		availableActions.erase(1) 
+	if weaponButtonContainer.get_node("LaserCannonButton").isDisabled == false:
+		availableActions.erase(2) 
+	if weaponButtonContainer.get_node("AeroNeedleButton").isDisabled == false:
+		availableActions.erase(3) 
+	if damage <= 0:
+		availableActions.erase(4)
+	
+	var action = availableActions.pick_random()
 	if action == 0: lemons += 10
 	if action == 1: weaponButtonContainer.get_node("FusionGunButton").isDisabled = false 
 	if action == 2: weaponButtonContainer.get_node("LaserCannonButton").isDisabled = false 
-	if action == 3: damage -= 1
+	if action == 3: weaponButtonContainer.get_node("AeroNeedleButton").isDisabled = false 
+	if action == 4: damage -= 1
 	
+	$GoldenTickSound.play()
 func _debugSetup():
 	if DebugModeHandler.infiniteLemons:
 		lemons = 9999999999

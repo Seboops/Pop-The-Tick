@@ -1,0 +1,189 @@
+[gd_scene load_steps=19 format=3 uid="uid://snml3dygwahj"]
+
+[ext_resource type="Script" uid="uid://5l0dr0baelgi" path="res://Scripts/aero-needle.gd" id="1_3bjug"]
+[ext_resource type="Texture2D" uid="uid://b3nh64h4p8tjt" path="res://Sprites/Weapons/AeroNeedle.png" id="2_ad1jh"]
+[ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="3_ws3ul"]
+[ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="4_ou8p2"]
+[ext_resource type="Texture2D" uid="uid://cym8sdw08jqex" path="res://Sprites/Particles/AeroBreak.png" id="5_3bjug"]
+[ext_resource type="PackedScene" uid="uid://dsi6i8kjy0548" path="res://Weapons/bouncy_shockwave.tscn" id="5_i0ppe"]
+[ext_resource type="Texture2D" uid="uid://dhpjon6uyy521" path="res://Sprites/Particles/AeroFin.png" id="6_jls4c"]
+[ext_resource type="AudioStream" uid="uid://d4c0pjssm2d0s" path="res://Sounds/Aero_Break.ogg" id="8_hrdy0"]
+
+[sub_resource type="Shader" id="Shader_qi27n"]
+code = "shader_type spatial;
+
+void fragment() {
+	
+	
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gal0a"]
+render_priority = 0
+shader = SubResource("Shader_qi27n")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0ppe"]
+atlas = ExtResource("2_ad1jh")
+region = Rect2(0, 0, 38, 67)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jls4c"]
+atlas = ExtResource("2_ad1jh")
+region = Rect2(76, 0, 38, 67)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrdy0"]
+atlas = ExtResource("2_ad1jh")
+region = Rect2(38, 0, 38, 67)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cjc0"]
+atlas = ExtResource("2_ad1jh")
+region = Rect2(38, 0, 38, 67)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jls4c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0ppe")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jls4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrdy0")
+}],
+"loop": true,
+"name": &"Pop",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cjc0")
+}],
+"loop": false,
+"name": &"ReadyPop",
+"speed": 25.0
+}]
+
+[sub_resource type="SeparationRayShape2D" id="SeparationRayShape2D_aa8qd"]
+length = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6cjc0"]
+particles_animation = true
+particles_anim_h_frames = 9
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id="Gradient_72fav"]
+offsets = PackedFloat32Array(0, 0.888889, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="AeroNeedle" type="Node2D"]
+script = ExtResource("1_3bjug")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 10
+texture_filter = 1
+material = SubResource("ShaderMaterial_gal0a")
+position = Vector2(12, -30)
+sprite_frames = SubResource("SpriteFrames_jls4c")
+animation = &"ReadyPop"
+autoplay = "Idle"
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="Detector" type="RayCast2D" parent="."]
+target_position = Vector2(0, 0)
+hit_from_inside = true
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("SeparationRayShape2D_aa8qd")
+
+[node name="LemonDepleteTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="miss" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_ws3ul")
+volume_db = 7.0
+max_polyphony = 3
+
+[node name="pop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ou8p2")
+max_polyphony = 3
+
+[node name="Fin" parent="." instance=ExtResource("5_i0ppe")]
+material = SubResource("CanvasItemMaterial_6cjc0")
+position = Vector2(24, -46)
+amount = 1
+texture = ExtResource("6_jls4c")
+lifetime = 5.0
+one_shot = true
+speed_scale = 1.0
+particle_flag_align_y = true
+gravity = Vector2(0, 98)
+color_ramp = SubResource("Gradient_72fav")
+anim_speed_min = 5.0
+anim_speed_max = 5.0
+anim_speed_curve = null
+
+[node name="Fin2" parent="." instance=ExtResource("5_i0ppe")]
+material = SubResource("CanvasItemMaterial_6cjc0")
+position = Vector2(13, -53)
+amount = 1
+texture = ExtResource("6_jls4c")
+lifetime = 5.0
+one_shot = true
+speed_scale = 1.0
+particle_flag_align_y = true
+gravity = Vector2(0, 98)
+color_ramp = SubResource("Gradient_72fav")
+anim_speed_min = 5.0
+anim_speed_max = 5.0
+anim_speed_curve = null
+
+[node name="Fin3" parent="." instance=ExtResource("5_i0ppe")]
+material = SubResource("CanvasItemMaterial_6cjc0")
+position = Vector2(28, -53)
+amount = 1
+texture = ExtResource("6_jls4c")
+lifetime = 5.0
+one_shot = true
+speed_scale = 1.0
+particle_flag_align_y = true
+gravity = Vector2(0, 98)
+color_ramp = SubResource("Gradient_72fav")
+anim_speed_min = 5.0
+anim_speed_max = 5.0
+anim_speed_curve = null
+
+[node name="Break" type="CPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(16, -36)
+emitting = false
+amount = 32
+texture = ExtResource("5_3bjug")
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 8.9
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 160.49
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+
+[node name="Shatter" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_hrdy0")
+
+[node name="TimeToDie" type="Timer" parent="."]
+wait_time = 5.0
+
+[connection signal="timeout" from="LemonDepleteTimer" to="." method="_on_lemon_deplete"]
+[connection signal="timeout" from="TimeToDie" to="." method="shatterSwitchWeapon"]

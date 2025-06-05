@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsi6i8kjy0548"]
+
+[ext_resource type="Texture2D" uid="uid://1r04fj3yy0ys" path="res://Sprites/Particles/puff.png" id="1_qh0rn"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3h1mi"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_ltpws"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0.625874, 0), 0.0, -1.56291, 0, 0, Vector2(1, 0.661479), 1.07262, 0.0, 0, 0]
+point_count = 2
+
+[node name="BouncyShockwave" type="CPUParticles2D"]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_3h1mi")
+emitting = false
+amount = 50
+texture = ExtResource("1_qh0rn")
+speed_scale = 5.0
+explosiveness = 0.6
+draw_order = 1
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_speed_curve = SubResource("Curve_ltpws")

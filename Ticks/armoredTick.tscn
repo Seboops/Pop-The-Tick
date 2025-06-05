@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://btke4ju243jx4"]
+[gd_scene load_steps=29 format=3 uid="uid://btke4ju243jx4"]
 
 [ext_resource type="Script" uid="uid://bimejtbenews2" path="res://Scripts/Ticks/armoredTick.gd" id="1_rvxa0"]
 [ext_resource type="Texture2D" uid="uid://d0pmpfbcheudc" path="res://Sprites/Ticks/Tick.png" id="2_d7dd2"]
@@ -117,12 +117,12 @@ animations = [{
 atlas = ExtResource("5_2ic6h")
 region = Rect2(7, 0, 8, 8)
 
-[sub_resource type="Curve" id="Curve_6q4lr"]
+[sub_resource type="Curve" id="Curve_hrdy0"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.694631, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_fle6q"]
-curve = SubResource("Curve_6q4lr")
+curve = SubResource("Curve_hrdy0")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_120gv"]
 lifetime_randomness = 0.1
@@ -141,6 +141,13 @@ scale_curve = SubResource("CurveTexture_fle6q")
 atlas = ExtResource("5_2ic6h")
 region = Rect2(0, 0, 7, 8)
 
+[sub_resource type="Curve" id="Curve_6q4lr"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.694631, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_0h4rb"]
+curve = SubResource("Curve_6q4lr")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e21b8"]
 lifetime_randomness = 0.5
 particle_flag_disable_z = true
@@ -152,7 +159,7 @@ initial_velocity_max = 50.0
 angular_velocity_min = -1.0
 angular_velocity_max = 101.0
 gravity = Vector3(0, 98, 0)
-scale_curve = SubResource("CurveTexture_fle6q")
+scale_curve = SubResource("CurveTexture_0h4rb")
 
 [node name="ArmoredTick" type="Node2D"]
 script = ExtResource("1_rvxa0")

@@ -4,6 +4,7 @@ var allowPop = true
 var removing = false
 var nextWeapon : PackedScene
 var bouncing = false
+var bounceLevel = 0
 var SpriteVelocity = 0
 var SpriteOffset = 0
 
@@ -14,7 +15,6 @@ func _switch_weapon(newWeapon = GameManager.popper):
 	if(bouncing || !allowPop): removing = true; nextWeapon = newWeapon; return
 	var spawnedWeapon = newWeapon.instantiate() 
 	get_parent().add_child.call_deferred(spawnedWeapon)
-	print(spawnedWeapon.name)
 	queue_free()
 	
 
@@ -50,6 +50,7 @@ func _process(delta):
 			$HammerSprite.play("ReadyPop")
 	if(SpriteOffset < 0):
 		SpriteVelocity *= -1.1
+		bounceLevel += 1 
 		SpriteOffset = 0
 		
 		_pop()
@@ -66,15 +67,17 @@ func _process(delta):
 	$Shadow.visible = bouncing
 	
 	if(doMove):
-		position = get_global_mouse_position() 
+		if bouncing:
+			position += get_local_mouse_position().normalized() * minf(get_local_mouse_position().length(),(bounceLevel*0.01))
+		else:
+			position = get_global_mouse_position()
 	$HammerSprite.position = OriginalSpritePosition + (Vector2.UP * SpriteOffset)
-	if(mouseDown && allowPop ):
+	if(mouseDown && allowPop):
+		if !bouncing:
+			bounceLevel = 0
 		bouncing = true
-		
 func _pop():
 	$HammerSprite.play("Pop")
-	print($Area2D.get_overlapping_areas())
-	print($Detector.get_collider())
 	
 	$miss.play()
 	

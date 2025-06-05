@@ -1,10 +1,11 @@
-res://Game Scenes/Title.tscn
+res://Weapons/AeroNeedle.tscn
 res://Scripts/fullscreen_handler.gd
 res://Sprites/Title Screen/TitleScreenBG_Serene_Animated_Texture.tres
 res://SpriteFrame Assets/Tick.tres
 res://Scripts/laserCannon.gd
 res://Scripts/fusion_gun.gd
 res://PixelCamera.gdshader
+res://Game Scenes/Title.tscn
 res://Ticks/Splats/DefaultSplat.tscn
 res://Weapons/popper.tscn
 res://Game Scenes/GameMain.tscn
@@ -20,3 +21,32 @@ res://Game Scenes/DebugMenu.tscn
 res://Ticks/tick_fire.tscn
 res://Ticks/massiveTick.tscn
 res://Ticks/goldenTick.tscn
+res://Weapons/rubberhammer.tscn
+res://Scripts/Ticks/armoredTick.gd
+res://debug_mode_handler.gd
+res://DynamicMusic.gd
+res://Scripts/Flamethrower.gd
+res://Scripts/GameManager.gd
+res://Scripts/Ticks/goldenTick.gd
+res://Scripts/Ticks/LargeTickEye.gd
+res://LoadGame.gd
+res://Scripts/Ticks/massiveTick.gd
+res://Scripts/popper.gd
+res://Scripts/RubberHammer.gd
+res://Scripts/save_manager.gd
+res://settings_manager.gd
+res://Game Scenes/splatButtton.gd
+res://Scripts/splatScript.gd
+res://Scripts/Ticks/splitter_tick.gd
+res://Scripts/Ticks/TeleportTickExtended.gd
+res://Scripts/Ticks/Tick.gd
+res://TitleLetter.gd
+res://TitleLettersParent.gd
+res://Scripts/Weapon.gd
+res://Scripts/WeaponButton.gd
+res://Weapons/aero_needle.gd
+res://Weapons/bouncy_shockwave.tscn
+res://Scripts/aero-needle.gd
+res://Scripts/LemonSounder.gd
+res://Objects/lemon_sounder.tscn
+res://Ticks/teleportTick.tscn

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bq020870plner"]
+
+[ext_resource type="AudioStream" uid="uid://bmvyund6g2jnu" path="res://Sounds/LemonSound.wav" id="1_8revo"]
+[ext_resource type="Script" uid="uid://c6xki1tladmwx" path="res://Scripts/LemonSounder.gd" id="2_2hbnt"]
+
+[node name="LemonSounder" type="AudioStreamPlayer"]
+stream = ExtResource("1_8revo")
+autoplay = true
+script = ExtResource("2_2hbnt")
+amount = 15
+pitchIncrease = 0.08
+
+[connection signal="finished" from="." to="." method="_on_finished"]

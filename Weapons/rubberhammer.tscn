@@ -1,10 +1,11 @@
-[gd_scene load_steps=13 format=3 uid="uid://buvgyo4uf4s8x"]
+[gd_scene load_steps=20 format=3 uid="uid://buvgyo4uf4s8x"]
 
 [ext_resource type="Script" uid="uid://dyesydlwcteay" path="res://Scripts/RubberHammer.gd" id="1_2uuq8"]
 [ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="2_3uun8"]
 [ext_resource type="Texture2D" uid="uid://dueicgxfi5g36" path="res://Sprites/Weapons/RubberHammerSheet.png" id="2_8q5br"]
 [ext_resource type="Texture2D" uid="uid://ba65re83gif7g" path="res://Sprites/Weapons/HammerShadow.png" id="2_y6vyv"]
 [ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="3_5dq7p"]
+[ext_resource type="Texture2D" uid="uid://ctf24k05cr6qf" path="res://Sprites/Weapons/RubberHammerSpin.png" id="4_41ef8"]
 
 [sub_resource type="Shader" id="Shader_qi27n"]
 code = "shader_type spatial;
@@ -31,6 +32,30 @@ region = Rect2(88, 0, 44, 90)
 atlas = ExtResource("2_8q5br")
 region = Rect2(44, 0, 44, 90)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dpfc"]
+atlas = ExtResource("4_41ef8")
+region = Rect2(0, 0, 44, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xk65s"]
+atlas = ExtResource("4_41ef8")
+region = Rect2(44, 0, 44, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0g8i0"]
+atlas = ExtResource("4_41ef8")
+region = Rect2(88, 0, 44, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bv4n"]
+atlas = ExtResource("4_41ef8")
+region = Rect2(132, 0, 44, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks1oh"]
+atlas = ExtResource("4_41ef8")
+region = Rect2(176, 0, 44, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3dov"]
+atlas = ExtResource("4_41ef8")
+region = Rect2(220, 0, 44, 90)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_r0sw2"]
 animations = [{
 "frames": [{
@@ -56,13 +81,35 @@ animations = [{
 "loop": true,
 "name": &"ReadyPop",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dpfc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xk65s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0g8i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bv4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks1oh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3dov")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 24.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1uy43"]
 radius = 15.0
 
 [node name="RubberHammer" type="Node2D"]
-position = Vector2(36, 0)
 script = ExtResource("1_2uuq8")
 
 [node name="Shadow" type="Sprite2D" parent="."]
@@ -76,8 +123,9 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_gal0a")
 position = Vector2(0, 18)
 sprite_frames = SubResource("SpriteFrames_r0sw2")
-animation = &"Pop"
+animation = &"spin"
 autoplay = "Idle"
+frame_progress = 0.869407
 
 [node name="Marker2D" type="Marker2D" parent="."]
 
