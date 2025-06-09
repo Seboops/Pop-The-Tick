@@ -207,22 +207,22 @@ margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_it21r"]
 atlas = ExtResource("19_au6pd")
-region = Rect2(48, -1, 24, 27)
+region = Rect2(48, -1, 24, 26)
 margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2lr23"]
 atlas = ExtResource("19_au6pd")
-region = Rect2(24, -1, 24, 27)
+region = Rect2(24, -1, 24, 26)
 margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ogd6"]
 atlas = ExtResource("19_au6pd")
-region = Rect2(96, -1, 24, 27)
+region = Rect2(96, -1, 24, 26)
 margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nd3ak"]
 atlas = ExtResource("19_au6pd")
-region = Rect2(72, -1, 24, 27)
+region = Rect2(72, -1, 24, 26)
 margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jcssb"]
@@ -286,6 +286,12 @@ autostart = true
 
 [node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager"]
 stream = ExtResource("11_5g5wn")
+
+[node name="LemonSounder" parent="GameManager" instance=ExtResource("45_8ogd6")]
+volume_db = 1.0
+autoplay = false
+amount = 0
+permanent = true
 
 [node name="Music" type="Node2D" parent="."]
 script = ExtResource("1_h3anq")
@@ -715,6 +721,7 @@ texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("41_fukmu")
 WeaponContainer = NodePath("../../../../../../WeaponContainer")
+isDisabled = true
 
 [node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton"]
 layout_mode = 1
@@ -754,7 +761,7 @@ script = ExtResource("28_vju87")
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 
-[node name="AeroNeedle" parent="WeaponContainer" instance=ExtResource("41_fukmu")]
+[node name="Popper" parent="WeaponContainer" instance=ExtResource("11_xym2i")]
 
 [node name="LaserBoundaries" type="Area2D" parent="."]
 collision_layer = 2
@@ -777,6 +784,7 @@ position = Vector2(144, 0)
 shape = SubResource("WorldBoundaryShape2D_pgyee")
 
 [connection signal="timeout" from="GameManager/Timer" to="GameManager" method="_spawnTick"]
+[connection signal="onPlayed" from="GameManager/LemonSounder" to="GameManager" method="_on_lemon_sounder_started_sound"]
 [connection signal="finished" from="Music/Lead" to="Music" method="_on_lead_finished"]
 [connection signal="finished" from="Music/Resolution" to="Music" method="_on_resolution_finished"]
 [connection signal="pressed" from="UI/OverlayUI/Control/Control/restartButton" to="UI/OverlayUI/Control/Control/restartButton" method="_on_pressed"]

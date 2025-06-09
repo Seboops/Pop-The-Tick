@@ -93,6 +93,8 @@ func _process(_delta):
 func _onTickPopped():
 	if DebugModeHandler.enableDebug && DebugModeHandler.DisableDifficultyChanges: return
 	
+	if gameOver: return
+	
 	print("you Popped the Tick!")
 	ticksPopped += 1
 	
@@ -173,11 +175,12 @@ func _increase_lemons(amount : int):
 	if amount < 0: 
 		lemons += amount
 		return
-	var sfx : AudioStreamPlayer = LemonSounder.instantiate()
-	add_child.call_deferred(sfx)
-	sfx.amount = amount
-	sfx.finished.connect(_on_lemon_sounder_played_sound)
-func _on_lemon_sounder_played_sound():
+	#var sfx : AudioStreamPlayer = LemonSounder.instantiate()
+	#add_child.call_deferred(sfx)
+	#sfx.amount = amount
+	#LemonSounder.onPlayed.connect(_on_lemon_sounder_started_sound)
+	$LemonSounder._add_lemons(amount)
+func _on_lemon_sounder_started_sound():
 	print("new Lemon")
 	lemons += 1
 
@@ -234,7 +237,7 @@ func _golden_tick_dead():
 		availableActions.erase(4)
 	
 	var action = availableActions.pick_random()
-	if action == 0: lemons += 10
+	if action == 0: _increase_lemons(10)
 	if action == 1: weaponButtonContainer.get_node("FusionGunButton").isDisabled = false 
 	if action == 2: weaponButtonContainer.get_node("LaserCannonButton").isDisabled = false 
 	if action == 3: weaponButtonContainer.get_node("AeroNeedleButton").isDisabled = false 

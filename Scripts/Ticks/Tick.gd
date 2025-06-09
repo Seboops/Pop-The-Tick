@@ -58,7 +58,7 @@ func _process(delta):
 			$Area2D.queue_free()
 		$AnimatedSprite2D.z_index = -1
 		$AnimatedSprite2D.modulate.a -= delta * 0.1
-		if($AnimatedSprite2D.modulate.a == 0):
+		if($AnimatedSprite2D.modulate.a <= 0):
 			queue_free()
 		return
 	if flaming:
