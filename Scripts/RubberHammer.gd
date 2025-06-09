@@ -7,9 +7,16 @@ var bouncing = false
 var bounceLevel = 0
 var SpriteVelocity = 0
 var SpriteOffset = 0
-
+const gravity = 980
 var didPopTicks = false
 @onready var OriginalSpritePosition = $HammerSprite.position
+
+@export var shockwaveParticles : PackedScene
+@export var shockwaveColliderShape : CollisionShape2D
+const minimumVelocityForShockwave : float = 340
+const shockwaveSizeMultiplierToVelocity : float = 0.05
+var highSpeedReached : bool = false
+var lastSmashVelocity : float = 0
 
 func _switch_weapon(newWeapon = GameManager.popper):
 	if(bouncing || !allowPop): removing = true; nextWeapon = newWeapon; return
@@ -28,7 +35,7 @@ func _ready():
 func _process(delta):
 	didPopTicks = false
 	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
-		
+	
 	if(GameManager.gameOver):
 		#Input.set_custom_mouse_cursor(BigCursor)
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -40,23 +47,35 @@ func _process(delta):
 	
 	if(bouncing):
 		SpriteOffset -= SpriteVelocity * delta
-		SpriteVelocity += 95 * delta
+		SpriteVelocity += gravity * delta
 		
-		$Shadow.modulate.a = clampf(1 - (SpriteOffset * 0.01),0.1,1)
+		if abs(SpriteVelocity) > minimumVelocityForShockwave:
+			highSpeedReached = true
 		
-		if(SpriteVelocity > 0):
-			$HammerSprite.play("Pop")
+		$Shadow.modulate.a = clampf((0.1+(abs(SpriteVelocity) / lastSmashVelocity)*0.8),0.1,0.8)
+		
+		$HammerSprite.speed_scale = abs(SpriteVelocity) / 40
+		if highSpeedReached:
+			if !$HammerSprite.animation == "spin":
+				$HammerSprite.play("spin")
 		else:
-			$HammerSprite.play("ReadyPop")
+			if(SpriteVelocity > 0):
+				$HammerSprite.play("Pop")
+			else:
+				$HammerSprite.play("ReadyPop")
 	if(SpriteOffset < 0):
+		print("SpriteVelocity: " + str(SpriteVelocity))
+		lastSmashVelocity = abs(SpriteVelocity)
+		_pop()
+		
 		SpriteVelocity *= -1.1
 		bounceLevel += 1 
 		SpriteOffset = 0
 		
-		_pop()
-		_pop()
+		
 		if(!mouseDown || (removing && !didPopTicks)):
 			bouncing = false
+			highSpeedReached = false
 			#_switch_weapon(nextWeapon) #uncomment if you want to make it come back as soon as lemons are out
 			$EndlagTime.start()
 			SpriteVelocity = 0
@@ -87,8 +106,35 @@ func _pop():
 				tick.get_parent()._onPop()
 				didPopTicks = true
 				$pop.play()
-			
+	for tick in $Area2D.get_overlapping_areas():
+		if(tick != null):
+			if(tick.get_parent().dead == false):
+				tick.get_parent()._onPop()
+				didPopTicks = true
+				$pop.play()
+	var shockwaveRadius = SpriteVelocity * shockwaveSizeMultiplierToVelocity
+	shockwaveColliderShape.shape.radius = shockwaveRadius
+	if abs(SpriteVelocity) > minimumVelocityForShockwave:
+		$Smash.play()
+		_SpawnParticles(shockwaveRadius)
+		for tick in $ShockwaveArea.get_overlapping_areas():
+			if(tick != null):
+				if(tick.get_parent().dead == false):
+					tick.get_parent()._onPop()
+					didPopTicks = true
+					$pop.play()
 	
+	
+
+func _SpawnParticles(size_px):
+	var shockwave : CPUParticles2D = shockwaveParticles.instantiate()
+	get_tree().current_scene.add_child.call_deferred(shockwave)
+	shockwave.global_position = $ParticleSpawnArea.global_position
+	shockwave.initial_velocity_min = size_px
+	shockwave.initial_velocity_max = size_px
+	shockwave.emitting = true
+	shockwave.get_child(0).emission_sphere_radius = size_px
+	shockwave.get_child(0).emitting = true
 
 func _RestoreMovement():
 	doMove = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dsi6i8kjy0548"]
+[gd_scene load_steps=6 format=3 uid="uid://dsi6i8kjy0548"]
 
 [ext_resource type="Texture2D" uid="uid://1r04fj3yy0ys" path="res://Sprites/Particles/puff.png" id="1_qh0rn"]
 
@@ -13,15 +13,29 @@ _limits = [0.0, 10.0, 0.0, 1.0]
 _data = [Vector2(0.625874, 0), 0.0, -1.56291, 0, 0, Vector2(1, 0.661479), 1.07262, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qh0rn"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_3h1mi"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(1, 100), 0.0, 0.0, 0, 0]
+point_count = 3
+
 [node name="BouncyShockwave" type="CPUParticles2D"]
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_3h1mi")
 emitting = false
 amount = 50
 texture = ExtResource("1_qh0rn")
+one_shot = true
 speed_scale = 5.0
 explosiveness = 0.6
 draw_order = 1
+emission_shape = 1
+emission_sphere_radius = 30.0
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 100.0
@@ -29,3 +43,24 @@ initial_velocity_max = 100.0
 anim_speed_min = 1.0
 anim_speed_max = 1.0
 anim_speed_curve = SubResource("Curve_ltpws")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_qh0rn")
+emitting = false
+amount = 33
+texture = ExtResource("1_qh0rn")
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.56
+emission_shape = 2
+emission_sphere_radius = 109.3
+gravity = Vector2(0, -500)
+damping_min = 33.333
+damping_max = 33.333
+damping_curve = SubResource("Curve_3h1mi")
+anim_speed_min = 1.65
+anim_speed_max = 1.65
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="queue_free"]

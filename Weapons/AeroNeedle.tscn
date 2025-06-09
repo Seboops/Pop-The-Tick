@@ -124,7 +124,6 @@ position = Vector2(24, -46)
 amount = 1
 texture = ExtResource("6_jls4c")
 lifetime = 5.0
-one_shot = true
 speed_scale = 1.0
 particle_flag_align_y = true
 gravity = Vector2(0, 98)
@@ -139,7 +138,6 @@ position = Vector2(13, -53)
 amount = 1
 texture = ExtResource("6_jls4c")
 lifetime = 5.0
-one_shot = true
 speed_scale = 1.0
 particle_flag_align_y = true
 gravity = Vector2(0, 98)
@@ -154,7 +152,6 @@ position = Vector2(28, -53)
 amount = 1
 texture = ExtResource("6_jls4c")
 lifetime = 5.0
-one_shot = true
 speed_scale = 1.0
 particle_flag_align_y = true
 gravity = Vector2(0, 98)
@@ -183,7 +180,7 @@ angular_velocity_max = 720.0
 stream = ExtResource("8_hrdy0")
 
 [node name="TimeToDie" type="Timer" parent="."]
-wait_time = 5.0
+wait_time = 2.0
 
 [connection signal="timeout" from="LemonDepleteTimer" to="." method="_on_lemon_deplete"]
 [connection signal="timeout" from="TimeToDie" to="." method="shatterSwitchWeapon"]

@@ -207,22 +207,22 @@ margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_it21r"]
 atlas = ExtResource("19_au6pd")
-region = Rect2(48, -1, 24, 26)
+region = Rect2(48, 0, 24, 26)
 margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2lr23"]
 atlas = ExtResource("19_au6pd")
-region = Rect2(24, -1, 24, 26)
+region = Rect2(24, 0, 24, 26)
 margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ogd6"]
 atlas = ExtResource("19_au6pd")
-region = Rect2(96, -1, 24, 26)
+region = Rect2(96, 0, 24, 26)
 margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nd3ak"]
 atlas = ExtResource("19_au6pd")
-region = Rect2(72, -1, 24, 26)
+region = Rect2(72, 0, 24, 26)
 margin = Rect2(0, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jcssb"]

@@ -1,7 +1,10 @@
-Control
-CPUParticles2D
 AudioStreamPlayer
+Marker2D
 Timer
+CollisionShape2D
+Area2D
+CPUParticles2D
+Control
 GPUParticles2D
 TextureRect
 Label
@@ -9,6 +12,3 @@ AudioStreamPlayer2D
 Node
 TextureButton
 Button
-AudioStreamPlayer3D
-Marker2D
-Node2D

@@ -68,7 +68,6 @@ animations = [{
 length = 0.0
 
 [node name="Popper" type="Node2D"]
-position = Vector2(36, 0)
 script = ExtResource("1_j6sn4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
