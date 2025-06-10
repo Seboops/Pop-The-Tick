@@ -1,0 +1,39 @@
+@tool
+@icon("res://Icons/SfxDuplicator.png")
+extends Node
+class_name SFX_Spawner
+@export_range(0.01, 4, 0.01) var max_pitch : float = 1:
+	set(input):
+		max_pitch = input
+		if input < min_pitch:
+			min_pitch = input
+@export_range(0.01, 4, 0.01) var min_pitch : float = 1:
+	set(input):
+		min_pitch = input
+		if input > max_pitch:
+			max_pitch = input
+@export var audio : AudioStream
+
+func on_sfx_finished(streamPlayer : AudioStreamPlayer):
+	streamPlayer.queue_free()
+
+func random_pitch_play_node_settings():
+	var SFX = AudioStreamPlayer.new()
+	add_child.call_deferred(SFX)
+	SFX.finished.connect(SFX.queue_free)
+	SFX.stream = audio
+	SFX.pitch_scale = randf_range(min_pitch,max_pitch)
+	SFX.autoplay = true
+
+func random_pitch_play(inputAudio : AudioStream, min : float = 1, max : float = 1):
+	if min > max:
+		push_warning("Min is greater than max, flipping")
+		var oldmax = max
+		max = min 
+		min = oldmax
+	var SFX = AudioStreamPlayer.new()
+	add_child.call_deferred(SFX)
+	SFX.finished.connect(SFX.queue_free)
+	SFX.audio = inputAudio
+	SFX.pitch_scale = randf_range(min,max)
+	SFX.autoplay = true

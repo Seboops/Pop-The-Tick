@@ -138,7 +138,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"overeat",
-"speed": 12.0
+"speed": 15.0
 }]
 
 [node name="SplitterTick" type="Node2D"]
@@ -160,10 +160,8 @@ shape = SubResource("CircleShape2D_v8mly")
 texture_filter = 1
 position = Vector2(-6, 0)
 sprite_frames = SubResource("SpriteFrames_ew3wx")
-animation = &"duplicate"
+animation = &"die"
 autoplay = "default"
-frame = 3
-frame_progress = 1.0
 
 [node name="TopTickSpawnPosition" type="Marker2D" parent="."]
 position = Vector2(0, -7)

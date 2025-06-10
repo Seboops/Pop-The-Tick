@@ -86,7 +86,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"die",
-"speed": 12.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -141,8 +141,10 @@ shape = SubResource("CircleShape2D_v8mly")
 texture_filter = 1
 position = Vector2(-6, 0)
 sprite_frames = SubResource("SpriteFrames_ew3wx")
-animation = &"overeat"
+animation = &"die"
 autoplay = "default"
+frame = 4
+frame_progress = 1.0
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
 texture_filter = 1

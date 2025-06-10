@@ -1,4 +1,4 @@
-[gd_scene load_steps=92 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=95 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -27,12 +27,14 @@
 [ext_resource type="AudioStream" uid="uid://c8jnfjhkh0gb8" path="res://Songs/THIS IS POP THE TICK!/Swingless/SupportDrums.ogg" id="13_0ns3u"]
 [ext_resource type="Texture2D" uid="uid://bhe75tepu5j38" path="res://Sprites/Weapons/Icons/HammerIcon.png" id="13_dcokg"]
 [ext_resource type="Texture2D" uid="uid://qpatmdtigm41" path="res://Sprites/Weapons/Icons/RubberHammerIcon.png" id="13_ub6ib"]
+[ext_resource type="AudioStream" uid="uid://b5jsajqjuf2s2" path="res://Songs/THIS IS POP THE TICK!/Swingless/This Is Pop The Tick Synchronized Stream.tres" id="13_w8pl3"]
 [ext_resource type="AudioStream" uid="uid://cta7xb3hmuuxe" path="res://Songs/THIS IS POP THE TICK!/Swingless/UpbeatDrums.ogg" id="14_dabwu"]
 [ext_resource type="AudioStream" uid="uid://otbp835noj3p" path="res://Songs/THIS IS POP THE TICK!/Swingless/HeavySynth.ogg" id="15_7amnu"]
 [ext_resource type="AudioStream" uid="uid://co0f41njymknm" path="res://Songs/THIS IS POP THE TICK!/Swingless/Bass.ogg" id="16_48lfp"]
 [ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
 [ext_resource type="AudioStream" uid="uid://ckosv85qxmjk2" path="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg" id="18_0sckc"]
 [ext_resource type="Texture2D" uid="uid://4sehryuqyqq3" path="res://Sprites/Weapons/Icons/FusionGunIcon.png" id="19_au6pd"]
+[ext_resource type="Script" uid="uid://doxpmdp3f5urf" path="res://Game Scenes/EvolvingMusic.gd" id="19_jcssb"]
 [ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
 [ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="23_evrdk"]
 [ext_resource type="PackedScene" uid="uid://h5xa8p12w0n8" path="res://Weapons/laser_cannon.tscn" id="24_rri1o"]
@@ -45,6 +47,17 @@
 [ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="40_2lr23"]
 [ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="41_fukmu"]
 [ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://Objects/lemon_sounder.tscn" id="45_8ogd6"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
+clip_count = 2
+clip_0/name = &"SyncStream"
+clip_0/stream = ExtResource("13_w8pl3")
+clip_0/auto_advance = 1
+clip_0/next_clip = 1
+clip_1/name = &"Resolution"
+clip_1/stream = ExtResource("18_0sckc")
+clip_1/auto_advance = 1
+clip_1/next_clip = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
 font = ExtResource("2_6x8gx")
@@ -292,6 +305,10 @@ volume_db = 1.0
 autoplay = false
 amount = 0
 permanent = true
+
+[node name="DynamicMusic" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamInteractive_w8pl3")
+script = ExtResource("19_jcssb")
 
 [node name="Music" type="Node2D" parent="."]
 script = ExtResource("1_h3anq")

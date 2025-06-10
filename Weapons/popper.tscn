@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://yp3gajjrfax0"]
+[gd_scene load_steps=15 format=3 uid="uid://yp3gajjrfax0"]
 
 [ext_resource type="Script" uid="uid://bqcqolq4wjqv" path="res://Scripts/popper.gd" id="1_j6sn4"]
 [ext_resource type="Texture2D" uid="uid://b0diiijroexi3" path="res://Sprites/Popper.png" id="2_eeyty"]
 [ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="3_5l5rc"]
 [ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="4_dfgv5"]
 [ext_resource type="Texture2D" uid="uid://8w42vqcnrxrj" path="res://Sprites/Ring_R128_TH16.png" id="5_6dhrb"]
+[ext_resource type="Script" uid="uid://cmh505seonhp1" path="res://Scripts/SfxSpawner.gd" id="5_rdtwm"]
 
 [sub_resource type="Shader" id="Shader_qi27n"]
 code = "shader_type spatial;
@@ -77,7 +78,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_gal0a")
 position = Vector2(12, -13)
 sprite_frames = SubResource("SpriteFrames_md3br")
-animation = &"Idle"
+animation = &"Pop"
 autoplay = "Idle"
 
 [node name="Marker2D" type="Marker2D" parent="."]
@@ -114,7 +115,15 @@ max_polyphony = 3
 
 [node name="Ring" type="Sprite2D" parent="."]
 texture_filter = 1
+position = Vector2(0.5, -0.5)
+scale = Vector2(0.14, 0.14)
 texture = ExtResource("5_6dhrb")
+
+[node name="SFX Spawner" type="Node" parent="."]
+script = ExtResource("5_rdtwm")
+max_pitch = 1.2
+min_pitch = 0.8
+audio = ExtResource("3_5l5rc")
 
 [connection signal="timeout" from="PopTime" to="." method="_pop"]
 [connection signal="timeout" from="EndlagTime" to="." method="_RestoreMovement"]

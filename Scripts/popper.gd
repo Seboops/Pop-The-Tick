@@ -21,9 +21,10 @@ func _switch_weapon(newWeapon = GameManager.popper):
 
 func _process(_delta):
 	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
-	
-	$Ring.scale = Vector2.ONE * ($PopTime.time_left + 0.2)
-	
+	if $Ring:
+		$Ring.scale = Vector2.ONE * ($PopTime.time_left + 0.14)
+		$Ring.modulate.a = (0.6 - $PopTime.time_left) * 2
+		$Ring.visible = !$PopTime.is_stopped()
 	if(GameManager.gameOver):
 		#Input.set_custom_mouse_cursor(BigCursor)
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -58,7 +59,7 @@ func _pop():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
 				tick.get_parent()._onPop()
-				$pop.play()
+				$"SFX Spawner".random_pitch_play_node_settings()
 	
 	$EndlagTime.start()
 	

@@ -1,5 +1,6 @@
-Sprite2D
 AudioStreamPlayer
+Node
+Sprite2D
 Control
 AnimatedSprite2D
 TextureRect
@@ -11,5 +12,3 @@ CPUParticles2D
 GPUParticles2D
 Label
 AudioStreamPlayer2D
-Node
-TextureButton

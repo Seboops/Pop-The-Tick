@@ -76,7 +76,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if DebugModeHandler.ticksGrowFast:
 		text = \"Ticks Grow Fast: Enabled\"
 	else:
@@ -92,7 +92,7 @@ resource_name = "AllWeaponsToggle"
 script/source = "extends Button
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if DebugModeHandler.allWeaponsEnabled:
 		text = \"All Weapons Cheat: Enabled\"
 	else:
@@ -112,7 +112,7 @@ script/source = "extends Button
 func _ready() -> void:
 	pass # Replace with function body.
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if DebugModeHandler.invincible:
 		text = \"Invincible: Enabled\"
 	else:
@@ -128,7 +128,7 @@ resource_name = "DisableDifficultyChanges"
 script/source = "extends Button
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if DebugModeHandler.DisableDifficultyChanges:
 		text = \"Disable Difficulty Changes: Enabled\"
 	else:
@@ -170,7 +170,6 @@ func _process(delta):
 	timeTilNextPressEnabled = clampf(timeTilNextPressEnabled,0,absf(timeTilNextPressEnabled))
 	if delete == 1:
 		text = \"<!> Delete All Highscores????\"; return
-		return
 	if delete == 2:
 		text = \"Are you sure!?\"; return
 	if delete == 3:
@@ -284,7 +283,6 @@ And with a little smile he said,
 		text = \"Highscore: \" + str(SaveManager.scores[ScoreID]); return
 	if delete == 32:
 		text = \"<!> Delete All Highscores????\"; return
-		return
 	if delete == 33:
 		text = \"Are you sure!?\"; return
 	if delete == 34:
@@ -324,7 +322,7 @@ resource_name = "TicksPoppedModifier"
 script/source = "extends Label
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if DebugModeHandler.poppedTicks < 0:
 		DebugModeHandler.poppedTicks = 0
 	text = \"Popped Ticks: \" + str(DebugModeHandler.poppedTicks)
@@ -402,7 +400,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	DebugModeHandler.ChangeTickWeights = (state != -1)
 	tickDisplay.texture = imageArray[state+1]
 	var displayText := \"\"
@@ -582,7 +580,7 @@ resource_name = "LemonModifier"
 script/source = "extends TextureRect
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	$Label.text = str(DebugModeHandler.lemonsStartOutWith)
 
 

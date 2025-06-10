@@ -88,7 +88,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"die",
-"speed": 12.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -108,7 +108,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"overeat",
-"speed": 12.0
+"speed": 15.0
 }]
 
 [sub_resource type="ImageTexture" id="ImageTexture_28mqc"]
@@ -177,8 +177,10 @@ shape = SubResource("CircleShape2D_v8mly")
 texture_filter = 1
 position = Vector2(-6, 0)
 sprite_frames = SubResource("SpriteFrames_run81")
+animation = &"overeat"
 autoplay = "default"
-frame_progress = 0.768851
+frame = 4
+frame_progress = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = SubResource("ImageTexture_28mqc")

@@ -1,0 +1,23 @@
+[gd_resource type="AudioStreamSynchronized" load_steps=7 format=3 uid="uid://b5jsajqjuf2s2"]
+
+[ext_resource type="AudioStream" uid="uid://co0f41njymknm" path="res://Songs/THIS IS POP THE TICK!/Swingless/Bass.ogg" id="1_0jpng"]
+[ext_resource type="AudioStream" uid="uid://c8jnfjhkh0gb8" path="res://Songs/THIS IS POP THE TICK!/Swingless/SupportDrums.ogg" id="2_pfjtu"]
+[ext_resource type="AudioStream" uid="uid://bknbxb0qddu0u" path="res://Songs/THIS IS POP THE TICK!/Swingless/SynthSupport.ogg" id="3_3rw26"]
+[ext_resource type="AudioStream" uid="uid://ce6fef4dvrfxa" path="res://Songs/THIS IS POP THE TICK!/Swingless/Lead.ogg" id="4_jqsqr"]
+[ext_resource type="AudioStream" uid="uid://cta7xb3hmuuxe" path="res://Songs/THIS IS POP THE TICK!/Swingless/UpbeatDrums.ogg" id="5_haikh"]
+[ext_resource type="AudioStream" uid="uid://otbp835noj3p" path="res://Songs/THIS IS POP THE TICK!/Swingless/HeavySynth.ogg" id="6_rvq6c"]
+
+[resource]
+stream_count = 6
+stream_0/stream = ExtResource("1_0jpng")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("2_pfjtu")
+stream_1/volume = -60.0
+stream_2/stream = ExtResource("3_3rw26")
+stream_2/volume = -60.0
+stream_3/stream = ExtResource("4_jqsqr")
+stream_3/volume = -60.0
+stream_4/stream = ExtResource("5_haikh")
+stream_4/volume = 0.0
+stream_5/stream = ExtResource("6_rvq6c")
+stream_5/volume = -60.0
