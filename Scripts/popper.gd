@@ -21,7 +21,9 @@ func _switch_weapon(newWeapon = GameManager.popper):
 
 func _process(_delta):
 	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
-		
+	
+	$Ring.scale = Vector2.ONE * ($PopTime.time_left + 0.2)
+	
 	if(GameManager.gameOver):
 		#Input.set_custom_mouse_cursor(BigCursor)
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)

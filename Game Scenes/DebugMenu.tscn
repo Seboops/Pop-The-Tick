@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://dhyxj74pynfah"]
+[gd_scene load_steps=83 format=3 uid="uid://dhyxj74pynfah"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_86lsj"]
 [ext_resource type="Script" uid="uid://bcksi3a5kut5s" path="res://LoadGame.gd" id="3_03p7o"]
@@ -12,9 +12,27 @@
 [ext_resource type="Texture2D" uid="uid://cbrv5iutl5s6r" path="res://Sprites/Ticks/GoldenTick.png" id="10_21s5v"]
 [ext_resource type="Texture2D" uid="uid://bqx5vjmn5f83e" path="res://Sprites/DebugX.png" id="11_4xsmp"]
 [ext_resource type="Texture2D" uid="uid://b7ukgbb2x0sy3" path="res://Sprites/DebugClock.png" id="13_ngs64"]
+[ext_resource type="Texture2D" uid="uid://bppmmbe0eiig1" path="res://Sprites/SpeakerThing.png" id="14_ajtey"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="14_bvqa7"]
 [ext_resource type="Texture2D" uid="uid://jkat7tybbcpi" path="res://Sprites/LemonMeter.png" id="14_i0ww4"]
+[ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="15_ehmeu"]
+[ext_resource type="Texture2D" uid="uid://ckg00akrvcoei" path="res://Sprites/Buggy.png" id="15_radvl"]
+[ext_resource type="AudioStream" uid="uid://dn0xodus51hi1" path="res://Songs/Bug Breaking Beat.ogg" id="16_j1bm2"]
+[ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="16_v7623"]
+[ext_resource type="AudioStream" uid="uid://dp0f24c7rp38h" path="res://Sounds/BalloonPop.wav" id="17_1sw4n"]
 [ext_resource type="AudioStream" uid="uid://daya4du8flyc6" path="res://Sounds/LaserBlast.wav" id="17_10plx"]
+[ext_resource type="AudioStream" uid="uid://dm5r20q7ruo4" path="res://Sounds/Splatter.wav" id="18_eu5lx"]
+[ext_resource type="AudioStream" uid="uid://bmvyund6g2jnu" path="res://Sounds/LemonSound.wav" id="19_uyhjo"]
+[ext_resource type="AudioStream" uid="uid://dqdrpk8vbw0ou" path="res://Sounds/goldTickGot.wav" id="20_6y3uc"]
+[ext_resource type="AudioStream" uid="uid://xpyqjea2kj0c" path="res://Sounds/LaserCharge.wav" id="22_hiivs"]
+[ext_resource type="AudioStream" uid="uid://dqr7k15fcijfp" path="res://Sounds/FusionGun.wav" id="23_52du3"]
+[ext_resource type="AudioStream" uid="uid://bw48dh25gw1c4" path="res://Sounds/FusionGunElectricity.wav" id="24_vfo6e"]
+[ext_resource type="AudioStream" uid="uid://bdqvvmbhqrm8p" path="res://Sounds/BouncySmashPowerful.wav" id="25_6xv3q"]
+[ext_resource type="AudioStream" uid="uid://d4c0pjssm2d0s" path="res://Sounds/Aero_Break.ogg" id="26_xqidr"]
+[ext_resource type="AudioStream" uid="uid://b5l6jumwscfjb" path="res://Sounds/FlameThrower/Startup.wav" id="27_ej67o"]
+[ext_resource type="AudioStream" uid="uid://djyvsutnb2tls" path="res://Sounds/FlameThrower/Continuous.wav" id="28_yd284"]
+[ext_resource type="AudioStream" uid="uid://cgutfcoyhylj2" path="res://Sounds/FlameThrower/Empty.wav" id="29_o57wt"]
+[ext_resource type="AudioStream" uid="uid://chb4dm45aa8gs" path="res://Sounds/FlameThrower/End.wav" id="30_b83d0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o6nkq"]
 
@@ -516,6 +534,45 @@ region = Rect2(64, 32, 32, 32)
 atlas = ExtResource("13_ngs64")
 region = Rect2(64, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_52746"]
+atlas = ExtResource("14_ajtey")
+region = Rect2(31, 0, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xr7r"]
+atlas = ExtResource("14_ajtey")
+region = Rect2(0, 0, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ht77"]
+atlas = ExtResource("14_ajtey")
+region = Rect2(93, 0, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m12o2"]
+atlas = ExtResource("14_ajtey")
+region = Rect2(62, 0, 31, 32)
+
+[sub_resource type="GDScript" id="GDScript_ajtey"]
+resource_name = "SoundTest"
+script/source = "extends TextureButton
+@export var AudioStreams : Array[AudioStream]
+
+var chosenSound : int = 0
+
+func _increase():
+	chosenSound += 1
+	if chosenSound > AudioStreams.size() - 1:
+		chosenSound = 0
+	$Label.text = str(chosenSound)
+
+func _decrease():
+	if chosenSound < 0:
+		chosenSound = AudioStreams.size() -1 
+	$Label.text = str(chosenSound)
+
+func _on_pressed() -> void:
+	$AudioStreamPlayer.stream = AudioStreams[chosenSound]
+	$AudioStreamPlayer.play()
+"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ev8ve"]
 atlas = ExtResource("14_i0ww4")
 region = Rect2(185, 0, 37, 33)
@@ -538,6 +595,42 @@ func _on_left_button_pressed() -> void:
 	if DebugModeHandler.lemonsStartOutWith < 0:
 		DebugModeHandler.lemonsStartOutWith = 0
 "
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_radvl"]
+atlas = ExtResource("15_radvl")
+region = Rect2(0, 0, 56, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajtey"]
+atlas = ExtResource("15_radvl")
+region = Rect2(56, 0, 56, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to6dr"]
+atlas = ExtResource("15_radvl")
+region = Rect2(112, 0, 56, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgpbf"]
+atlas = ExtResource("15_radvl")
+region = Rect2(56, 0, 56, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_52746"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_radvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajtey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_to6dr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgpbf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_chfjm"]
 
@@ -1055,6 +1148,80 @@ grow_vertical = 0
 theme_override_fonts/font = ExtResource("14_bvqa7")
 text = "1"
 
+[node name="SoundTest" type="TextureButton" parent="CanvasLayer/Title"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -54.0
+offset_top = 115.0
+offset_right = -22.0
+offset_bottom = 147.0
+grow_horizontal = 0
+pivot_offset = Vector2(40, 0)
+toggle_mode = true
+button_pressed = true
+texture_normal = SubResource("AtlasTexture_52746")
+texture_pressed = SubResource("AtlasTexture_3xr7r")
+texture_hover = SubResource("AtlasTexture_6ht77")
+texture_focused = SubResource("AtlasTexture_m12o2")
+script = SubResource("GDScript_ajtey")
+AudioStreams = Array[AudioStream]([ExtResource("15_ehmeu"), ExtResource("16_v7623"), ExtResource("17_1sw4n"), ExtResource("18_eu5lx"), ExtResource("19_uyhjo"), ExtResource("20_6y3uc"), ExtResource("17_10plx"), ExtResource("22_hiivs"), ExtResource("23_52du3"), ExtResource("24_vfo6e"), ExtResource("25_6xv3q"), ExtResource("26_xqidr"), ExtResource("27_ej67o"), ExtResource("28_yd284"), ExtResource("29_o57wt"), ExtResource("30_b83d0")])
+
+[node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/SoundTest"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -8.0
+offset_right = 13.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="LeftButton" type="TextureButton" parent="CanvasLayer/Title/SoundTest"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -8.0
+offset_right = -4.0
+offset_bottom = 8.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="Label" type="Label" parent="CanvasLayer/Title/SoundTest"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_right = 30.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("14_bvqa7")
+text = "1"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/SoundTest"]
+max_polyphony = 5
+
 [node name="Lemon" type="TextureRect" parent="CanvasLayer/Title"]
 layout_mode = 1
 anchors_preset = 1
@@ -1119,11 +1286,29 @@ grow_vertical = 0
 theme_override_fonts/font = ExtResource("14_bvqa7")
 text = "0"
 
+[node name="Buggy" type="Control" parent="CanvasLayer/Title"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -73.0
+offset_right = 69.0
+grow_vertical = 0
+
+[node name="Buggy" type="AnimatedSprite2D" parent="CanvasLayer/Title/Buggy"]
+position = Vector2(36, 48)
+sprite_frames = SubResource("SpriteFrames_52746")
+autoplay = "default"
+
 [node name="Camera2D" type="Camera2D" parent="."]
 material = SubResource("CanvasItemMaterial_chfjm")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("17_10plx")
+
+[node name="BugBreakingBeat" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_j1bm2")
+autoplay = true
 
 [connection signal="pressed" from="CanvasLayer/Title/InfiniteLemonsToggle" to="CanvasLayer/Title/InfiniteLemonsToggle" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/FastGrowTicksToggle" to="CanvasLayer/Title/FastGrowTicksToggle" method="_on_pressed"]
@@ -1143,9 +1328,13 @@ stream = ExtResource("17_10plx")
 [connection signal="pressed" from="CanvasLayer/Title/Weights/TickDisplay/NumberEdit/RightButton" to="CanvasLayer/Title/Weights" method="_Weight_More"]
 [connection signal="pressed" from="CanvasLayer/Title/Weights/TickDisplay/RightButton" to="CanvasLayer/Title/Weights" method="_State_More"]
 [connection signal="pressed" from="CanvasLayer/Title/Weights/TickDisplay/LeftButton" to="CanvasLayer/Title/Weights" method="_State_Less"]
+[connection signal="pressed" from="CanvasLayer/Title/SpawnTime" to="AudioStreamPlayer" method="play"]
 [connection signal="button_down" from="CanvasLayer/Title/SpawnTime/RightButton" to="CanvasLayer/Title/SpawnTime" method="_on_right_button_button_down"]
 [connection signal="button_up" from="CanvasLayer/Title/SpawnTime/RightButton" to="CanvasLayer/Title/SpawnTime" method="_on_up"]
 [connection signal="button_down" from="CanvasLayer/Title/SpawnTime/LeftButton" to="CanvasLayer/Title/SpawnTime" method="_on_left_button_button_down"]
 [connection signal="button_up" from="CanvasLayer/Title/SpawnTime/LeftButton" to="CanvasLayer/Title/SpawnTime" method="_on_up"]
+[connection signal="pressed" from="CanvasLayer/Title/SoundTest" to="CanvasLayer/Title/SoundTest" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/SoundTest/RightButton" to="CanvasLayer/Title/SoundTest" method="_increase"]
+[connection signal="pressed" from="CanvasLayer/Title/SoundTest/LeftButton" to="CanvasLayer/Title/SoundTest" method="_decrease"]
 [connection signal="pressed" from="CanvasLayer/Title/Lemon/RightButton" to="CanvasLayer/Title/Lemon" method="_on_right_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/Lemon/LeftButton" to="CanvasLayer/Title/Lemon" method="_on_left_button_pressed"]
