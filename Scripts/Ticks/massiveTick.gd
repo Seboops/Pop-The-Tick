@@ -3,9 +3,10 @@ var rot = 0
 var targetRot = 0
 
 var oldPosition
-var dead
+var dead : bool = false
+var roundID : int = 0
 var rotateAround = false
-@onready var GameManager = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	targetRot = randf_range(0,3 * PI)
@@ -25,8 +26,7 @@ func _process(delta):
 	if($LeftEye.dead && $RightEye.dead):
 		dead=true
 		$Body.play("die")
-		GameManager._onTickPopped()
-	
+		GameManager._onTickPopped(roundID,2,0)
 
 	
 	if(!rotateAround):

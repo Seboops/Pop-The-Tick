@@ -96,7 +96,7 @@ func _on_lemon_deplete():
 			print(GameManager.lemons)
 			_cooldown()
 	
-	GameManager.lemons = clampi(GameManager.lemons,0,GameManager.lemons)
+	GameManager.lemons = max(0,GameManager.lemons)
 	if(GameManager.lemons == 0 && !$End.playing):
 		_switch_weapon(GameManager.popper)
 

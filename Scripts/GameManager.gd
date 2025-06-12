@@ -1,10 +1,13 @@
 class_name GameManagerClass
 extends Node
 var ticksPopped = 0
+var ticksCountedForRoundAdvance = 0
+var round : int = 0
 var Game_Paused = false
 
 @export var music : EvolvingMusic
-
+@onready var spawnTimer : Timer = $SpawnTimer
+@onready var challengeTimer : Timer = $ChallengeTimer
 
 @export var normalTick : PackedScene
 @export var teleportTick : PackedScene
@@ -46,10 +49,23 @@ var lemons = 0
 
 @onready var ChallengeAlert : Control = %ChallengeAlert
 @onready var ChallengeDisplay : Control = %ChallengeDisplay
+
+#Callenge Variables
+var inChallenge : bool = false
+var challengeEffect = 0
+enum CHALLENGE_EFFECTS {NONE, DOUBLE_LEMONS, FAST_TICK_GROW, SINGLE_TICK_TYPE}
+var min_challenge_delay : float = 120
+var max_challenge_delay : float =  300
+var min_challenge_length : float = 60
+var max_challenge_length : float  = 80
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if(DebugModeHandler.enableDebug):
 		_debugSetup()
+	challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
+	print(challengeTimer.wait_time)
+	challengeTimer.start()
 
 func _gameOver():
 	gameOver = true
@@ -88,75 +104,91 @@ func _process(_delta):
 		
 		LemonMeter.frame = clampi(lemonPower,0,LemonMeter.hframes -1)
 		if(lemonPower > LemonMeter.hframes - 1):
-			_increase_lemons(1)
-			lemonPower -= LemonMeter.hframes
+			_increase_lemons(floori(lemonPower / (LemonMeter.hframes - 1)))
+			lemonPower = lemonPower % (LemonMeter.hframes-1)
 		LemonCounter.text = str(lemons)
 	
 	
 
-func _onTickPopped():
+func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
+	if gameOver: return
+	_increase_lemons(lemonsIncrease)
+	_increase_lemon_juice(lemonJuiceIncrease)
+	
 	if DebugModeHandler.enableDebug && DebugModeHandler.DisableDifficultyChanges: return
 	
-	if gameOver: return
+	
 	
 	print("you Popped the Tick!")
 	ticksPopped += 1
-	match ticksPopped:
+	
+	if !((roundID == round || roundID == -1) && !inChallenge): return
+	ticksCountedForRoundAdvance += 1
+	
+	match ticksCountedForRoundAdvance:
 		15:
+			round += 1
 			music.SetLevel(1)
 			ticksPerSpawnCycle = 2
-			$Timer.wait_time = 1.25
-			_startEventDecorations()
+			spawnTimer.wait_time = 1.25
 		30:
+			round += 1
 			music.SetLevel(2)
 			teleportWeight = 1
-			_endEventDecorations()
 		50:
+			round += 1
 			music.SetLevel(3)
 			armoredWeight = 1
 		100:
+			round += 1
 			music.SetLevel(4)
 			massiveWeight = 1
 			armoredWeight = 4
 			teleportWeight = 4
 			normalWeight = 10
 		175:
+			round += 1
 			music.SetLevel(5)
 			massiveWeight = 2
 			armoredWeight = 5
 			teleportWeight = 5
 			normalWeight = 6
 		250:
+			round += 1
 			music.resolve()
-			$Timer.wait_time = 3
+			spawnTimer.wait_time = 3
 			massiveWeight = 0
 			armoredWeight = 0
 			teleportWeight = 0
 			normalWeight = 3
 			splitterWeight = 1
-		380:
+		300:
+			round += 1
 			music.SetLevel(1)
-			$Timer.wait_time = 1.5
+			spawnTimer.wait_time = 1.5
 			massiveWeight = 0
 			armoredWeight = 1
 			teleportWeight = 1
 			normalWeight = 3
 			splitterWeight = 3
-		410:
+		360:
+			round += 1
 			music.SetLevel(2)
 			massiveWeight = 2
 			armoredWeight = 9
 			teleportWeight = 9
 			normalWeight = 27
 			splitterWeight = 27
-		500:
+		450:
+			round += 1
 			music.SetLevel(3)
 			massiveWeight = 2
 			armoredWeight = 3
 			teleportWeight = 3
 			normalWeight = 2
 			splitterWeight = 4
-		600:
+		520:
+			round += 1
 			music.SetLevel(4)
 			massiveWeight = 3
 			armoredWeight = 4
@@ -164,10 +196,11 @@ func _onTickPopped():
 			normalWeight = 1
 			splitterWeight = 5
 			goldenWeight = 0.2
-		850:
+		750:
+			round += 1
 			music.SetLevel(5)
 			ticksPerSpawnCycle = 3
-			$Timer.wait_time = 1.1
+			spawnTimer.wait_time = 1.1
 			massiveWeight = 4
 			armoredWeight = 4
 			teleportWeight = 4
@@ -175,15 +208,32 @@ func _onTickPopped():
 			splitterWeight = 6
 			goldenWeight = 0.2
 
+func _increase_lemon_juice(amount : int):
+	if amount < 0: 
+		lemonPower += amount
+		if lemonPower < 0:
+			lemonPower = 0
+		return
+	var amountToIncrease = amount
+	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.DOUBLE_LEMONS:
+		pass
+		#amountToIncrease *= 2
+	lemonPower += amountToIncrease
+
 func _increase_lemons(amount : int):
 	if amount < 0: 
 		lemons += amount
+		if lemons < 0:
+			lemons = 0
 		return
 	#var sfx : AudioStreamPlayer = LemonSounder.instantiate()
 	#add_child.call_deferred(sfx)
 	#sfx.amount = amount
 	#LemonSounder.onPlayed.connect(_on_lemon_sounder_started_sound)
-	$LemonSounder._add_lemons(amount)
+	var amountProcess = amount
+	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.DOUBLE_LEMONS:
+		amountProcess *= 2
+	$LemonSounder._add_lemons(amountProcess)
 func _on_lemon_sounder_started_sound():
 	lemons += 1
 
@@ -225,6 +275,7 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		#remove this and program this into the tick code
 		spawnedTick.position = spawnPosition
 		spawnedTick.oldPosition = spawnPosition
+		spawnedTick.roundID = round
 	
 	
 func _golden_tick_dead():
@@ -261,17 +312,17 @@ func _debugSetup():
 		splitterWeight = dbWeights[ids.splitter]
 		goldenWeight = dbWeights[ids.golden]
 	if DebugModeHandler.changeSpawnTime:
-		$Timer.wait_time = DebugModeHandler.tickSpawnTime
-		$Timer.start()
+		spawnTimer.wait_time = DebugModeHandler.tickSpawnTime
+		spawnTimer.start()
 	for i in range(DebugModeHandler.poppedTicks):
-		_onTickPopped()
+		_onTickPopped(-1,0,0)
 	lemons = DebugModeHandler.lemonsStartOutWith
 	
 func _debugProcess():
 	if DebugModeHandler.infiniteLemons:
 		lemons = 9999999999
 	if DebugModeHandler.changeSpawnTime:
-		$Timer.wait_time = DebugModeHandler.tickSpawnTime
+		spawnTimer.wait_time = DebugModeHandler.tickSpawnTime
 		
 
 func _startEventDecorations():
@@ -280,11 +331,27 @@ func _startEventDecorations():
 	ChallengeDisplay.visible = true
 	var AlertPlayer : AnimationPlayer = ChallengeAlert.get_node("AnimationPlayer")
 	AlertPlayer.play("pop_in")
-	var DisplayPlayer : AnimationPlayer = ChallengeAlert.get_node("AnimationPlayer")
-	DisplayPlayer.play(DisplayPlayer.autoplay)
-	DisplayPlayer.animation_set_next(DisplayPlayer.autoplay,"inbetween")
+	var DisplayPlayer : AnimationPlayer = ChallengeDisplay.get_node("AnimationPlayer")
+	DisplayPlayer.play("appear")
+	#DisplayPlayer.animation_set_next(DisplayPlayer.autoplay,"inbetween")
 
 func _endEventDecorations():
 	music.EndBattleSong()
-	var DisplayPlayer : AnimationPlayer = ChallengeAlert.get_node("AnimationPlayer")
+	var DisplayPlayer : AnimationPlayer = ChallengeDisplay.get_node("AnimationPlayer")
 	DisplayPlayer.play_backwards(DisplayPlayer.autoplay)
+
+
+func _on_challenge_timer_timeout() -> void:
+	if !inChallenge:
+		inChallenge = true
+		challengeEffect = CHALLENGE_EFFECTS.DOUBLE_LEMONS
+		#challengeEffect = randf_range(1,CHALLENGE_EFFECTS.size() - 1)
+		_startEventDecorations()
+		challengeTimer.wait_time = randf_range(min_challenge_length,max_challenge_length)
+		challengeTimer.start()
+	else:
+		inChallenge = false
+		_endEventDecorations()
+		challengeEffect = CHALLENGE_EFFECTS.NONE
+		challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
+		challengeTimer.start()

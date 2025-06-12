@@ -5,6 +5,11 @@ var allowPop = true
 var removing = false
 var nextWeapon : PackedScene
 var coyoteClick = false
+@export var depletesOverTime : bool = true
+
+func _ready() -> void:
+	if depletesOverTime:
+		$LemonDepleteTimer.start()
 
 func _switch_weapon(newWeapon = GameManager.popper):
 	if($AnimatedSprite2D.animation == "ReadyPop" || !doMove): removing = true; nextWeapon = newWeapon; return
@@ -20,7 +25,6 @@ func _switch_weapon(newWeapon = GameManager.popper):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _process(_delta):
-	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
 	if get_node_or_null("Ring") != null:
 		$Ring.scale = Vector2.ONE * ($PopTime.time_left + 0.14)
 		$Ring.modulate.a = (0.6 - $PopTime.time_left) * 2
@@ -41,12 +45,14 @@ func _process(_delta):
 	if(mouseDown && allowPop && !coyoteClick):
 		
 		allowPop = false
-		
+		if !depletesOverTime:
+			_on_lemon_deplete()
 		
 		$PopTime.start()
 		$AnimatedSprite2D.play("ReadyPop")
 func _pop():
-	$LemonDepleteTimer.start()
+	if depletesOverTime:
+		$LemonDepleteTimer.start()
 	doMove = false
 	$AnimatedSprite2D.play("Pop")
 	print($Area2D.get_overlapping_areas())
@@ -79,4 +85,4 @@ func _RestoreMovement():
 		$AnimatedSprite2D.play("ReadyPop")
 
 func _on_lemon_deplete():
-	GameManager.lemonPower -= 1
+	GameManager._increase_lemon_juice(-1)

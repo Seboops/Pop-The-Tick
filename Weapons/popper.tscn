@@ -71,6 +71,7 @@ length = 0.0
 
 [node name="Popper" type="Node2D"]
 script = ExtResource("1_j6sn4")
+depletesOverTime = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 z_index = 10
@@ -102,7 +103,6 @@ collide_with_bodies = false
 shape = SubResource("SeparationRayShape2D_aa8qd")
 
 [node name="LemonDepleteTimer" type="Timer" parent="."]
-autostart = true
 
 [node name="miss" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_dfgv5")

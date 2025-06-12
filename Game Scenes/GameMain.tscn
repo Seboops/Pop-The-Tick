@@ -720,9 +720,12 @@ popper = ExtResource("11_xym2i")
 weaponButtonContainer = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer")
 splatDir = NodePath("../Splats")
 
-[node name="Timer" type="Timer" parent="GameManager"]
+[node name="SpawnTimer" type="Timer" parent="GameManager"]
 wait_time = 4.0
 autostart = true
+
+[node name="ChallengeTimer" type="Timer" parent="GameManager"]
+one_shot = true
 
 [node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager"]
 stream = ExtResource("11_5g5wn")
@@ -1346,7 +1349,8 @@ shape = SubResource("WorldBoundaryShape2D_jbopp")
 position = Vector2(144, 0)
 shape = SubResource("WorldBoundaryShape2D_pgyee")
 
-[connection signal="timeout" from="GameManager/Timer" to="GameManager" method="_spawnTick"]
+[connection signal="timeout" from="GameManager/SpawnTimer" to="GameManager" method="_spawnTick"]
+[connection signal="timeout" from="GameManager/ChallengeTimer" to="GameManager" method="_on_challenge_timer_timeout"]
 [connection signal="onPlayed" from="GameManager/LemonSounder" to="GameManager" method="_on_lemon_sounder_started_sound"]
 [connection signal="finished" from="DynamicMusic" to="DynamicMusic" method="AfterResolve"]
 [connection signal="timeout" from="DynamicMusic/ResetMusicLevelTimer" to="DynamicMusic" method="AfterResolve"]

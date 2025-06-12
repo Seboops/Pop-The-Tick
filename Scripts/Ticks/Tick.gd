@@ -4,6 +4,7 @@ class_name Tick
 var targetPosition = Vector2.ZERO
 var oldPosition
 
+var roundID : int = 0
 var moveSpeed = 1
 var speedMultiplier = 1 # so far only used for flamethrower.
 var growSpeed = 0.1
@@ -16,7 +17,7 @@ var spawnRange = Vector2(100,100)
 var dead = false
 var flaming := false
 var instantiatedFire : Node2D
-var fireLemonJuiceIncrease = 2
+var fireLemonJuiceIncrease = 0
 var fireLemonsIncrease = 0
 var fireChainsLeft = 0
 
@@ -40,13 +41,11 @@ func _checkDamage(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	if(health <= 0):
 		die(lemonPowerIncrease,lemonsIncrease)
 
-func die(lemonPowerIncrease = 1, lemonsIncrease = 0):
+func die(lemonJuiceIncrease = 1, lemonsIncrease = 0):
 	if instantiatedFire:
 		instantiatedFire.queue_free()
 	dead=true
-	GameManager.lemonPower += lemonPowerIncrease
-	GameManager._increase_lemons(lemonsIncrease)
-	GameManager._onTickPopped()
+	GameManager._onTickPopped(roundID,lemonJuiceIncrease,lemonsIncrease)
 	$AnimatedSprite2D.play("die")
 	if randf_range(scale.x,7) > 6.5:
 		_splat()

@@ -1,7 +1,7 @@
 extends Node2D
 class_name Weapon
 @onready var mouseDown = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) 
-@onready var GameManager = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
