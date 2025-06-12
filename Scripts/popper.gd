@@ -21,7 +21,7 @@ func _switch_weapon(newWeapon = GameManager.popper):
 
 func _process(_delta):
 	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
-	if $Ring:
+	if get_node_or_null("Ring") != null:
 		$Ring.scale = Vector2.ONE * ($PopTime.time_left + 0.14)
 		$Ring.modulate.a = (0.6 - $PopTime.time_left) * 2
 		$Ring.visible = !$PopTime.is_stopped()

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dcbnua8vgfi7x"
+path="res://.godot/imported/Torrential Terror.wav-72a0378b66a092a99ed188786830e232.sample"
+
+[deps]
+
+source_file="res://Songs/Torrential Terror/Torrential Terror.wav"
+dest_files=["res://.godot/imported/Torrential Terror.wav-72a0378b66a092a99ed188786830e232.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

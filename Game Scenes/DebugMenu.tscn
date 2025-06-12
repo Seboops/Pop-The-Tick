@@ -1,7 +1,7 @@
 [gd_scene load_steps=83 format=3 uid="uid://dhyxj74pynfah"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_86lsj"]
-[ext_resource type="Script" uid="uid://bcksi3a5kut5s" path="res://LoadGame.gd" id="3_03p7o"]
+[ext_resource type="Script" uid="uid://bcksi3a5kut5s" path="res://Scripts/LoadGame.gd" id="3_03p7o"]
 [ext_resource type="PackedScene" uid="uid://by3jb11lb040q" path="res://Game Scenes/GameMain.tscn" id="4_fh84x"]
 [ext_resource type="Texture2D" uid="uid://bbrxy5s7gukmu" path="res://Sprites/Ticks/ArmoredTick.png" id="5_7lswn"]
 [ext_resource type="Texture2D" uid="uid://d0pmpfbcheudc" path="res://Sprites/Ticks/Tick.png" id="5_ekns3"]

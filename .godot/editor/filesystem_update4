@@ -1,24 +1,18 @@
-res://Weapons/popper.tscn
+res://Game Scenes/GameMain.tscn
 res://Scripts/fullscreen_handler.gd
 res://Sprites/Title Screen/TitleScreenBG_Serene_Animated_Texture.tres
 res://SpriteFrame Assets/Tick.tres
 res://Scripts/laserCannon.gd
 res://Scripts/fusion_gun.gd
 res://PixelCamera.gdshader
-res://Scripts/SfxSpawner.gd
-res://Game Scenes/GameMain.tscn
 res://Game Scenes/Title.tscn
 res://Ticks/Splats/DefaultSplat.tscn
 res://Weapons/rubberhammer.tscn
 res://Weapons/bouncy_shockwave.tscn
-res://Weapons/hammer.tscn
 res://Weapons/AeroNeedle.tscn
 res://Game Scenes/DebugMenu.tscn
-res://Game Scenes/EvolvingMusic.gd
-res://Songs/THIS IS POP THE TICK!/Swingless/This Is Pop The Tick Synchronized Stream.tres
-res://Scripts/popper.gd
+res://Weapons/popper.tscn
 res://Ticks/normalTick.tscn
-res://Ticks/armoredTick.tscn
-res://Ticks/splitterTick.tscn
-res://Ticks/goldenTick.tscn
-res://Ticks/teleportTick.tscn
+res://Game Scenes/EvolvingMusic.gd
+res://Scripts/GameManager.gd
+res://Game Scenes/challenge_alert.gd

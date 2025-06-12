@@ -15,7 +15,7 @@ func _resolve():
 	wantToResolve = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	
 	if(fmod($Lead.get_playback_position(),changeFrequency) > fmod(lastSoundPoint, changeFrequency)):
 		_updateMusicLevel()

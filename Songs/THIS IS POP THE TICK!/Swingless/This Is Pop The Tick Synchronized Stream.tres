@@ -18,6 +18,6 @@ stream_2/volume = -60.0
 stream_3/stream = ExtResource("4_jqsqr")
 stream_3/volume = -60.0
 stream_4/stream = ExtResource("5_haikh")
-stream_4/volume = 0.0
+stream_4/volume = -60.0
 stream_5/stream = ExtResource("6_rvq6c")
 stream_5/volume = -60.0

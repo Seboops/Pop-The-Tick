@@ -3,7 +3,7 @@ extends Node
 var ticksPopped = 0
 var Game_Paused = false
 
-@export var music : DynamicMusic
+@export var music : EvolvingMusic
 
 
 @export var normalTick : PackedScene
@@ -41,6 +41,11 @@ var lemons = 0
 @export var weaponButtonContainer : Control
 
 @export var splatDir : Node2D
+
+@export var challengeImages : Control
+
+@onready var ChallengeAlert : Control = %ChallengeAlert
+@onready var ChallengeDisplay : Control = %ChallengeDisplay
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if(DebugModeHandler.enableDebug):
@@ -58,7 +63,6 @@ func _process(_delta):
 		_debugProcess()
 	
 	if(Input.is_action_just_pressed("Pause")):
-		print("paused")
 		Game_Paused = !Game_Paused
 		get_tree().paused = Game_Paused
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -97,81 +101,81 @@ func _onTickPopped():
 	
 	print("you Popped the Tick!")
 	ticksPopped += 1
-	
-	if(ticksPopped == 15):
-		music.MusicLevel = 2
-		ticksPerSpawnCycle = 2
-		$Timer.wait_time = 1.25
-	if(ticksPopped == 30):
-		music.MusicLevel = 3
-		teleportWeight = 1
-	if(ticksPopped == 50):
-		music.MusicLevel = 4
-		armoredWeight = 1
-	if(ticksPopped == 100):
-		music.MusicLevel = 5
-		massiveWeight = 1
-		armoredWeight = 4
-		teleportWeight = 4
-		normalWeight = 10
-	if(ticksPopped == 175):
-		music.MusicLevel = 6
-		massiveWeight = 2
-		armoredWeight = 5
-		teleportWeight = 5
-		normalWeight = 6
-	if(ticksPopped == 250):
-		music.MusicLevel = 1
-		music._resolve()
-		$Timer.wait_time = 3
-		massiveWeight = 0
-		armoredWeight = 0
-		teleportWeight = 0
-		normalWeight = 3
-		splitterWeight = 1
-	if(ticksPopped == 380):
-		music.MusicLevel = 2
-		$Timer.wait_time = 1.5
-		massiveWeight = 0
-		armoredWeight = 1
-		teleportWeight = 1
-		normalWeight = 3
-		splitterWeight = 3
-	if(ticksPopped == 410):
-		music.MusicLevel = 3
-		massiveWeight = 2
-		armoredWeight = 9
-		teleportWeight = 9
-		normalWeight = 27
-		splitterWeight = 27
-	if(ticksPopped == 500):
-		music.MusicLevel = 4
-		massiveWeight = 2
-		armoredWeight = 3
-		teleportWeight = 3
-		normalWeight = 2
-		splitterWeight = 4
-	if(ticksPopped == 600):
-		music.MusicLevel = 5
-		massiveWeight = 3
-		armoredWeight = 4
-		teleportWeight = 4
-		normalWeight = 1
-		splitterWeight = 5
-		goldenWeight = 0.2
-	if(ticksPopped == 850):
-		music.MusicLevel = 6
-		ticksPerSpawnCycle = 3
-		$Timer.wait_time = 1.1
-		massiveWeight = 4
-		armoredWeight = 4
-		teleportWeight = 4
-		normalWeight = 1
-		splitterWeight = 6
-		goldenWeight = 0.2
+	match ticksPopped:
+		15:
+			music.SetLevel(1)
+			ticksPerSpawnCycle = 2
+			$Timer.wait_time = 1.25
+			_startEventDecorations()
+		30:
+			music.SetLevel(2)
+			teleportWeight = 1
+			_endEventDecorations()
+		50:
+			music.SetLevel(3)
+			armoredWeight = 1
+		100:
+			music.SetLevel(4)
+			massiveWeight = 1
+			armoredWeight = 4
+			teleportWeight = 4
+			normalWeight = 10
+		175:
+			music.SetLevel(5)
+			massiveWeight = 2
+			armoredWeight = 5
+			teleportWeight = 5
+			normalWeight = 6
+		250:
+			music.resolve()
+			$Timer.wait_time = 3
+			massiveWeight = 0
+			armoredWeight = 0
+			teleportWeight = 0
+			normalWeight = 3
+			splitterWeight = 1
+		380:
+			music.SetLevel(1)
+			$Timer.wait_time = 1.5
+			massiveWeight = 0
+			armoredWeight = 1
+			teleportWeight = 1
+			normalWeight = 3
+			splitterWeight = 3
+		410:
+			music.SetLevel(2)
+			massiveWeight = 2
+			armoredWeight = 9
+			teleportWeight = 9
+			normalWeight = 27
+			splitterWeight = 27
+		500:
+			music.SetLevel(3)
+			massiveWeight = 2
+			armoredWeight = 3
+			teleportWeight = 3
+			normalWeight = 2
+			splitterWeight = 4
+		600:
+			music.SetLevel(4)
+			massiveWeight = 3
+			armoredWeight = 4
+			teleportWeight = 4
+			normalWeight = 1
+			splitterWeight = 5
+			goldenWeight = 0.2
+		850:
+			music.SetLevel(5)
+			ticksPerSpawnCycle = 3
+			$Timer.wait_time = 1.1
+			massiveWeight = 4
+			armoredWeight = 4
+			teleportWeight = 4
+			normalWeight = 1
+			splitterWeight = 6
+			goldenWeight = 0.2
 
 func _increase_lemons(amount : int):
-	print("Increasing Lemons:" + str(amount))
 	if amount < 0: 
 		lemons += amount
 		return
@@ -181,7 +185,6 @@ func _increase_lemons(amount : int):
 	#LemonSounder.onPlayed.connect(_on_lemon_sounder_started_sound)
 	$LemonSounder._add_lemons(amount)
 func _on_lemon_sounder_started_sound():
-	print("new Lemon")
 	lemons += 1
 
 func _onHurtPlayer(dealDamage : int):
@@ -225,7 +228,7 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 	
 	
 func _golden_tick_dead():
-	var availableActions = range(4)
+	var availableActions = range(5)
 	
 	if weaponButtonContainer.get_node("FusionGunButton").isDisabled == false: 
 		availableActions.erase(1) 
@@ -248,7 +251,7 @@ func _debugSetup():
 	if DebugModeHandler.infiniteLemons:
 		lemons = 9999999999
 	if DebugModeHandler.ChangeTickWeights:
-		print("changing weights")
+		print("debug changing weights")
 		var dbWeights = DebugModeHandler.tickWeights
 		var ids := DebugModeHandler.tickID
 		normalWeight = dbWeights[ids.normal]
@@ -269,3 +272,19 @@ func _debugProcess():
 		lemons = 9999999999
 	if DebugModeHandler.changeSpawnTime:
 		$Timer.wait_time = DebugModeHandler.tickSpawnTime
+		
+
+func _startEventDecorations():
+	music.StartBattleSong()
+	ChallengeAlert.visible = true
+	ChallengeDisplay.visible = true
+	var AlertPlayer : AnimationPlayer = ChallengeAlert.get_node("AnimationPlayer")
+	AlertPlayer.play("pop_in")
+	var DisplayPlayer : AnimationPlayer = ChallengeAlert.get_node("AnimationPlayer")
+	DisplayPlayer.play(DisplayPlayer.autoplay)
+	DisplayPlayer.animation_set_next(DisplayPlayer.autoplay,"inbetween")
+
+func _endEventDecorations():
+	music.EndBattleSong()
+	var DisplayPlayer : AnimationPlayer = ChallengeAlert.get_node("AnimationPlayer")
+	DisplayPlayer.play_backwards(DisplayPlayer.autoplay)

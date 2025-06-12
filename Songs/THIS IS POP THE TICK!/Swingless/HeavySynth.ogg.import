@@ -15,5 +15,5 @@ dest_files=["res://.godot/imported/HeavySynth.ogg-f2bdbb0d5112bd2a5fdeab47b89f4a
 loop=true
 loop_offset=0.0
 bpm=120.0
-beat_count=0
+beat_count=32
 bar_beats=4

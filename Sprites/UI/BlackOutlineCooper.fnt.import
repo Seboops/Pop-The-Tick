@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cgnr8btmr8kp5"
+path="res://.godot/imported/BlackOutlineCooper.fnt-a2dcc32168977c436e4b2d5d5c45dab7.fontdata"
+
+[deps]
+
+source_file="res://Sprites/UI/BlackOutlineCooper.fnt"
+dest_files=["res://.godot/imported/BlackOutlineCooper.fnt-a2dcc32168977c436e4b2d5d5c45dab7.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

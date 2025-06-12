@@ -1,12 +1,27 @@
 extends AudioStreamPlayer
-@export var interactiveStream : AudioStreamInteractive = stream
+class_name EvolvingMusic
+@onready var interactiveStream : AudioStreamInteractive = stream
+@export var syncStreamIndex : int = 0
+
 func resolve():
-	pass
+	if get_stream_playback().get_current_clip_index() == syncStreamIndex:
+		get_stream_playback().switch_to_clip_by_name("Resolution")
+		$ResetMusicLevelTimer.start()
+
+func AfterResolve():
+	print("Finished")
+	SetLevel(0)
 
 func SetLevel(level : int):
+	$ResetMusicLevelTimer.stop()
 	var syncStream = interactiveStream.get_clip_stream(0)
-	for i in stream.stream_count:
+	for i in syncStream.stream_count:
 		if i <= level:
-			stream.set_sync_stream_volume(i,0)
+			syncStream.set_sync_stream_volume(i,0)
 		else:
-			stream.set_sync_stream_volume(i,-60)
+			syncStream.set_sync_stream_volume(i,-60)
+
+func StartBattleSong():
+	get_stream_playback().switch_to_clip_by_name("BattleIntro")
+func EndBattleSong():
+	get_stream_playback().switch_to_clip_by_name("BattleOutro")

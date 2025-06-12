@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dkxyawvt4wuvs"
+path="res://.godot/imported/Torrential Terror.ogg-1bdaa518e161377c7099ad41e61e5c6a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Songs/Torrential Terror/Torrential Terror.ogg"
+dest_files=["res://.godot/imported/Torrential Terror.ogg-1bdaa518e161377c7099ad41e61e5c6a.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=120.0
+beat_count=64
+bar_beats=4

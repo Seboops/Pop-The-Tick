@@ -22,7 +22,7 @@ FullscreenHandler="res://Scripts/fullscreen_handler.gd"
 SaveManager="*res://Scripts/save_manager.gd"
 CursorManager="*res://Scripts/cursor_manager.gd"
 SettingsManager="*res://settings_manager.gd"
-DebugModeHandler="*res://debug_mode_handler.gd"
+DebugModeHandler="*res://Scripts/debug_mode_handler.gd"
 
 [display]
 

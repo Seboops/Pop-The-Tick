@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://blcbicflg2fqk"
+path="res://.godot/imported/Torrential Terror Outro.ogg-3f4c6fef4a421e8d32d60c4b8d19530d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Songs/Torrential Terror/Torrential Terror Outro.ogg"
+dest_files=["res://.godot/imported/Torrential Terror Outro.ogg-3f4c6fef4a421e8d32d60c4b8d19530d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=120.0
+beat_count=3
+bar_beats=4
