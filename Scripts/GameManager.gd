@@ -311,11 +311,15 @@ func _debugSetup():
 		massiveWeight = dbWeights[ids.giant]
 		splitterWeight = dbWeights[ids.splitter]
 		goldenWeight = dbWeights[ids.golden]
+		splitterWeight = dbWeights[ids.splitter]
 	if DebugModeHandler.changeSpawnTime:
 		spawnTimer.wait_time = DebugModeHandler.tickSpawnTime
 		spawnTimer.start()
 	for i in range(DebugModeHandler.poppedTicks):
 		_onTickPopped(-1,0,0)
+	if DebugModeHandler.TenSecondChallengeDelay:
+		min_challenge_delay = 10
+		max_challenge_delay = 10
 	lemons = DebugModeHandler.lemonsStartOutWith
 	
 func _debugProcess():

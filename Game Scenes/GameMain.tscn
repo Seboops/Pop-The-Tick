@@ -871,6 +871,7 @@ position = Vector2(240, 0)
 stream = ExtResource("5_n0t46")
 
 [node name="Control" type="Control" parent="UI/OverlayUI/Control"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1278,7 +1279,7 @@ texture = ExtResource("49_wlaby")
 libraries = {
 &"": SubResource("AnimationLibrary_unlah")
 }
-autoplay = "RESET"
+autoplay = "pop_in"
 
 [node name="ChallengeDisplay" type="Control" parent="UI/OverlayUI/Control"]
 unique_name_in_owner = true

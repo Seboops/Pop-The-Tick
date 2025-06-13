@@ -21,3 +21,5 @@ res://Scripts/popper.gd
 res://Scripts/Weapon.gd
 res://Weapons/flamethrower.tscn
 res://Scripts/Flamethrower.gd
+res://Scripts/debug_mode_handler.gd
+res://Game Scenes/EvolvingMusic.gd

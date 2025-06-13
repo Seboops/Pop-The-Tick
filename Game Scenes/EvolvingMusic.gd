@@ -3,6 +3,11 @@ class_name EvolvingMusic
 @onready var interactiveStream : AudioStreamInteractive = stream
 @export var syncStreamIndex : int = 0
 
+var startingLevel = 0
+
+func _ready():
+	SetLevel(startingLevel)
+
 func resolve():
 	if get_stream_playback().get_current_clip_index() == syncStreamIndex:
 		get_stream_playback().switch_to_clip_by_name("Resolution")
@@ -13,6 +18,9 @@ func AfterResolve():
 	SetLevel(0)
 
 func SetLevel(level : int):
+	if interactiveStream == null:
+		startingLevel = level
+		return
 	$ResetMusicLevelTimer.stop()
 	var syncStream = interactiveStream.get_clip_stream(0)
 	for i in syncStream.stream_count:
