@@ -7,6 +7,7 @@ var oldPosition
 var roundID : int = 0
 var moveSpeed = 1
 var speedMultiplier = 1 # so far only used for flamethrower.
+static var growSpeedStaticMultiplier = 1
 var growSpeed = 0.1
 var speedUpSpeed = 0.2
 
@@ -75,7 +76,7 @@ func _process(delta):
 func grow(delta):
 	if(DebugModeHandler.enableDebug && DebugModeHandler.ticksGrowFast):
 		growSpeed += delta*5
-	scale += Vector2.ONE * delta * growSpeed
+	scale += Vector2.ONE * delta * growSpeed * growSpeedStaticMultiplier
 
 	if(scale.x > maxSize):
 		_overeat()

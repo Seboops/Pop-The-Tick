@@ -1,3 +1,6 @@
+SFX_Spawner
+AudioStreamPlayer
+Node
 Timer
 TextureRect
 AnimationPlayer
@@ -6,8 +9,6 @@ Control
 Button
 AnimationTree
 Node2D
-AudioStreamPlayer
-Node
 Sprite2D
 AnimatedSprite2D
 Marker2D

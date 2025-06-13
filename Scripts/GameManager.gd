@@ -45,15 +45,15 @@ var lemons = 0
 
 @export var splatDir : Node2D
 
-@export var challengeImages : Control
 
-@onready var ChallengeAlert : Control = %ChallengeAlert
-@onready var ChallengeDisplay : Control = %ChallengeDisplay
 
 #Callenge Variables
+@export var challengeIcons : Array[Texture2D]
+@onready var ChallengeAlert : Control = %ChallengeAlert
+@onready var ChallengeDisplay : Control = %ChallengeDisplay
 var inChallenge : bool = false
-var challengeEffect = 0
-enum CHALLENGE_EFFECTS {NONE, DOUBLE_LEMONS, FAST_TICK_GROW, SINGLE_TICK_TYPE}
+var challengeEffect : int = 0
+enum CHALLENGE_EFFECTS {NONE, DOUBLE_LEMONS, FAST_TICK_GROW, TELEPORT_ONLY}
 var min_challenge_delay : float = 120
 var max_challenge_delay : float =  300
 var min_challenge_length : float = 60
@@ -263,9 +263,17 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 	if(exclude.size() > 0):
 		tickOptions = tickOptions.filter(func(n): return !exclude.has(n))
 	
-	for i in round(randf_range(1,ticksPerSpawnCycle)):
+	var amountOfTicks = ticksPerSpawnCycle
+	if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
+		amountOfTicks += 2
+	
+	for i in round(randf_range(1,amountOfTicks)):
 		
 		var chosenTick = tickOptions.pick_random()
+		
+		#Challenge Overrides
+		if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
+			chosenTick = teleportTick
 		
 		if(randf_range(0,100) < goldenWeight ): chosenTick = goldenTick
 		
@@ -331,6 +339,10 @@ func _debugProcess():
 
 func _startEventDecorations():
 	music.StartBattleSong()
+	var AlertIcon : TextureRect = ChallengeAlert.get_node("Icon")
+	var DisplayIcon : TextureRect = ChallengeDisplay.get_node("Icon")
+	AlertIcon.texture = challengeIcons[challengeEffect]
+	DisplayIcon.texture = challengeIcons[challengeEffect]
 	ChallengeAlert.visible = true
 	ChallengeDisplay.visible = true
 	var AlertPlayer : AnimationPlayer = ChallengeAlert.get_node("AnimationPlayer")
@@ -348,14 +360,24 @@ func _endEventDecorations():
 func _on_challenge_timer_timeout() -> void:
 	if !inChallenge:
 		inChallenge = true
-		challengeEffect = CHALLENGE_EFFECTS.DOUBLE_LEMONS
-		#challengeEffect = randf_range(1,CHALLENGE_EFFECTS.size() - 1)
+		challengeEffect = randi_range(1,CHALLENGE_EFFECTS.size() - 1)
+		print("challengeEffect: " + str(challengeEffect))
 		_startEventDecorations()
 		challengeTimer.wait_time = randf_range(min_challenge_length,max_challenge_length)
 		challengeTimer.start()
+		startChallengeEffects()
 	else:
 		inChallenge = false
 		_endEventDecorations()
+		endChallengeEffects()
 		challengeEffect = CHALLENGE_EFFECTS.NONE
 		challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
 		challengeTimer.start()
+
+func startChallengeEffects():
+	if challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW:
+		Tick.growSpeedStaticMultiplier = 2
+
+func endChallengeEffects():
+	if challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW:
+		Tick.growSpeedStaticMultiplier = 1

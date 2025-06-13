@@ -1,4 +1,4 @@
-[gd_scene load_steps=111 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=114 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -26,13 +26,16 @@
 [ext_resource type="AudioStream" uid="uid://bknbxb0qddu0u" path="res://Songs/THIS IS POP THE TICK!/Swingless/SynthSupport.ogg" id="12_xi8hc"]
 [ext_resource type="AudioStream" uid="uid://c8jnfjhkh0gb8" path="res://Songs/THIS IS POP THE TICK!/Swingless/SupportDrums.ogg" id="13_0ns3u"]
 [ext_resource type="Texture2D" uid="uid://bhe75tepu5j38" path="res://Sprites/Weapons/Icons/HammerIcon.png" id="13_dcokg"]
+[ext_resource type="Texture2D" uid="uid://t2h1b0doo1wu" path="res://Sprites/UI/ChallengeIcons/FastGrow.png" id="13_n2ske"]
 [ext_resource type="Texture2D" uid="uid://qpatmdtigm41" path="res://Sprites/Weapons/Icons/RubberHammerIcon.png" id="13_ub6ib"]
 [ext_resource type="AudioStream" uid="uid://b5jsajqjuf2s2" path="res://Songs/THIS IS POP THE TICK!/Swingless/This Is Pop The Tick Synchronized Stream.tres" id="13_w8pl3"]
 [ext_resource type="AudioStream" uid="uid://cta7xb3hmuuxe" path="res://Songs/THIS IS POP THE TICK!/Swingless/UpbeatDrums.ogg" id="14_dabwu"]
+[ext_resource type="Texture2D" uid="uid://bg8ndrbwa0yry" path="res://Sprites/UI/ChallengeIcons/TeleportOnly.png" id="14_t2066"]
 [ext_resource type="AudioStream" uid="uid://otbp835noj3p" path="res://Songs/THIS IS POP THE TICK!/Swingless/HeavySynth.ogg" id="15_7amnu"]
 [ext_resource type="AudioStream" uid="uid://c4baf8bpk738p" path="res://Songs/Torrential Terror/Torrential Terror Intro.ogg" id="15_unlah"]
 [ext_resource type="AudioStream" uid="uid://co0f41njymknm" path="res://Songs/THIS IS POP THE TICK!/Swingless/Bass.ogg" id="16_48lfp"]
 [ext_resource type="AudioStream" uid="uid://dkxyawvt4wuvs" path="res://Songs/Torrential Terror/Torrential Terror.ogg" id="16_l0yc8"]
+[ext_resource type="Script" uid="uid://cmh505seonhp1" path="res://Scripts/SfxSpawner.gd" id="16_t2066"]
 [ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
 [ext_resource type="AudioStream" uid="uid://blcbicflg2fqk" path="res://Songs/Torrential Terror/Torrential Terror Outro.ogg" id="17_n2ske"]
 [ext_resource type="AudioStream" uid="uid://ckosv85qxmjk2" path="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg" id="18_0sckc"]
@@ -698,6 +701,11 @@ normal = Vector2(-1, 0)
 
 [node name="Node2D2" type="Node2D"]
 
+[node name="MainSoundSpawner" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("16_t2066")
+metadata/_custom_type_script = "uid://cmh505seonhp1"
+
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "HealthBar", "LoseTitle", "LemonMeter", "LemonCounter", "weaponButtonContainer", "splatDir")]
 unique_name_in_owner = true
 process_mode = 3
@@ -719,6 +727,7 @@ LemonSounder = ExtResource("45_8ogd6")
 popper = ExtResource("11_xym2i")
 weaponButtonContainer = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer")
 splatDir = NodePath("../Splats")
+challengeIcons = Array[Texture2D]([null, ExtResource("49_wlaby"), ExtResource("13_n2ske"), ExtResource("14_t2066")])
 
 [node name="SpawnTimer" type="Timer" parent="GameManager"]
 wait_time = 4.0
@@ -1269,8 +1278,10 @@ vertical_alignment = 1
 
 [node name="Icon" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeAlert"]
 layout_mode = 0
-offset_right = 48.0
-offset_bottom = 44.0
+offset_left = 70.0
+offset_top = 30.0
+offset_right = 118.0
+offset_bottom = 74.0
 pivot_offset = Vector2(24, 21.9999)
 mouse_filter = 2
 texture = ExtResource("49_wlaby")

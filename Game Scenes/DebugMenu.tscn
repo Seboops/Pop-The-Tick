@@ -72,6 +72,10 @@ script/source = "extends Button
 
 func _on_pressed() -> void:
 	DebugModeHandler.TenSecondChallengeDelay = !DebugModeHandler.TenSecondChallengeDelay
+	if DebugModeHandler.TenSecondChallengeDelay:
+		text = \"(+) 10 Sec Challenge Delay\"
+	else:
+		text = \"(-) 10 Sec Challenge Delay\"
 "
 
 [sub_resource type="GDScript" id="GDScript_unrxs"]
@@ -715,7 +719,7 @@ theme = SubResource("Theme_tixyk")
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("14_bvqa7")
 theme_override_font_sizes/font_size = 32
-text = "10 sec challenge delay"
+text = "(-) 10 sec challenge delay"
 flat = true
 script = SubResource("GDScript_ehmeu")
 

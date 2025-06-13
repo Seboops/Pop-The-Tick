@@ -23,3 +23,7 @@ res://Weapons/flamethrower.tscn
 res://Scripts/Flamethrower.gd
 res://Scripts/debug_mode_handler.gd
 res://Game Scenes/EvolvingMusic.gd
+res://Ticks/teleportTick.tscn
+res://Ticks/goldenTick.tscn
+res://Scripts/Ticks/goldenTick.gd
+res://Scripts/SfxSpawner.gd

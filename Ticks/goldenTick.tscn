@@ -1,8 +1,10 @@
-[gd_scene load_steps=21 format=3 uid="uid://c7luxergjkvge"]
+[gd_scene load_steps=23 format=3 uid="uid://c7luxergjkvge"]
 
 [ext_resource type="Script" uid="uid://cnt1xian3n0v0" path="res://Scripts/Ticks/goldenTick.gd" id="1_jcwnc"]
 [ext_resource type="Texture2D" uid="uid://cbrv5iutl5s6r" path="res://Sprites/Ticks/GoldenTick.png" id="2_0g5wi"]
+[ext_resource type="AudioStream" uid="uid://bmy6ubhn1ngv" path="res://Sounds/Golden_Disappear.wav" id="2_wstx5"]
 [ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="3_j3qry"]
+[ext_resource type="AudioStream" uid="uid://c3yciyxf6sqdn" path="res://Sounds/Golden_Appear.wav" id="4_5ibd6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]
 radius = 6.0
@@ -129,6 +131,7 @@ alpha_curve = SubResource("CurveTexture_qooxx")
 
 [node name="GoldenTick" type="Node2D"]
 script = ExtResource("1_jcwnc")
+disappearSFX = ExtResource("2_wstx5")
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 5
@@ -152,3 +155,7 @@ amount = 4
 texture = ExtResource("3_j3qry")
 randomness = 0.18
 process_material = SubResource("ParticleProcessMaterial_xoox4")
+
+[node name="Appear" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_5ibd6")
+autoplay = true
