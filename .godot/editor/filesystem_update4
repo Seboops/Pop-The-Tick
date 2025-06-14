@@ -27,3 +27,8 @@ res://Ticks/teleportTick.tscn
 res://Ticks/goldenTick.tscn
 res://Scripts/Ticks/goldenTick.gd
 res://Scripts/SfxSpawner.gd
+res://Scripts/save_manager.gd
+res://Ticks/Splats/OvereatSplat.tscn
+res://Ticks/armoredTick.tscn
+res://Scripts/Ticks/armoredTick.gd
+res://Scripts/splatScript.gd

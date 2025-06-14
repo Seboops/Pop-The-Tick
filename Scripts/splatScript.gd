@@ -12,6 +12,7 @@ var fadeTimeElapsed := 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	scale = Vector2.ZERO
 	for i in splats:
 		var splatsprite : Sprite2D = Sprite2D.new()
 		splatsprite.texture = sprites.pick_random()
@@ -20,6 +21,7 @@ func _ready() -> void:
 		splatsprite.global_position = global_position + Vector2(randf_range(-spread,spread),randf_range(-spread,spread))
 		splatsprite.rotation_degrees = randf_range(0,360)
 		splatsprite.z_as_relative = true
+		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -22,6 +22,8 @@ var fireLemonJuiceIncrease = 0
 var fireLemonsIncrease = 0
 var fireChainsLeft = 0
 
+@onready var tick_animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
+
 var maxSize = 5
 @export var health = 1
 
@@ -47,7 +49,7 @@ func die(lemonJuiceIncrease = 1, lemonsIncrease = 0):
 		instantiatedFire.queue_free()
 	dead=true
 	GameManager._onTickPopped(roundID,lemonJuiceIncrease,lemonsIncrease)
-	$AnimatedSprite2D.play("die")
+	tick_animated_sprite.play("die")
 	if randf_range(scale.x,7) > 6.5:
 		_splat()
 
@@ -56,9 +58,9 @@ func _process(delta):
 	if(dead):
 		if(get_node_or_null("Area2D") != null):
 			$Area2D.queue_free()
-		$AnimatedSprite2D.z_index = -1
-		$AnimatedSprite2D.modulate.a -= delta * 0.1
-		if($AnimatedSprite2D.modulate.a <= 0):
+		tick_animated_sprite.z_index = -1
+		tick_animated_sprite.modulate.a -= delta * 0.1
+		if(tick_animated_sprite.modulate.a <= 0):
 			queue_free()
 		return
 	if flaming:
@@ -83,13 +85,13 @@ func grow(delta):
 
 func _overeat():
 	dead = true
-	$AnimatedSprite2D.play("overeat")
+	tick_animated_sprite.play("overeat")
 	get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)
 	var splat : Node2D = overeatSplatObject.instantiate()
 	var splatDir = GameManager.splatDir
 	splatDir.add_child(splat)
 	splat.position = global_position
-	splat.endScale = scale
+	splat.endScale = scale/5
 
 func _onFlamed(chainAmount : int) -> void:
 	if dead: return
@@ -150,4 +152,4 @@ func _splat():
 	var splatDir = GameManager.splatDir
 	splatDir.add_child(splat)
 	splat.position = global_position
-	splat.endScale = scale
+	splat.endScale = scale/5

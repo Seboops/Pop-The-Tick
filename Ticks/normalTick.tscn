@@ -1,112 +1,10 @@
-[gd_scene load_steps=17 format=3 uid="uid://b6qe70sytshr6"]
+[gd_scene load_steps=4 format=3 uid="uid://b6qe70sytshr6"]
 
 [ext_resource type="Script" uid="uid://4bvf28uy0tw5" path="res://Scripts/Ticks/Tick.gd" id="1_30ad2"]
-[ext_resource type="Texture2D" uid="uid://p13nvvcahftq" path="res://Sprites/Ticks/Tick5x.png" id="2_aahqj"]
+[ext_resource type="SpriteFrames" uid="uid://c1kh5xh2ifsvy" path="res://SpriteFrame Assets/Tick.tres" id="2_aahqj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]
 radius = 6.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hxrwx"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(0, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r7b7r"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(220, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dyic5"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(440, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wtg42"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(660, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p3qvm"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(880, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5y6iw"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(1100, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xbuai"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(1320, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d2d0c"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(440, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mfpef"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(660, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_woqtr"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(1540, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sr5wy"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(1760, 0, 220, 160)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xdnqn"]
-atlas = ExtResource("2_aahqj")
-region = Rect2(1980, 0, 220, 160)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_ggxds"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hxrwx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_r7b7r")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dyic5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wtg42")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p3qvm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5y6iw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xbuai")
-}],
-"loop": false,
-"name": &"die",
-"speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d2d0c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mfpef")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_woqtr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sr5wy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xdnqn")
-}],
-"loop": false,
-"name": &"overeat",
-"speed": 15.0
-}]
 
 [node name="Tick" type="Node2D"]
 script = ExtResource("1_30ad2")
@@ -122,5 +20,5 @@ shape = SubResource("CircleShape2D_v8mly")
 texture_filter = 1
 position = Vector2(-6, 0)
 scale = Vector2(0.2, 0.2)
-sprite_frames = SubResource("SpriteFrames_ggxds")
+sprite_frames = ExtResource("2_aahqj")
 autoplay = "default"
