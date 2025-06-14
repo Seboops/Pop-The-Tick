@@ -32,3 +32,4 @@ res://Ticks/Splats/OvereatSplat.tscn
 res://Ticks/armoredTick.tscn
 res://Scripts/Ticks/armoredTick.gd
 res://Scripts/splatScript.gd
+res://Scripts/Ticks/TeleportTickExtended.gd

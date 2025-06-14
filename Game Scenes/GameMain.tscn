@@ -734,6 +734,7 @@ wait_time = 4.0
 autostart = true
 
 [node name="ChallengeTimer" type="Timer" parent="GameManager"]
+process_mode = 1
 one_shot = true
 
 [node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager"]
@@ -1278,10 +1279,8 @@ vertical_alignment = 1
 
 [node name="Icon" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeAlert"]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 30.0
-offset_right = 118.0
-offset_bottom = 74.0
+offset_right = 48.0
+offset_bottom = 44.0
 pivot_offset = Vector2(24, 21.9999)
 mouse_filter = 2
 texture = ExtResource("49_wlaby")

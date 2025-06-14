@@ -79,11 +79,12 @@ func _process(_delta):
 		_debugProcess()
 	
 	if(Input.is_action_just_pressed("Pause")):
-		Game_Paused = !Game_Paused
-		get_tree().paused = Game_Paused
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		if(!Game_Paused): Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
-	
+		if Game_Paused:
+			unpause()
+		else:
+			pause()
+
+
 	if(Game_Paused || gameOver):
 		Input.set_custom_mouse_cursor(BigCursor)
 	
@@ -109,6 +110,17 @@ func _process(_delta):
 		LemonCounter.text = str(lemons)
 	
 	
+
+func pause():
+	Game_Paused = true
+	get_tree().paused = Game_Paused
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+func unpause():
+	Game_Paused = false
+	get_tree().paused = Game_Paused
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
 
 func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 	if gameOver: return

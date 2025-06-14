@@ -45,14 +45,14 @@ func _process(_delta):
 	if(mouseDown && allowPop && !coyoteClick):
 		
 		allowPop = false
-		if !depletesOverTime:
-			_on_lemon_deplete()
 		
 		$PopTime.start()
 		$AnimatedSprite2D.play("ReadyPop")
 func _pop():
 	if depletesOverTime:
 		$LemonDepleteTimer.start()
+	else:
+		_on_lemon_deplete()
 	doMove = false
 	$AnimatedSprite2D.play("Pop")
 	print($Area2D.get_overlapping_areas())

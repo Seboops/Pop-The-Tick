@@ -18,14 +18,12 @@ func _teleportOut():
 		$Area2D.set_process(false)
 	
 	teleported = true
-	print("teleport")
 	$TeleportTime.start(randf_range(3,5))
 
 func _teleportIn():
 	if(dead): return
 	
 	$AnimatedSprite2D.play_backwards("teleport")
-	print("releport")
 	
 	if($Area2D):
 		$Area2D.set_process(true)
