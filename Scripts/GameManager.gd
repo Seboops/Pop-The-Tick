@@ -18,6 +18,7 @@ var Game_Paused = false
 
 #Tick SpawningVariables
 var ticksPerSpawnCycle = 1
+@export var tickSpawnDirectory : Node
 #Probability weights for each tick
 var normalWeight = 3
 var teleportWeight = 0
@@ -58,6 +59,16 @@ var min_challenge_delay : float = 120
 var max_challenge_delay : float =  300
 var min_challenge_length : float = 60
 var max_challenge_length : float  = 80
+
+#Shop Variables
+var yearnsForTheShop : bool = false
+var inShop = false
+@export var ShopObject : PackedScene
+@export var ShopSpawnLocation : Control
+@export var purchaseLemonCost : Array[int]
+@export var purchaseLemonMultiplier : Array[float]
+enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease}
+var upgradeLevels : Array[int] = [0,0]
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -109,7 +120,8 @@ func _process(_delta):
 			lemonPower = lemonPower % (LemonMeter.hframes-1)
 		LemonCounter.text = str(lemons)
 	
-	
+	if tickSpawnDirectory.get_child_count() <= 0 and yearnsForTheShop and not inShop:
+		_enterShop()
 
 func pause():
 	Game_Paused = true
@@ -168,6 +180,7 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 		250:
 			round += 1
 			music.resolve()
+			_wantShop()
 			spawnTimer.wait_time = 3
 			massiveWeight = 0
 			armoredWeight = 0
@@ -257,7 +270,7 @@ func _onHurtPlayer(dealDamage : int):
 	HealthBar.get_node("HurtSound").play()
 
 func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,100)), exclude = Array()):
-	if(Game_Paused): return
+	if(Game_Paused or inShop or yearnsForTheShop): return
 	
 	var tickOptions : Array[PackedScene]
 	for i in normalWeight:
@@ -290,7 +303,7 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		if(randf_range(0,100) < goldenWeight ): chosenTick = goldenTick
 		
 		var spawnedTick = chosenTick.instantiate()
-		get_tree().current_scene.add_child.call_deferred(spawnedTick)
+		tickSpawnDirectory.add_child.call_deferred(spawnedTick)
 		
 		#remove this and program this into the tick code
 		spawnedTick.position = spawnPosition
@@ -393,3 +406,24 @@ func startChallengeEffects():
 func endChallengeEffects():
 	if challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW:
 		Tick.growSpeedStaticMultiplier = 1
+
+func _enterShop():
+	var shop = ShopObject.instantiate()
+	ShopSpawnLocation.add_child(shop)
+	inShop = true
+	
+
+func purchase(purchaseType : int):
+	_increase_lemons(-purchaseLemonCost[purchaseType])
+	purchaseLemonCost[purchaseType] = roundi(purchaseLemonCost[purchaseType] *  purchaseLemonMultiplier[purchaseType])
+	upgradeLevels[purchaseType] += 1
+
+func _onShopLeave():
+	challengeTimer.paused = false
+	inShop = false
+	yearnsForTheShop = false
+
+func _wantShop():
+	if inShop: return
+	challengeTimer.paused = true
+	yearnsForTheShop = true

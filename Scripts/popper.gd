@@ -6,6 +6,7 @@ var removing = false
 var nextWeapon : PackedScene
 var coyoteClick = false
 @export var depletesOverTime : bool = true
+@export var normalEndlagTime = 0.5
 
 func _ready() -> void:
 	if depletesOverTime:
@@ -25,12 +26,12 @@ func _switch_weapon(newWeapon = GameManager.popper):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _process(_delta):
+	$EndlagTime.wait_time = normalEndlagTime * pow(0.8,GameManager.upgradeLevels[GameManager.upgradeNames.PopperCooldownDecrease])
 	if get_node_or_null("Ring") != null:
 		$Ring.scale = Vector2.ONE * ($PopTime.time_left + 0.14)
 		$Ring.modulate.a = (0.6 - $PopTime.time_left) * 2
 		$Ring.visible = !$PopTime.is_stopped()
 	if(GameManager.gameOver):
-		#Input.set_custom_mouse_cursor(BigCursor)
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		return
 	if(doMove):

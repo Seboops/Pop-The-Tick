@@ -1,0 +1,37 @@
+extends Control
+class_name ShopManager
+
+
+var instantiatedButtons : Array[ShopButton]
+@export var amountOfButtonsToSpawn : int
+@onready var buttonContainer : Control = $ButtonContainer
+@export var buttonScenes : Array[PackedScene]
+@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
+@onready var description : Label = $Description
+var selectedPurchaseType : int = -1
+func _ready() -> void:
+	var availableButtons = buttonScenes
+	for i : int in amountOfButtonsToSpawn:
+		print("startingSpawnReady")
+		print(i)
+		var pickedButton : int = randi_range(0,max(availableButtons.size() - 1,0))
+		print(availableButtons.size())
+		print(pickedButton)
+		var instantiatedButton : ShopButton = buttonScenes[pickedButton].instantiate()
+		buttonContainer.add_child.call_deferred(instantiatedButton)
+		if availableButtons.size() > 1: availableButtons.remove_at(pickedButton)
+		instantiatedButton.shopManager = self
+
+
+func _purchase() -> void:
+	if selectedPurchaseType < 0:
+		description.text = "You haven't selected anything silly!"
+	if GameManager.lemons >= GameManager.purchaseLemonCost[selectedPurchaseType]:
+		GameManager.purchase(selectedPurchaseType)
+	else:
+		description.text = "Not Enough Lemons To Buy!"
+
+
+func _leave() -> void:
+	GameManager._onShopLeave()
+	queue_free()

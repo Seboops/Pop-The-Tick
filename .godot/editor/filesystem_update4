@@ -33,3 +33,10 @@ res://Ticks/armoredTick.tscn
 res://Scripts/Ticks/armoredTick.gd
 res://Scripts/splatScript.gd
 res://Scripts/Ticks/TeleportTickExtended.gd
+res://Scripts/TitleLetter.gd
+res://Scripts/textureButtonImageData.gd
+res://Scripts/ShopButton.gd
+res://Objects/ShopButtons/popper_cooldown_decrease.tscn
+res://Game Scenes/ShopManager.gd
+res://Scripts/upgrades_manager.gd
+res://Objects/shop.tscn

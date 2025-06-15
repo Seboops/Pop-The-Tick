@@ -1,0 +1,505 @@
+[gd_scene load_steps=39 format=3 uid="uid://bg00q770hhqdx"]
+
+[ext_resource type="Script" uid="uid://dcpj8aiof64pj" path="res://Game Scenes/ShopManager.gd" id="1_3l57v"]
+[ext_resource type="PackedScene" uid="uid://br21vye5ruk4f" path="res://Objects/ShopButtons/popper_cooldown_decrease.tscn" id="2_7wh31"]
+[ext_resource type="Script" uid="uid://dwabpnma2yncp" path="res://Scripts/TitleLetter.gd" id="3_2culu"]
+[ext_resource type="Texture2D" uid="uid://dwhuxkco08n2u" path="res://Sprites/Title Screen/Letters/S.png" id="4_7erpd"]
+[ext_resource type="Texture2D" uid="uid://dx8a8uqjqdbat" path="res://Sprites/Title Screen/Letters/P.png" id="5_urjlr"]
+[ext_resource type="AudioStream" uid="uid://dp0f24c7rp38h" path="res://Sounds/BalloonPop.wav" id="6_no002"]
+[ext_resource type="Texture2D" uid="uid://07ncg3dy5dxm" path="res://Sprites/Title Screen/Letters/H.png" id="7_ey10q"]
+[ext_resource type="Texture2D" uid="uid://d30rciq3ctqne" path="res://Sprites/Title Screen/Letters/O.png" id="8_q5i21"]
+[ext_resource type="Texture2D" uid="uid://bg8ndrbwa0yry" path="res://Sprites/UI/ChallengeIcons/TeleportOnly.png" id="9_2hulo"]
+[ext_resource type="Texture2D" uid="uid://t2h1b0doo1wu" path="res://Sprites/UI/ChallengeIcons/FastGrow.png" id="10_stf6j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1luel"]
+atlas = ExtResource("4_7erpd")
+region = Rect2(0, 0, 60, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57fho"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(57, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gl7h"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(114, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s50w3"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(171, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gf1yp"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(228, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4n7n"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(285, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc15q"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(342, 0, 57, 51)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_frpc2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1luel")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57fho")
+}],
+"loop": true,
+"name": &"hover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gl7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s50w3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gf1yp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4n7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fc15q")
+}],
+"loop": false,
+"name": &"pop",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o57ef"]
+atlas = ExtResource("7_ey10q")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0w5re"]
+atlas = ExtResource("7_ey10q")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8wgy"]
+atlas = ExtResource("7_ey10q")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yrme"]
+atlas = ExtResource("7_ey10q")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slalk"]
+atlas = ExtResource("7_ey10q")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e33gd"]
+atlas = ExtResource("7_ey10q")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_na6u2"]
+atlas = ExtResource("7_ey10q")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dflio"]
+atlas = ExtResource("7_ey10q")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qq7oh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o57ef")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0w5re")
+}],
+"loop": true,
+"name": &"hover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8wgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yrme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slalk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e33gd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_na6u2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dflio")
+}],
+"loop": false,
+"name": &"pop",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_013t8"]
+atlas = ExtResource("8_q5i21")
+region = Rect2(0, 0, 57, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khiod"]
+atlas = ExtResource("8_q5i21")
+region = Rect2(57, 0, 57, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smtyv"]
+atlas = ExtResource("8_q5i21")
+region = Rect2(114, 0, 57, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hcpy"]
+atlas = ExtResource("8_q5i21")
+region = Rect2(171, 0, 57, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cn8my"]
+atlas = ExtResource("8_q5i21")
+region = Rect2(228, 0, 57, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqc3h"]
+atlas = ExtResource("8_q5i21")
+region = Rect2(285, 0, 57, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg6l2"]
+atlas = ExtResource("8_q5i21")
+region = Rect2(342, 0, 57, 49)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_malvh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_013t8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khiod")
+}],
+"loop": true,
+"name": &"hover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smtyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hcpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cn8my")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqc3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bg6l2")
+}],
+"loop": false,
+"name": &"pop",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyeay"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(0, 0, 57, 51)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3iybc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eyeay")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57fho")
+}],
+"loop": true,
+"name": &"hover",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gl7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s50w3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gf1yp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4n7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fc15q")
+}],
+"loop": false,
+"name": &"pop",
+"speed": 10.0
+}]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_heyhj"]
+size = Vector2(40, 40)
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_3l57v")
+amountOfButtonsToSpawn = 1
+buttonScenes = Array[PackedScene]([ExtResource("2_7wh31")])
+
+[node name="Name" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 10.0
+offset_top = 41.0
+offset_right = 10.0
+offset_bottom = 41.0
+grow_horizontal = 2
+pivot_offset = Vector2(-9, 0)
+
+[node name="S" type="Control" parent="Name"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -30.0
+offset_right = -25.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_2culu")
+letterType = "S"
+hasParentScript = false
+
+[node name="S" type="Button" parent="Name/S"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 0.5
+offset_top = 2.0
+offset_right = 26.5
+offset_bottom = 40.0
+mouse_filter = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Name/S/S"]
+texture_filter = 1
+position = Vector2(-13, -16)
+sprite_frames = SubResource("SpriteFrames_frpc2")
+autoplay = "default"
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Name/S/S"]
+stream = ExtResource("6_no002")
+
+[node name="H" type="Control" parent="Name"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -30.0
+offset_right = -3.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_2culu")
+letterType = "h"
+hasParentScript = false
+
+[node name="H" type="Button" parent="Name/H"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = -1
+layout_mode = 0
+offset_left = 3.0
+offset_right = 25.0
+offset_bottom = 42.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Name/H/H"]
+z_index = 1
+texture_filter = 1
+position = Vector2(-22, -11)
+sprite_frames = SubResource("SpriteFrames_qq7oh")
+autoplay = "default"
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Name/H/H"]
+stream = ExtResource("6_no002")
+
+[node name="O" type="Control" parent="Name"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.5
+offset_top = -30.0
+offset_right = 15.5
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_2culu")
+letterType = "o"
+hasParentScript = false
+
+[node name="O" type="Button" parent="Name/O"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = -1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 20.0
+offset_right = 27.0
+offset_bottom = 45.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Name/O/O"]
+texture_filter = 1
+position = Vector2(-12, -15)
+sprite_frames = SubResource("SpriteFrames_malvh")
+autoplay = "default"
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Name/O/O"]
+stream = ExtResource("6_no002")
+
+[node name="P" type="Control" parent="Name"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -30.0
+offset_right = 36.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_2culu")
+letterType = "p"
+hasParentScript = false
+
+[node name="p" type="Button" parent="Name/P"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 18.0
+offset_right = 28.0
+offset_bottom = 58.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Name/P/p"]
+texture_filter = 1
+position = Vector2(-13, -10)
+sprite_frames = SubResource("SpriteFrames_3iybc")
+autoplay = "default"
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Name/P/p"]
+stream = ExtResource("6_no002")
+
+[node name="ButtonContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Description" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = -84.0
+offset_right = 51.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(52, 0)
+theme_override_font_sizes/font_size = 10
+text = "Description
+WEEEEE
+Bottom text"
+horizontal_alignment = 1
+
+[node name="PurchaseButton" type="TextureButton" parent="Description"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("9_2hulo")
+texture_pressed = ExtResource("10_stf6j")
+
+[node name="LeaveButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = -51.0
+offset_right = -12.0
+offset_bottom = -11.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = SubResource("PlaceholderTexture2D_heyhj")
+
+[connection signal="pressed" from="Description/PurchaseButton" to="." method="_purchase"]
+[connection signal="pressed" from="LeaveButton" to="." method="_leave"]

@@ -11,6 +11,7 @@ const doHover = false
 @onready var popSound = button.get_node("AudioStreamPlayer")
 
 @export var letterType : String
+@export var hasParentScript : bool = true
 
 var popped = false
 var hovered = false
@@ -62,5 +63,6 @@ func _pop():
 		sprite.z_index = -10
 		sprite.play("pop")
 		popped = true
-		get_parent().PoppedLetters += letterType
+		if hasParentScript:
+			get_parent().PoppedLetters += letterType
 	

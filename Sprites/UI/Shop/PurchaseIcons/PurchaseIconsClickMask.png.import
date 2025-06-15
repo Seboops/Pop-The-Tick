@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://c471sln53m66i"
+path="res://.godot/imported/PurchaseIconsClickMask.png-efa661bc6be129b55e668f842455a738.res"
+
+[deps]
+
+source_file="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsClickMask.png"
+dest_files=["res://.godot/imported/PurchaseIconsClickMask.png-efa661bc6be129b55e668f842455a738.res"]
+
+[params]
+
+create_from=0
+threshold=0.5
