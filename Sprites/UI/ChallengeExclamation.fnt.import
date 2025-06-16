@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cbk2616fda00t"
+path="res://.godot/imported/ChallengeExclamation.fnt-a7cb73eb943c937442d3fce82a590904.fontdata"
+
+[deps]
+
+source_file="res://Sprites/UI/ChallengeExclamation.fnt"
+dest_files=["res://.godot/imported/ChallengeExclamation.fnt-a7cb73eb943c937442d3fce82a590904.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

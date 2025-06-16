@@ -1,38 +1,9 @@
 [gd_scene load_steps=12 format=3 uid="uid://dvmg14he51qn8"]
 
+[ext_resource type="Script" uid="uid://bs2ld6jxa6cp" path="res://Scripts/hammer.gd" id="1_kepmk"]
 [ext_resource type="Texture2D" uid="uid://dacmcp67ostew" path="res://Sprites/Weapons/HammerSheet.png" id="2_y1max"]
 [ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="3_csig7"]
 [ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="4_80xi3"]
-
-[sub_resource type="GDScript" id="GDScript_xfoif"]
-resource_name = "WoodenHammer"
-script/source = "extends Popper
-
-func _on_lemon_deplete():
-	if(GameManager.lemons != 0):
-		GameManager.lemons -= 1
-	if(GameManager.lemons == 0): _switch_weapon(GameManager.popper)
-
-func _pop():
-	doMove = false
-	$AnimatedSprite2D.play(\"Pop\")
-	print($Area2D.get_overlapping_areas())
-	print($Detector.get_collider())
-	
-	$miss.play()
-	
-	for tick in $Area2D.get_overlapping_areas():
-		if(tick != null):
-			if(tick.get_parent().dead == false):
-				tick.get_parent()._onPop()
-				$pop.play()
-	for tick in $Area2D.get_overlapping_areas():
-		if(tick != null):
-			if(tick.get_parent().dead == false):
-				tick.get_parent()._onPop()
-				$pop.play()
-	$EndlagTime.start()
-"
 
 [sub_resource type="Shader" id="Shader_qi27n"]
 code = "shader_type spatial;
@@ -90,7 +61,7 @@ animations = [{
 radius = 15.0
 
 [node name="Hammer" type="Node2D"]
-script = SubResource("GDScript_xfoif")
+script = ExtResource("1_kepmk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 z_index = 10
@@ -138,4 +109,4 @@ max_polyphony = 3
 
 [connection signal="timeout" from="PopTime" to="." method="_pop"]
 [connection signal="timeout" from="EndlagTime" to="." method="_RestoreMovement"]
-[connection signal="timeout" from="LemonDepleteTimer" to="." method="_on_lemon_deplete"]
+[connection signal="timeout" from="LemonDepleteTimer" to="." method="_on_lemon_deplete_timer_timeout"]

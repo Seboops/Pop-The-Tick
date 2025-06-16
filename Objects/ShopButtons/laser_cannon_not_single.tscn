@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3 uid="uid://dtexij7nsa0bg"]
+
+[ext_resource type="Texture2D" uid="uid://bslqhuanes2pm" path="res://Sprites/UI/Shop/PurchaseIcons/EndlessLaser.png" id="1_i3wxp"]
+[ext_resource type="Texture2D" uid="uid://st2vqkqqa2b4" path="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsSelectionRing.png" id="2_0vnp8"]
+[ext_resource type="BitMap" uid="uid://c471sln53m66i" path="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsClickMask.png" id="3_kxsva"]
+[ext_resource type="Script" uid="uid://b3wpo5tei7ks1" path="res://Scripts/ShopButton.gd" id="4_dum6k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsf48"]
+atlas = ExtResource("1_i3wxp")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqmkc"]
+atlas = ExtResource("1_i3wxp")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i4kl"]
+atlas = ExtResource("1_i3wxp")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8le5f"]
+atlas = ExtResource("1_i3wxp")
+region = Rect2(144, 0, 48, 48)
+
+[node name="laser_cannon_not_single" type="TextureButton"]
+texture_filter = 1
+offset_right = 48.0
+offset_bottom = 48.0
+texture_normal = SubResource("AtlasTexture_hsf48")
+texture_pressed = SubResource("AtlasTexture_eqmkc")
+texture_hover = SubResource("AtlasTexture_6i4kl")
+texture_disabled = SubResource("AtlasTexture_8le5f")
+texture_focused = ExtResource("2_0vnp8")
+texture_click_mask = ExtResource("3_kxsva")
+script = ExtResource("4_dum6k")
+PurchaseType = 3
+description = "Non-rental Laser Cannon
+Makes the laser cannon
+not 1-time use"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

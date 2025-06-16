@@ -4,7 +4,7 @@ class_name Tick
 var targetPosition = Vector2.ZERO
 var oldPosition
 
-var roundID : int = 0
+@export var roundID : int = 0
 var moveSpeed = 1
 var speedMultiplier = 1 # so far only used for flamethrower.
 static var growSpeedStaticMultiplier = 1

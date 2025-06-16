@@ -65,10 +65,11 @@ var yearnsForTheShop : bool = false
 var inShop = false
 @export var ShopObject : PackedScene
 @export var ShopSpawnLocation : Control
-@export var purchaseLemonCost : Array[int]
-@export var purchaseLemonMultiplier : Array[float]
-enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease}
-var upgradeLevels : Array[int] = [0,0]
+var purchaseLemonCost : Array[int] = [20,50,100,300]
+var purchaseLemonMultiplier : Array[float] = [1.1,0.8,1.05,0]
+var purchaseAmountLimit : Array[int] = [10,9,20,1]
+enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease,MoreGoldens,NonSingleLaser}
+var upgradeLevels : Array[int] = [0,0,0,0]
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -77,6 +78,7 @@ func _ready():
 	challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
 	print(challengeTimer.wait_time)
 	challengeTimer.start()
+	print("purchaseLemonCost: " + str(purchaseLemonCost))
 
 func _gameOver():
 	gameOver = true
@@ -120,7 +122,7 @@ func _process(_delta):
 			lemonPower = lemonPower % (LemonMeter.hframes-1)
 		LemonCounter.text = str(lemons)
 	
-	if tickSpawnDirectory.get_child_count() <= 0 and yearnsForTheShop and not inShop:
+	if _get_alive_ticks() <= 0 and yearnsForTheShop and not inShop:
 		_enterShop()
 
 func pause():
@@ -232,6 +234,15 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 			normalWeight = 1
 			splitterWeight = 6
 			goldenWeight = 0.2
+		1000:
+			round += 1
+			_wantShop()
+		1750:
+			round += 1
+			_wantShop()
+		2750:
+			round += 1 
+			_wantShop()
 
 func _increase_lemon_juice(amount : int):
 	if amount < 0: 
@@ -245,9 +256,10 @@ func _increase_lemon_juice(amount : int):
 		#amountToIncrease *= 2
 	lemonPower += amountToIncrease
 
-func _increase_lemons(amount : int):
-	if amount < 0: 
-		lemons += amount
+func _increase_lemons(amount : int,fromShop : bool = false):
+	if amount < 0:
+		if (not inShop) or fromShop: 
+			lemons += amount
 		if lemons < 0:
 			lemons = 0
 		return
@@ -299,8 +311,9 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		#Challenge Overrides
 		if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
 			chosenTick = teleportTick
-		
-		if(randf_range(0,100) < goldenWeight ): chosenTick = goldenTick
+		#Upgrade Stuff
+		var goldenWeightProcess = goldenWeight + (upgradeLevels[upgradeNames.MoreGoldens] * 0.05) 
+		if(randf_range(0,100) < goldenWeightProcess ): chosenTick = goldenTick
 		
 		var spawnedTick = chosenTick.instantiate()
 		tickSpawnDirectory.add_child.call_deferred(spawnedTick)
@@ -413,10 +426,13 @@ func _enterShop():
 	inShop = true
 	
 
-func purchase(purchaseType : int):
-	_increase_lemons(-purchaseLemonCost[purchaseType])
+func purchase(purchaseType : int) -> bool:
+	if lemons < purchaseLemonCost[purchaseType]: return false
+	if upgradeLevels[purchaseType] >= purchaseAmountLimit[purchaseType]: return false
+	_increase_lemons(-purchaseLemonCost[purchaseType],true)
 	purchaseLemonCost[purchaseType] = roundi(purchaseLemonCost[purchaseType] *  purchaseLemonMultiplier[purchaseType])
 	upgradeLevels[purchaseType] += 1
+	return true
 
 func _onShopLeave():
 	challengeTimer.paused = false
@@ -427,3 +443,10 @@ func _wantShop():
 	if inShop: return
 	challengeTimer.paused = true
 	yearnsForTheShop = true
+
+func _get_alive_ticks() -> int:
+	var output : int = 0
+	for tick : Node2D in tickSpawnDirectory.get_children():
+		if tick.dead == false:
+			output += 1
+	return output

@@ -1,43 +1,60 @@
-[gd_scene load_steps=39 format=3 uid="uid://bg00q770hhqdx"]
+[gd_scene load_steps=91 format=3 uid="uid://bg00q770hhqdx"]
 
 [ext_resource type="Script" uid="uid://dcpj8aiof64pj" path="res://Game Scenes/ShopManager.gd" id="1_3l57v"]
 [ext_resource type="PackedScene" uid="uid://br21vye5ruk4f" path="res://Objects/ShopButtons/popper_cooldown_decrease.tscn" id="2_7wh31"]
 [ext_resource type="Script" uid="uid://dwabpnma2yncp" path="res://Scripts/TitleLetter.gd" id="3_2culu"]
+[ext_resource type="PackedScene" uid="uid://c3nlgrh8d56ko" path="res://Objects/ShopButtons/hammer_cooldown_decrease.tscn" id="3_md4v1"]
+[ext_resource type="PackedScene" uid="uid://drgpbdfbh2iy6" path="res://Objects/ShopButtons/golden_lemon_more.tscn" id="3_stf6j"]
 [ext_resource type="Texture2D" uid="uid://dwhuxkco08n2u" path="res://Sprites/Title Screen/Letters/S.png" id="4_7erpd"]
+[ext_resource type="PackedScene" uid="uid://dtexij7nsa0bg" path="res://Objects/ShopButtons/laser_cannon_not_single.tscn" id="5_6kn0v"]
 [ext_resource type="Texture2D" uid="uid://dx8a8uqjqdbat" path="res://Sprites/Title Screen/Letters/P.png" id="5_urjlr"]
+[ext_resource type="AudioStream" uid="uid://j0meyvq5upie" path="res://Sounds/BuySound.ogg" id="6_dceou"]
 [ext_resource type="AudioStream" uid="uid://dp0f24c7rp38h" path="res://Sounds/BalloonPop.wav" id="6_no002"]
 [ext_resource type="Texture2D" uid="uid://07ncg3dy5dxm" path="res://Sprites/Title Screen/Letters/H.png" id="7_ey10q"]
+[ext_resource type="AudioStream" uid="uid://bn611uhkhds2u" path="res://Sounds/BuyFail.ogg" id="7_g1osa"]
 [ext_resource type="Texture2D" uid="uid://d30rciq3ctqne" path="res://Sprites/Title Screen/Letters/O.png" id="8_q5i21"]
-[ext_resource type="Texture2D" uid="uid://bg8ndrbwa0yry" path="res://Sprites/UI/ChallengeIcons/TeleportOnly.png" id="9_2hulo"]
-[ext_resource type="Texture2D" uid="uid://t2h1b0doo1wu" path="res://Sprites/UI/ChallengeIcons/FastGrow.png" id="10_stf6j"]
+[ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="9_7wh31"]
+[ext_resource type="Texture2D" uid="uid://dvsfxjlth15hi" path="res://Sprites/UI/Shop/BuyButton.png" id="10_ey10q"]
+[ext_resource type="Texture2D" uid="uid://dla1131o80dv8" path="res://Sprites/UI/Shop/CostText.png" id="12_7erpd"]
+[ext_resource type="Texture2D" uid="uid://cebfwf623lkq7" path="res://Sprites/UI/Shop/Exit.png" id="12_q5i21"]
+[ext_resource type="Script" uid="uid://c8ipgakbdvomv" path="res://Objects/floatingUIContainer.gd" id="12_urjlr"]
+[ext_resource type="BitMap" uid="uid://cvkf1bk87jno1" path="res://Sprites/CircleClickMask.BMP" id="13_2hulo"]
+[ext_resource type="Script" uid="uid://kkutgdxdvu24" path="res://Scripts/FloatingUI.gd" id="13_urjlr"]
+[ext_resource type="Texture2D" uid="uid://dpgqyeltd5ra4" path="res://Sprites/UI/Shop/BuyButtonHighlighted.png" id="14_6kn0v"]
+[ext_resource type="Texture2D" uid="uid://cvr6x1srjaggx" path="res://Sprites/UI/TinyLemon.png" id="15_no002"]
+[ext_resource type="Texture2D" uid="uid://b0t24gfo3p7f5" path="res://Sprites/UI/Shop/CostNumbers.png" id="16_ey10q"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1luel"]
 atlas = ExtResource("4_7erpd")
 region = Rect2(0, 0, 60, 62)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_57fho"]
-atlas = ExtResource("5_urjlr")
-region = Rect2(57, 0, 57, 51)
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l57v"]
+atlas = ExtResource("4_7erpd")
+region = Rect2(0, 0, 60, 62)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3gl7h"]
-atlas = ExtResource("5_urjlr")
-region = Rect2(114, 0, 57, 51)
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wh31"]
+atlas = ExtResource("4_7erpd")
+region = Rect2(60, 0, 60, 62)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s50w3"]
-atlas = ExtResource("5_urjlr")
-region = Rect2(171, 0, 57, 51)
+[sub_resource type="AtlasTexture" id="AtlasTexture_2culu"]
+atlas = ExtResource("4_7erpd")
+region = Rect2(120, 0, 60, 62)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gf1yp"]
-atlas = ExtResource("5_urjlr")
-region = Rect2(228, 0, 57, 51)
+[sub_resource type="AtlasTexture" id="AtlasTexture_7erpd"]
+atlas = ExtResource("4_7erpd")
+region = Rect2(180, 0, 60, 62)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_u4n7n"]
-atlas = ExtResource("5_urjlr")
-region = Rect2(285, 0, 57, 51)
+[sub_resource type="AtlasTexture" id="AtlasTexture_urjlr"]
+atlas = ExtResource("4_7erpd")
+region = Rect2(240, 0, 60, 62)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fc15q"]
-atlas = ExtResource("5_urjlr")
-region = Rect2(342, 0, 57, 51)
+[sub_resource type="AtlasTexture" id="AtlasTexture_no002"]
+atlas = ExtResource("4_7erpd")
+region = Rect2(300, 0, 60, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey10q"]
+atlas = ExtResource("4_7erpd")
+region = Rect2(360, 0, 60, 62)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_frpc2"]
 animations = [{
@@ -51,7 +68,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_57fho")
+"texture": SubResource("AtlasTexture_3l57v")
 }],
 "loop": true,
 "name": &"hover",
@@ -59,19 +76,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3gl7h")
+"texture": SubResource("AtlasTexture_7wh31")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_s50w3")
+"texture": SubResource("AtlasTexture_2culu")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gf1yp")
+"texture": SubResource("AtlasTexture_7erpd")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u4n7n")
+"texture": SubResource("AtlasTexture_urjlr")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fc15q")
+"texture": SubResource("AtlasTexture_no002")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey10q")
 }],
 "loop": false,
 "name": &"pop",
@@ -223,6 +243,30 @@ animations = [{
 atlas = ExtResource("5_urjlr")
 region = Rect2(0, 0, 57, 51)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_57fho"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(57, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gl7h"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(114, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s50w3"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(171, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gf1yp"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(228, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4n7n"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(285, 0, 57, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc15q"]
+atlas = ExtResource("5_urjlr")
+region = Rect2(342, 0, 57, 51)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_3iybc"]
 animations = [{
 "frames": [{
@@ -262,10 +306,275 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_heyhj"]
-size = Vector2(40, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0swk"]
+atlas = ExtResource("10_ey10q")
+region = Rect2(0, 0, 64, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixune"]
+atlas = ExtResource("10_ey10q")
+region = Rect2(192, 0, 64, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttpud"]
+atlas = ExtResource("10_ey10q")
+region = Rect2(64, 0, 64, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2cah"]
+atlas = ExtResource("14_6kn0v")
+region = Rect2(0, 0, 64, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kugus"]
+atlas = ExtResource("10_ey10q")
+region = Rect2(128, 0, 64, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ca4l"]
+atlas = ExtResource("14_6kn0v")
+region = Rect2(64, 0, 64, 30)
+
+[sub_resource type="Animation" id="Animation_kugus"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_hover")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("AtlasTexture_ttpud"), SubResource("AtlasTexture_kugus")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture_focused")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("AtlasTexture_q2cah"), SubResource("AtlasTexture_7ca4l")]
+}
+
+[sub_resource type="Animation" id="Animation_77kf1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_hover")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("AtlasTexture_ttpud")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture_focused")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("AtlasTexture_q2cah")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7ca4l"]
+_data = {
+&"RESET": SubResource("Animation_77kf1"),
+&"idle": SubResource("Animation_kugus")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwmaf"]
+atlas = ExtResource("12_q5i21")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3h44"]
+atlas = ExtResource("12_q5i21")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m8xo"]
+atlas = ExtResource("12_q5i21")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mec5"]
+atlas = ExtResource("12_q5i21")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="GDScript" id="GDScript_no002"]
+resource_name = "Cost Control"
+script/source = "extends Control
+@export var numberTextures : Array[Texture2D]
+@export var numberToDisplay : int
+@export var children_top_to_bottom : Array[TextureRect]
+
+func _process(_delta : float):
+	var i : int = 0
+	var reversedChildren = children_top_to_bottom.duplicate()
+	reversedChildren.reverse()
+	for child in reversedChildren:
+		child.texture = numberTextures[floori(numberToDisplay / pow(10,i)) % 10]
+		i += 1
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kwko"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(232, 0, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dceou"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(7, 2, 18, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1osa"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(33, 2, 20, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ashq"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(56, 2, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrcjx"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(75, 1, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h412"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(102, 2, 19, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5umxr"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(130, 2, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2087"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(152, 3, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrjww"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(182, 4, 17, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djxty"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(202, 2, 17, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5i21"]
+atlas = ExtResource("12_7erpd")
+region = Rect2(1, 3, 17, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hulo"]
+atlas = ExtResource("12_7erpd")
+region = Rect2(29, 9, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stf6j"]
+atlas = ExtResource("12_7erpd")
+region = Rect2(55, 7, 13, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md4v1"]
+atlas = ExtResource("12_7erpd")
+region = Rect2(75, 1, 17, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kn0v"]
+atlas = ExtResource("12_7erpd")
+region = Rect2(100, 4, 9, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4i1nv"]
+atlas = ExtResource("16_ey10q")
+region = Rect2(232, 0, 17, 26)
+
+[sub_resource type="Animation" id="Animation_dceou"]
+resource_name = "Come_In"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CostFancyText:childMovementExtremity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [300.0, 2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ButtonContainer:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.233333, 0.333333),
+"transitions": PackedFloat32Array(2, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Description:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.233333, 0.333333),
+"transitions": PackedFloat32Array(2, 1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_g1osa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CostFancyText:childMovementExtremity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ButtonContainer:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Description:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ashq"]
+_data = {
+&"Come_In": SubResource("Animation_dceou"),
+&"RESET": SubResource("Animation_g1osa")
+}
 
 [node name="Shop" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -274,8 +583,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_3l57v")
-amountOfButtonsToSpawn = 1
-buttonScenes = Array[PackedScene]([ExtResource("2_7wh31")])
+amountOfButtonsToSpawn = 2
+buttonScenes = Array[PackedScene]([ExtResource("2_7wh31"), ExtResource("3_md4v1"), ExtResource("3_stf6j"), ExtResource("5_6kn0v")])
+
+[node name="BuySuccess" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_dceou")
+max_polyphony = 5
+
+[node name="BuyFail" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_g1osa")
 
 [node name="Name" type="Control" parent="."]
 layout_mode = 1
@@ -320,7 +636,10 @@ mouse_filter = 1
 texture_filter = 1
 position = Vector2(-13, -16)
 sprite_frames = SubResource("SpriteFrames_frpc2")
+animation = &"pop"
 autoplay = "default"
+frame = 5
+frame_progress = 1.0
 centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Name/S/S"]
@@ -443,63 +762,243 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -20.0
+offset_top = -37.0
 offset_right = 20.0
-offset_bottom = 20.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(20, 20)
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Description" type="Label" parent="."]
+[node name="PurchaseButton" type="TextureButton" parent="."]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -52.0
-offset_top = -84.0
-offset_right = 51.0
-offset_bottom = -36.0
+offset_left = 15.0
+offset_top = -33.0
+offset_right = 79.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = SubResource("AtlasTexture_k0swk")
+texture_pressed = SubResource("AtlasTexture_ixune")
+texture_hover = SubResource("AtlasTexture_ttpud")
+texture_focused = SubResource("AtlasTexture_q2cah")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PurchaseButton"]
+libraries = {
+&"": SubResource("AnimationLibrary_7ca4l")
+}
+autoplay = "idle"
+
+[node name="Description" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -73.0
+offset_top = -87.0
+offset_right = 73.0
+offset_bottom = -45.0
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset = Vector2(52, 0)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("9_7wh31")
 theme_override_font_sizes/font_size = 10
-text = "Description
-WEEEEE
-Bottom text"
+text = "WELCOME TO THE SHOP!
+"
 horizontal_alignment = 1
 
-[node name="PurchaseButton" type="TextureButton" parent="Description"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 40.0
-grow_horizontal = 2
-grow_vertical = 0
-texture_normal = ExtResource("9_2hulo")
-texture_pressed = ExtResource("10_stf6j")
-
 [node name="LeaveButton" type="TextureButton" parent="."]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -52.0
-offset_top = -51.0
-offset_right = -12.0
-offset_bottom = -11.0
+offset_left = -28.0
+offset_top = -28.0
+offset_right = -4.0
+offset_bottom = -4.0
 grow_horizontal = 0
 grow_vertical = 0
-texture_normal = SubResource("PlaceholderTexture2D_heyhj")
+texture_normal = SubResource("AtlasTexture_nwmaf")
+texture_pressed = SubResource("AtlasTexture_r3h44")
+texture_hover = SubResource("AtlasTexture_8m8xo")
+texture_focused = SubResource("AtlasTexture_0mec5")
+texture_click_mask = ExtResource("13_2hulo")
 
-[connection signal="pressed" from="Description/PurchaseButton" to="." method="_purchase"]
+[node name="Cost Text Control" type="Control" parent="." node_paths=PackedStringArray("children_top_to_bottom")]
+anchors_preset = 0
+offset_left = 94.0
+offset_top = 594.0
+offset_right = 134.0
+offset_bottom = 634.0
+script = SubResource("GDScript_no002")
+numberTextures = Array[Texture2D]([SubResource("AtlasTexture_6kwko"), SubResource("AtlasTexture_dceou"), SubResource("AtlasTexture_g1osa"), SubResource("AtlasTexture_4ashq"), SubResource("AtlasTexture_nrcjx"), SubResource("AtlasTexture_6h412"), SubResource("AtlasTexture_5umxr"), SubResource("AtlasTexture_b2087"), SubResource("AtlasTexture_xrjww"), SubResource("AtlasTexture_djxty")])
+children_top_to_bottom = [NodePath("../CostFancyText/Digit0"), NodePath("../CostFancyText/Digit1"), NodePath("../CostFancyText/Digit2"), NodePath("../CostFancyText/Digit3"), NodePath("../CostFancyText/Digit4"), NodePath("../CostFancyText/Digit5")]
+
+[node name="CostFancyText" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = -30.0
+offset_right = 114.0
+offset_bottom = -8.0
+grow_vertical = 0
+script = ExtResource("12_urjlr")
+include_Internal = true
+childMovementExtremity = 2.0
+childProgressStep = 10.0
+childProgressionSpeed = 0.05
+
+[node name="TinyLemon" type="TextureRect" parent="CostFancyText"]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 3.0
+offset_bottom = 21.0
+texture = ExtResource("15_no002")
+script = ExtResource("13_urjlr")
+
+[node name="C" type="TextureRect" parent="CostFancyText"]
+texture_filter = 1
+layout_mode = 1
+offset_right = 17.0
+offset_bottom = 22.0
+pivot_offset = Vector2(9, 11)
+texture = SubResource("AtlasTexture_q5i21")
+script = ExtResource("13_urjlr")
+
+[node name="O" type="TextureRect" parent="CostFancyText"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 31.0
+offset_bottom = 22.0
+pivot_offset = Vector2(8, 8)
+texture = SubResource("AtlasTexture_2hulo")
+script = ExtResource("13_urjlr")
+progress360 = 10.0
+
+[node name="S" type="TextureRect" parent="CostFancyText"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 43.0
+offset_bottom = 22.0
+pivot_offset = Vector2(7, 8)
+texture = SubResource("AtlasTexture_stf6j")
+script = ExtResource("13_urjlr")
+progress360 = 20.0
+
+[node name="T" type="TextureRect" parent="CostFancyText"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 41.0
+offset_right = 58.0
+offset_bottom = 21.0
+pivot_offset = Vector2(9, 11)
+texture = SubResource("AtlasTexture_md4v1")
+script = ExtResource("13_urjlr")
+progress360 = 30.0
+
+[node name="Colon" type="TextureRect" parent="CostFancyText"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 58.0
+offset_top = 3.0
+offset_right = 67.0
+offset_bottom = 21.0
+pivot_offset = Vector2(5, 9)
+texture = SubResource("AtlasTexture_6kn0v")
+script = ExtResource("13_urjlr")
+progress360 = 40.0
+
+[node name="Digit0" type="TextureRect" parent="CostFancyText"]
+layout_mode = 1
+offset_left = 67.0
+offset_top = -3.0
+offset_right = 84.0
+offset_bottom = 23.0
+pivot_offset = Vector2(9, 14)
+texture = SubResource("AtlasTexture_4i1nv")
+script = ExtResource("13_urjlr")
+progressionSpeed = 0.05
+
+[node name="Digit1" type="TextureRect" parent="CostFancyText"]
+layout_mode = 1
+offset_left = 84.0
+offset_top = -3.0
+offset_right = 101.0
+offset_bottom = 23.0
+pivot_offset = Vector2(9, 14)
+texture = SubResource("AtlasTexture_4i1nv")
+script = ExtResource("13_urjlr")
+progressionSpeed = 0.05
+
+[node name="Digit2" type="TextureRect" parent="CostFancyText"]
+layout_mode = 1
+offset_left = 101.0
+offset_top = -3.0
+offset_right = 118.0
+offset_bottom = 23.0
+pivot_offset = Vector2(9, 14)
+texture = SubResource("AtlasTexture_4i1nv")
+script = ExtResource("13_urjlr")
+progressionSpeed = 0.05
+
+[node name="Digit3" type="TextureRect" parent="CostFancyText"]
+layout_mode = 1
+offset_left = 118.0
+offset_top = -3.0
+offset_right = 135.0
+offset_bottom = 23.0
+pivot_offset = Vector2(9, 14)
+texture = SubResource("AtlasTexture_4i1nv")
+script = ExtResource("13_urjlr")
+progressionSpeed = 0.05
+
+[node name="Digit4" type="TextureRect" parent="CostFancyText"]
+layout_mode = 1
+offset_left = 135.0
+offset_top = -3.0
+offset_right = 152.0
+offset_bottom = 23.0
+pivot_offset = Vector2(9, 14)
+texture = SubResource("AtlasTexture_4i1nv")
+script = ExtResource("13_urjlr")
+progressionSpeed = 0.05
+
+[node name="Digit5" type="TextureRect" parent="CostFancyText"]
+layout_mode = 1
+offset_left = 152.0
+offset_top = -3.0
+offset_right = 169.0
+offset_bottom = 23.0
+pivot_offset = Vector2(9, 14)
+texture = SubResource("AtlasTexture_4i1nv")
+script = ExtResource("13_urjlr")
+progressionSpeed = 0.05
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4ashq")
+}
+autoplay = "Come_In"
+
+[connection signal="pressed" from="PurchaseButton" to="." method="_purchase"]
 [connection signal="pressed" from="LeaveButton" to="." method="_leave"]

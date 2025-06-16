@@ -1,4 +1,4 @@
-[gd_scene load_steps=115 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=118 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -48,6 +48,7 @@
 [ext_resource type="PackedScene" uid="uid://b4hh8bo1smael" path="res://Weapons/fusion_gun.tscn" id="26_bm88s"]
 [ext_resource type="PackedScene" uid="uid://c7luxergjkvge" path="res://Ticks/goldenTick.tscn" id="26_qq2te"]
 [ext_resource type="Script" uid="uid://cjrdr5vevctt2" path="res://Scripts/CameraManager.gd" id="28_vju87"]
+[ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="32_v6dd8"]
 [ext_resource type="Texture2D" uid="uid://i1xe2b0kyi2x" path="res://Sprites/Weapons/1xTag.png" id="37_t1gdd"]
 [ext_resource type="PackedScene" uid="uid://cfn422rddvnex" path="res://Ticks/splitterTick.tscn" id="38_6dxic"]
 [ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="39_jcssb"]
@@ -120,10 +121,26 @@ Vector2i(4, 0): {
 }
 
 [sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
-font = ExtResource("2_6x8gx")
-font_size = 32
+font = ExtResource("32_v6dd8")
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
 shadow_offset = Vector2(2, 2)
+
+[sub_resource type="GDScript" id="GDScript_v6dd8"]
+resource_name = "ShopNotification"
+script/source = "extends Label
+@onready var GameManager = %GameManager
+
+func _process(delta: float) -> void:
+	if GameManager.yearnsForTheShop and not GameManager.inShop:
+		visible = true
+		text = \"SHOP INCOMING!
+		KILL TICKS:\" + str(GameManager._get_alive_ticks())
+	else:
+		visible = false
+"
 
 [sub_resource type="LabelSettings" id="LabelSettings_hhpop"]
 font = ExtResource("2_6x8gx")
@@ -272,6 +289,10 @@ margin = Rect2(0, 1, 0, 0)
 [sub_resource type="Curve" id="Curve_w8pl3"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.842657, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.47407, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="Curve" id="Curve_v6dd8"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.4, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_myk64"]
 atlas = ExtResource("19_au6pd")
@@ -732,8 +753,6 @@ splatDir = NodePath("../Splats")
 challengeIcons = Array[Texture2D]([null, ExtResource("49_wlaby"), ExtResource("13_n2ske"), ExtResource("14_t2066")])
 ShopObject = ExtResource("16_08p1n")
 ShopSpawnLocation = NodePath("../UI/OverlayUI/Control")
-purchaseLemonCost = Array[int]([0])
-purchaseLemonMultiplier = Array[float]([1.0])
 
 [node name="SpawnTimer" type="Timer" parent="GameManager"]
 wait_time = 4.0
@@ -830,6 +849,29 @@ size_flags_vertical = 3
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="ShopNotification" type="Label" parent="UI/OverlayUI/Control"]
+z_index = 1
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -35.0
+offset_right = -1.0
+offset_bottom = 5.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("32_v6dd8")
+text = "SHOP INCOMING!
+KILL TICKS:100"
+label_settings = SubResource("LabelSettings_vlbth")
+horizontal_alignment = 1
+justification_flags = 160
+script = SubResource("GDScript_v6dd8")
+
 [node name="LemonMeterContainer" type="Control" parent="UI/OverlayUI/Control"]
 layout_mode = 1
 anchors_preset = 1
@@ -845,15 +887,20 @@ mouse_filter = 1
 z_index = 1
 texture_filter = 3
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -12.0
-offset_right = 6.0
-offset_bottom = 18.0
+offset_left = -39.0
+offset_top = -6.0
+offset_right = -3.0
+offset_bottom = 24.0
+grow_horizontal = 0
 grow_vertical = 0
-text = "31"
+theme_override_fonts/font = ExtResource("32_v6dd8")
+text = "100,000,000
+"
 label_settings = SubResource("LabelSettings_vlbth")
 justification_flags = 160
 
@@ -1083,7 +1130,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LaserCannonButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+[node name="LaserCannonButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer", "one_shot_label_to_remove", "one_shot_removal_particle")]
 texture_filter = 1
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_go6qq")
@@ -1098,6 +1145,10 @@ WeaponContainer = NodePath("../../../../../../WeaponContainer")
 lemonRequirement = 14
 one_shot = true
 isDisabled = true
+remove_one_shot_on_upgrade = true
+remove_one_shot_upgrade_ID = 3
+one_shot_label_to_remove = NodePath("TextureRect")
+one_shot_removal_particle = NodePath("RemoveLabel")
 
 [node name="TextureRect" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton"]
 layout_mode = 0
@@ -1136,6 +1187,22 @@ emission_sphere_radius = 23.12
 spread = 56.11
 gravity = Vector2(0, -10)
 scale_amount_curve = SubResource("Curve_w8pl3")
+
+[node name="RemoveLabel" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton"]
+position = Vector2(24, 23)
+emitting = false
+amount = 1
+texture = ExtResource("37_t1gdd")
+lifetime = 2.0
+one_shot = true
+direction = Vector2(0, 10)
+spread = 0.0
+gravity = Vector2(119.98, -245)
+initial_velocity_min = 191.78
+initial_velocity_max = 191.78
+linear_accel_max = 0.65
+angle_max = 560.8
+angle_curve = SubResource("Curve_v6dd8")
 
 [node name="FusionGunButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
 texture_filter = 1
@@ -1343,6 +1410,7 @@ script = ExtResource("28_vju87")
 [node name="Ticks_Only_SpawnLocation" type="Node2D" parent="."]
 
 [node name="Tick" parent="Ticks_Only_SpawnLocation" instance=ExtResource("5_j4cnm")]
+roundID = -1
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 

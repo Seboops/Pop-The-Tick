@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://8d6hrjcppc1m"
+path="res://.godot/imported/Golfinho font 8x7 accent outline.fnt-0104a27571b9d7f7642c37304b36665a.fontdata"
+
+[deps]
+
+source_file="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt"
+dest_files=["res://.godot/imported/Golfinho font 8x7 accent outline.fnt-0104a27571b9d7f7642c37304b36665a.fontdata"]
+
+[params]
+
+fallbacks=[Resource("res://ThaleahFat.ttf")]
+compress=true
+scaling_mode=1

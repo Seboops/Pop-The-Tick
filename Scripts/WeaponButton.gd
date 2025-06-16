@@ -9,6 +9,10 @@ extends TextureButton
 @export var one_shot : bool
 @export var isDisabled = false
 @export var increaseMultiplier : float = 1
+@export var remove_one_shot_on_upgrade : bool
+@export var remove_one_shot_upgrade_ID : int = -1
+@export var one_shot_label_to_remove : TextureRect
+@export var one_shot_removal_particle : CPUParticles2D
 func ready():
 	pressed.connect(_switchWeapon)
 	weaponToSwitchTo = weapon #removelater
@@ -23,6 +27,11 @@ func _process(_delta):
 	if(isDisabled): visible = false
 	if(DebugModeHandler.enableDebug && DebugModeHandler.allWeaponsEnabled):
 		isDisabled = false
+	
+	if remove_one_shot_on_upgrade and one_shot and GameManager.upgradeLevels[remove_one_shot_upgrade_ID] > 0:
+		one_shot = false
+		one_shot_label_to_remove.visible = false
+		one_shot_removal_particle.emitting = true
 
 func _switchWeapon():
 	if(GameManager.lemons < lemonRequirement): return

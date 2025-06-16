@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3 uid="uid://drgpbdfbh2iy6"]
+
+[ext_resource type="Texture2D" uid="uid://dj8m3i28epa58" path="res://Sprites/UI/Shop/PurchaseIcons/GoldenChanceUp.png" id="1_p6mqo"]
+[ext_resource type="Texture2D" uid="uid://st2vqkqqa2b4" path="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsSelectionRing.png" id="2_d35ky"]
+[ext_resource type="BitMap" uid="uid://c471sln53m66i" path="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsClickMask.png" id="3_1661j"]
+[ext_resource type="Script" uid="uid://b3wpo5tei7ks1" path="res://Scripts/ShopButton.gd" id="4_criak"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d35ky"]
+atlas = ExtResource("1_p6mqo")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1661j"]
+atlas = ExtResource("1_p6mqo")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qq7oh"]
+atlas = ExtResource("1_p6mqo")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_criak"]
+atlas = ExtResource("1_p6mqo")
+region = Rect2(144, 0, 48, 48)
+
+[node name="golden_lemon_more" type="TextureButton"]
+texture_filter = 1
+offset_right = 48.0
+offset_bottom = 48.0
+texture_normal = SubResource("AtlasTexture_d35ky")
+texture_pressed = SubResource("AtlasTexture_1661j")
+texture_hover = SubResource("AtlasTexture_qq7oh")
+texture_disabled = SubResource("AtlasTexture_criak")
+texture_focused = ExtResource("2_d35ky")
+texture_click_mask = ExtResource("3_1661j")
+script = ExtResource("4_criak")
+PurchaseType = 2
+description = "More Golden Ticks
+Increases the chance for a tick
+to be golden by +0.05%"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
