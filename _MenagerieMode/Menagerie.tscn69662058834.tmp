@@ -1,0 +1,152 @@
+[gd_scene load_steps=16 format=3 uid="uid://516hifbo5pmn"]
+
+[ext_resource type="Script" uid="uid://bgw4c7ajhehio" path="res://_MenagerieMode/object_manager.gd" id="1_4y7mg"]
+[ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="2_fya48"]
+[ext_resource type="Script" uid="uid://ceksa4frs5k2p" path="res://_MenagerieMode/ObjectSelectionButton.gd" id="3_8ksrk"]
+[ext_resource type="Texture2D" uid="uid://boomsyvdrcedb" path="res://Sprites/Weapons/LaserDebug.png" id="3_jplaq"]
+[ext_resource type="PackedScene" uid="uid://cvprsb8ymak76" path="res://_MenagerieMode/rock.tscn" id="5_f7dtc"]
+[ext_resource type="PackedScene" uid="uid://cmikkr2fw1cso" path="res://_MenagerieMode/Ticks/menagerie_tick.tscn" id="6_1nqws"]
+[ext_resource type="Script" uid="uid://ba06syqlgsykg" path="res://_MenagerieMode/menagerieRegion.gd" id="6_fya48"]
+
+[sub_resource type="Gradient" id="Gradient_tnu0n"]
+colors = PackedColorArray(0.0558022, 0.332052, 0.0781986, 1, 0.358623, 0.667244, 2.5028e-06, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_f7dtc"]
+fractal_lacunarity = 3.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fya48"]
+width = 1080
+height = 1080
+color_ramp = SubResource("Gradient_tnu0n")
+noise = SubResource("FastNoiseLite_f7dtc")
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_tnu0n"]
+vertices = PackedVector2Array(534, 534, -534, 534, -534, -534, 534, -534)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-544, -544, -544, 544, 544, 544, 544, -544)])
+parsed_geometry_type = 0
+source_geometry_group_name = &"1xAvoidance"
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1nqws"]
+vertices = PackedVector2Array(534, 534, -534, 534, -534, -534, 534, -534)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-544, -544, -544, 544, 544, 544, 544, -544)])
+parsed_geometry_type = 0
+source_geometry_group_name = &"1xAvoidance"
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_8ksrk"]
+vertices = PackedVector2Array(534, 534, -534, 534, -534, -534, 534, -534)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-544, -544, -544, 544, 544, 544, 544, -544)])
+parsed_geometry_type = 0
+source_geometry_group_name = &"1xAvoidance"
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4y7mg"]
+vertices = PackedVector2Array(534, 534, -534, 534, -534, -534, 534, -534)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-544, -544, -544, 544, 544, 544, 544, -544)])
+parsed_geometry_type = 0
+source_geometry_group_name = &"1xAvoidance"
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qybmm"]
+vertices = PackedVector2Array(534, 534, -534, 534, -534, -534, 534, -534)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-544, -544, -544, 544, 544, 544, 544, -544)])
+parsed_geometry_type = 0
+source_geometry_group_name = &"1xAvoidance"
+
+[node name="Menagerie" type="Node2D"]
+texture_filter = 1
+
+[node name="ObjectManager" type="Node2D" parent="." node_paths=PackedStringArray("objectDirectory", "tickDirectory", "navigationRegions")]
+script = ExtResource("1_4y7mg")
+selectedObject = ExtResource("5_f7dtc")
+objectDirectory = NodePath("../Objects")
+tickDirectory = NodePath("../Ticks")
+navigationRegions = [NodePath("../NavigationRegion2D"), NodePath("../NavigationRegion2D 2X"), NodePath("../NavigationRegion2D 3X"), NodePath("../NavigationRegion2D 4X"), NodePath("../NavigationRegion2D 5x")]
+
+[node name="Objects" type="Node2D" parent="."]
+
+[node name="Ticks" type="Node2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TextureButton" type="TextureButton" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("3_jplaq")
+texture_pressed = ExtResource("2_fya48")
+
+[node name="RockSelect" type="Button" parent="UI" node_paths=PackedStringArray("objectManager")]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Rock
+"
+script = ExtResource("3_8ksrk")
+objectManager = NodePath("../../ObjectManager")
+objectToSelect = ExtResource("5_f7dtc")
+isObstacle = true
+
+[node name="TickSelect" type="Button" parent="UI" node_paths=PackedStringArray("objectManager")]
+offset_left = 72.0
+offset_right = 111.0
+offset_bottom = 54.0
+text = "Tick
+
+"
+script = ExtResource("3_8ksrk")
+objectManager = NodePath("../../ObjectManager")
+objectToSelect = ExtResource("6_1nqws")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -100
+texture = SubResource("NoiseTexture2D_fya48")
+
+[node name="MenagerieTick" parent="." instance=ExtResource("6_1nqws")]
+position = Vector2(-62, 37)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+process_priority = -1
+navigation_polygon = SubResource("NavigationPolygon_tnu0n")
+use_edge_connections = false
+script = ExtResource("6_fya48")
+
+[node name="NavigationRegion2D 2X" type="NavigationRegion2D" parent="."]
+process_priority = -1
+navigation_polygon = SubResource("NavigationPolygon_1nqws")
+use_edge_connections = false
+navigation_layers = 2
+script = ExtResource("6_fya48")
+
+[node name="NavigationRegion2D 3X" type="NavigationRegion2D" parent="."]
+process_priority = -1
+navigation_polygon = SubResource("NavigationPolygon_8ksrk")
+use_edge_connections = false
+navigation_layers = 4
+script = ExtResource("6_fya48")
+
+[node name="NavigationRegion2D 4X" type="NavigationRegion2D" parent="."]
+process_priority = -1
+navigation_polygon = SubResource("NavigationPolygon_4y7mg")
+use_edge_connections = false
+navigation_layers = 8
+script = ExtResource("6_fya48")
+
+[node name="NavigationRegion2D 5x" type="NavigationRegion2D" parent="."]
+process_priority = -1
+navigation_polygon = SubResource("NavigationPolygon_qybmm")
+use_edge_connections = false
+navigation_layers = 16
+script = ExtResource("6_fya48")
+
+[connection signal="pressed" from="UI/TextureButton" to="NavigationRegion2D" method="_ready"]

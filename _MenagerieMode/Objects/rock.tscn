@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvprsb8ymak76"]
+
+[ext_resource type="Script" uid="uid://dcikndnrt2sxf" path="res://_MenagerieMode/Objects/menagerieObject.gd" id="1_c1bxq"]
+[ext_resource type="Texture2D" uid="uid://qnn6y45evah2" path="res://_MenagerieMode/Sprites/Rock.png" id="1_k3etp"]
+
+[node name="Rock" type="Node2D" node_paths=PackedStringArray("CollisionBody")]
+z_index = 1
+y_sort_enabled = true
+script = ExtResource("1_c1bxq")
+CollisionBody = NodePath("StaticBody2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+texture = ExtResource("1_k3etp")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["MenagerieErodeNavigation"]]
+y_sort_enabled = true
+collision_layer = 5
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+y_sort_enabled = true
+polygon = PackedVector2Array(-19, 18, -22, 15, -21, 5, -18, -4, -11, -11, -2, -17, 9, -18, 18, -16, 20, -12, 21, 6, 21, 11, 20, 15, 18, 18, 10, 20, -7, 20, -15, 19)

@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbq7gr6idjg3n"]
+
+[ext_resource type="Texture2D" uid="uid://bstlogncpyp6f" path="res://_MenagerieMode/Sprites/CopperPipeArch.png" id="1_wrehc"]
+[ext_resource type="Script" uid="uid://dcikndnrt2sxf" path="res://_MenagerieMode/Objects/menagerieObject.gd" id="1_x37t2"]
+
+[node name="Arch" type="Node2D" node_paths=PackedStringArray("CollisionBody")]
+y_sort_enabled = true
+script = ExtResource("1_x37t2")
+CollisionBody = NodePath("StaticBody2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visibility_layer = 2
+y_sort_enabled = true
+texture = ExtResource("1_wrehc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["MenagerieErodeNavigation"]]
+position = Vector2(0, 28)
+collision_layer = 5
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-43, 5, -22, 5, -22, -2, -43, -2)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(66, 0)
+polygon = PackedVector2Array(-43, 5, -22, 5, -22, -2, -43, -2)

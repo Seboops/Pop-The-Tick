@@ -1,0 +1,97 @@
+[gd_scene load_steps=10 format=3 uid="uid://cmikkr2fw1cso"]
+
+[ext_resource type="Script" uid="uid://e0i6rrhlklbp" path="res://_MenagerieMode/menagerie_tick.gd" id="1_png2j"]
+[ext_resource type="Texture2D" uid="uid://p13nvvcahftq" path="res://Sprites/Ticks/Tick5x.png" id="2_s56s5"]
+[ext_resource type="Texture2D" uid="uid://boomsyvdrcedb" path="res://Sprites/Weapons/LaserDebug.png" id="3_skq6j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nqws"]
+atlas = ExtResource("2_s56s5")
+region = Rect2(0, 0, 220, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ksrk"]
+atlas = ExtResource("2_s56s5")
+region = Rect2(220, 0, 220, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4y7mg"]
+atlas = ExtResource("2_s56s5")
+region = Rect2(0, 0, 220, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qybmm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nqws")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ksrk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y7mg")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tnu0n"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fya48"]
+
+[node name="MenagerieTick" type="CharacterBody2D"]
+z_index = -1
+collision_layer = 2
+motion_mode = 1
+wall_min_slide_angle = 0.0
+safe_margin = 0.01
+script = ExtResource("1_png2j")
+domainRadius = 50.0
+walkSpeed = 40.0
+rotateSpeed = 20
+tickScale = 1.0
+
+[node name="AttentionSpan" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+target_desired_distance = 33.0
+path_max_distance = 40.0
+radius = 32.0
+time_horizon_obstacles = 1.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(9.53674e-07, 1.36424e-12)
+rotation = 3.14159
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_qybmm")
+animation = &"walk"
+autoplay = "idle"
+offset = Vector2(-35, 0.000155489)
+
+[node name="debugIndicator" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.545098)
+scale = Vector2(0.56511, 0.56511)
+texture = ExtResource("3_skq6j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_tnu0n")
+
+[node name="AbortTimer" type="Timer" parent="."]
+wait_time = 15.0
+autostart = true
+
+[node name="Tester" type="ShapeCast2D" parent="."]
+position = Vector2(75, 26)
+shape = SubResource("CircleShape2D_fya48")
+target_position = Vector2(0, 0)
+
+[connection signal="timeout" from="AttentionSpan" to="." method="_on_attention_span_timeout"]
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="timeout" from="AbortTimer" to="." method="_on_abort_timer_timeout"]
