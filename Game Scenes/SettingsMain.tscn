@@ -93,11 +93,13 @@ alignment = 1
 [node name="CheckButton" type="CheckButton" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Fullscreen"
+flat = true
 
 [node name="CheckBox" type="CheckBox" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 button_group = SubResource("ButtonGroup_mqn74")
 text = "Fullscreen"
+flat = true
 
 [node name="CheckBox2" type="CheckBox" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2

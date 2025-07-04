@@ -1,13 +1,11 @@
-[gd_resource type="Theme" load_steps=75 format=3 uid="uid://c13ld36fg7tx1"]
+[gd_resource type="Theme" load_steps=69 format=3 uid="uid://c13ld36fg7tx1"]
 
 [ext_resource type="FontFile" uid="uid://b6661ldgi4ckp" path="res://KimsBitHand.ttf" id="1_mepum"]
 [ext_resource type="Texture2D" uid="uid://w1kuugpnio5c" path="res://Sprites/Title Screen/SettingsCheckbox2.png" id="2_i6ipy"]
-[ext_resource type="Texture2D" uid="uid://c52lrbhyxwwsn" path="res://Sprites/Title Screen/SettingsButton1.png" id="2_ixot7"]
 [ext_resource type="Texture2D" uid="uid://bdpj0cf7ohmbd" path="res://Sprites/Title Screen/SettingsSwitches.png" id="2_o20xp"]
 [ext_resource type="Texture2D" uid="uid://ra1q2o8yncnw" path="res://Sprites/Title Screen/SettingsPanelBG.png" id="2_w77m7"]
 [ext_resource type="Texture2D" uid="uid://b4h6e08t5blq7" path="res://Sprites/Title Screen/TabNavButtons.png" id="3_fmmur"]
 [ext_resource type="Texture2D" uid="uid://c3lccmaagoqi4" path="res://Sprites/Title Screen/SettingsCheckboxDisabled2.png" id="3_k3e3i"]
-[ext_resource type="Texture2D" uid="uid://o8yhqec3rcxu" path="res://Sprites/Title Screen/SettingsButton3.png" id="3_thfrx"]
 [ext_resource type="Texture2D" uid="uid://bodldxqandnej" path="res://Sprites/Title Screen/SettingsTabs.png" id="4_hmg8e"]
 [ext_resource type="Texture2D" uid="uid://cn23qseq7sueo" path="res://Sprites/Title Screen/SettingsRadialButton2.png" id="4_ji4l2"]
 [ext_resource type="Texture2D" uid="uid://18e7a4vw5mkx" path="res://Sprites/Title Screen/SettingsRadialButtonDisabled2.png" id="5_ixot7"]
@@ -23,36 +21,6 @@
 [ext_resource type="Texture2D" uid="uid://donq3hewoets0" path="res://Sprites/Title Screen/SettingsSliderBGFilledHighlight.png" id="14_yff0e"]
 [ext_resource type="Texture2D" uid="uid://dmdlldxyk12bt" path="res://Sprites/Title Screen/SettingsSliderBG.png" id="15_7cv8h"]
 [ext_resource type="Texture2D" uid="uid://b5hq1uvhyp6dq" path="res://Sprites/Title Screen/TextBox1.png" id="18_1h6ad"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iebgr"]
-texture = ExtResource("2_ixot7")
-texture_margin_left = 5.0
-texture_margin_top = 5.0
-texture_margin_right = 5.0
-texture_margin_bottom = 10.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7d412"]
-texture = ExtResource("2_ixot7")
-texture_margin_left = 5.0
-texture_margin_top = 5.0
-texture_margin_right = 5.0
-texture_margin_bottom = 10.0
-expand_margin_top = 1.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pogt7"]
-texture = ExtResource("2_ixot7")
-texture_margin_left = 5.0
-texture_margin_top = 5.0
-texture_margin_right = 5.0
-texture_margin_bottom = 10.0
-expand_margin_top = 1.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7cv8h"]
-texture = ExtResource("3_thfrx")
-texture_margin_left = 6.0
-texture_margin_top = 8.0
-texture_margin_right = 6.0
-texture_margin_bottom = 7.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xfng4"]
 atlas = ExtResource("2_o20xp")
@@ -310,10 +278,6 @@ Button/colors/font_focus_color = Color(0.141176, 0.623529, 0.870588, 1)
 Button/colors/font_hover_color = Color(0.25098, 0.2, 0.32549, 1)
 Button/colors/font_pressed_color = Color(0.101961, 0.478431, 0.243137, 1)
 Button/fonts/font = ExtResource("1_mepum")
-Button/styles/disabled = SubResource("StyleBoxTexture_iebgr")
-Button/styles/hover = SubResource("StyleBoxTexture_7d412")
-Button/styles/normal = SubResource("StyleBoxTexture_pogt7")
-Button/styles/pressed = SubResource("StyleBoxTexture_7cv8h")
 CheckBox/icons/checked = ExtResource("2_i6ipy")
 CheckBox/icons/checked_disabled = ExtResource("3_k3e3i")
 CheckBox/icons/radio_checked = ExtResource("4_ji4l2")
