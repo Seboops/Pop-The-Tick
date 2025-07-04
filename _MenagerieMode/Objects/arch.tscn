@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dcikndnrt2sxf" path="res://_MenagerieMode/Objects/menagerieObject.gd" id="1_x37t2"]
 
 [node name="Arch" type="Node2D" node_paths=PackedStringArray("CollisionBody")]
+z_index = 1
 y_sort_enabled = true
 script = ExtResource("1_x37t2")
 CollisionBody = NodePath("StaticBody2D")
@@ -11,10 +12,11 @@ CollisionBody = NodePath("StaticBody2D")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 visibility_layer = 2
 y_sort_enabled = true
+position = Vector2(0, -21)
 texture = ExtResource("1_wrehc")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." groups=["MenagerieErodeNavigation"]]
-position = Vector2(0, 28)
+position = Vector2(0, 7)
 collision_layer = 5
 collision_mask = 4
 

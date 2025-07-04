@@ -1,4 +1,4 @@
-[gd_scene load_steps=118 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=119 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -51,6 +51,7 @@
 [ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="32_v6dd8"]
 [ext_resource type="Texture2D" uid="uid://i1xe2b0kyi2x" path="res://Sprites/Weapons/1xTag.png" id="37_t1gdd"]
 [ext_resource type="PackedScene" uid="uid://cfn422rddvnex" path="res://Ticks/splitterTick.tscn" id="38_6dxic"]
+[ext_resource type="Script" uid="uid://bjhejbun1p674" path="res://Game Scenes/weaponSelectFromKeys.gd" id="39_0rgux"]
 [ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="39_jcssb"]
 [ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="40_2lr23"]
 [ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="41_fukmu"]
@@ -1011,6 +1012,12 @@ offset_left = -160.0
 offset_bottom = 160.0
 grow_horizontal = 0
 mouse_filter = 1
+script = ExtResource("39_0rgux")
+
+[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
 layout_direction = 3

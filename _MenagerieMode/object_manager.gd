@@ -12,29 +12,24 @@ var mouseDown = false
 var mouseJustDown = false
 var lastMousePositionLocal : Vector2
 var mousePositionLocal : Vector2
+var mousePositionMovement : Vector2
 @onready var growArea : Area2D = $Area2D
 
 func _process(delta: float) -> void:
+	cameraObject.moveCamera = false
 	if mouseDown:
 		match mode:
 			MODES.GROW_TICKS:
 				growTicks()
 			MODES.OBJECT_MOVE:
 				moveObjects()
-
-	mouseJustDown = false
-func _physics_process(delta: float) -> void:
-	mousePositionLocal = get_global_mouse_position()
-	if mouseDown:
-		match mode:
 			MODES.MOVE_CAMERA:
-				moveCamera()
-	lastMousePositionLocal = get_global_mouse_position()
+				cameraObject.moveCamera = true
+	mouseJustDown = false
+
 func _unhandled_input(event):
 	if(event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT): 
 		if event.is_pressed():
-			lastMousePositionLocal = get_local_mouse_position()
-			mousePositionLocal = get_local_mouse_position()
 			mouseDown = true
 			mouseJustDown = true
 			if mode == MODES.OBJECT_PLACEMENT:
@@ -49,7 +44,7 @@ func setGrow():
 func setCamera() -> void:
 	mode = MODES.MOVE_CAMERA
 func setMode(modeSet : int):
-	mode
+	mode = modeSet
 func setMove():
 	mode = MODES.OBJECT_MOVE
 func spawnObjects():
@@ -73,8 +68,6 @@ func growTicks():
 			var tick : MenagerieTick = obj
 			tick.tickScale += get_process_delta_time()
 			tick.tickScale = clamp(tick.tickScale,1,5)
-func moveCamera():
-	cameraObject.position += lastMousePositionLocal - mousePositionLocal
 func moveObjects():
 	var smallestDistance : float = INF
 	var selectedChild : Node2D = null

@@ -1,4 +1,4 @@
-res://_MenagerieMode/Objects/rock.tscn
+res://_MenagerieMode/Menagerie.tscn
 res://Scripts/fullscreen_handler.gd
 res://SpriteFrame Assets/Tick.tres
 res://Scripts/laserCannon.gd
@@ -15,8 +15,11 @@ res://Weapons/hammer.tscn
 res://Objects/ShopButtons/golden_lemon_more.tscn
 res://Objects/ShopButtons/hammer_cooldown_decrease.tscn
 res://Objects/ShopButtons/laser_cannon_not_single.tscn
-res://_MenagerieMode/Menagerie.tscn
+res://_MenagerieMode/Objects/rock.tscn
 res://_MenagerieMode/Ticks/menagerie_tick.tscn
 res://_MenagerieMode/Objects/arch.tscn
-res://_MenagerieMode/Objects/menagerieObject.gd
-res://_MenagerieMode/ObjectSelectionButton.gd
+res://_MenagerieMode/moveCamera.gd
+res://Ticks/tick_fire.tscn
+res://Game Scenes/weaponSelectFromKeys.gd
+res://Game Scenes/SettingsMain.tscn
+res://Themes/Settings1.tres
