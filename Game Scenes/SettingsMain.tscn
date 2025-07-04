@@ -1,9 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://6ywy52be1vu0"]
+[gd_scene load_steps=3 format=3 uid="uid://6ywy52be1vu0"]
 
 [ext_resource type="Texture2D" uid="uid://b2bki7vr4l8gh" path="res://Sprites/Title Screen/Settings/SettingsBG.png" id="1_dwnxu"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="2_mll2j"]
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_mqn74"]
 
 [node name="SettingsMain" type="Control"]
 texture_filter = 1
@@ -53,17 +51,23 @@ theme = ExtResource("2_mll2j")
 
 [node name="TabContainer" type="TabContainer" parent="Menu1"]
 custom_minimum_size = Vector2(192, 0)
-layout_mode = 2
-offset_left = 411.0
-offset_top = 248.0
-offset_right = 603.0
-offset_bottom = 468.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.5
+offset_top = -110.0
+offset_right = 175.5
+offset_bottom = 110.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
-current_tab = 0
+current_tab = 1
 
 [node name="General" type="Control" parent="Menu1/TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -90,38 +94,46 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="CheckButton" type="CheckButton" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-text = "Fullscreen"
-flat = true
-
-[node name="CheckBox" type="CheckBox" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-button_group = SubResource("ButtonGroup_mqn74")
-text = "Fullscreen"
-flat = true
-
-[node name="CheckBox2" type="CheckBox" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer/VBoxContainer"]
+[node name="Fullscreen" type="CheckBox" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 disabled = true
 text = "Fullscreen"
 
 [node name="Audio" type="Control" parent="Menu1/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Menu1/TabContainer/Audio"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu1/TabContainer/Audio/ScrollContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Music Volume" type="Label" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="HSlider" type="HSlider" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
 
 [node name="Controls" type="Control" parent="Menu1/TabContainer"]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
-
-[node name="Panel" type="Panel" parent="Menu1"]
-layout_mode = 2
-offset_left = 635.0
-offset_top = 248.0
-offset_right = 771.0
-offset_bottom = 401.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3

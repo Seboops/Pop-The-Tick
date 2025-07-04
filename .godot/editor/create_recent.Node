@@ -1,9 +1,9 @@
+Label
+HSlider
 CheckBox
 CheckButton
 MarginContainer
-HSlider
 HSplitContainer
-Label
 VBoxContainer
 ScrollContainer
 Control
@@ -12,4 +12,3 @@ Panel
 MenuButton
 NinePatchRect
 TextureRect
-ColorRect
