@@ -318,17 +318,17 @@ position = Vector2(10, -7)
 
 [node name="ShockTimer3" type="Timer" parent="."]
 
-[node name="shockSound" type="AudioStreamPlayer" parent="."]
+[node name="shockSound" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("4_b6hfo")
 
 [node name="chargeTimer" type="Timer" parent="."]
 wait_time = 20.0
 
-[node name="ChargeSound" type="AudioStreamPlayer" parent="."]
+[node name="ChargeSound" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("9_ot7cp")
 autoplay = true
 
-[node name="electricitySound" type="AudioStreamPlayer" parent="."]
+[node name="electricitySound" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("10_s7nfg")
 autoplay = true
 

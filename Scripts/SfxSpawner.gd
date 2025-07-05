@@ -37,3 +37,4 @@ func random_pitch_play(inputAudio : AudioStream, min : float = 1, max : float = 
 	SFX.stream = inputAudio
 	SFX.pitch_scale = randf_range(min,max)
 	SFX.autoplay = true
+	SFX.add_to_group("SFX Audio Stream Players")

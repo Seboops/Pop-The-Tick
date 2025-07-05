@@ -1,7 +1,257 @@
-[gd_scene load_steps=3 format=3 uid="uid://6ywy52be1vu0"]
+[gd_scene load_steps=31 format=3 uid="uid://6ywy52be1vu0"]
 
 [ext_resource type="Texture2D" uid="uid://b2bki7vr4l8gh" path="res://Sprites/Title Screen/Settings/SettingsBG.png" id="1_dwnxu"]
+[ext_resource type="AudioStream" uid="uid://cwd0a8ggkosy5" path="res://Songs/Settings1/Setting The Beat.ogg" id="1_mll2j"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="2_mll2j"]
+[ext_resource type="Texture2D" uid="uid://dp6nl3njlwl63" path="res://Sprites/Title Screen/SettingsConfirmButton.png" id="5_dbeqn"]
+[ext_resource type="Texture2D" uid="uid://ckbdage0d5qqb" path="res://Sprites/Title Screen/SettingsRecycleBin.png" id="6_6pn33"]
+[ext_resource type="Texture2D" uid="uid://ni00qi562eb" path="res://Sprites/Title Screen/SettingsConfirmButtonFocus.png" id="6_dbeqn"]
+[ext_resource type="Texture2D" uid="uid://qkedcdga02sm" path="res://Sprites/Title Screen/SettingsRecycleFocus.png" id="7_lome8"]
+[ext_resource type="Texture2D" uid="uid://f2bcr25lku4h" path="res://Sprites/Title Screen/SettingsExitDoor.png" id="8_lome8"]
+
+[sub_resource type="GDScript" id="GDScript_ynftu"]
+resource_name = "SettingsExitManager"
+script/source = "extends Control
+func exit():
+	$AnimationPlayer.play(\"exit\")
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == \"exit\":
+		SettingsManager.load_settings()
+		get_tree().change_scene_to_file(\"res://Game Scenes/Title.tscn\")
+"
+
+[sub_resource type="Animation" id="Animation_km0sd"]
+resource_name = "exit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Fader To Black:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Menu1:anchor_top")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(4.75683, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Menu1:anchor_bottom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(4.75, 1),
+"update": 0,
+"values": [1.0, 2.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../AudioStreamPlayer:metadata/ExtraVolume")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(40.7859, 1),
+"update": 0,
+"values": [0.0, -50.0]
+}
+
+[sub_resource type="Animation" id="Animation_ynftu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Fader To Black:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Menu1:anchor_top")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Menu1:anchor_bottom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../AudioStreamPlayer:metadata/ExtraVolume")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ynftu"]
+_data = {
+&"RESET": SubResource("Animation_ynftu"),
+&"exit": SubResource("Animation_km0sd")
+}
+
+[sub_resource type="GDScript" id="GDScript_ttdrl"]
+resource_name = "FullscreenCheckbox"
+script/source = "extends CheckBox
+func _process(delta: float) -> void:
+	button_pressed = SettingsManager.fullscreen
+
+func _on_pressed() -> void:
+	SettingsManager.fullscreen = button_pressed
+	print(button_pressed)
+"
+
+[sub_resource type="GDScript" id="GDScript_lome8"]
+resource_name = "IntegerScalingCheckbox"
+script/source = "extends CheckBox
+func _process(_delta : float) -> void:
+	button_pressed = SettingsManager.integerScaling
+
+func _on_pressed() -> void:
+	SettingsManager.integerScaling = button_pressed
+"
+
+[sub_resource type="GDScript" id="GDScript_6pn33"]
+resource_name = "MusicSlider"
+script/source = "extends HSlider
+
+func _ready() -> void:
+	value = SettingsManager.musicVolume
+
+func _on_drag_ended(value_set_to: bool) -> void:
+	SettingsManager.musicVolume = value
+"
+
+[sub_resource type="GDScript" id="GDScript_km0sd"]
+resource_name = "SFXSlider"
+script/source = "extends HSlider
+
+func _ready() -> void:
+	value = SettingsManager.sfxVolume
+
+func _on_drag_ended(value_set_to: bool) -> void:
+	SettingsManager.sfxVolume = value
+"
+
+[sub_resource type="GDScript" id="GDScript_jbbbo"]
+resource_name = "WeaponSelectionDirection"
+script/source = "extends CheckButton
+
+
+func _process(delta: float) -> void:
+	if button_pressed:
+		text = \"Weapon Selection: Right-Left\"
+	else:
+		text = \"Weapon Selection: Left-Right\"
+
+
+
+
+func _on_pressed() -> void:
+	SettingsManager.weaponSelectionRightLeft
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lome8"]
+atlas = ExtResource("5_dbeqn")
+region = Rect2(0, 0, 36, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km0sd"]
+atlas = ExtResource("5_dbeqn")
+region = Rect2(72, 0, 36, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynftu"]
+atlas = ExtResource("5_dbeqn")
+region = Rect2(36, 0, 36, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbbbo"]
+atlas = ExtResource("5_dbeqn")
+region = Rect2(110, 0, 34, 34)
+
+[sub_resource type="GDScript" id="GDScript_dbeqn"]
+resource_name = "ConfirmButton"
+script/source = "extends TextureButton
+
+
+
+func _on_pressed() -> void:
+	SettingsManager.save_changes()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pn33"]
+atlas = ExtResource("6_6pn33")
+region = Rect2(0, 0, 30, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yumx5"]
+atlas = ExtResource("6_6pn33")
+region = Rect2(60, 0, 30, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_by36c"]
+atlas = ExtResource("6_6pn33")
+region = Rect2(30, 0, 30, 35)
+
+[sub_resource type="GDScript" id="GDScript_by36c"]
+resource_name = "ResetButton"
+script/source = "extends TextureButton
+
+
+func _on_pressed() -> void:
+	SettingsManager.load_settings()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky2i3"]
+atlas = ExtResource("8_lome8")
+region = Rect2(0, 0, 25, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1s8qk"]
+atlas = ExtResource("8_lome8")
+region = Rect2(50, 0, 25, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqqos"]
+atlas = ExtResource("8_lome8")
+region = Rect2(25, 0, 25, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4n43"]
+atlas = ExtResource("8_lome8")
+region = Rect2(75, 0, 25, 29)
 
 [node name="SettingsMain" type="Control"]
 texture_filter = 1
@@ -11,6 +261,32 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Fader To Black" type="ColorRect" parent="."]
+z_index = 900
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="ExitManager" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_ynftu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ExitManager"]
+libraries = {
+&"": SubResource("AnimationLibrary_ynftu")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." groups=["Music Audio Stream Players"]]
+stream = ExtResource("1_mll2j")
+autoplay = true
+metadata/ExtraVolume = 0.0
 
 [node name="Black" type="ColorRect" parent="."]
 z_index = -80
@@ -57,49 +333,59 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -175.5
-offset_top = -110.0
-offset_right = 175.5
-offset_bottom = 110.0
+offset_left = -144.0
+offset_top = -82.0
+offset_right = 140.0
+offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
-current_tab = 1
+current_tab = 2
 
-[node name="General" type="Control" parent="Menu1/TabContainer"]
+[node name="Video" type="Control" parent="Menu1/TabContainer"]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Menu1/TabContainer/General"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Menu1/TabContainer/Video"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -14.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
 follow_focus = true
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Menu1/TabContainer/General/ScrollContainer"]
-clip_contents = true
+[node name="MarginContainer" type="MarginContainer" parent="Menu1/TabContainer/Video/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu1/TabContainer/Video/ScrollContainer/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 0
+theme_override_constants/separation = 3
 alignment = 1
 
-[node name="Fullscreen" type="CheckBox" parent="Menu1/TabContainer/General/ScrollContainer/MarginContainer/VBoxContainer"]
+[node name="Fullscreen" type="CheckBox" parent="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-disabled = true
+button_pressed = true
 text = "Fullscreen"
+script = SubResource("GDScript_ttdrl")
+
+[node name="IntegerScale" type="CheckBox" parent="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Integer Scaling"
+script = SubResource("GDScript_lome8")
 
 [node name="Audio" type="Control" parent="Menu1/TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -108,6 +394,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -14.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
 follow_focus = true
@@ -118,22 +406,130 @@ vertical_scroll_mode = 2
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 8
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 0
+theme_override_constants/separation = 2
 alignment = 1
 
 [node name="Music Volume" type="Label" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Music Volume"
 
-[node name="HSlider" type="HSlider" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer"]
+[node name="MusicSlider" type="HSlider" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = SubResource("GDScript_6pn33")
+
+[node name="Music Volume2" type="Label" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="MusicSlider2" type="HSlider" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = SubResource("GDScript_km0sd")
 
 [node name="Controls" type="Control" parent="Menu1/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Menu1/TabContainer/Controls"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu1/TabContainer/Controls/ScrollContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="CheckButton" type="CheckButton" parent="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Weapon Selection: Right-Left"
+script = SubResource("GDScript_jbbbo")
+
+[node name="ConfirmButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = SubResource("AtlasTexture_lome8")
+texture_pressed = SubResource("AtlasTexture_km0sd")
+texture_hover = SubResource("AtlasTexture_ynftu")
+texture_disabled = SubResource("AtlasTexture_jbbbo")
+texture_focused = ExtResource("6_dbeqn")
+script = SubResource("GDScript_dbeqn")
+
+[node name="ResetButton" type="TextureButton" parent="."]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -40.0
+offset_right = -41.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = SubResource("AtlasTexture_6pn33")
+texture_pressed = SubResource("AtlasTexture_yumx5")
+texture_hover = SubResource("AtlasTexture_by36c")
+texture_focused = ExtResource("7_lome8")
+stretch_mode = 3
+script = SubResource("GDScript_by36c")
+
+[node name="ExitButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 27.0
+offset_bottom = 31.0
+texture_normal = SubResource("AtlasTexture_ky2i3")
+texture_pressed = SubResource("AtlasTexture_1s8qk")
+texture_hover = SubResource("AtlasTexture_fqqos")
+texture_focused = SubResource("AtlasTexture_i4n43")
+
+[connection signal="animation_finished" from="ExitManager/AnimationPlayer" to="ExitManager" method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/Fullscreen" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/Fullscreen" method="_on_pressed"]
+[connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale" method="_on_pressed"]
+[connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" method="_on_drag_ended"]
+[connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
+[connection signal="pressed" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" method="_on_pressed"]
+[connection signal="pressed" from="ConfirmButton" to="ConfirmButton" method="_on_pressed"]
+[connection signal="pressed" from="ResetButton" to="ResetButton" method="_on_pressed"]
+[connection signal="pressed" from="ExitButton" to="ExitManager" method="exit"]

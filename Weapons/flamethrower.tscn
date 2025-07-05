@@ -190,13 +190,13 @@ one_shot = true
 wait_time = 2.7
 one_shot = true
 
-[node name="Continuous" type="AudioStreamPlayer" parent="."]
+[node name="Continuous" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("5_mj17c")
 
-[node name="End" type="AudioStreamPlayer" parent="."]
+[node name="End" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("6_yi6uc")
 
-[node name="Start" type="AudioStreamPlayer" parent="."]
+[node name="Start" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("4_a7mir")
 
 [node name="StartSoundTimout" type="Timer" parent="."]

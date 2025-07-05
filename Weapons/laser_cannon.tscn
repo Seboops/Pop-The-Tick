@@ -211,10 +211,10 @@ shape = SubResource("SeparationRayShape2D_ctpa2")
 
 [node name="recurringLemonDepleteTimer" type="Timer" parent="."]
 
-[node name="blastSound" type="AudioStreamPlayer" parent="."]
+[node name="blastSound" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("5_i7lp2")
 
-[node name="chargeSound" type="AudioStreamPlayer" parent="."]
+[node name="chargeSound" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("5_ws5ha")
 volume_db = 3.0
 autoplay = true

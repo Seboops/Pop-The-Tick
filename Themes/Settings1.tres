@@ -1,7 +1,8 @@
-[gd_resource type="Theme" load_steps=69 format=3 uid="uid://c13ld36fg7tx1"]
+[gd_resource type="Theme" load_steps=71 format=3 uid="uid://c13ld36fg7tx1"]
 
 [ext_resource type="FontFile" uid="uid://b6661ldgi4ckp" path="res://KimsBitHand.ttf" id="1_mepum"]
 [ext_resource type="Texture2D" uid="uid://w1kuugpnio5c" path="res://Sprites/Title Screen/SettingsCheckbox2.png" id="2_i6ipy"]
+[ext_resource type="StyleBox" uid="uid://b3la0n1jyr08i" path="res://Themes/Settings1/SettingsFocusBox.tres" id="2_ji4l2"]
 [ext_resource type="Texture2D" uid="uid://bdpj0cf7ohmbd" path="res://Sprites/Title Screen/SettingsSwitches.png" id="2_o20xp"]
 [ext_resource type="Texture2D" uid="uid://ra1q2o8yncnw" path="res://Sprites/Title Screen/SettingsPanelBG.png" id="2_w77m7"]
 [ext_resource type="Texture2D" uid="uid://b4h6e08t5blq7" path="res://Sprites/Title Screen/TabNavButtons.png" id="3_fmmur"]
@@ -9,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://bodldxqandnej" path="res://Sprites/Title Screen/SettingsTabs.png" id="4_hmg8e"]
 [ext_resource type="Texture2D" uid="uid://cn23qseq7sueo" path="res://Sprites/Title Screen/SettingsRadialButton2.png" id="4_ji4l2"]
 [ext_resource type="Texture2D" uid="uid://18e7a4vw5mkx" path="res://Sprites/Title Screen/SettingsRadialButtonDisabled2.png" id="5_ixot7"]
-[ext_resource type="Texture2D" uid="uid://cvr6x1srjaggx" path="res://Sprites/UI/TinyLemon.png" id="5_tcdtg"]
 [ext_resource type="Texture2D" uid="uid://uxtuhc383cvk" path="res://Sprites/Title Screen/SettingsRadialButton1.png" id="6_thfrx"]
 [ext_resource type="Texture2D" uid="uid://ync6wd8hpceh" path="res://Sprites/Title Screen/SettingsRadialButtonDisabled1.png" id="7_1h6ad"]
 [ext_resource type="Texture2D" uid="uid://bpcrl5lc5bjho" path="res://Sprites/Title Screen/ScrollMeter.png" id="7_cm8pt"]
@@ -18,9 +18,11 @@
 [ext_resource type="Texture2D" uid="uid://drt3eghd7h8mh" path="res://Sprites/Title Screen/ScrollMeterHorizontal.png" id="11_mqx67"]
 [ext_resource type="Texture2D" uid="uid://bqpl4y78x204w" path="res://Sprites/Title Screen/SettingsSliderBolt.png" id="12_7d412"]
 [ext_resource type="Texture2D" uid="uid://c23ef5ipuiaa2" path="res://Sprites/Title Screen/SettingsSliderBGFilled.png" id="13_pogt7"]
+[ext_resource type="Texture2D" uid="uid://dtu0gt4bjcuw6" path="res://Sprites/Title Screen/SettingsSliderTick.png" id="14_ixot7"]
 [ext_resource type="Texture2D" uid="uid://donq3hewoets0" path="res://Sprites/Title Screen/SettingsSliderBGFilledHighlight.png" id="14_yff0e"]
 [ext_resource type="Texture2D" uid="uid://dmdlldxyk12bt" path="res://Sprites/Title Screen/SettingsSliderBG.png" id="15_7cv8h"]
 [ext_resource type="Texture2D" uid="uid://b5hq1uvhyp6dq" path="res://Sprites/Title Screen/TextBox1.png" id="18_1h6ad"]
+[ext_resource type="Texture2D" uid="uid://c1gm526u5ybme" path="res://Sprites/Title Screen/TextBox1Readonly.png" id="18_ixot7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xfng4"]
 atlas = ExtResource("2_o20xp")
@@ -71,7 +73,7 @@ texture_margin_left = 5.0
 texture_margin_top = 10.0
 texture_margin_right = 5.0
 expand_margin_top = 1.0
-modulate_color = Color(1, 1, 0, 1)
+modulate_color = Color(0.74902, 0.74902, 0.74902, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qtjwk"]
 texture = SubResource("AtlasTexture_rqms6")
@@ -79,7 +81,7 @@ texture_margin_left = 5.0
 texture_margin_top = 10.0
 texture_margin_right = 5.0
 expand_margin_top = 1.0
-modulate_color = Color(1, 0, 0, 1)
+modulate_color = Color(0.403922, 0.403922, 0.403922, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rhoo6"]
 atlas = ExtResource("11_mqx67")
@@ -132,7 +134,16 @@ expand_margin_bottom = 3.0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8f2ry"]
 texture = ExtResource("18_1h6ad")
 texture_margin_left = 20.0
+texture_margin_top = 8.0
 texture_margin_right = 20.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thfrx"]
+texture = ExtResource("18_ixot7")
+texture_margin_left = 20.0
+texture_margin_top = 8.0
+texture_margin_right = 20.0
+texture_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fmmur"]
 texture = ExtResource("2_w77m7")
@@ -177,12 +188,6 @@ texture_margin_left = 31.0
 texture_margin_top = 32.0
 texture_margin_right = 28.0
 texture_margin_bottom = 28.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thfrx"]
-content_margin_left = 0.0
-texture = ExtResource("5_tcdtg")
-texture_margin_left = 20.0
-texture_margin_top = 18.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_akpwe"]
 atlas = ExtResource("4_hmg8e")
@@ -276,8 +281,10 @@ Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_disabled_color = Color(0.45098, 0.0901961, 0.176471, 1)
 Button/colors/font_focus_color = Color(0.141176, 0.623529, 0.870588, 1)
 Button/colors/font_hover_color = Color(0.25098, 0.2, 0.32549, 1)
+Button/colors/font_hover_pressed_color = Color(0.0784314, 0.627451, 0.180392, 1)
 Button/colors/font_pressed_color = Color(0.101961, 0.478431, 0.243137, 1)
 Button/fonts/font = ExtResource("1_mepum")
+Button/styles/focus = ExtResource("2_ji4l2")
 CheckBox/icons/checked = ExtResource("2_i6ipy")
 CheckBox/icons/checked_disabled = ExtResource("3_k3e3i")
 CheckBox/icons/radio_checked = ExtResource("4_ji4l2")
@@ -300,9 +307,11 @@ HScrollBar/styles/grabber = SubResource("StyleBoxTexture_vayk5")
 HScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_17m20")
 HScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_qtjwk")
 HScrollBar/styles/scroll = SubResource("StyleBoxTexture_ipwfp")
+HSlider/constants/grabber_offset = -3
 HSlider/icons/grabber = SubResource("AtlasTexture_a7xoi")
 HSlider/icons/grabber_disabled = SubResource("AtlasTexture_it28o")
 HSlider/icons/grabber_highlight = SubResource("AtlasTexture_ohn7j")
+HSlider/icons/tick = ExtResource("14_ixot7")
 HSlider/styles/grabber_area = SubResource("StyleBoxTexture_tfi3s")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_vfovx")
 HSlider/styles/slider = SubResource("StyleBoxTexture_blgqm")
@@ -313,8 +322,11 @@ LineEdit/colors/clear_button_color = Color(0, 0, 0, 1)
 LineEdit/colors/clear_button_color_pressed = Color(0.25098, 0.2, 0.32549, 1)
 LineEdit/colors/font_color = Color(0, 0, 0, 1)
 LineEdit/colors/font_placeholder_color = Color(0, 0, 0, 0.6)
+LineEdit/colors/font_uneditable_color = Color(0.0784314, 0.0627451, 0.0745098, 1)
 LineEdit/fonts/font = ExtResource("1_mepum")
+LineEdit/styles/focus = ExtResource("2_ji4l2")
 LineEdit/styles/normal = SubResource("StyleBoxTexture_8f2ry")
+LineEdit/styles/read_only = SubResource("StyleBoxTexture_thfrx")
 Panel/styles/panel = SubResource("StyleBoxTexture_fmmur")
 TabBar/styles/tab_selected = SubResource("StyleBoxEmpty_poq35")
 TabContainer/colors/font_hovered_color = Color(0.141176, 0.133333, 0.203922, 1)
@@ -330,7 +342,7 @@ TabContainer/icons/increment_highlight = SubResource("AtlasTexture_4tpkt")
 TabContainer/icons/menu = SubResource("AtlasTexture_fwxre")
 TabContainer/icons/menu_highlight = SubResource("AtlasTexture_7oyhw")
 TabContainer/styles/panel = SubResource("StyleBoxTexture_xfng4")
-TabContainer/styles/tab_focus = SubResource("StyleBoxTexture_thfrx")
+TabContainer/styles/tab_focus = ExtResource("2_ji4l2")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxTexture_utagu")
 TabContainer/styles/tab_selected = SubResource("StyleBoxTexture_68v2u")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_pl4xc")

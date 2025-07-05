@@ -98,12 +98,13 @@ shape = SubResource("CircleShape2D_1uy43")
 wait_time = 1.75
 autostart = true
 
-[node name="miss" type="AudioStreamPlayer" parent="."]
+[node name="miss" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("3_csig7")
 volume_db = 24.0
 max_polyphony = 3
+metadata/ExtraVolume = 24.0
 
-[node name="pop" type="AudioStreamPlayer" parent="."]
+[node name="pop" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
 stream = ExtResource("4_80xi3")
 max_polyphony = 3
 

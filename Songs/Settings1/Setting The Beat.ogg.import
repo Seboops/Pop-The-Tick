@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cwd0a8ggkosy5"
+path="res://.godot/imported/Setting The Beat.ogg-76390bf8db321a34c45c30c9d607c933.oggvorbisstr"
+
+[deps]
+
+source_file="res://Songs/Settings1/Setting The Beat.ogg"
+dest_files=["res://.godot/imported/Setting The Beat.ogg-76390bf8db321a34c45c30c9d607c933.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=140.0
+beat_count=0
+bar_beats=4

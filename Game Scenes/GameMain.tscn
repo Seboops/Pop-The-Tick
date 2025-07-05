@@ -763,16 +763,16 @@ autostart = true
 process_mode = 1
 one_shot = true
 
-[node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager"]
+[node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager" groups=["SFX Audio Stream Players"]]
 stream = ExtResource("11_5g5wn")
 
-[node name="LemonSounder" parent="GameManager" instance=ExtResource("45_8ogd6")]
+[node name="LemonSounder" parent="GameManager" groups=["SFX Audio Stream Players"] instance=ExtResource("45_8ogd6")]
 volume_db = 1.0
 autoplay = false
 amount = 0
 permanent = true
 
-[node name="DynamicMusic" type="AudioStreamPlayer" parent="."]
+[node name="DynamicMusic" type="AudioStreamPlayer" parent="." groups=["Music Audio Stream Players"]]
 stream = SubResource("AudioStreamInteractive_w8pl3")
 autoplay = true
 script = ExtResource("19_jcssb")

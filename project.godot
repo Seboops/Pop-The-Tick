@@ -18,12 +18,11 @@ config/icon="res://Sprites/BigCursor.png"
 
 [autoload]
 
-FullscreenHandler="res://Scripts/fullscreen_handler.gd"
+FullscreenHandler="*res://Scripts/fullscreen_handler.gd"
 SaveManager="*res://Scripts/save_manager.gd"
 CursorManager="*res://Scripts/cursor_manager.gd"
 SettingsManager="*res://settings_manager.gd"
 DebugModeHandler="*res://Scripts/debug_mode_handler.gd"
-UpgradesManager="*res://Scripts/upgrades_manager.gd"
 
 [display]
 
@@ -40,6 +39,8 @@ movie_writer/movie_file="C:/Users/slsch/Documents/Pop the Tick Website/Movie/mov
 [global_group]
 
 MenagerieErodeNavigation="For Menagerie. Add to Polygon2Ds that will make holes in Navigation"
+"Music Audio Stream Players"="For AudioStreamPlayers that their volume will be affected by Music Volume"
+"SFX Audio Stream Players"="Will get their volume changed by the SFX Volume slider "
 
 [input]
 
@@ -116,6 +117,6 @@ Weapon10={
 
 renderer/rendering_method="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
-environment/defaults/default_clear_color=Color(0.623529, 0.32549, 0, 1)
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

@@ -23,3 +23,15 @@ res://Ticks/tick_fire.tscn
 res://Game Scenes/weaponSelectFromKeys.gd
 res://Game Scenes/SettingsMain.tscn
 res://Themes/Settings1.tres
+res://Scripts/Settings/fullscreenCheckbox.gd
+res://settings_manager.gd
+res://Scripts/LoadGame.gd
+res://Ticks/goldenTick.tscn
+res://Scripts/SfxSpawner.gd
+res://Weapons/AeroNeedle.tscn
+res://Weapons/flamethrower.tscn
+res://Weapons/bouncy_shockwave.tscn
+res://Weapons/rubberhammer.tscn
+res://Weapons/laser_cannon.tscn
+res://Weapons/fusion_gun.tscn
+res://Weapons/laser.tscn
