@@ -1,6 +1,6 @@
 extends Node
 
-@onready var borderless = ProjectSettings.get("display/window/size/borderless")
+#@onready var borderless = ProjectSettings.get("display/window/size/borderless")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

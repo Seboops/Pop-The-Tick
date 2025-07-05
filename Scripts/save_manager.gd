@@ -4,8 +4,9 @@ var savePath := "user://popTheTickSaves.ini"
 var scores = [0]
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	print("Config File: " + str(configFile.load_encrypted_pass(savePath,"ptt_Secur1ty_OPUS")))
+	configFile.load_encrypted_pass(savePath,"ptt_Secur1ty_OPUS")
 	scores = configFile.get_value("Scores","Scores",[0])
+	print(str(scores))
 
 func _save_score(scoreID : int, score : int):
 	scores[scoreID] = score

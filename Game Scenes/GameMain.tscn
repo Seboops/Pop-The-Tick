@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=120 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" uid="uid://cfn422rddvnex" path="res://Ticks/splitterTick.tscn" id="38_6dxic"]
 [ext_resource type="Script" uid="uid://bjhejbun1p674" path="res://Game Scenes/weaponSelectFromKeys.gd" id="39_0rgux"]
 [ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="39_jcssb"]
+[ext_resource type="Texture2D" uid="uid://bq785mrg6idsp" path="res://Sprites/UI/WeaponSelect.png" id="40_0p6ak"]
 [ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="40_2lr23"]
 [ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="41_fukmu"]
 [ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://Objects/lemon_sounder.tscn" id="45_8ogd6"]
@@ -1014,10 +1015,22 @@ grow_horizontal = 0
 mouse_filter = 1
 script = ExtResource("39_0rgux")
 
-[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="SelectionIndicator" type="Control" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+anchors_preset = 0
+
+[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/SelectionIndicator"]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.00625
+anchor_bottom = -0.00625
+offset_top = 19.25
+offset_right = 24.0
+offset_bottom = 35.25
+pivot_offset = Vector2(12, -3)
+texture = ExtResource("40_0p6ak")
+stretch_mode = 3
+metadata/_edit_use_anchors_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
 layout_direction = 3

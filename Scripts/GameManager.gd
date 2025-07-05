@@ -2,7 +2,7 @@ class_name GameManagerClass
 extends Node
 var ticksPopped = 0
 var ticksCountedForRoundAdvance = 0
-var round : int = 0
+var currentRound : int = 0
 var Game_Paused = false
 
 @export var music : EvolvingMusic
@@ -148,39 +148,39 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 	print("you Popped the Tick!")
 	ticksPopped += 1
 	
-	if !((roundID == round || roundID == -1) && !inChallenge): return
+	if !((roundID == currentRound || roundID == -1) && !inChallenge): return
 	ticksCountedForRoundAdvance += 1
 	
 	match ticksCountedForRoundAdvance:
 		15:
-			round += 1
+			currentRound += 1
 			music.SetLevel(1)
 			ticksPerSpawnCycle = 2
 			spawnTimer.wait_time = 1.25
 		30:
-			round += 1
+			currentRound += 1
 			music.SetLevel(2)
 			teleportWeight = 1
 		50:
-			round += 1
+			currentRound += 1
 			music.SetLevel(3)
 			armoredWeight = 1
 		100:
-			round += 1
+			currentRound += 1
 			music.SetLevel(4)
 			massiveWeight = 1
 			armoredWeight = 4
 			teleportWeight = 4
 			normalWeight = 10
 		175:
-			round += 1
+			currentRound += 1
 			music.SetLevel(5)
 			massiveWeight = 2
 			armoredWeight = 5
 			teleportWeight = 5
 			normalWeight = 6
 		250:
-			round += 1
+			currentRound += 1
 			music.resolve()
 			_wantShop()
 			spawnTimer.wait_time = 3
@@ -190,7 +190,7 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 			normalWeight = 3
 			splitterWeight = 1
 		300:
-			round += 1
+			currentRound += 1
 			music.SetLevel(1)
 			spawnTimer.wait_time = 1.5
 			massiveWeight = 0
@@ -199,7 +199,7 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 			normalWeight = 3
 			splitterWeight = 3
 		360:
-			round += 1
+			currentRound += 1
 			music.SetLevel(2)
 			massiveWeight = 2
 			armoredWeight = 9
@@ -207,7 +207,7 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 			normalWeight = 27
 			splitterWeight = 27
 		450:
-			round += 1
+			currentRound += 1
 			music.SetLevel(3)
 			massiveWeight = 2
 			armoredWeight = 3
@@ -215,7 +215,7 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 			normalWeight = 2
 			splitterWeight = 4
 		520:
-			round += 1
+			currentRound += 1
 			music.SetLevel(4)
 			massiveWeight = 3
 			armoredWeight = 4
@@ -224,7 +224,7 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 			splitterWeight = 5
 			goldenWeight = 0.2
 		750:
-			round += 1
+			currentRound += 1
 			music.SetLevel(5)
 			ticksPerSpawnCycle = 3
 			spawnTimer.wait_time = 1.1
@@ -235,13 +235,13 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 			splitterWeight = 6
 			goldenWeight = 0.2
 		1000:
-			round += 1
+			currentRound += 1
 			_wantShop()
 		1750:
-			round += 1
+			currentRound += 1
 			_wantShop()
 		2750:
-			round += 1 
+			currentRound += 1 
 			_wantShop()
 
 func _increase_lemon_juice(amount : int):
@@ -321,7 +321,7 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		#remove this and program this into the tick code
 		spawnedTick.position = spawnPosition
 		spawnedTick.oldPosition = spawnPosition
-		spawnedTick.roundID = round
+		spawnedTick.roundID = currentRound
 	
 	
 func _golden_tick_dead():

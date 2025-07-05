@@ -61,7 +61,6 @@ func _pop():
 	
 	$miss.play()
 	
-	var amountOfTicks = 0 
 	for tick in $Area2D.get_overlapping_areas():
 		if(tick != null):
 			if(tick.get_parent().dead == false):

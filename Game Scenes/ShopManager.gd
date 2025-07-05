@@ -26,7 +26,6 @@ func _ready() -> void:
 		instantiatedButton.shopManager = self
 
 func _process(_delta : float):
-	var costNumber = 0
 	if selectedPurchaseType >= 0:
 		cost_text_control.numberToDisplay = maxi(0,GameManager.purchaseLemonCost[selectedPurchaseType])
 

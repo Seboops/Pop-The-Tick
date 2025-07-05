@@ -35,3 +35,8 @@ res://Weapons/rubberhammer.tscn
 res://Weapons/laser_cannon.tscn
 res://Weapons/fusion_gun.tscn
 res://Weapons/laser.tscn
+res://Scripts/WeaponButton.gd
+res://Scripts/save_manager.gd
+res://Scripts/GameManager.gd
+res://Scripts/popper.gd
+res://Game Scenes/ShopManager.gd

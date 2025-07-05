@@ -1,3 +1,4 @@
+Control
 CheckButton
 SceneLoader
 AudioStreamPlayer
@@ -5,7 +6,6 @@ Timer
 TextureButton
 ColorRect
 AnimationPlayer
-Control
 LineEdit
 Label
 HSlider

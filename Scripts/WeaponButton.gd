@@ -1,4 +1,5 @@
 extends TextureButton
+class_name WeaponButton
 @onready var GameManager = %GameManager
 @onready var weaponToSwitchTo = get_tree().current_scene.get_node("GameManager").popper
 @export var weapon : PackedScene #willberemovedlater
@@ -18,7 +19,6 @@ func ready():
 	weaponToSwitchTo = weapon #removelater
 
 func _process(_delta):
-	var enoughLemons = GameManager.lemons >= lemonRequirement
 	visible = !(GameManager.lemons < lemonsForPreview)
 	disabled = GameManager.lemons < lemonRequirement
 	if get_node_or_null("Label") != null:
