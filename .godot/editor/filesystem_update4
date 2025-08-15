@@ -1,42 +1,21 @@
-res://_MenagerieMode/Menagerie.tscn
+res://Game Scenes/GameMain.tscn
 res://Scripts/fullscreen_handler.gd
 res://SpriteFrame Assets/Tick.tres
 res://Scripts/laserCannon.gd
 res://Scripts/fusion_gun.gd
 res://Sprites/Title Screen/TitleScreenBG_Serene_Animated_Texture.tres
-res://PixelCamera.gdshader
-res://_MenagerieMode/object_manager.gd
-res://Game Scenes/GameMain.tscn
-res://Game Scenes/Title.tscn
-res://Objects/ShopButtons/popper_cooldown_decrease.tscn
-res://Weapons/popper.tscn
-res://Objects/shop.tscn
-res://Weapons/hammer.tscn
-res://Objects/ShopButtons/golden_lemon_more.tscn
-res://Objects/ShopButtons/hammer_cooldown_decrease.tscn
-res://Objects/ShopButtons/laser_cannon_not_single.tscn
-res://_MenagerieMode/Objects/rock.tscn
-res://_MenagerieMode/Ticks/menagerie_tick.tscn
-res://_MenagerieMode/Objects/arch.tscn
-res://_MenagerieMode/moveCamera.gd
-res://Ticks/tick_fire.tscn
-res://Game Scenes/weaponSelectFromKeys.gd
-res://Game Scenes/SettingsMain.tscn
 res://Themes/Settings1.tres
-res://Scripts/Settings/fullscreenCheckbox.gd
-res://settings_manager.gd
-res://Scripts/LoadGame.gd
-res://Ticks/goldenTick.tscn
-res://Scripts/SfxSpawner.gd
+res://PixelCamera.gdshader
+res://Game Scenes/Title.tscn
+res://Objects/shop.tscn
+res://Game Scenes/SettingsMain.tscn
+res://Weapons/popper.tscn
 res://Weapons/AeroNeedle.tscn
-res://Weapons/flamethrower.tscn
 res://Weapons/bouncy_shockwave.tscn
+res://Weapons/flamethrower.tscn
 res://Weapons/rubberhammer.tscn
 res://Weapons/laser_cannon.tscn
-res://Weapons/fusion_gun.tscn
 res://Weapons/laser.tscn
-res://Scripts/WeaponButton.gd
-res://Scripts/save_manager.gd
-res://Scripts/GameManager.gd
-res://Scripts/popper.gd
-res://Game Scenes/ShopManager.gd
+res://Weapons/hammer.tscn
+res://Weapons/fusion_gun.tscn
+res://Game Scenes/DebugMenu.tscn

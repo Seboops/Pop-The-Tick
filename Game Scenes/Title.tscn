@@ -669,7 +669,10 @@ var delete = 0
 func _process(delta):
 	timeTilNextPressEnabled -= delta
 	timeTilNextPressEnabled = clampf(timeTilNextPressEnabled,0,absf(timeTilNextPressEnabled))
+	text = \"Highscore: \" + str(SaveManager.scores[ScoreID])
 	match delete:
+		0:
+			text = \"Highscore: \" + str(SaveManager.scores[ScoreID])
 		1:
 			text = \"<!> Delete All Highscores????\"
 		2:
@@ -807,10 +810,7 @@ func _on_button_up() -> void:
 	get_parent().self_modulate.a = 0
 	get_parent().disabled = true
 	if delete >= 38:
-		var i = 0
-		while i < SaveManager.scores.size():
-			SaveManager.scores[i] = 0
-			i += 1
+		SaveManager.resetScores()
 	$Timer.start(3)
 
 func _resetDeleteCounter():

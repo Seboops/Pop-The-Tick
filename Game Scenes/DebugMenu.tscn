@@ -605,6 +605,14 @@ func _on_left_button_pressed() -> void:
 	DebugModeHandler.lemonsStartOutWith -= 1
 	if DebugModeHandler.lemonsStartOutWith < 0:
 		DebugModeHandler.lemonsStartOutWith = 0
+
+func _on_right_big_button_pressed() -> void:
+	DebugModeHandler.lemonsStartOutWith += 10
+
+func _on_left_big_button_pressed() -> void:
+	DebugModeHandler.lemonsStartOutWith -= 10
+	if DebugModeHandler.lemonsStartOutWith < 0:
+		DebugModeHandler.lemonsStartOutWith = 0
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_radvl"]
@@ -1287,6 +1295,25 @@ texture_pressed = SubResource("AtlasTexture_6atwq")
 texture_hover = SubResource("AtlasTexture_lfkxa")
 texture_focused = SubResource("AtlasTexture_rga20")
 
+[node name="RightButton2" type="TextureButton" parent="CanvasLayer/Title/Lemon"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -25.5
+offset_right = 13.0
+offset_bottom = -9.5
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
 [node name="LeftButton" type="TextureButton" parent="CanvasLayer/Title/Lemon"]
 texture_filter = 1
 layout_mode = 1
@@ -1297,6 +1324,22 @@ offset_left = -13.0
 offset_top = -8.0
 offset_right = -4.0
 offset_bottom = 8.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="LeftButton2" type="TextureButton" parent="CanvasLayer/Title/Lemon"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -25.5
+offset_right = -4.0
+offset_bottom = -9.5
 grow_vertical = 2
 texture_normal = SubResource("AtlasTexture_e8aj5")
 texture_pressed = SubResource("AtlasTexture_kfh4j")
@@ -1370,4 +1413,6 @@ autoplay = true
 [connection signal="pressed" from="CanvasLayer/Title/SoundTest/RightButton" to="CanvasLayer/Title/SoundTest" method="_increase"]
 [connection signal="pressed" from="CanvasLayer/Title/SoundTest/LeftButton" to="CanvasLayer/Title/SoundTest" method="_decrease"]
 [connection signal="pressed" from="CanvasLayer/Title/Lemon/RightButton" to="CanvasLayer/Title/Lemon" method="_on_right_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/Lemon/RightButton2" to="CanvasLayer/Title/Lemon" method="_on_right_big_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/Lemon/LeftButton" to="CanvasLayer/Title/Lemon" method="_on_left_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/Lemon/LeftButton2" to="CanvasLayer/Title/Lemon" method="_on_left_big_button_pressed"]

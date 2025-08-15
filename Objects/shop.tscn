@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3 uid="uid://bg00q770hhqdx"]
+[gd_scene load_steps=101 format=3 uid="uid://bg00q770hhqdx"]
 
 [ext_resource type="Script" uid="uid://dcpj8aiof64pj" path="res://Game Scenes/ShopManager.gd" id="1_3l57v"]
 [ext_resource type="PackedScene" uid="uid://br21vye5ruk4f" path="res://Objects/ShopButtons/popper_cooldown_decrease.tscn" id="2_7wh31"]
@@ -20,9 +20,13 @@
 [ext_resource type="Script" uid="uid://c8ipgakbdvomv" path="res://Objects/floatingUIContainer.gd" id="12_urjlr"]
 [ext_resource type="BitMap" uid="uid://cvkf1bk87jno1" path="res://Sprites/CircleClickMask.BMP" id="13_2hulo"]
 [ext_resource type="Script" uid="uid://kkutgdxdvu24" path="res://Scripts/FloatingUI.gd" id="13_urjlr"]
+[ext_resource type="Texture2D" uid="uid://duwvpe67ho62g" path="res://Sprites/UI/Shop/Grapefruit-Big.png" id="14_4ashq"]
 [ext_resource type="Texture2D" uid="uid://dpgqyeltd5ra4" path="res://Sprites/UI/Shop/BuyButtonHighlighted.png" id="14_6kn0v"]
-[ext_resource type="Texture2D" uid="uid://cvr6x1srjaggx" path="res://Sprites/UI/TinyLemon.png" id="15_no002"]
+[ext_resource type="Texture2D" uid="uid://d3kaqqpup2op6" path="res://Sprites/Splats/NormalSplats5x.png" id="14_nrcjx"]
+[ext_resource type="FontFile" uid="uid://cbk2616fda00t" path="res://Sprites/UI/ChallengeExclamation.fnt" id="15_nrcjx"]
 [ext_resource type="Texture2D" uid="uid://b0t24gfo3p7f5" path="res://Sprites/UI/Shop/CostNumbers.png" id="16_ey10q"]
+[ext_resource type="Texture2D" uid="uid://dsv66j572sv2r" path="res://Sprites/UI/TinyGrapefruit.png" id="21_dceou"]
+[ext_resource type="Texture2D" uid="uid://cqsbwc7l84iun" path="res://Sprites/UI/Shop/Grapefruit-small.png" id="27_6h412"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1luel"]
 atlas = ExtResource("4_7erpd")
@@ -488,6 +492,198 @@ region = Rect2(100, 4, 9, 18)
 atlas = ExtResource("16_ey10q")
 region = Rect2(232, 0, 17, 26)
 
+[sub_resource type="GDScript" id="GDScript_6h412"]
+resource_name = "GrapefruitCounter"
+script/source = "extends Control
+@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node(\"GameManager\")
+@onready var number = $TextureRect/Number
+var startingGrapefruits : int
+var didSettle : bool = false
+@onready var clickSound : AudioStreamPlayer = $AudioStreamPlayer
+@onready var finishSound : AudioStreamPlayer = $AudioStreamPlayer2
+var clickSoundFinished = false
+func _ready() -> void:
+	startingGrapefruits = GameManager.grapefruitsDiscovered
+
+func _process(_delta):
+	update_label()
+
+
+func update_label():
+	number.text = str(GameManager.grapefruitsDiscovered)
+	$TextureRect.scale = Vector2.ONE * remap(GameManager.grapefruitsDiscovered,startingGrapefruits,GameManager.grapefruits,0.8,1)
+	if GameManager.grapefruitsDiscovered != GameManager.grapefruits:
+		if clickSoundFinished:
+			clickSoundFinished = false
+			clickSound.pitch_scale += 0.1
+			clickSound.play()
+
+	else:
+		clickSound.pitch_scale = 3
+		startingGrapefruits = GameManager.grapefruitsDiscovered
+		$TextureRect.scale = Vector2.ONE
+		if !didSettle:
+			didSettle = true
+			$AnimationPlayer.play(\"settle\")
+			print(\"settling\")
+
+
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == \"settle\":
+		finishSound.play()
+
+
+func _on_audio_stream_player_finished() -> void:
+	clickSoundFinished = true
+	GameManager.grapefruitsDiscovered = move_toward(GameManager.grapefruitsDiscovered,GameManager.grapefruits,1)
+	print(\"amountOfGrapeFruitsDiscoveredUpdated\")
+	update_label()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77kf1"]
+atlas = ExtResource("14_nrcjx")
+region = Rect2(2, 2, 173, 188)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6h412"]
+font = ExtResource("15_nrcjx")
+font_size = 24
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_6h412"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:anchor_left")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:anchor_right")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:offset_left")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TextureRect:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("14_4ashq")]
+}
+
+[sub_resource type="Animation" id="Animation_nrcjx"]
+resource_name = "settle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:anchor_left")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(7, 23.4254),
+"update": 0,
+"values": [0.5, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:anchor_right")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(7, 1),
+"update": 0,
+"values": [0.5, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(7, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.333, 0.333)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:offset_left")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(7, 1),
+"update": 0,
+"values": [0.0, 49.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TextureRect:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("27_6h412")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5umxr"]
+_data = {
+&"RESET": SubResource("Animation_6h412"),
+&"settle": SubResource("Animation_nrcjx")
+}
+
 [sub_resource type="Animation" id="Animation_dceou"]
 resource_name = "Come_In"
 length = 1.5
@@ -869,7 +1065,7 @@ layout_mode = 0
 offset_left = -20.0
 offset_top = 3.0
 offset_bottom = 21.0
-texture = ExtResource("15_no002")
+texture = ExtResource("21_dceou")
 script = ExtResource("13_urjlr")
 
 [node name="C" type="TextureRect" parent="CostFancyText"]
@@ -994,6 +1190,85 @@ texture = SubResource("AtlasTexture_4i1nv")
 script = ExtResource("13_urjlr")
 progressionSpeed = 0.05
 
+[node name="GrapefruitCounter" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_6h412")
+
+[node name="Splat" type="TextureRect" parent="GrapefruitCounter"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.5
+offset_top = -94.0
+offset_right = 86.5
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_77kf1")
+
+[node name="TextureRect" type="TextureRect" parent="GrapefruitCounter"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.0
+offset_top = -53.0
+offset_right = 59.2
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(59, 53)
+texture = ExtResource("14_4ashq")
+expand_mode = 1
+
+[node name="Number" type="Label" parent="GrapefruitCounter/TextureRect"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -20.0
+offset_right = 96.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(98, -15)
+text = "1000"
+label_settings = SubResource("LabelSettings_6h412")
+horizontal_alignment = 1
+
+[node name="DelayBetweenIncreases" type="Timer" parent="GrapefruitCounter"]
+one_shot = true
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GrapefruitCounter"]
+libraries = {
+&"": SubResource("AnimationLibrary_5umxr")
+}
+autoplay = "RESET"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GrapefruitCounter" groups=["SFX Audio Stream Players"]]
+stream = ExtResource("7_g1osa")
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="GrapefruitCounter" groups=["SFX Audio Stream Players"]]
+stream = ExtResource("6_dceou")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_4ashq")
@@ -1002,3 +1277,5 @@ autoplay = "Come_In"
 
 [connection signal="pressed" from="PurchaseButton" to="." method="_purchase"]
 [connection signal="pressed" from="LeaveButton" to="." method="_leave"]
+[connection signal="animation_finished" from="GrapefruitCounter/AnimationPlayer" to="GrapefruitCounter" method="_on_animation_player_animation_finished"]
+[connection signal="finished" from="GrapefruitCounter/AudioStreamPlayer" to="GrapefruitCounter" method="_on_audio_stream_player_finished"]

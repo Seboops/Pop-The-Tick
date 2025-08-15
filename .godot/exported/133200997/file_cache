@@ -1,6 +1,6 @@
 res://Ticks/normalTick.tscn::9c5f886f3c7db3975bf900b3902f13f4::1749923534::res://.godot/exported/133200997/export-9528b5d98b2dd13ac899bea4a3560a16-normalTick.scn
 res://Ticks/teleportTick.tscn::21c553336a6800945725876e2f2d08b2::1749925413::res://.godot/exported/133200997/export-46c724a70aea28b94c972190904f8edc-teleportTick.scn
-res://SpriteFrame Assets/Tick.tres::de0b0ce916dc40613674eca7fd622299::1751546608::res://.godot/exported/133200997/export-f3c892c5151e870bcb4adfd9a9122828-Tick.res
+res://SpriteFrame Assets/Tick.tres::de0b0ce916dc40613674eca7fd622299::1751761450::res://.godot/exported/133200997/export-f3c892c5151e870bcb4adfd9a9122828-Tick.res
 res://Ticks/armoredTick.tscn::04b1e4d7f238db0372a15fa266526db0::1749923534::res://.godot/exported/133200997/export-70fb3f24d5f9ba498876e56fe1812088-armoredTick.scn
 res://Ticks/massiveTick.tscn::8537f21dbe817aa88bff641cfb26be62::1749486800::res://.godot/exported/133200997/export-02246bd41765a05742b567ae30e52f39-massiveTick.scn
 res://Weapons/popper.tscn::68c5235fc70957772962f4066a98a108::1751759294::res://.godot/exported/133200997/export-2593087a56bb511bc47b3d54f88e3719-popper.scn
@@ -17,9 +17,9 @@ res://Ticks/Splats/OvereatSplat.tscn::0911ddd6c38895c5703cad258e184d88::17499235
 res://Ticks/splitterTick.tscn::58e2d6b91530afa1bd34c59d7d48af8b::1749923534::res://.godot/exported/133200997/export-745a53537846385453662d94ca2342c9-splitterTick.scn
 res://Game Scenes/DebugMenu.tscn::f597c75e4c4142bffcabfbffb5772666::1749923534::res://.godot/exported/133200997/export-9bdbe346f86e4afa469fa366a6baf4ed-DebugMenu.scn
 res://Game Scenes/GameMain.tscn::325206b2158142fd085fae76ff43516c::1751759293::res://.godot/exported/133200997/export-d4a6f43a502a6c89126f1e35b91ed93e-GameMain.scn
-res://Game Scenes/Title.tscn::3d5a91469dbc73e39387b4a5887dd39e::1751759293::res://.godot/exported/133200997/export-eaca67889436fd5fd50b524ee14da732-Title.scn
+res://Game Scenes/Title.tscn::3d5a91469dbc73e39387b4a5887dd39e::1751761450::res://.godot/exported/133200997/export-eaca67889436fd5fd50b524ee14da732-Title.scn
 res://Ticks/tick_fire.tscn::b2df3976ae7c078b0100d189d2e0e2b8::1751731950::res://.godot/exported/133200997/export-5a4cc960cf93c0ced57ba53cb0e4b904-tick_fire.scn
-res://Sprites/Title Screen/TitleScreenBG_Serene_Animated_Texture.tres::57a5b1e8cc188d98accd70095354e691::1751546609::res://.godot/exported/133200997/export-8c1e63bb33f8645d02c5878f447fbd99-TitleScreenBG_Serene_Animated_Texture.res
+res://Sprites/Title Screen/TitleScreenBG_Serene_Animated_Texture.tres::57a5b1e8cc188d98accd70095354e691::1751761451::res://.godot/exported/133200997/export-8c1e63bb33f8645d02c5878f447fbd99-TitleScreenBG_Serene_Animated_Texture.res
 res://Objects/lemon_sounder.tscn::9b630d658c85df1d9e16de35964af1d5::1749486801::res://.godot/exported/133200997/export-a664ebf1a84a393700afe95ab48f8435-lemon_sounder.scn
 res://Weapons/AeroNeedle.tscn::b4a81ef21f81522865c9a74cece052bc::1751759294::res://.godot/exported/133200997/export-764ce6ee8a9558cead4d1040a57da1c9-AeroNeedle.scn
 res://Weapons/bouncy_shockwave.tscn::271c1bf40f87c88261ce24d9d3d08218::1751759294::res://.godot/exported/133200997/export-d0c3483e526249191a9855bb4e20b163-bouncy_shockwave.scn
@@ -36,4 +36,4 @@ res://_MenagerieMode/Ticks/menagerie_tick.tscn::985911dcbbdb8ac543b51a93dbbbe68e
 res://_MenagerieMode/Menagerie.tscn::423968194a1b176e66a9829c89c30a2d::1751731949::res://.godot/exported/133200997/export-885ba70d2b98ef8aa78b1f599383d757-Menagerie.scn
 res://Game Scenes/SettingsMain.tscn::62c4d882167a31e80f9c83f79602043a::1751759294::res://.godot/exported/133200997/export-6eb224e9f9321025f27ef5cb77479e8c-SettingsMain.scn
 res://Themes/Settings1/SettingsFocusBox.tres::221550b44c6f5cec8dd0ce30e2c0765f::1751636553::res://.godot/exported/133200997/export-71fb7df73051ba1da7851f5158418dfd-SettingsFocusBox.res
-res://Themes/Settings1.tres::fb25f9b671501329b3765aff1322d25c::1751729557::res://.godot/exported/133200997/export-123b3002ce2c5960e3e8c23732fc2beb-Settings1.res
+res://Themes/Settings1.tres::fb25f9b671501329b3765aff1322d25c::1751761451::res://.godot/exported/133200997/export-123b3002ce2c5960e3e8c23732fc2beb-Settings1.res

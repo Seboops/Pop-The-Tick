@@ -27,7 +27,7 @@ func _ready() -> void:
 
 func _process(_delta : float):
 	if selectedPurchaseType >= 0:
-		cost_text_control.numberToDisplay = maxi(0,GameManager.purchaseLemonCost[selectedPurchaseType])
+		cost_text_control.numberToDisplay = maxi(0,GameManager.purchaseGrapefruitCost[selectedPurchaseType])
 
 func _purchase() -> void:
 	if selectedPurchaseType < 0:
@@ -40,9 +40,9 @@ func _purchase() -> void:
 	else:
 		print("testingPurchases")
 		print(GameManager.lemons)
-		print(GameManager.purchaseLemonCost[selectedPurchaseType])
+		print(GameManager.purchaseGrapefruitCost[selectedPurchaseType])
 		print(selectedPurchaseType)
-		if GameManager.lemons >= GameManager.purchaseLemonCost[selectedPurchaseType]:
+		if GameManager.lemons >= GameManager.purchaseGrapefruitCost[selectedPurchaseType]:
 			var success : bool = GameManager.purchase(selectedPurchaseType)
 			print("success: " + str(success))
 			if success:
@@ -50,7 +50,7 @@ func _purchase() -> void:
 			else:
 				$BuyFail.play()
 		else:
-			description.text = "Not Enough Lemons To Buy!".to_upper()
+			description.text = "Not Enough Grapefruits To Buy!".to_upper()
 			$BuyFail.play()
 
 

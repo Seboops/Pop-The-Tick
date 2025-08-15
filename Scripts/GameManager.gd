@@ -63,10 +63,12 @@ var max_challenge_length : float  = 80
 #Shop Variables
 var yearnsForTheShop : bool = false
 var inShop = false
+var grapefruits : int
+var grapefruitsDiscovered : int
 @export var ShopObject : PackedScene
 @export var ShopSpawnLocation : Control
-var purchaseLemonCost : Array[int] = [20,50,100,300]
-var purchaseLemonMultiplier : Array[float] = [1.1,0.8,1.05,0]
+var purchaseGrapefruitCost : Array[int] = [10,20,50,100]
+var purchaseGrapefruitMultiplier : Array[float] = [1.1,1.2,1.05,0]
 var purchaseAmountLimit : Array[int] = [10,9,20,1]
 enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease,MoreGoldens,NonSingleLaser}
 var upgradeLevels : Array[int] = [0,0,0,0]
@@ -78,7 +80,7 @@ func _ready():
 	challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
 	print(challengeTimer.wait_time)
 	challengeTimer.start()
-	print("purchaseLemonCost: " + str(purchaseLemonCost))
+	print("purchaseGrapefruitCost: " + str(purchaseGrapefruitCost))
 
 func _gameOver():
 	gameOver = true
@@ -270,7 +272,11 @@ func _increase_lemons(amount : int,fromShop : bool = false):
 	var amountProcess = amount
 	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.DOUBLE_LEMONS:
 		amountProcess *= 2
+	grapefruits += amountProcess
 	$LemonSounder._add_lemons(amountProcess)
+
+func decrease_grapefruits(amount : int):
+	grapefruits = max(0,grapefruits - amount)
 func _on_lemon_sounder_started_sound():
 	lemons += 1
 
@@ -366,7 +372,7 @@ func _debugSetup():
 	if DebugModeHandler.TenSecondChallengeDelay:
 		min_challenge_delay = 10
 		max_challenge_delay = 10
-	lemons = DebugModeHandler.lemonsStartOutWith
+	_increase_lemons(DebugModeHandler.lemonsStartOutWith)
 	
 func _debugProcess():
 	if DebugModeHandler.infiniteLemons:
@@ -427,10 +433,10 @@ func _enterShop():
 	
 
 func purchase(purchaseType : int) -> bool:
-	if lemons < purchaseLemonCost[purchaseType]: return false
+	if grapefruits < purchaseGrapefruitCost[purchaseType]: return false
 	if upgradeLevels[purchaseType] >= purchaseAmountLimit[purchaseType]: return false
-	_increase_lemons(-purchaseLemonCost[purchaseType],true)
-	purchaseLemonCost[purchaseType] = roundi(purchaseLemonCost[purchaseType] *  purchaseLemonMultiplier[purchaseType])
+	decrease_grapefruits(purchaseGrapefruitCost[purchaseType])
+	purchaseGrapefruitCost[purchaseType] = roundi(purchaseGrapefruitCost[purchaseType] *  purchaseGrapefruitMultiplier[purchaseType])
 	upgradeLevels[purchaseType] += 1
 	return true
 

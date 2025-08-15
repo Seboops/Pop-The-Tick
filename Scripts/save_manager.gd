@@ -13,3 +13,11 @@ func _save_score(scoreID : int, score : int):
 	
 	configFile.set_value("Scores","Scores",scores)
 	configFile.save_encrypted_pass(savePath,"ptt_Secur1ty_OPUS")
+
+func resetScores():
+	var i = 0
+	while i < scores.size():
+		scores[i] = 0
+		i += 1
+	configFile.set_value("Scores","Scores",scores)
+	configFile.save_encrypted_pass(savePath,"ptt_Secur1ty_OPUS")
