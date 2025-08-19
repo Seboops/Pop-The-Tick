@@ -8,6 +8,7 @@ var Game_Paused = false
 @export var music : EvolvingMusic
 @onready var spawnTimer : Timer = $SpawnTimer
 @onready var challengeTimer : Timer = $ChallengeTimer
+@onready var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 
 @export var normalTick : PackedScene
 @export var teleportTick : PackedScene
@@ -69,8 +70,10 @@ var grapefruitsDiscovered : int
 @export var ShopSpawnLocation : Control
 var purchaseGrapefruitCost : Array[int] = [10,20,50,100]
 var purchaseGrapefruitMultiplier : Array[float] = [1.1,1.2,1.05,0]
+## The Limit of how many times you can buy an upgrade
 var purchaseAmountLimit : Array[int] = [10,9,20,1]
 enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease,MoreGoldens,NonSingleLaser}
+## How many upgrades you currently have, all start at 0 at the beginning of the game.
 var upgradeLevels : Array[int] = [0,0,0,0]
 
 # Called when the node enters the scene tree for the first time.
@@ -287,24 +290,39 @@ func _onHurtPlayer(dealDamage : int):
 	damage += dealDamage
 	HealthBar.get_node("HurtSound").play()
 
-func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,100)), exclude = Array()):
+func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
 	if(Game_Paused or inShop or yearnsForTheShop): return
 	
-	var tickOptions : Array[PackedScene]
-	for i in normalWeight:
-		tickOptions.append(normalTick)
-	for i in teleportWeight:
-		tickOptions.append(teleportTick)
-	for i in armoredWeight:
-		tickOptions.append(armoredTick)
-	for i in massiveWeight:
-		tickOptions.append(massiveTick)
-	for i in splitterWeight:
-		tickOptions.append(splitterTick)
-	if(tickOptions.size() <= 0): return
+	var tickWeights : PackedFloat32Array = PackedFloat32Array([
+	normalWeight,teleportWeight,armoredWeight,massiveWeight,splitterWeight
+	])
+	var ticks : Array[PackedScene] = [
+	normalTick  ,teleportTick  ,armoredTick  ,massiveTick  , splitterTick  
+	]
+	#var tickOptions : Array[PackedScene]
+	#for i in normalWeight:
+		#tickOptions.append(normalTick)
+	#for i in teleportWeight:
+		#tickOptions.append(teleportTick)
+	#for i in armoredWeight:
+		#tickOptions.append(armoredTick)
+	#for i in massiveWeight:
+		#tickOptions.append(massiveTick)
+	#for i in splitterWeight:
+		#tickOptions.append(splitterTick)
+	#if(tickOptions.size() <= 0): return
 	
 	if(exclude.size() > 0):
-		tickOptions = tickOptions.filter(func(n): return !exclude.has(n))
+		var exclusionIDs : Array[int]
+		var id : int = 0
+		for tickEntry in ticks.duplicate():
+			if exclude.has(tickEntry):
+				exclusionIDs.append(id)
+			id += 1
+		exclusionIDs.reverse()
+		for exclusionID in exclusionIDs:
+			ticks.remove_at(exclusionID)
+			tickWeights.remove_at(exclusionID)
 	
 	var amountOfTicks = ticksPerSpawnCycle
 	if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
@@ -312,8 +330,8 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 	
 	for i in round(randf_range(1,amountOfTicks)):
 		
-		var chosenTick = tickOptions.pick_random()
-		
+		#var chosenTick = tickOptions.pick_random()
+		var chosenTick = ticks[rng.rand_weighted(tickWeights)]
 		#Challenge Overrides
 		if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
 			chosenTick = teleportTick
@@ -324,9 +342,10 @@ func _spawnTick(spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,1
 		var spawnedTick = chosenTick.instantiate()
 		tickSpawnDirectory.add_child.call_deferred(spawnedTick)
 		
-		#remove this and program this into the tick code
-		spawnedTick.position = spawnPosition
-		spawnedTick.oldPosition = spawnPosition
+		#I moved this to tick code but hopefully it gets overriden for giant ticks spawning thhem.
+		if spawnPosition != Vector2.INF:
+			spawnedTick.position = spawnPosition
+			spawnedTick.oldPosition = spawnPosition
 		spawnedTick.roundID = currentRound
 	
 	

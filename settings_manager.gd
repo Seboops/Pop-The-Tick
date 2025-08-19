@@ -31,7 +31,7 @@ func doSettingsStuff():
 		get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	FullscreenHandler.set_fullscreen(settingsConfigFile.get_value("Video","Fullscreen",false))
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var musicNodes = get_tree().get_nodes_in_group("Music Audio Stream Players")
 	var setMusicVolume = settingsConfigFile.get_value("Audio","Music Volume")
 	for node : Node in musicNodes:

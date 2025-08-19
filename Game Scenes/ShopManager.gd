@@ -13,7 +13,13 @@ var selectedPurchaseType : int = -1
 
 
 func _ready() -> void:
-	var availableButtons = buttonScenes
+	var availableButtons = buttonScenes.duplicate()
+	for availableButton : PackedScene in availableButtons:
+		var instance : ShopButton = availableButton.instantiate()
+		if GameManager.upgradeLevels[instance.PurchaseType] >= GameManager.purchaseAmountLimit[instance.PurchaseType]:
+			availableButtons.erase(availableButton)
+			print("Purchase Type % is out of stock" % instance.PurchaseType)
+		instance.free()
 	for i : int in amountOfButtonsToSpawn:
 		print("startingSpawnReady")
 		print(i)
@@ -42,7 +48,7 @@ func _purchase() -> void:
 		print(GameManager.lemons)
 		print(GameManager.purchaseGrapefruitCost[selectedPurchaseType])
 		print(selectedPurchaseType)
-		if GameManager.lemons >= GameManager.purchaseGrapefruitCost[selectedPurchaseType]:
+		if GameManager.grapefruits >= GameManager.purchaseGrapefruitCost[selectedPurchaseType]:
 			var success : bool = GameManager.purchase(selectedPurchaseType)
 			print("success: " + str(success))
 			if success:

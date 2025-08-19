@@ -1,4 +1,4 @@
-[gd_scene load_steps=120 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=124 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -48,7 +48,10 @@
 [ext_resource type="PackedScene" uid="uid://b4hh8bo1smael" path="res://Weapons/fusion_gun.tscn" id="26_bm88s"]
 [ext_resource type="PackedScene" uid="uid://c7luxergjkvge" path="res://Ticks/goldenTick.tscn" id="26_qq2te"]
 [ext_resource type="Script" uid="uid://cjrdr5vevctt2" path="res://Scripts/CameraManager.gd" id="28_vju87"]
+[ext_resource type="Script" uid="uid://daofi6bk5fict" path="res://Game Scenes/table_top.gd" id="31_0p6ak"]
+[ext_resource type="Shader" uid="uid://brnd4olrs834u" path="res://table_stain.gdshader" id="31_snht3"]
 [ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="32_v6dd8"]
+[ext_resource type="Image" uid="uid://dln1p76uc7iwy" path="res://Sprites/Weapons/LaserDebugImg.png" id="34_uq5ty"]
 [ext_resource type="Texture2D" uid="uid://i1xe2b0kyi2x" path="res://Sprites/Weapons/1xTag.png" id="37_t1gdd"]
 [ext_resource type="PackedScene" uid="uid://cfn422rddvnex" path="res://Ticks/splitterTick.tscn" id="38_6dxic"]
 [ext_resource type="Script" uid="uid://bjhejbun1p674" path="res://Game Scenes/weaponSelectFromKeys.gd" id="39_0rgux"]
@@ -121,6 +124,10 @@ Vector2i(4, 0): {
 "to_time": 1
 }
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uq5ty"]
+shader = ExtResource("31_snht3")
+shader_parameter/stainOffset = Vector2(0, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
 font = ExtResource("32_v6dd8")
@@ -825,6 +832,7 @@ z_index = -2
 z_as_relative = false
 texture_filter = 1
 texture_repeat = 2
+material = SubResource("ShaderMaterial_uq5ty")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -834,6 +842,8 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("1_kwq1v")
 stretch_mode = 1
+script = ExtResource("31_0p6ak")
+stampPicture = ExtResource("34_uq5ty")
 
 [node name="OverlayUI" type="CanvasLayer" parent="UI"]
 auto_translate_mode = 1

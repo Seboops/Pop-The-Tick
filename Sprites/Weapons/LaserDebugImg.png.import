@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dln1p76uc7iwy"
+path="res://.godot/imported/LaserDebugImg.png-ca904f3ea93fafe3aca88d340c3f265e.image"
+
+[deps]
+
+source_file="res://Sprites/Weapons/LaserDebugImg.png"
+dest_files=["res://.godot/imported/LaserDebugImg.png-ca904f3ea93fafe3aca88d340c3f265e.image"]
+
+[params]
+

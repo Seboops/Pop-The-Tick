@@ -1,6 +1,5 @@
-[gd_scene load_steps=84 format=3 uid="uid://dhyxj74pynfah"]
+[gd_scene load_steps=93 format=3 uid="uid://dhyxj74pynfah"]
 
-[ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_86lsj"]
 [ext_resource type="Script" uid="uid://bcksi3a5kut5s" path="res://Scripts/LoadGame.gd" id="3_03p7o"]
 [ext_resource type="PackedScene" uid="uid://by3jb11lb040q" path="res://Game Scenes/GameMain.tscn" id="4_fh84x"]
 [ext_resource type="Texture2D" uid="uid://bbrxy5s7gukmu" path="res://Sprites/Ticks/ArmoredTick.png" id="5_7lswn"]
@@ -33,6 +32,11 @@
 [ext_resource type="AudioStream" uid="uid://djyvsutnb2tls" path="res://Sounds/FlameThrower/Continuous.wav" id="28_yd284"]
 [ext_resource type="AudioStream" uid="uid://cgutfcoyhylj2" path="res://Sounds/FlameThrower/Empty.wav" id="29_o57wt"]
 [ext_resource type="AudioStream" uid="uid://chb4dm45aa8gs" path="res://Sounds/FlameThrower/End.wav" id="30_b83d0"]
+[ext_resource type="Texture2D" uid="uid://dp6nl3njlwl63" path="res://Sprites/Title Screen/SettingsConfirmButton.png" id="31_1sw4n"]
+[ext_resource type="Texture2D" uid="uid://ni00qi562eb" path="res://Sprites/Title Screen/SettingsConfirmButtonFocus.png" id="32_eu5lx"]
+[ext_resource type="Script" uid="uid://b4bpbwikdxfsu" path="res://scripts/debug_save_default_button.gd" id="33_eu5lx"]
+[ext_resource type="Texture2D" uid="uid://bueykleekojuy" path="res://Sprites/Title Screen/SettingsCheckbox1.png" id="34_6y3uc"]
+[ext_resource type="Texture2D" uid="uid://w1kuugpnio5c" path="res://Sprites/Title Screen/SettingsCheckbox2.png" id="35_hiivs"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o6nkq"]
 
@@ -584,6 +588,41 @@ func _on_pressed() -> void:
 	$AudioStreamPlayer.play()
 "
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyhjo"]
+atlas = ExtResource("31_1sw4n")
+region = Rect2(0, 0, 36, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6y3uc"]
+atlas = ExtResource("31_1sw4n")
+region = Rect2(72, 0, 36, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hiivs"]
+atlas = ExtResource("31_1sw4n")
+region = Rect2(36, 0, 36, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52du3"]
+atlas = ExtResource("31_1sw4n")
+region = Rect2(110, 0, 34, 34)
+
+[sub_resource type="GDScript" id="GDScript_52du3"]
+resource_name = "set auto debug"
+script/source = "extends TextureButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_toggled(toggled_on: bool) -> void:
+	DebugModeHandler.autoDebug = toggled_on
+"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ev8ve"]
 atlas = ExtResource("14_i0ww4")
 region = Rect2(185, 0, 37, 33)
@@ -681,7 +720,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("1_86lsj")
 expand_mode = 1
 stretch_mode = 1
 
@@ -1262,6 +1300,46 @@ horizontal_alignment = 1
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/SoundTest"]
 max_polyphony = 5
 
+[node name="SoundTest2" type="TextureButton" parent="CanvasLayer/Title"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -35.0
+offset_top = -35.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(40, 0)
+texture_normal = SubResource("AtlasTexture_uyhjo")
+texture_pressed = SubResource("AtlasTexture_6y3uc")
+texture_hover = SubResource("AtlasTexture_hiivs")
+texture_disabled = SubResource("AtlasTexture_52du3")
+texture_focused = ExtResource("32_eu5lx")
+script = ExtResource("33_eu5lx")
+
+[node name="AutoDebugCheck" type="TextureButton" parent="CanvasLayer/Title"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -37.0
+offset_right = -42.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(40, 0)
+toggle_mode = true
+texture_normal = ExtResource("34_6y3uc")
+texture_pressed = ExtResource("35_hiivs")
+script = SubResource("GDScript_52du3")
+
 [node name="Lemon" type="TextureRect" parent="CanvasLayer/Title"]
 layout_mode = 1
 anchors_preset = 1
@@ -1412,6 +1490,7 @@ autoplay = true
 [connection signal="pressed" from="CanvasLayer/Title/SoundTest" to="CanvasLayer/Title/SoundTest" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/SoundTest/RightButton" to="CanvasLayer/Title/SoundTest" method="_increase"]
 [connection signal="pressed" from="CanvasLayer/Title/SoundTest/LeftButton" to="CanvasLayer/Title/SoundTest" method="_decrease"]
+[connection signal="toggled" from="CanvasLayer/Title/AutoDebugCheck" to="CanvasLayer/Title/AutoDebugCheck" method="_on_toggled"]
 [connection signal="pressed" from="CanvasLayer/Title/Lemon/RightButton" to="CanvasLayer/Title/Lemon" method="_on_right_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/Lemon/RightButton2" to="CanvasLayer/Title/Lemon" method="_on_right_big_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/Lemon/LeftButton" to="CanvasLayer/Title/Lemon" method="_on_left_button_pressed"]

@@ -30,6 +30,11 @@ var maxSize = 5
 var fireObject : PackedScene = load("res://Ticks/tick_fire.tscn")
 var splatObject : PackedScene = load("res://Ticks/Splats/DefaultSplat.tscn")
 var overeatSplatObject : PackedScene = load("res://Ticks/Splats/OvereatSplat.tscn")
+func _enter_tree() -> void:
+	var spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,100))
+	position = spawnPosition
+	oldPosition = spawnPosition
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	targetPosition.x = round(randf_range(-100,100))

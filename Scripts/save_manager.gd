@@ -1,7 +1,7 @@
 extends Node
 var configFile := ConfigFile.new()
 var savePath := "user://popTheTickSaves.ini"
-var scores = [0]
+var scores : Array = [0]
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	configFile.load_encrypted_pass(savePath,"ptt_Secur1ty_OPUS")

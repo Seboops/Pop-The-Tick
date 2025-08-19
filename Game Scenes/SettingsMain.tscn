@@ -187,7 +187,7 @@ func _process(delta: float) -> void:
 
 
 func _on_pressed() -> void:
-	SettingsManager.weaponSelectionRightLeft
+	SettingsManager.weaponSelectionRightLeft = !SettingsManager.weaponSelectionRightLeft
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lome8"]
@@ -340,10 +340,9 @@ offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
-current_tab = 2
+current_tab = 0
 
 [node name="Video" type="Control" parent="Menu1/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -382,6 +381,12 @@ script = SubResource("GDScript_ttdrl")
 layout_mode = 2
 button_pressed = true
 text = "Integer Scaling"
+script = SubResource("GDScript_lome8")
+
+[node name="IntegerScale2" type="CheckBox" parent="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "VSync"
 script = SubResource("GDScript_lome8")
 
 [node name="Audio" type="Control" parent="Menu1/TabContainer"]
@@ -439,6 +444,7 @@ value = 1.0
 script = SubResource("GDScript_km0sd")
 
 [node name="Controls" type="Control" parent="Menu1/TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -527,6 +533,7 @@ texture_focused = SubResource("AtlasTexture_i4n43")
 [connection signal="animation_finished" from="ExitManager/AnimationPlayer" to="ExitManager" method="_on_animation_player_animation_finished"]
 [connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/Fullscreen" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/Fullscreen" method="_on_pressed"]
 [connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale" method="_on_pressed"]
+[connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale2" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale2" method="_on_pressed"]
 [connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" method="_on_drag_ended"]
 [connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
 [connection signal="pressed" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" method="_on_pressed"]

@@ -144,4 +144,4 @@ func _RestoreMovement():
 
 func _on_lemon_deplete():
 	if(GameManager.lemons == 0): _switch_weapon(GameManager.popper)
-	else: GameManager.lemons -= 1
+	else: GameManager._increase_lemons(-1)

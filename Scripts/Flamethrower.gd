@@ -84,12 +84,12 @@ func _switch_weapon(newWeapon = GameManager.popper):
 
 func _on_lemon_deplete():
 	if(GameManager.lemons >= 0):
-		GameManager.lemons -= 1
+		GameManager._increase_lemons(-1)
 	if(charging):
-		GameManager.lemons -= 1
+		GameManager._increase_lemons(-1)
 		
 	if(firing):
-		GameManager.lemons -= 2
+		GameManager._increase_lemons(-2)
 		
 		if(!GameManager.lemons >= 4):
 			print("noLemons")

@@ -5,17 +5,17 @@ const soundVolume = -10
 const doHover = false
 
 @onready var target_position = position
-@onready var original_position = position
-@onready var button = get_children()[0]
-@onready var sprite = button.get_node("AnimatedSprite2D")
-@onready var popSound = button.get_node("AudioStreamPlayer")
+@onready var original_position : Vector2 = position
+@onready var button : Button = get_children()[0]
+@onready var sprite : AnimatedSprite2D = button.get_node("AnimatedSprite2D")
+@onready var popSound : AudioStreamPlayer = button.get_node("AudioStreamPlayer")
 
 @export var letterType : String
 @export var hasParentScript : bool = true
 
-var popped = false
-var hovered = false
-var moveSpeed = 5
+var popped : bool = false
+var hovered : bool = false
+var moveSpeed : int = 5
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	popSound.volume_db = soundVolume
