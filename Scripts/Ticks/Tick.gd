@@ -5,41 +5,52 @@ var targetPosition = Vector2.ZERO
 var oldPosition
 
 @export var roundID : int = 0
-var moveSpeed = 1
-var speedMultiplier = 1 # so far only used for flamethrower.
-static var growSpeedStaticMultiplier = 1
-var growSpeed = 0.1
-var speedUpSpeed = 0.2
+var do_not_initialize_position : bool
+var moveSpeed : float = 1
+var speedMultiplier : float = 1 # so far only used for flamethrower.
+static var growSpeedStaticMultiplier : float = 1
+var growSpeed : float = 0.1
+var speedUpSpeed : float = 0.2
 
-var moveProgress = 0
+var moveProgress : float = 0
 
-var spawnRange = Vector2(100,100)
+var spawnRange : Vector2 = Vector2(100,100)
 
-var dead = false
+var dead : bool = false
 var flaming := false
 var instantiatedFire : Node2D
-var fireLemonJuiceIncrease = 0
-var fireLemonsIncrease = 0
-var fireChainsLeft = 0
+var fireLemonJuiceIncrease : int = 0
+var fireLemonsIncrease : int = 0
+var fireChainsLeft : int = 0
 
 @onready var tick_animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 
-var maxSize = 5
-@export var health = 1
+var maxSize : float = 5
+@export var health : float = 1
 
 var fireObject : PackedScene = load("res://Ticks/tick_fire.tscn")
 var splatObject : PackedScene = load("res://Ticks/Splats/DefaultSplat.tscn")
 var overeatSplatObject : PackedScene = load("res://Ticks/Splats/OvereatSplat.tscn")
+var stainTexture : Texture2D = load("res://Sprites/Ticks/Stain1.png")
+var stainTextureOvereat : Texture2D = load("res://Sprites/Ticks/Stain2.png")
+var burnTexture : Texture2D = load("res://Sprites/Particles/ScorchMarks.png")
+
+var timeSinceScorch : float = 0
+var secondsBetweenScorches : float = 0.1
 func _enter_tree() -> void:
-	var spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,100))
-	position = spawnPosition
-	oldPosition = spawnPosition
+	if not do_not_initialize_position:
+		var spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,100))
+		position = spawnPosition
+		oldPosition = spawnPosition
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	targetPosition.x = round(randf_range(-100,100))
 	targetPosition.y = round(randf_range(-100,100))
 	oldPosition = position
+
+func _post_ready():
+	pass
 
 func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
 	health -= 1
@@ -55,6 +66,7 @@ func die(lemonJuiceIncrease = 1, lemonsIncrease = 0):
 	dead=true
 	GameManager._onTickPopped(roundID,lemonJuiceIncrease,lemonsIncrease)
 	tick_animated_sprite.play("die")
+	tick_animated_sprite.animation_finished.connect(stain)
 	if randf_range(scale.x,7) > 6.5:
 		_splat()
 
@@ -91,6 +103,7 @@ func grow(delta):
 func _overeat():
 	dead = true
 	tick_animated_sprite.play("overeat")
+	tick_animated_sprite.animation_finished.connect(stainOvereat)
 	get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)
 	var splat : Node2D = overeatSplatObject.instantiate()
 	var splatDir = GameManager.splatDir
@@ -137,8 +150,16 @@ func _preprocessPostDeathCheck(delta):
 func _onFire(delta):
 	speedMultiplier += delta
 	health -= delta / 3
+	print("fireHealth:" + str(health))
 	_checkDamage(fireLemonJuiceIncrease,fireLemonsIncrease)
 	var targetSuccessProbabilityPerSecond = 0.9
+	timeSinceScorch += delta
+	if timeSinceScorch > secondsBetweenScorches:
+		timeSinceScorch -= secondsBetweenScorches
+		for table_top in get_tree().get_nodes_in_group("TableTop"):
+			if table_top is TableTop:
+				var tex : Texture2D = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
+				table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
 	if randf_range(0,1) <= (1-pow(1-targetSuccessProbabilityPerSecond,delta)): #check flamethrower script for explanation for delta
 		_flame_ticks_in_area($Area2D,null)
 
@@ -158,3 +179,14 @@ func _splat():
 	splatDir.add_child(splat)
 	splat.position = global_position
 	splat.endScale = scale/5
+
+func stain():
+	for table_top in get_tree().get_nodes_in_group("TableTop"):
+		if table_top is TableTop:
+			var tex : Texture2D = stainTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
+			table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
+func stainOvereat():
+	for table_top in get_tree().get_nodes_in_group("TableTop"):
+		if table_top is TableTop:
+			var tex : Texture2D = stainTextureOvereat #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
+			table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)

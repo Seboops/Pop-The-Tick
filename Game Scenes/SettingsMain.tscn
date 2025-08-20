@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://6ywy52be1vu0"]
+[gd_scene load_steps=32 format=3 uid="uid://6ywy52be1vu0"]
 
 [ext_resource type="Texture2D" uid="uid://b2bki7vr4l8gh" path="res://Sprites/Title Screen/Settings/SettingsBG.png" id="1_dwnxu"]
 [ext_resource type="AudioStream" uid="uid://cwd0a8ggkosy5" path="res://Songs/Settings1/Setting The Beat.ogg" id="1_mll2j"]
@@ -178,6 +178,7 @@ script/source = "extends CheckButton
 
 
 func _process(delta: float) -> void:
+	button_pressed = SettingsManager.weaponSelectionRightLeft 
 	if button_pressed:
 		text = \"Weapon Selection: Right-Left\"
 	else:
@@ -185,9 +186,19 @@ func _process(delta: float) -> void:
 
 
 
+func _on_toggled(toggled_on: bool) -> void:
+	SettingsManager.weaponSelectionRightLeft = toggled_on
+"
 
-func _on_pressed() -> void:
-	SettingsManager.weaponSelectionRightLeft = !SettingsManager.weaponSelectionRightLeft
+[sub_resource type="GDScript" id="GDScript_yumx5"]
+resource_name = "QuickWeaponSelectionSwitchSettings"
+script/source = "extends CheckButton
+
+func _process(delta: float) -> void:
+	button_pressed = SettingsManager.quickWeaponSelection
+
+func _on_toggled(toggled_on: bool) -> void:
+	SettingsManager.quickWeaponSelection = toggled_on
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lome8"]
@@ -340,9 +351,10 @@ offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
-current_tab = 0
+current_tab = 2
 
 [node name="Video" type="Control" parent="Menu1/TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -444,7 +456,6 @@ value = 1.0
 script = SubResource("GDScript_km0sd")
 
 [node name="Controls" type="Control" parent="Menu1/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -480,6 +491,12 @@ layout_mode = 2
 button_pressed = true
 text = "Weapon Selection: Right-Left"
 script = SubResource("GDScript_jbbbo")
+
+[node name="CheckButton2" type="CheckButton" parent="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Quick Weapon Selection"
+script = SubResource("GDScript_yumx5")
 
 [node name="ConfirmButton" type="TextureButton" parent="."]
 layout_mode = 1
@@ -536,7 +553,9 @@ texture_focused = SubResource("AtlasTexture_i4n43")
 [connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale2" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale2" method="_on_pressed"]
 [connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" method="_on_drag_ended"]
 [connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
-[connection signal="pressed" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" method="_on_pressed"]
+[connection signal="toggled" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" method="_on_toggled"]
+[connection signal="pressed" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton2" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton2" method="_on_pressed"]
+[connection signal="toggled" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton2" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton2" method="_on_toggled"]
 [connection signal="pressed" from="ConfirmButton" to="ConfirmButton" method="_on_pressed"]
 [connection signal="pressed" from="ResetButton" to="ResetButton" method="_on_pressed"]
 [connection signal="pressed" from="ExitButton" to="ExitManager" method="exit"]

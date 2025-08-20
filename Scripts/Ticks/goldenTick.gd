@@ -1,6 +1,10 @@
 extends Tick
 @export var disappearSFX : AudioStream
 @onready var sfx : SFX_Spawner = get_tree().current_scene.get_node("MainSoundSpawner")
+
+func post_ready():
+	stainTexture = load("res://Sprites/Ticks/StainGolden.png")
+
 func die(_lemonPowerIncrease = 1, _lemonsIncrease = 0):
 	super.die(_lemonPowerIncrease, _lemonsIncrease)
 	GameManager._golden_tick_dead()

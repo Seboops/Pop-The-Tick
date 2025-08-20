@@ -1,8 +1,7 @@
 extends TextureRect
+class_name TableTop
 @onready var shaderMat : ShaderMaterial = material
 var imageForTable : Image
-@export var sourceTileTexture : Image
-@export var stampPicture : Image
 var timeCount : float
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,17 +9,19 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
 	#shaderMat.set_shader_parameter("stainOffset",size / 2)
 	if Vector2i(ceil(size)) != imageForTable.get_size():
-		imageForTable.crop(size.x,size.y)
-	imageForTable.fill(Color(0,0,0,0))
-	imageForTable.set_pixelv(get_global_mouse_position().clamp(Vector2.ZERO,size - Vector2.ONE),Color.RED)
-	timeCount += delta * PI
-	timeCount = fmod(timeCount,2*PI)
-	var rotatedPicture = rotate_image(stampPicture,timeCount)
-	imageForTable.blend_rect(rotatedPicture,Rect2i(Vector2.ZERO,rotatedPicture.get_size()),get_global_mouse_position() - rotatedPicture.get_size()*0.5)
-	shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
+		var originalImage : Image = Image.new()
+		originalImage.copy_from(imageForTable)
+		imageForTable = Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
+		imageForTable.blit_rect(originalImage,Rect2i(Vector2i.ZERO,originalImage.get_size()), (imageForTable.get_size()*0.5) - (originalImage.get_size()*0.5))
+		shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
+	#imageForTable.fill(Color(0,0,0,0))
+	#imageForTable.set_pixelv(get_global_mouse_position().clamp(Vector2.ZERO,size - Vector2.ONE),Color.RED)
+	#timeCount += delta * PI
+	#timeCount = fmod(timeCount,2*PI)
+	#var rotatedPicture = rotate_image(stampPicture,timeCount)
+
 func init_image():
 	print("image Init")
 	imageForTable = Image.create_empty(ceil(size.x),ceil(size.y),false,Image.FORMAT_RGBA8)
@@ -32,7 +33,7 @@ func init_image():
 	
 	shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
 func rotate_image(input_image : Image, rotate_amount_radians : float) -> Image:
-	var working_rotation_amount_radians : float = fmod(rotate_amount_radians,2*PI)
+	var working_rotation_amount_radians : float = fmod(-rotate_amount_radians,2*PI)
 	var sqrt_of_eight = sqrt(8)
 	var cloneImg = Image.new()
 	cloneImg.copy_from(input_image)
@@ -72,3 +73,12 @@ func verticalSkew(image : Image, angle_radians : float) -> Image:
 		stripCopy = image.get_region(Rect2i(Vector2i(column,0),Vector2i(1,image.get_height())))
 		cloneImg.blit_rect(stripCopy,Rect2i(Vector2i(0,0),Vector2i(1,image.get_height())),Vector2i(column,((column - image.get_width()*0.5)  * shearSlope) + totalDistanceWillTravel))
 	return cloneImg.get_region(cloneImg.get_used_rect())
+func stampImage(inputImage : Image, inputGlobalPosition : Vector2, inputRotation : float, inputScale : Vector2):
+	var rotatedPicture = rotate_image(inputImage,inputRotation)
+	var targetSize : Vector2 = Vector2(rotatedPicture.get_size()) * inputScale
+	var inputCanvasPosition = (inputGlobalPosition + size/2) - global_position
+	print("original Position:" + str(inputGlobalPosition) + ", canvas space: %" + str(inputCanvasPosition))
+	rotatedPicture.resize(targetSize.x,targetSize.y,Image.INTERPOLATE_NEAREST)
+	
+	imageForTable.blend_rect(rotatedPicture,Rect2i(Vector2.ZERO,rotatedPicture.get_size()),inputCanvasPosition - rotatedPicture.get_size()*0.5)
+	shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))

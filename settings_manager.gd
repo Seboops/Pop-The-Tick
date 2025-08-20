@@ -10,6 +10,7 @@ var musicVolume : float = 1 # ranges from 0 to 1
 var sfxVolume : float = 1
 #controls
 var weaponSelectionRightLeft : bool = true
+var quickWeaponSelection : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	load_settings()
@@ -20,6 +21,7 @@ func load_settings() -> void:
 	musicVolume = settingsConfigFile.get_value("Audio","Music Volume",1)
 	sfxVolume = settingsConfigFile.get_value("Audio","SFX Volume",1)
 	weaponSelectionRightLeft = settingsConfigFile.get_value("Controls","weaponSelectionRightLeft", true)
+	quickWeaponSelection = settingsConfigFile.get_value("Controls","quickWeaponSelection",false)
 	doSettingsStuff()
 
 
@@ -51,5 +53,6 @@ func save_changes():
 	settingsConfigFile.set_value("Audio","Music Volume",musicVolume)
 	settingsConfigFile.set_value("Audio","SFX Volume",sfxVolume)
 	settingsConfigFile.set_value("Controls","weaponSelectionRightLeft",weaponSelectionRightLeft)
+	settingsConfigFile.set_value("Controls","quickWeaponSelection",quickWeaponSelection)
 	settingsConfigFile.save(configPath)
 	doSettingsStuff()

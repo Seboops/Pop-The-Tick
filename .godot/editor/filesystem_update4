@@ -33,3 +33,8 @@ res://Game Scenes/table_top.gd
 res://Ticks/normalTick.tscn
 res://Scripts/Ticks/Tick.gd
 res://table_stain.gdshader
+res://Ticks/Splats/DefaultSplat.tscn
+res://Scripts/Ticks/splitter_tick.gd
+res://Ticks/goldenTick.tscn
+res://Game Scenes/weaponSelectFromKeys.gd
+res://Scripts/Ticks/goldenTick.gd

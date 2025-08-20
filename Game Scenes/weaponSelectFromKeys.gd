@@ -1,5 +1,10 @@
 extends Control
 @onready var hBoxContainer : HBoxContainer = $HBoxContainer
+func _ready() -> void:
+	var weaponButtons : Array[Node] = hBoxContainer.get_children()
+	for button : Node in weaponButtons:
+		if button is WeaponButton:
+			button.pressed.connect($WeaponPress.play)
 func _input(event: InputEvent) -> void:
 	for i : int in 9:
 		if event.is_action_pressed("Weapon" + str(i+1)):
@@ -22,4 +27,9 @@ func selectWeapon(id : int):
 				if i == id:
 					$SelectionIndicator.global_position = button.global_position
 					button.grab_focus()
+					if SettingsManager.quickWeaponSelection:
+						print("button do "+ str(button.name))
+						button.pressed.emit()
+					$WeaponSelectSound.pitch_scale = 1+(0.05946 * i)
+					$WeaponSelectSound.play()
 				i += 1

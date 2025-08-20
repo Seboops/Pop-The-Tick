@@ -1,4 +1,4 @@
-[gd_scene load_steps=124 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=125 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -51,7 +51,6 @@
 [ext_resource type="Script" uid="uid://daofi6bk5fict" path="res://Game Scenes/table_top.gd" id="31_0p6ak"]
 [ext_resource type="Shader" uid="uid://brnd4olrs834u" path="res://table_stain.gdshader" id="31_snht3"]
 [ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="32_v6dd8"]
-[ext_resource type="Image" uid="uid://dln1p76uc7iwy" path="res://Sprites/Weapons/LaserDebugImg.png" id="34_uq5ty"]
 [ext_resource type="Texture2D" uid="uid://i1xe2b0kyi2x" path="res://Sprites/Weapons/1xTag.png" id="37_t1gdd"]
 [ext_resource type="PackedScene" uid="uid://cfn422rddvnex" path="res://Ticks/splitterTick.tscn" id="38_6dxic"]
 [ext_resource type="Script" uid="uid://bjhejbun1p674" path="res://Game Scenes/weaponSelectFromKeys.gd" id="39_0rgux"]
@@ -59,6 +58,8 @@
 [ext_resource type="Texture2D" uid="uid://bq785mrg6idsp" path="res://Sprites/UI/WeaponSelect.png" id="40_0p6ak"]
 [ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="40_2lr23"]
 [ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="41_fukmu"]
+[ext_resource type="AudioStream" uid="uid://y162anwqcdef" path="res://Sounds/WeaponButtonPress.wav" id="42_heyhj"]
+[ext_resource type="AudioStream" uid="uid://cbmmx68br501q" path="res://Sounds/WeaponSelectF#.wav" id="43_heyhj"]
 [ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://Objects/lemon_sounder.tscn" id="45_8ogd6"]
 [ext_resource type="Script" uid="uid://t4xelq6g6tbb" path="res://Game Scenes/challenge_alert.gd" id="47_vvg2f"]
 [ext_resource type="Texture2D" uid="uid://3kkj2d7h2n0d" path="res://Sprites/UI/ChallengeBG.png" id="48_71nsh"]
@@ -826,7 +827,7 @@ process_mode = 3
 [node name="CanvasLayer" type="CanvasLayer" parent="UI"]
 layer = -128
 
-[node name="TableTop" type="TextureRect" parent="UI/CanvasLayer"]
+[node name="TableTop" type="TextureRect" parent="UI/CanvasLayer" groups=["TableTop"]]
 show_behind_parent = true
 z_index = -2
 z_as_relative = false
@@ -843,7 +844,6 @@ size_flags_vertical = 3
 texture = ExtResource("1_kwq1v")
 stretch_mode = 1
 script = ExtResource("31_0p6ak")
-stampPicture = ExtResource("34_uq5ty")
 
 [node name="OverlayUI" type="CanvasLayer" parent="UI"]
 auto_translate_mode = 1
@@ -1024,6 +1024,13 @@ offset_bottom = 160.0
 grow_horizontal = 0
 mouse_filter = 1
 script = ExtResource("39_0rgux")
+
+[node name="WeaponPress" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+stream = ExtResource("42_heyhj")
+
+[node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+stream = ExtResource("43_heyhj")
+pitch_scale = 1.08
 
 [node name="SelectionIndicator" type="Control" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
 anchors_preset = 0
