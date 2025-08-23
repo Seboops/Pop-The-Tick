@@ -2,8 +2,11 @@ class_name GameManagerClass
 extends Node
 var ticksPopped = 0
 var ticksCountedForRoundAdvance = 0
+@export var roundChain : RoundChain
 var currentRound : int = 0
+var ticksUntilNextRound : int = 0
 var Game_Paused = false
+var lastMousePositionOnPause : Vector2
 
 @export var music : EvolvingMusic
 @onready var spawnTimer : Timer = $SpawnTimer
@@ -53,6 +56,7 @@ var lemons = 0
 @export var challengeIcons : Array[Texture2D]
 @onready var ChallengeAlert : Control = %ChallengeAlert
 @onready var ChallengeDisplay : Control = %ChallengeDisplay
+
 var inChallenge : bool = false
 var challengeEffect : int = 0
 enum CHALLENGE_EFFECTS {NONE, DOUBLE_LEMONS, FAST_TICK_GROW, TELEPORT_ONLY}
@@ -80,10 +84,12 @@ var upgradeLevels : Array[int] = [0,0,0,0]
 func _ready():
 	if(DebugModeHandler.enableDebug):
 		_debugSetup()
+	
 	challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
 	print(challengeTimer.wait_time)
 	challengeTimer.start()
 	print("purchaseGrapefruitCost: " + str(purchaseGrapefruitCost))
+	process_round_data(roundChain.rounds[0])
 
 func _gameOver():
 	gameOver = true
@@ -93,6 +99,10 @@ func _gameOver():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW and $TickBoostSound.playing:
+		Tick.growSpeedStaticMultiplierForChallenge = 3
+	else:
+		Tick.growSpeedStaticMultiplierForChallenge = 1
 	if DebugModeHandler.enableDebug:
 		_debugProcess()
 	
@@ -134,13 +144,45 @@ func pause():
 	Game_Paused = true
 	get_tree().paused = Game_Paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	lastMousePositionOnPause = get_window().get_mouse_position()
 
 func unpause():
 	Game_Paused = false
 	get_tree().paused = Game_Paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
+	get_window().warp_mouse(lastMousePositionOnPause)
 
+func process_round_data(round_to_process : RoundData):
+	ticksCountedForRoundAdvance = 0
+	ticksUntilNextRound = round_to_process.ticks_to_pop_until_next_round
+	normalWeight = round_to_process.normal_weight
+	teleportWeight = round_to_process.teleport_weight
+	armoredWeight = round_to_process.armored_weight
+	massiveWeight = round_to_process.massive_weight
+	splitterWeight = round_to_process.splitter_weight
+	
+	match round_to_process.musicChange:
+		var e when e == RoundData.MUSIC_CHANGE_TYPE.ADVANCES_OR_STAYS:
+			music.advance_or_stay()
+		var e when e == RoundData.MUSIC_CHANGE_TYPE.RESET:
+			music.resolve()
+		var e when e == RoundData.MUSIC_CHANGE_TYPE.ADVANCES_OR_RESETS:
+			music.advance_or_reset()
+		var e when e == RoundData.MUSIC_CHANGE_TYPE.STAYS:
+			pass
+	if round_to_process.set_ticks_per_spawn_cycle_instead_of_modify:
+		ticksPerSpawnCycle = round_to_process.ticks_per_spawn_cycle_modifier
+	else:
+		ticksPerSpawnCycle += round_to_process.ticks_per_spawn_cycle_modifier
+	
+	if round_to_process.set_seconds_between_spawn_cycles_instead_of_modify:
+		spawnTimer.wait_time = round_to_process.seconds_between_spawn_cycles_modifier
+	else:
+		spawnTimer.wait_time += round_to_process.seconds_between_spawn_cycles_modifier
+	
+	if round_to_process.summonsShop:
+		_wantShop()
 func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 	if gameOver: return
 	_increase_lemons(lemonsIncrease)
@@ -156,98 +198,102 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 	if !((roundID == currentRound || roundID == -1) && !inChallenge): return
 	ticksCountedForRoundAdvance += 1
 	
-	match ticksCountedForRoundAdvance:
-		15:
-			currentRound += 1
-			music.SetLevel(1)
-			ticksPerSpawnCycle = 2
-			spawnTimer.wait_time = 1.25
-		30:
-			currentRound += 1
-			music.SetLevel(2)
-			teleportWeight = 1
-		50:
-			currentRound += 1
-			music.SetLevel(3)
-			armoredWeight = 1
-		100:
-			currentRound += 1
-			music.SetLevel(4)
-			massiveWeight = 1
-			armoredWeight = 4
-			teleportWeight = 4
-			normalWeight = 10
-		175:
-			currentRound += 1
-			music.SetLevel(5)
-			massiveWeight = 2
-			armoredWeight = 5
-			teleportWeight = 5
-			normalWeight = 6
-		250:
-			currentRound += 1
-			music.resolve()
-			_wantShop()
-			spawnTimer.wait_time = 3
-			massiveWeight = 0
-			armoredWeight = 0
-			teleportWeight = 0
-			normalWeight = 3
-			splitterWeight = 1
-		300:
-			currentRound += 1
-			music.SetLevel(1)
-			spawnTimer.wait_time = 1.5
-			massiveWeight = 0
-			armoredWeight = 1
-			teleportWeight = 1
-			normalWeight = 3
-			splitterWeight = 3
-		360:
-			currentRound += 1
-			music.SetLevel(2)
-			massiveWeight = 2
-			armoredWeight = 9
-			teleportWeight = 9
-			normalWeight = 27
-			splitterWeight = 27
-		450:
-			currentRound += 1
-			music.SetLevel(3)
-			massiveWeight = 2
-			armoredWeight = 3
-			teleportWeight = 3
-			normalWeight = 2
-			splitterWeight = 4
-		520:
-			currentRound += 1
-			music.SetLevel(4)
-			massiveWeight = 3
-			armoredWeight = 4
-			teleportWeight = 4
-			normalWeight = 1
-			splitterWeight = 5
-			goldenWeight = 0.2
-		750:
-			currentRound += 1
-			music.SetLevel(5)
-			ticksPerSpawnCycle = 3
-			spawnTimer.wait_time = 1.1
-			massiveWeight = 4
-			armoredWeight = 4
-			teleportWeight = 4
-			normalWeight = 1
-			splitterWeight = 6
-			goldenWeight = 0.2
-		1000:
-			currentRound += 1
-			_wantShop()
-		1750:
-			currentRound += 1
-			_wantShop()
-		2750:
-			currentRound += 1 
-			_wantShop()
+	if ticksCountedForRoundAdvance >= ticksUntilNextRound:
+		currentRound += 1
+		process_round_data(roundChain.rounds[currentRound])
+	
+	#match ticksCountedForRoundAdvance:
+		#15:
+			#currentRound += 1
+			#music.SetLevel(1)
+			#ticksPerSpawnCycle = 2
+			#spawnTimer.wait_time = 1.25
+		#30:
+			#currentRound += 1
+			#music.SetLevel(2)
+			#teleportWeight = 1
+		#50:
+			#currentRound += 1
+			#music.SetLevel(3)
+			#armoredWeight = 1
+		#100:
+			#currentRound += 1
+			#music.SetLevel(4)
+			#massiveWeight = 1
+			#armoredWeight = 4
+			#teleportWeight = 4
+			#normalWeight = 10
+		#175:
+			#currentRound += 1
+			#music.SetLevel(5)
+			#massiveWeight = 2
+			#armoredWeight = 5
+			#teleportWeight = 5
+			#normalWeight = 6
+		#250:
+			#currentRound += 1
+			#music.resolve()
+			#_wantShop()
+			#spawnTimer.wait_time = 3
+			#massiveWeight = 0
+			#armoredWeight = 0
+			#teleportWeight = 0
+			#normalWeight = 3
+			#splitterWeight = 1
+		#300:
+			#currentRound += 1
+			#music.SetLevel(1)
+			#spawnTimer.wait_time = 1.5
+			#massiveWeight = 0
+			#armoredWeight = 1
+			#teleportWeight = 1
+			#normalWeight = 3
+			#splitterWeight = 3
+		#360:
+			#currentRound += 1
+			#music.SetLevel(2)
+			#massiveWeight = 2
+			#armoredWeight = 9
+			#teleportWeight = 9
+			#normalWeight = 27
+			#splitterWeight = 27
+		#450:
+			#currentRound += 1
+			#music.SetLevel(3)
+			#massiveWeight = 2
+			#armoredWeight = 3
+			#teleportWeight = 3
+			#normalWeight = 2
+			#splitterWeight = 4
+		#520:
+			#currentRound += 1
+			#music.SetLevel(4)
+			#massiveWeight = 3
+			#armoredWeight = 4
+			#teleportWeight = 4
+			#normalWeight = 1
+			#splitterWeight = 5
+			##goldenWeight = 0.2
+		#750:
+			#currentRound += 1
+			#music.SetLevel(5)
+			#ticksPerSpawnCycle = 3
+			#spawnTimer.wait_time = 1.1
+			#massiveWeight = 4
+			#armoredWeight = 4
+			#teleportWeight = 4
+			#normalWeight = 1
+			#splitterWeight = 6
+			##goldenWeight = 0.2
+		#1000:
+			#currentRound += 1
+			#_wantShop()
+		#1750:
+			#currentRound += 1
+			#_wantShop()
+		#2750:
+			#currentRound += 1 
+			#_wantShop()
 
 func _increase_lemon_juice(amount : int):
 	if amount < 0: 
@@ -439,11 +485,11 @@ func _on_challenge_timer_timeout() -> void:
 
 func startChallengeEffects():
 	if challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW:
-		Tick.growSpeedStaticMultiplier = 2
+		$"TimerUntilTickBoost (For Challenge)".start()
 
 func endChallengeEffects():
 	if challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW:
-		Tick.growSpeedStaticMultiplier = 1
+		$"TimerUntilTickBoost (For Challenge)".stop()
 
 func _enterShop():
 	var shop = ShopObject.instantiate()
@@ -475,3 +521,11 @@ func _get_alive_ticks() -> int:
 		if tick.dead == false:
 			output += 1
 	return output
+
+
+func _tick_boost_timeout() -> void:
+	$"TicksAboutToBoostGrow (For Challenge)".play()
+
+
+func _tick_boost() -> void:
+	$TickBoostSound.play()

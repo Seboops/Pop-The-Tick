@@ -34,7 +34,7 @@
 [ext_resource type="AudioStream" uid="uid://chb4dm45aa8gs" path="res://Sounds/FlameThrower/End.wav" id="30_b83d0"]
 [ext_resource type="Texture2D" uid="uid://dp6nl3njlwl63" path="res://Sprites/Title Screen/SettingsConfirmButton.png" id="31_1sw4n"]
 [ext_resource type="Texture2D" uid="uid://ni00qi562eb" path="res://Sprites/Title Screen/SettingsConfirmButtonFocus.png" id="32_eu5lx"]
-[ext_resource type="Script" uid="uid://b4bpbwikdxfsu" path="res://scripts/debug_save_default_button.gd" id="33_eu5lx"]
+[ext_resource type="Script" uid="uid://b4bpbwikdxfsu" path="res://Scripts/debug_save_default_button.gd" id="33_eu5lx"]
 [ext_resource type="Texture2D" uid="uid://bueykleekojuy" path="res://Sprites/Title Screen/SettingsCheckbox1.png" id="34_6y3uc"]
 [ext_resource type="Texture2D" uid="uid://w1kuugpnio5c" path="res://Sprites/Title Screen/SettingsCheckbox2.png" id="35_hiivs"]
 

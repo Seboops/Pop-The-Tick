@@ -150,6 +150,7 @@ frame = 4
 frame_progress = 1.0
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+z_index = 12
 texture_filter = 1
 amount = 4
 texture = ExtResource("3_j3qry")

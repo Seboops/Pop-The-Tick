@@ -1,4 +1,4 @@
-[gd_scene load_steps=125 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=134 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://jkat7tybbcpi" path="res://Sprites/LemonMeter.png" id="2_n5m4i"]
 [ext_resource type="Texture2D" uid="uid://csejkdbygh8u6" path="res://Sprites/Lime.png" id="2_oy1tl"]
 [ext_resource type="Texture2D" uid="uid://brhqx2u0ug6qp" path="res://Sprites/DeathTitle.png" id="3_75ou1"]
+[ext_resource type="Resource" uid="uid://ds20yr8pi3nqa" path="res://Saved Resources/MainFirstRoundChain.tres" id="3_frpc2"]
 [ext_resource type="Script" uid="uid://dcdcak6xrkpog" path="res://Scripts/GameManager.gd" id="4_ge0pv"]
 [ext_resource type="PackedScene" uid="uid://b6qe70sytshr6" path="res://Ticks/normalTick.tscn" id="5_j4cnm"]
 [ext_resource type="AudioStream" uid="uid://dm5r20q7ruo4" path="res://Sounds/Splatter.wav" id="5_n0t46"]
@@ -40,7 +41,9 @@
 [ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
 [ext_resource type="AudioStream" uid="uid://blcbicflg2fqk" path="res://Songs/Torrential Terror/Torrential Terror Outro.ogg" id="17_n2ske"]
 [ext_resource type="AudioStream" uid="uid://ckosv85qxmjk2" path="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg" id="18_0sckc"]
+[ext_resource type="AudioStream" uid="uid://cj84cmr60w3h5" path="res://Sounds/ticks_about_to_grow.wav" id="18_1luel"]
 [ext_resource type="Texture2D" uid="uid://4sehryuqyqq3" path="res://Sprites/Weapons/Icons/FusionGunIcon.png" id="19_au6pd"]
+[ext_resource type="AudioStream" uid="uid://bujgqslwbl5fl" path="res://Sounds/ticks_grow.wav" id="19_frpc2"]
 [ext_resource type="Script" uid="uid://doxpmdp3f5urf" path="res://Game Scenes/EvolvingMusic.gd" id="19_jcssb"]
 [ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
 [ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="23_evrdk"]
@@ -57,7 +60,9 @@
 [ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="39_jcssb"]
 [ext_resource type="Texture2D" uid="uid://bq785mrg6idsp" path="res://Sprites/UI/WeaponSelect.png" id="40_0p6ak"]
 [ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="40_2lr23"]
+[ext_resource type="Texture2D" uid="uid://f2bcr25lku4h" path="res://Sprites/Title Screen/SettingsExitDoor.png" id="40_uodqv"]
 [ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="41_fukmu"]
+[ext_resource type="Script" uid="uid://bslstoyqnlym1" path="res://Game Scenes/to_scene.gd" id="41_s1bra"]
 [ext_resource type="AudioStream" uid="uid://y162anwqcdef" path="res://Sounds/WeaponButtonPress.wav" id="42_heyhj"]
 [ext_resource type="AudioStream" uid="uid://cbmmx68br501q" path="res://Sounds/WeaponSelectF#.wav" id="43_heyhj"]
 [ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://Objects/lemon_sounder.tscn" id="45_8ogd6"]
@@ -144,7 +149,7 @@ script/source = "extends Label
 @onready var GameManager = %GameManager
 
 func _process(delta: float) -> void:
-	if GameManager.yearnsForTheShop and not GameManager.inShop:
+	if GameManager.yearnsForTheShop and not GameManager.inShop and not GameManager.gameOver:
 		visible = true
 		text = \"SHOP INCOMING!
 		KILL TICKS:\" + str(GameManager._get_alive_ticks())
@@ -153,7 +158,10 @@ func _process(delta: float) -> void:
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_hhpop"]
-font = ExtResource("2_6x8gx")
+font = ExtResource("32_v6dd8")
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="GDScript" id="GDScript_wkewg"]
 resource_name = "EndGameTickCounterScript"
@@ -164,6 +172,7 @@ script/source = "extends Label
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	text = \"Ticks Popped:\" + str(GameManager.ticksPopped)
+	text = text.to_upper()
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_suko0"]
@@ -184,6 +193,22 @@ script/source = "extends TextureButton
 func _on_pressed():
 	get_tree().reload_current_scene()
 "
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1bra"]
+atlas = ExtResource("40_uodqv")
+region = Rect2(0, 0, 25, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tla4"]
+atlas = ExtResource("40_uodqv")
+region = Rect2(50, 0, 25, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1luel"]
+atlas = ExtResource("40_uodqv")
+region = Rect2(25, 0, 25, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frpc2"]
+atlas = ExtResource("40_uodqv")
+region = Rect2(75, 0, 25, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gvwq7"]
 atlas = ExtResource("2_b4xhj")
@@ -742,6 +767,7 @@ metadata/_custom_type_script = "uid://cmh505seonhp1"
 unique_name_in_owner = true
 process_mode = 3
 script = ExtResource("4_ge0pv")
+roundChain = ExtResource("3_frpc2")
 music = NodePath("../DynamicMusic")
 normalTick = ExtResource("5_j4cnm")
 teleportTick = ExtResource("6_wcrc6")
@@ -780,6 +806,15 @@ volume_db = 1.0
 autoplay = false
 amount = 0
 permanent = true
+
+[node name="TimerUntilTickBoost (For Challenge)" type="Timer" parent="GameManager"]
+wait_time = 5.0
+
+[node name="TicksAboutToBoostGrow (For Challenge)" type="AudioStreamPlayer" parent="GameManager"]
+stream = ExtResource("18_1luel")
+
+[node name="TickBoostSound" type="AudioStreamPlayer" parent="GameManager"]
+stream = ExtResource("19_frpc2")
 
 [node name="DynamicMusic" type="AudioStreamPlayer" parent="." groups=["Music Audio Stream Players"]]
 stream = SubResource("AudioStreamInteractive_w8pl3")
@@ -947,6 +982,7 @@ stream = ExtResource("5_n0t46")
 
 [node name="Control" type="Control" parent="UI/OverlayUI/Control"]
 visible = false
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -991,7 +1027,7 @@ grow_horizontal = 0
 grow_vertical = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
-text = "Ticks Popped: 100"
+text = "TICKS POPPED: 100"
 label_settings = SubResource("LabelSettings_hhpop")
 script = SubResource("GDScript_wkewg")
 
@@ -1013,6 +1049,26 @@ texture_normal = SubResource("AtlasTexture_suko0")
 texture_pressed = SubResource("AtlasTexture_4a8pq")
 texture_hover = SubResource("AtlasTexture_1xq0j")
 script = SubResource("GDScript_l6fnw")
+
+[node name="ExitButton" type="TextureButton" parent="UI/OverlayUI/Control/Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -55.0
+offset_right = -2.0
+offset_bottom = -26.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = SubResource("AtlasTexture_s1bra")
+texture_pressed = SubResource("AtlasTexture_7tla4")
+texture_hover = SubResource("AtlasTexture_1luel")
+texture_focused = SubResource("AtlasTexture_frpc2")
+script = ExtResource("41_s1bra")
+scenePath = "res://Game Scenes/Title.tscn"
 
 [node name="WeaponButtonContainerContainer" type="Control" parent="UI/OverlayUI/Control"]
 layout_mode = 1
@@ -1476,11 +1532,14 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="timeout" from="GameManager/SpawnTimer" to="GameManager" method="_spawnTick"]
 [connection signal="timeout" from="GameManager/ChallengeTimer" to="GameManager" method="_on_challenge_timer_timeout"]
 [connection signal="onPlayed" from="GameManager/LemonSounder" to="GameManager" method="_on_lemon_sounder_started_sound"]
+[connection signal="timeout" from="GameManager/TimerUntilTickBoost (For Challenge)" to="GameManager" method="_tick_boost_timeout"]
+[connection signal="finished" from="GameManager/TicksAboutToBoostGrow (For Challenge)" to="GameManager" method="_tick_boost"]
 [connection signal="finished" from="DynamicMusic" to="DynamicMusic" method="AfterResolve"]
 [connection signal="timeout" from="DynamicMusic/ResetMusicLevelTimer" to="DynamicMusic" method="AfterResolve"]
 [connection signal="finished" from="Music/Lead" to="Music" method="_on_lead_finished"]
 [connection signal="finished" from="Music/Resolution" to="Music" method="_on_resolution_finished"]
 [connection signal="pressed" from="UI/OverlayUI/Control/Control/restartButton" to="UI/OverlayUI/Control/Control/restartButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/OverlayUI/Control/Control/ExitButton" to="UI/OverlayUI/Control/Control/ExitButton" method="switch_to_scene"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" method="_switchWeapon"]

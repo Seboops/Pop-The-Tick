@@ -5,7 +5,7 @@ class_name ShopManager
 var instantiatedButtons : Array[ShopButton]
 @export var amountOfButtonsToSpawn : int
 @onready var buttonContainer : Control = $ButtonContainer
-@export var buttonScenes : Array[PackedScene]
+@export var button_scenes_in_upgrade_id_order : Array[PackedScene]
 @onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
 @onready var description : Label = $Description
 @onready var cost_text_control : Control = get_node("Cost Text Control")
@@ -13,20 +13,18 @@ var selectedPurchaseType : int = -1
 
 
 func _ready() -> void:
-	var availableButtons = buttonScenes.duplicate()
-	for availableButton : PackedScene in availableButtons:
-		var instance : ShopButton = availableButton.instantiate()
-		if GameManager.upgradeLevels[instance.PurchaseType] >= GameManager.purchaseAmountLimit[instance.PurchaseType]:
-			availableButtons.erase(availableButton)
-			print("Purchase Type % is out of stock" % instance.PurchaseType)
-		instance.free()
+	var availableButtons = button_scenes_in_upgrade_id_order.duplicate()
+	
+	for buttonID : int in range(availableButtons.size()-1,-1,-1):
+		if GameManager.upgradeLevels[buttonID] > GameManager.purchaseAmountLimit[buttonID]:
+			availableButtons.remove_at(buttonID)
 	for i : int in amountOfButtonsToSpawn:
 		print("startingSpawnReady")
 		print(i)
 		var pickedButton : int = randi_range(0,max(availableButtons.size() - 1,0))
 		print(availableButtons.size())
 		print(pickedButton)
-		var instantiatedButton : ShopButton = buttonScenes[pickedButton].instantiate()
+		var instantiatedButton : ShopButton = button_scenes_in_upgrade_id_order[pickedButton].instantiate()
 		buttonContainer.add_child.call_deferred(instantiatedButton)
 		if availableButtons.size() > 1: availableButtons.remove_at(pickedButton)
 		instantiatedButton.shopManager = self

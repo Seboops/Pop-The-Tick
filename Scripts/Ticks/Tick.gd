@@ -8,7 +8,7 @@ var oldPosition
 var do_not_initialize_position : bool
 var moveSpeed : float = 1
 var speedMultiplier : float = 1 # so far only used for flamethrower.
-static var growSpeedStaticMultiplier : float = 1
+static var growSpeedStaticMultiplierForChallenge : float = 1
 var growSpeed : float = 0.1
 var speedUpSpeed : float = 0.2
 
@@ -35,8 +35,8 @@ var stainTexture : Texture2D = load("res://Sprites/Ticks/Stain1.png")
 var stainTextureOvereat : Texture2D = load("res://Sprites/Ticks/Stain2.png")
 var burnTexture : Texture2D = load("res://Sprites/Particles/ScorchMarks.png")
 
-var timeSinceScorch : float = 0
-var secondsBetweenScorches : float = 0.1
+
+var growthIndicatorTime : float = 0
 func _enter_tree() -> void:
 	if not do_not_initialize_position:
 		var spawnPosition = Vector2(randf_range(-100,100),randf_range(-100,100))
@@ -76,13 +76,17 @@ func _process(delta):
 		if(get_node_or_null("Area2D") != null):
 			$Area2D.queue_free()
 		tick_animated_sprite.z_index = -1
+		tick_animated_sprite.modulate.r = 1
+		tick_animated_sprite.modulate.g = 1
+		tick_animated_sprite.modulate.b = 1
+		
 		tick_animated_sprite.modulate.a -= delta * 0.1
 		if(tick_animated_sprite.modulate.a <= 0):
 			queue_free()
 		return
 	if flaming:
 		_onFire(delta)
-	
+	_animate_challenge_growth(delta)
 	_preprocessPostDeathCheck(delta)
 	
 	#newPosition.x = move_toward(position.x,targetPosition.x,moveSpeed * delta)
@@ -95,7 +99,7 @@ func _process(delta):
 func grow(delta):
 	if(DebugModeHandler.enableDebug && DebugModeHandler.ticksGrowFast):
 		growSpeed += delta*5
-	scale += Vector2.ONE * delta * growSpeed * growSpeedStaticMultiplier
+	scale += Vector2.ONE * delta * growSpeed * growSpeedStaticMultiplierForChallenge
 
 	if(scale.x > maxSize):
 		_overeat()
@@ -116,6 +120,10 @@ func _onFlamed(chainAmount : int) -> void:
 	if fireChainsLeft < chainAmount:
 		fireChainsLeft = chainAmount
 	if !flaming:
+		#for table_top in get_tree().get_nodes_in_group("TableTop"):
+			#if table_top is TableTop:
+				#var tex : Texture2D = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
+				#table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
 		instantiatedFire = fireObject.instantiate()
 		add_child(instantiatedFire)
 	flaming = true
@@ -153,13 +161,6 @@ func _onFire(delta):
 	print("fireHealth:" + str(health))
 	_checkDamage(fireLemonJuiceIncrease,fireLemonsIncrease)
 	var targetSuccessProbabilityPerSecond = 0.9
-	timeSinceScorch += delta
-	if timeSinceScorch > secondsBetweenScorches:
-		timeSinceScorch -= secondsBetweenScorches
-		for table_top in get_tree().get_nodes_in_group("TableTop"):
-			if table_top is TableTop:
-				var tex : Texture2D = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
-				table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
 	if randf_range(0,1) <= (1-pow(1-targetSuccessProbabilityPerSecond,delta)): #check flamethrower script for explanation for delta
 		_flame_ticks_in_area($Area2D,null)
 
@@ -190,3 +191,13 @@ func stainOvereat():
 		if table_top is TableTop:
 			var tex : Texture2D = stainTextureOvereat #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
 			table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
+func _animate_challenge_growth(delta : float):
+	if growSpeedStaticMultiplierForChallenge > 1:
+		tick_animated_sprite.modulate.r = 0.8+sin(growthIndicatorTime)*0.2
+		tick_animated_sprite.modulate.g = 0.8+sin(growthIndicatorTime)*0.2
+		growthIndicatorTime += delta*10
+		if growthIndicatorTime >= 2*PI:
+			growthIndicatorTime -= 2*PI
+	else:
+		tick_animated_sprite.modulate.r = 1
+		tick_animated_sprite.modulate.g = 1

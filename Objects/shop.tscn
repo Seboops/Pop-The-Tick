@@ -781,7 +781,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_3l57v")
 amountOfButtonsToSpawn = 2
-buttonScenes = Array[PackedScene]([ExtResource("2_7wh31"), ExtResource("3_md4v1"), ExtResource("3_stf6j"), ExtResource("5_6kn0v")])
+button_scenes_in_upgrade_id_order = Array[PackedScene]([ExtResource("2_7wh31"), ExtResource("3_md4v1"), ExtResource("3_stf6j"), ExtResource("5_6kn0v")])
 
 [node name="BuySuccess" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_dceou")
