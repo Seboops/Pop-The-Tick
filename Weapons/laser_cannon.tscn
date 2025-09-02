@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://h5xa8p12w0n8"]
+[gd_scene load_steps=34 format=3 uid="uid://h5xa8p12w0n8"]
 
 [ext_resource type="Script" uid="uid://pw8osnv4ixt6" path="res://Scripts/laserCannon.gd" id="1_pgm6e"]
 [ext_resource type="PackedScene" uid="uid://boht68606sys3" path="res://Weapons/laser.tscn" id="2_4ooc8"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cj1fyeutnjq6" path="res://Sprites/laser/laser7.png" id="13_e6okr"]
 [ext_resource type="Texture2D" uid="uid://c7onme0hg7ge5" path="res://Sprites/Weapons/LaserContactBall.png" id="14_pyhxk"]
 [ext_resource type="Texture2D" uid="uid://cnq8fr2toe3vl" path="res://Sprites/laser/laser8.png" id="14_yp260"]
+[ext_resource type="PackedScene" uid="uid://d0e2a7xqtbka" path="res://objects/lemon_indicator.tscn" id="15_tflya"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5tgn5"]
 atlas = ExtResource("3_kersi")
@@ -202,6 +203,7 @@ collide_with_bodies = false
 
 [node name="Area2D" type="Area2D" parent="."]
 visible = false
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 rotation = -1.5708
@@ -252,6 +254,9 @@ position = Vector2(22, 1)
 sprite_frames = SubResource("SpriteFrames_152eh")
 animation = &"empty"
 autoplay = "empty"
+
+[node name="LemonIndicator" parent="." instance=ExtResource("15_tflya")]
+position = Vector2(-33, -21)
 
 [connection signal="timeout" from="cooldownTimer" to="." method="_restore_movement"]
 [connection signal="timeout" from="lemonDepleteTimer" to="." method="_on_lemon_deplete"]

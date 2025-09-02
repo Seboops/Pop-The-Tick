@@ -1,12 +1,12 @@
 [gd_scene load_steps=102 format=3 uid="uid://bg00q770hhqdx"]
 
 [ext_resource type="Script" uid="uid://dcpj8aiof64pj" path="res://Game Scenes/ShopManager.gd" id="1_3l57v"]
-[ext_resource type="PackedScene" uid="uid://br21vye5ruk4f" path="res://Objects/ShopButtons/popper_cooldown_decrease.tscn" id="2_7wh31"]
+[ext_resource type="PackedScene" uid="uid://br21vye5ruk4f" path="res://objects/ShopButtons/popper_cooldown_decrease.tscn" id="2_7wh31"]
 [ext_resource type="Script" uid="uid://dwabpnma2yncp" path="res://Scripts/TitleLetter.gd" id="3_2culu"]
-[ext_resource type="PackedScene" uid="uid://c3nlgrh8d56ko" path="res://Objects/ShopButtons/hammer_cooldown_decrease.tscn" id="3_md4v1"]
-[ext_resource type="PackedScene" uid="uid://drgpbdfbh2iy6" path="res://Objects/ShopButtons/golden_lemon_more.tscn" id="3_stf6j"]
+[ext_resource type="PackedScene" uid="uid://c3nlgrh8d56ko" path="res://objects/ShopButtons/hammer_cooldown_decrease.tscn" id="3_md4v1"]
+[ext_resource type="PackedScene" uid="uid://drgpbdfbh2iy6" path="res://objects/ShopButtons/golden_lemon_more.tscn" id="3_stf6j"]
 [ext_resource type="Texture2D" uid="uid://dwhuxkco08n2u" path="res://Sprites/Title Screen/Letters/S.png" id="4_7erpd"]
-[ext_resource type="PackedScene" uid="uid://dtexij7nsa0bg" path="res://Objects/ShopButtons/laser_cannon_not_single.tscn" id="5_6kn0v"]
+[ext_resource type="PackedScene" uid="uid://dtexij7nsa0bg" path="res://objects/ShopButtons/laser_cannon_not_single.tscn" id="5_6kn0v"]
 [ext_resource type="Texture2D" uid="uid://dx8a8uqjqdbat" path="res://Sprites/Title Screen/Letters/P.png" id="5_urjlr"]
 [ext_resource type="AudioStream" uid="uid://j0meyvq5upie" path="res://Sounds/BuySound.ogg" id="6_dceou"]
 [ext_resource type="AudioStream" uid="uid://dp0f24c7rp38h" path="res://Sounds/BalloonPop.wav" id="6_no002"]
@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dvsfxjlth15hi" path="res://Sprites/UI/Shop/BuyButton.png" id="10_ey10q"]
 [ext_resource type="Texture2D" uid="uid://dla1131o80dv8" path="res://Sprites/UI/Shop/CostText.png" id="12_7erpd"]
 [ext_resource type="Texture2D" uid="uid://cebfwf623lkq7" path="res://Sprites/UI/Shop/Exit.png" id="12_q5i21"]
-[ext_resource type="Script" uid="uid://c8ipgakbdvomv" path="res://Objects/floatingUIContainer.gd" id="12_urjlr"]
+[ext_resource type="Script" uid="uid://c8ipgakbdvomv" path="res://objects/floatingUIContainer.gd" id="12_urjlr"]
 [ext_resource type="BitMap" uid="uid://cvkf1bk87jno1" path="res://Sprites/CircleClickMask.BMP" id="13_2hulo"]
 [ext_resource type="Script" uid="uid://kkutgdxdvu24" path="res://Scripts/FloatingUI.gd" id="13_urjlr"]
 [ext_resource type="Texture2D" uid="uid://duwvpe67ho62g" path="res://Sprites/UI/Shop/Grapefruit-Big.png" id="14_4ashq"]
@@ -652,7 +652,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(7, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(0.3, 0.3)]
+"values": [Vector2(1, 1), Vector2(0.333, 0.333)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1225,13 +1225,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -59.0
-offset_top = -53.0
-offset_right = 59.2
-offset_bottom = 52.0
+offset_left = -55.5
+offset_top = -49.5
+offset_right = 55.5
+offset_bottom = 49.5
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(59, 53)
+pivot_offset = Vector2(55.5, 49.5)
 texture = ExtResource("14_4ashq")
 expand_mode = 1
 
@@ -1242,16 +1242,15 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -96.0
-offset_top = -20.0
-offset_right = 96.0
-offset_bottom = 40.0
+offset_left = -48.0
+offset_top = -30.0
+offset_right = 48.0
 grow_horizontal = 2
 grow_vertical = 0
-pivot_offset = Vector2(98, -15)
 text = "1000"
 label_settings = SubResource("LabelSettings_6h412")
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DelayBetweenIncreases" type="Timer" parent="GrapefruitCounter"]
 wait_time = 0.05

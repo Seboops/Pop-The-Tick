@@ -8,7 +8,7 @@ var oldPosition
 var do_not_initialize_position : bool
 var moveSpeed : float = 1
 var speedMultiplier : float = 1 # so far only used for flamethrower.
-static var growSpeedStaticMultiplierForChallenge : float = 1
+static var moveSpeedStaticMultiplierForChallenge : float = 1
 var growSpeed : float = 0.1
 var speedUpSpeed : float = 0.2
 
@@ -52,8 +52,8 @@ func _ready():
 func _post_ready():
 	pass
 
-func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0):
-	health -= 1
+func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0, damage = 1):
+	health -= damage
 	_checkDamage(lemonPowerIncrease,lemonsIncrease)
 
 func _checkDamage(lemonPowerIncrease = 1, lemonsIncrease = 0):
@@ -64,7 +64,7 @@ func die(lemonJuiceIncrease = 1, lemonsIncrease = 0):
 	if instantiatedFire:
 		instantiatedFire.queue_free()
 	dead=true
-	GameManager._onTickPopped(roundID,lemonJuiceIncrease,lemonsIncrease)
+	GameManager._onTickPopped(roundID,lemonJuiceIncrease,lemonsIncrease,global_position)
 	tick_animated_sprite.play("die")
 	tick_animated_sprite.animation_finished.connect(stain)
 	if randf_range(scale.x,7) > 6.5:
@@ -86,7 +86,6 @@ func _process(delta):
 		return
 	if flaming:
 		_onFire(delta)
-	_animate_challenge_growth(delta)
 	_preprocessPostDeathCheck(delta)
 	
 	#newPosition.x = move_toward(position.x,targetPosition.x,moveSpeed * delta)
@@ -99,7 +98,7 @@ func _process(delta):
 func grow(delta):
 	if(DebugModeHandler.enableDebug && DebugModeHandler.ticksGrowFast):
 		growSpeed += delta*5
-	scale += Vector2.ONE * delta * growSpeed * growSpeedStaticMultiplierForChallenge
+	scale += Vector2.ONE * delta * growSpeed
 
 	if(scale.x > maxSize):
 		_overeat()
@@ -119,11 +118,11 @@ func _onFlamed(chainAmount : int) -> void:
 	if dead: return
 	if fireChainsLeft < chainAmount:
 		fireChainsLeft = chainAmount
+	for table_top in get_tree().get_nodes_in_group("TableTop"):
+		if table_top is TableTop:
+			var tex : Texture2D = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
+			table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
 	if !flaming:
-		#for table_top in get_tree().get_nodes_in_group("TableTop"):
-			#if table_top is TableTop:
-				#var tex : Texture2D = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
-				#table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
 		instantiatedFire = fireObject.instantiate()
 		add_child(instantiatedFire)
 	flaming = true
@@ -140,7 +139,7 @@ func _move(delta):
 	var newPosition = position
 	newPosition.x = lerpf(oldPosition.x,targetPosition.x,moveProgress)
 	newPosition.y = lerpf(oldPosition.y,targetPosition.y,moveProgress)
-	moveProgress += ((1.0/moveSpeed) * delta) * speedMultiplier
+	moveProgress += ((1.0/moveSpeed) * delta) * speedMultiplier * moveSpeedStaticMultiplierForChallenge
 	position = newPosition
 	
 	#moveSpeed += delta * speedUpSpeed
@@ -158,7 +157,6 @@ func _preprocessPostDeathCheck(delta):
 func _onFire(delta):
 	speedMultiplier += delta
 	health -= delta / 3
-	print("fireHealth:" + str(health))
 	_checkDamage(fireLemonJuiceIncrease,fireLemonsIncrease)
 	var targetSuccessProbabilityPerSecond = 0.9
 	if randf_range(0,1) <= (1-pow(1-targetSuccessProbabilityPerSecond,delta)): #check flamethrower script for explanation for delta
@@ -191,13 +189,3 @@ func stainOvereat():
 		if table_top is TableTop:
 			var tex : Texture2D = stainTextureOvereat #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
 			table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
-func _animate_challenge_growth(delta : float):
-	if growSpeedStaticMultiplierForChallenge > 1:
-		tick_animated_sprite.modulate.r = 0.8+sin(growthIndicatorTime)*0.2
-		tick_animated_sprite.modulate.g = 0.8+sin(growthIndicatorTime)*0.2
-		growthIndicatorTime += delta*10
-		if growthIndicatorTime >= 2*PI:
-			growthIndicatorTime -= 2*PI
-	else:
-		tick_animated_sprite.modulate.r = 1
-		tick_animated_sprite.modulate.g = 1

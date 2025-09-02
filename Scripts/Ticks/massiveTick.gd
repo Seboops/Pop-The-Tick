@@ -26,7 +26,7 @@ func _process(delta):
 	if($LeftEye.dead && $RightEye.dead):
 		dead=true
 		$Body.play("die")
-		GameManager._onTickPopped(roundID,2,0)
+		GameManager._onTickPopped(roundID,2,0,global_position)
 
 	
 	if(!rotateAround):

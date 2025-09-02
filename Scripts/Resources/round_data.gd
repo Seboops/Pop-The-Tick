@@ -18,3 +18,6 @@ class_name RoundData
 @export_enum("Music Advances or stays the same if it maxes out","Music Resets","Music Stays the Same","Music Advances or Resets if it Maxes Out") var musicChange : int = 0
 enum MUSIC_CHANGE_TYPE {ADVANCES_OR_STAYS,RESET,STAYS,ADVANCES_OR_RESETS}
 @export var RoundChainsToSwitchTo : Array[RoundChain] = []
+
+func check_if_should_set_weights() -> bool:
+	return !([normal_weight,teleport_weight,armored_weight,massive_weight,splitter_weight].all(func(x): return x == 0))

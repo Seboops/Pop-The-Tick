@@ -156,6 +156,7 @@ modulate = Color(1, 1, 1, 0.411765)
 texture = ExtResource("2_hloh4")
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 rotation = -1.5708

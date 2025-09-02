@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://buvgyo4uf4s8x"]
+[gd_scene load_steps=24 format=3 uid="uid://buvgyo4uf4s8x"]
 
 [ext_resource type="Script" uid="uid://dyesydlwcteay" path="res://Scripts/rubber_hammer.gd" id="1_2uuq8"]
 [ext_resource type="PackedScene" uid="uid://dsi6i8kjy0548" path="res://Weapons/bouncy_shockwave.tscn" id="2_1dpfc"]
@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="3_5dq7p"]
 [ext_resource type="Texture2D" uid="uid://ctf24k05cr6qf" path="res://Sprites/Weapons/RubberHammerSpin.png" id="4_41ef8"]
 [ext_resource type="AudioStream" uid="uid://bdqvvmbhqrm8p" path="res://Sounds/BouncySmashPowerful.wav" id="8_xk65s"]
+[ext_resource type="PackedScene" uid="uid://d0e2a7xqtbka" path="res://objects/lemon_indicator.tscn" id="9_0g8i0"]
 
 [sub_resource type="Shader" id="Shader_qi27n"]
 code = "shader_type spatial;
@@ -183,6 +184,9 @@ shape = SubResource("CircleShape2D_1dpfc")
 [node name="ParticleSpawnArea" type="Marker2D" parent="."]
 position = Vector2(0, 8)
 gizmo_extents = 40.3
+
+[node name="LemonIndicator" parent="." instance=ExtResource("9_0g8i0")]
+position = Vector2(29, -9)
 
 [connection signal="timeout" from="PopTime" to="." method="_pop"]
 [connection signal="timeout" from="EndlagTime" to="." method="_RestoreMovement"]

@@ -61,11 +61,12 @@ func _pop():
 	
 	$miss.play()
 	
-	for tick in $Area2D.get_overlapping_areas():
-		if(tick != null):
-			if(tick.get_parent().dead == false):
-				tick.get_parent()._onPop()
-				$"SFX Spawner".random_pitch_play_node_settings()
+	_kill_ticks_in_area($Area2D,$pop)
+	#for tick in $Area2D.get_overlapping_areas():
+		#if(tick != null):
+			#if(tick.get_parent().dead == false):
+				#tick.get_parent()._onPop()
+				#$"SFX Spawner".random_pitch_play_node_settings()
 	
 	$EndlagTime.start()
 	

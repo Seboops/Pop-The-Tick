@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0e2a7xqtbka"]
+
+[ext_resource type="Script" uid="uid://bsev10cjcsv8j" path="res://Weapons/tiny_lemon_indicator.gd" id="1_tkxfj"]
+[ext_resource type="Texture2D" uid="uid://cvr6x1srjaggx" path="res://Sprites/UI/TinyLemon.png" id="2_ngfrk"]
+[ext_resource type="LabelSettings" uid="uid://d63gmcjgtbca" path="res://Saved Resources/IndicationText.tres" id="3_tkxfj"]
+
+[node name="LemonIndicator" type="Node2D"]
+z_index = 10
+texture_filter = 1
+script = ExtResource("1_tkxfj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ngfrk")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "123"
+label_settings = ExtResource("3_tkxfj")

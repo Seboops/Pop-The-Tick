@@ -16,14 +16,18 @@ func _ready() -> void:
 	var availableButtons = button_scenes_in_upgrade_id_order.duplicate()
 	
 	for buttonID : int in range(availableButtons.size()-1,-1,-1):
+		print("Removing Shop Buttons by purchase amount limit")
+		print("checking button: " + str(buttonID))
+		
 		if GameManager.upgradeLevels[buttonID] > GameManager.purchaseAmountLimit[buttonID]:
+			print("removing button " + str(buttonID))
 			availableButtons.remove_at(buttonID)
 	for i : int in amountOfButtonsToSpawn:
 		print("startingSpawnReady")
 		print(i)
 		var pickedButton : int = randi_range(0,max(availableButtons.size() - 1,0))
-		print(availableButtons.size())
-		print(pickedButton)
+		print("amount of available Buttons:" + str(availableButtons.size()))
+		print("picked button ID:" + str(pickedButton))
 		var instantiatedButton : ShopButton = button_scenes_in_upgrade_id_order[pickedButton].instantiate()
 		buttonContainer.add_child.call_deferred(instantiatedButton)
 		if availableButtons.size() > 1: availableButtons.remove_at(pickedButton)

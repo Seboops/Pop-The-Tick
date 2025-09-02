@@ -58,7 +58,7 @@ RoundChainsToSwitchTo = Array[ExtResource("2_ko0nk")]([])
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_u8huq"]
-resource_name = "Ticks to Reach : 42"
+resource_name = "(shop) Ticks to Reach : 42"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 50
 normal_weight = 3.0
@@ -70,7 +70,7 @@ ticks_per_spawn_cycle_modifier = 0
 set_ticks_per_spawn_cycle_instead_of_modify = false
 seconds_between_spawn_cycles_modifier = 0.0
 set_seconds_between_spawn_cycles_instead_of_modify = false
-summonsShop = false
+summonsShop = true
 musicChange = 0
 RoundChainsToSwitchTo = Array[ExtResource("2_ko0nk")]([])
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
@@ -178,7 +178,7 @@ ticks_per_spawn_cycle_modifier = 0
 set_ticks_per_spawn_cycle_instead_of_modify = false
 seconds_between_spawn_cycles_modifier = 0.0
 set_seconds_between_spawn_cycles_instead_of_modify = false
-summonsShop = false
+summonsShop = true
 musicChange = 0
 RoundChainsToSwitchTo = Array[ExtResource("2_ko0nk")]([])
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"

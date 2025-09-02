@@ -8,6 +8,7 @@ var ticksUntilNextRound : int = 0
 var Game_Paused = false
 var lastMousePositionOnPause : Vector2
 
+
 @export var music : EvolvingMusic
 @onready var spawnTimer : Timer = $SpawnTimer
 @onready var challengeTimer : Timer = $ChallengeTimer
@@ -32,11 +33,11 @@ var splitterWeight = 0
 
 var goldenWeight = 0.5
 
-@export var HealthBar : Sprite2D
+@export var HealthBar : LimeHealthBar
 @export var LoseTitle : Control
 @export var BigCursor : Texture2D
 @export var SmallCursor : Texture2D
-var damage = 0
+var health = 5
 var gameOver = false
 
 var lemonPower = 5
@@ -59,7 +60,7 @@ var lemons = 0
 
 var inChallenge : bool = false
 var challengeEffect : int = 0
-enum CHALLENGE_EFFECTS {NONE, DOUBLE_LEMONS, FAST_TICK_GROW, TELEPORT_ONLY}
+enum CHALLENGE_EFFECTS {NONE, DOUBLE_LEMONS, FAST_TICK_MOVE, TELEPORT_ONLY}
 var min_challenge_delay : float = 120
 var max_challenge_delay : float =  300
 var min_challenge_length : float = 60
@@ -80,6 +81,9 @@ enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease,MoreGoldens,Non
 ## How many upgrades you currently have, all start at 0 at the beginning of the game.
 var upgradeLevels : Array[int] = [0,0,0,0]
 
+var ticksCountedForComboIndicator : int = 0
+var totalOfTickPositions : Vector2 = Vector2.ZERO
+var comboIndicator : PackedScene = load("res://objects/combo_indicator.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if(DebugModeHandler.enableDebug):
@@ -99,10 +103,13 @@ func _gameOver():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW and $TickBoostSound.playing:
-		Tick.growSpeedStaticMultiplierForChallenge = 3
-	else:
-		Tick.growSpeedStaticMultiplierForChallenge = 1
+	var combo : ComboLevelIndicator = comboIndicator.instantiate()
+	get_tree().root.add_child.call_deferred(combo)
+	combo.comboLevel = ticksCountedForComboIndicator
+	combo.global_position = totalOfTickPositions / ticksCountedForComboIndicator
+	ticksCountedForComboIndicator = 0
+	totalOfTickPositions = Vector2.ZERO
+	
 	if DebugModeHandler.enableDebug:
 		_debugProcess()
 	
@@ -118,8 +125,8 @@ func _process(_delta):
 	
 	
 	if(HealthBar != null):
-		HealthBar.frame = clampi(damage,0,HealthBar.hframes -1)
-		if damage >= HealthBar.hframes:
+		HealthBar.health = health
+		if health < 0:
 			_gameOver()
 		if(LoseTitle != null):
 			LoseTitle.visible = gameOver
@@ -136,7 +143,7 @@ func _process(_delta):
 			_increase_lemons(floori(lemonPower / (LemonMeter.hframes - 1)))
 			lemonPower = lemonPower % (LemonMeter.hframes-1)
 		LemonCounter.text = str(lemons)
-	
+	challengeProcess(_delta)
 	if _get_alive_ticks() <= 0 and yearnsForTheShop and not inShop:
 		_enterShop()
 
@@ -156,21 +163,23 @@ func unpause():
 func process_round_data(round_to_process : RoundData):
 	ticksCountedForRoundAdvance = 0
 	ticksUntilNextRound = round_to_process.ticks_to_pop_until_next_round
-	normalWeight = round_to_process.normal_weight
-	teleportWeight = round_to_process.teleport_weight
-	armoredWeight = round_to_process.armored_weight
-	massiveWeight = round_to_process.massive_weight
-	splitterWeight = round_to_process.splitter_weight
+	print(round_to_process.check_if_should_set_weights())
+	if round_to_process.check_if_should_set_weights():
+		normalWeight = round_to_process.normal_weight
+		teleportWeight = round_to_process.teleport_weight
+		armoredWeight = round_to_process.armored_weight
+		massiveWeight = round_to_process.massive_weight
+		splitterWeight = round_to_process.splitter_weight
 	
-	match round_to_process.musicChange:
-		var e when e == RoundData.MUSIC_CHANGE_TYPE.ADVANCES_OR_STAYS:
-			music.advance_or_stay()
-		var e when e == RoundData.MUSIC_CHANGE_TYPE.RESET:
-			music.resolve()
-		var e when e == RoundData.MUSIC_CHANGE_TYPE.ADVANCES_OR_RESETS:
-			music.advance_or_reset()
-		var e when e == RoundData.MUSIC_CHANGE_TYPE.STAYS:
-			pass
+	
+	if round_to_process.musicChange == RoundData.MUSIC_CHANGE_TYPE.ADVANCES_OR_STAYS:
+		music.advance_or_stay()
+	elif round_to_process.musicChange == RoundData.MUSIC_CHANGE_TYPE.RESET:
+		music.resolve()
+	elif round_to_process.musicChange == RoundData.MUSIC_CHANGE_TYPE.ADVANCES_OR_RESETS:
+		music.advance_or_reset()
+	elif round_to_process.musicChange == RoundData.MUSIC_CHANGE_TYPE.STAYS:
+		pass
 	if round_to_process.set_ticks_per_spawn_cycle_instead_of_modify:
 		ticksPerSpawnCycle = round_to_process.ticks_per_spawn_cycle_modifier
 	else:
@@ -183,11 +192,13 @@ func process_round_data(round_to_process : RoundData):
 	
 	if round_to_process.summonsShop:
 		_wantShop()
-func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
+func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int,tickPositionGlobal : Vector2):
 	if gameOver: return
 	_increase_lemons(lemonsIncrease)
 	_increase_lemon_juice(lemonJuiceIncrease)
 	
+	totalOfTickPositions += tickPositionGlobal
+	ticksCountedForComboIndicator += 1
 	if DebugModeHandler.enableDebug && DebugModeHandler.DisableDifficultyChanges: return
 	
 	
@@ -198,7 +209,7 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int):
 	if !((roundID == currentRound || roundID == -1) && !inChallenge): return
 	ticksCountedForRoundAdvance += 1
 	
-	if ticksCountedForRoundAdvance >= ticksUntilNextRound:
+	if ticksCountedForRoundAdvance >= ticksUntilNextRound and currentRound < roundChain.rounds.size()-1:
 		currentRound += 1
 		process_round_data(roundChain.rounds[currentRound])
 	
@@ -305,6 +316,7 @@ func _increase_lemon_juice(amount : int):
 	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.DOUBLE_LEMONS:
 		pass
 		#amountToIncrease *= 2
+	$LemonJuiceSounder.increase_lemon_juice(lemonPower,amountToIncrease)
 	lemonPower += amountToIncrease
 
 func _increase_lemons(amount : int,fromShop : bool = false):
@@ -333,8 +345,8 @@ func _onHurtPlayer(dealDamage : int):
 	#check invincible cheat
 	if DebugModeHandler.invincible && DebugModeHandler.enableDebug: return
 	#decrease damage and play hurt sound
-	damage += dealDamage
-	HealthBar.get_node("HurtSound").play()
+	health -= 1
+	HealthBar.on_hurt()
 
 func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
 	if(Game_Paused or inShop or yearnsForTheShop): return
@@ -404,7 +416,7 @@ func _golden_tick_dead():
 		availableActions.erase(2) 
 	if weaponButtonContainer.get_node("AeroNeedleButton").isDisabled == false:
 		availableActions.erase(3) 
-	if damage <= 0:
+	if health < HealthBar.maxHealth:
 		availableActions.erase(4)
 	
 	var action = availableActions.pick_random()
@@ -412,7 +424,7 @@ func _golden_tick_dead():
 	if action == 1: weaponButtonContainer.get_node("FusionGunButton").isDisabled = false 
 	if action == 2: weaponButtonContainer.get_node("LaserCannonButton").isDisabled = false 
 	if action == 3: weaponButtonContainer.get_node("AeroNeedleButton").isDisabled = false 
-	if action == 4: damage -= 1
+	if action == 4: health += 1
 	
 	$GoldenTickSound.play()
 func _debugSetup():
@@ -433,7 +445,7 @@ func _debugSetup():
 		spawnTimer.wait_time = DebugModeHandler.tickSpawnTime
 		spawnTimer.start()
 	for i in range(DebugModeHandler.poppedTicks):
-		_onTickPopped(-1,0,0)
+		_onTickPopped(-1,0,0,Vector2.ZERO)
 	if DebugModeHandler.TenSecondChallengeDelay:
 		min_challenge_delay = 10
 		max_challenge_delay = 10
@@ -444,7 +456,12 @@ func _debugProcess():
 		lemons = 9999999999
 	if DebugModeHandler.changeSpawnTime:
 		spawnTimer.wait_time = DebugModeHandler.tickSpawnTime
-		
+
+func challengeProcess(delta : float):
+	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_MOVE:
+		Tick.moveSpeedStaticMultiplierForChallenge = 2
+	else:
+		Tick.moveSpeedStaticMultiplierForChallenge = 1
 
 func _startEventDecorations():
 	music.StartBattleSong()
@@ -484,12 +501,9 @@ func _on_challenge_timer_timeout() -> void:
 		challengeTimer.start()
 
 func startChallengeEffects():
-	if challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW:
-		$"TimerUntilTickBoost (For Challenge)".start()
-
+	pass
 func endChallengeEffects():
-	if challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_GROW:
-		$"TimerUntilTickBoost (For Challenge)".stop()
+	pass
 
 func _enterShop():
 	var shop = ShopObject.instantiate()

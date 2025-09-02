@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://d63gmcjgtbca"]
+
+[ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="1_kjssi"]
+
+[resource]
+font = ExtResource("1_kjssi")
+font_size = 4
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dwi6pk3h1l7i6"
+path="res://.godot/imported/LemonJuice3.wav-51092a1e50b3c4ec5364c379c8d51b7a.sample"
+
+[deps]
+
+source_file="res://Sounds/Lemon Juice/LemonJuice3.wav"
+dest_files=["res://.godot/imported/LemonJuice3.wav-51092a1e50b3c4ec5364c379c8d51b7a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

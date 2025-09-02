@@ -99,24 +99,13 @@ func _pop():
 	$HammerSprite.play("Pop")
 	
 	$miss.play()
-	
-	for tick in $Area2D.get_overlapping_areas():
-		if(tick != null):
-			if(tick.get_parent().dead == false):
-				tick.get_parent()._onPop()
-				didPopTicks = true
-				$pop.play()
-	for tick in $Area2D.get_overlapping_areas():
-		if(tick != null):
-			if(tick.get_parent().dead == false):
-				tick.get_parent()._onPop()
-				didPopTicks = true
-				$pop.play()
+	_kill_ticks_in_area($Area2D,$pop,2)
 	var shockwaveRadius = SpriteVelocity * shockwaveSizeMultiplierToVelocity
 	shockwaveColliderShape.shape.radius = shockwaveRadius
 	if abs(SpriteVelocity) > minimumVelocityForShockwave:
 		$Smash.play()
 		_SpawnParticles(shockwaveRadius)
+		_kill_ticks_in_area($ShockwaveArea,$pop)
 		for tick in $ShockwaveArea.get_overlapping_areas():
 			if(tick != null):
 				if(tick.get_parent().dead == false):

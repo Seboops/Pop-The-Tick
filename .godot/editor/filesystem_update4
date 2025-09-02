@@ -2,12 +2,24 @@ res://Game Scenes/GameMain.tscn
 res://Scripts/fullscreen_handler.gd
 res://Saved Resources/MainFirstRoundChain.tres
 res://SpriteFrame Assets/Tick.tres
+res://Saved Resources/IndicationText.tres
 res://Scripts/laserCannon.gd
 res://Scripts/fusion_gun.gd
 res://table_stain.gdshader
 res://PixelCamera.gdshader
 res://Ticks/normalTick.gdshader
-res://Scripts/Resources/round_chain.gd
+res://Game Scenes/LemonJuiceSounder.gd
+res://objects/shop.tscn
+res://Weapons/hammer.tscn
+res://objects/lemon_indicator.tscn
+res://objects/combo_indicator.tscn
+res://Ticks/normalTick.tscn
+res://Ticks/splitterTick.tscn
+res://Weapons/laser.tscn
+res://Weapons/laser_cannon.tscn
+res://Weapons/popper.tscn
+res://Weapons/flamethrower.tscn
+res://Weapons/rubberhammer.tscn
+res://Weapons/AeroNeedle.tscn
 res://Scripts/GameManager.gd
-res://Scripts/Resources/round_data.gd
-res://Game Scenes/EvolvingMusic.gd
+res://Scripts/Ticks/Tick.gd

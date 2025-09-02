@@ -1,4 +1,4 @@
-[gd_scene load_steps=134 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=139 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -34,22 +34,26 @@
 [ext_resource type="Texture2D" uid="uid://bg8ndrbwa0yry" path="res://Sprites/UI/ChallengeIcons/TeleportOnly.png" id="14_t2066"]
 [ext_resource type="AudioStream" uid="uid://otbp835noj3p" path="res://Songs/THIS IS POP THE TICK!/Swingless/HeavySynth.ogg" id="15_7amnu"]
 [ext_resource type="AudioStream" uid="uid://c4baf8bpk738p" path="res://Songs/Torrential Terror/Torrential Terror Intro.ogg" id="15_unlah"]
-[ext_resource type="PackedScene" uid="uid://bg00q770hhqdx" path="res://Objects/shop.tscn" id="16_08p1n"]
+[ext_resource type="PackedScene" uid="uid://bg00q770hhqdx" path="res://objects/shop.tscn" id="16_08p1n"]
 [ext_resource type="AudioStream" uid="uid://co0f41njymknm" path="res://Songs/THIS IS POP THE TICK!/Swingless/Bass.ogg" id="16_48lfp"]
 [ext_resource type="AudioStream" uid="uid://dkxyawvt4wuvs" path="res://Songs/Torrential Terror/Torrential Terror.ogg" id="16_l0yc8"]
 [ext_resource type="Script" uid="uid://cmh505seonhp1" path="res://Scripts/SfxSpawner.gd" id="16_t2066"]
 [ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
 [ext_resource type="AudioStream" uid="uid://blcbicflg2fqk" path="res://Songs/Torrential Terror/Torrential Terror Outro.ogg" id="17_n2ske"]
 [ext_resource type="AudioStream" uid="uid://ckosv85qxmjk2" path="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg" id="18_0sckc"]
-[ext_resource type="AudioStream" uid="uid://cj84cmr60w3h5" path="res://Sounds/ticks_about_to_grow.wav" id="18_1luel"]
 [ext_resource type="Texture2D" uid="uid://4sehryuqyqq3" path="res://Sprites/Weapons/Icons/FusionGunIcon.png" id="19_au6pd"]
-[ext_resource type="AudioStream" uid="uid://bujgqslwbl5fl" path="res://Sounds/ticks_grow.wav" id="19_frpc2"]
 [ext_resource type="Script" uid="uid://doxpmdp3f5urf" path="res://Game Scenes/EvolvingMusic.gd" id="19_jcssb"]
 [ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
+[ext_resource type="Script" uid="uid://dd2fysedfp18k" path="res://Game Scenes/LemonJuiceSounder.gd" id="21_pox36"]
+[ext_resource type="AudioStream" uid="uid://c3wfpsyid6cfo" path="res://Sounds/Lemon Juice/LemonJuice1.wav" id="22_bbus3"]
 [ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="23_evrdk"]
+[ext_resource type="AudioStream" uid="uid://dwi6pk3h1l7i6" path="res://Sounds/Lemon Juice/LemonJuice3.wav" id="23_wtc3p"]
+[ext_resource type="AudioStream" uid="uid://cuirt8qqwq7ga" path="res://Sounds/Lemon Juice/LemonJuice5.wav" id="24_7bn6q"]
 [ext_resource type="PackedScene" uid="uid://h5xa8p12w0n8" path="res://Weapons/laser_cannon.tscn" id="24_rri1o"]
+[ext_resource type="AudioStream" uid="uid://vxmb4n77pull" path="res://Sounds/Lemon Juice/LemonJuice6.wav" id="25_bbus3"]
 [ext_resource type="PackedScene" uid="uid://b4hh8bo1smael" path="res://Weapons/fusion_gun.tscn" id="26_bm88s"]
 [ext_resource type="PackedScene" uid="uid://c7luxergjkvge" path="res://Ticks/goldenTick.tscn" id="26_qq2te"]
+[ext_resource type="AudioStream" uid="uid://nwbh5lw13w8m" path="res://Sounds/Lemon Juice/LemonJuice9.wav" id="26_wtc3p"]
 [ext_resource type="Script" uid="uid://cjrdr5vevctt2" path="res://Scripts/CameraManager.gd" id="28_vju87"]
 [ext_resource type="Script" uid="uid://daofi6bk5fict" path="res://Game Scenes/table_top.gd" id="31_0p6ak"]
 [ext_resource type="Shader" uid="uid://brnd4olrs834u" path="res://table_stain.gdshader" id="31_snht3"]
@@ -58,6 +62,7 @@
 [ext_resource type="PackedScene" uid="uid://cfn422rddvnex" path="res://Ticks/splitterTick.tscn" id="38_6dxic"]
 [ext_resource type="Script" uid="uid://bjhejbun1p674" path="res://Game Scenes/weaponSelectFromKeys.gd" id="39_0rgux"]
 [ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="39_jcssb"]
+[ext_resource type="Script" uid="uid://d3jd4tluvck0n" path="res://Scripts/healthbar_container.gd" id="39_qq7oh"]
 [ext_resource type="Texture2D" uid="uid://bq785mrg6idsp" path="res://Sprites/UI/WeaponSelect.png" id="40_0p6ak"]
 [ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="40_2lr23"]
 [ext_resource type="Texture2D" uid="uid://f2bcr25lku4h" path="res://Sprites/Title Screen/SettingsExitDoor.png" id="40_uodqv"]
@@ -65,7 +70,7 @@
 [ext_resource type="Script" uid="uid://bslstoyqnlym1" path="res://Game Scenes/to_scene.gd" id="41_s1bra"]
 [ext_resource type="AudioStream" uid="uid://y162anwqcdef" path="res://Sounds/WeaponButtonPress.wav" id="42_heyhj"]
 [ext_resource type="AudioStream" uid="uid://cbmmx68br501q" path="res://Sounds/WeaponSelectF#.wav" id="43_heyhj"]
-[ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://Objects/lemon_sounder.tscn" id="45_8ogd6"]
+[ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://objects/lemon_sounder.tscn" id="45_8ogd6"]
 [ext_resource type="Script" uid="uid://t4xelq6g6tbb" path="res://Game Scenes/challenge_alert.gd" id="47_vvg2f"]
 [ext_resource type="Texture2D" uid="uid://3kkj2d7h2n0d" path="res://Sprites/UI/ChallengeBG.png" id="48_71nsh"]
 [ext_resource type="FontFile" uid="uid://cgnr8btmr8kp5" path="res://Sprites/UI/BlackOutlineCooper.fnt" id="49_71nsh"]
@@ -766,6 +771,7 @@ metadata/_custom_type_script = "uid://cmh505seonhp1"
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "LemonMeter", "LemonCounter", "weaponButtonContainer", "splatDir", "ShopSpawnLocation")]
 unique_name_in_owner = true
 process_mode = 3
+process_priority = 1
 script = ExtResource("4_ge0pv")
 roundChain = ExtResource("3_frpc2")
 music = NodePath("../DynamicMusic")
@@ -776,7 +782,7 @@ massiveTick = ExtResource("8_vscd4")
 goldenTick = ExtResource("26_qq2te")
 splitterTick = ExtResource("38_6dxic")
 tickSpawnDirectory = NodePath("../Ticks_Only_SpawnLocation")
-HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer/Healthbar")
+HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer")
 LoseTitle = NodePath("../UI/OverlayUI/Control/Control")
 BigCursor = ExtResource("9_jlhln")
 SmallCursor = ExtResource("10_0o04k")
@@ -807,14 +813,23 @@ autoplay = false
 amount = 0
 permanent = true
 
-[node name="TimerUntilTickBoost (For Challenge)" type="Timer" parent="GameManager"]
-wait_time = 5.0
+[node name="LemonJuiceSounder" type="Node" parent="GameManager"]
+script = ExtResource("21_pox36")
 
-[node name="TicksAboutToBoostGrow (For Challenge)" type="AudioStreamPlayer" parent="GameManager"]
-stream = ExtResource("18_1luel")
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+stream = ExtResource("22_bbus3")
 
-[node name="TickBoostSound" type="AudioStreamPlayer" parent="GameManager"]
-stream = ExtResource("19_frpc2")
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+stream = ExtResource("23_wtc3p")
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+stream = ExtResource("24_7bn6q")
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+stream = ExtResource("25_bbus3")
+
+[node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+stream = ExtResource("26_wtc3p")
 
 [node name="DynamicMusic" type="AudioStreamPlayer" parent="." groups=["Music Audio Stream Players"]]
 stream = SubResource("AudioStreamInteractive_w8pl3")
@@ -966,6 +981,7 @@ offset_top = 8.0
 offset_right = 48.0
 offset_bottom = 48.0
 mouse_filter = 1
+script = ExtResource("39_qq7oh")
 
 [node name="Healthbar" type="Sprite2D" parent="UI/OverlayUI/Control/HealthbarContainer"]
 z_index = 5
@@ -1532,8 +1548,6 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="timeout" from="GameManager/SpawnTimer" to="GameManager" method="_spawnTick"]
 [connection signal="timeout" from="GameManager/ChallengeTimer" to="GameManager" method="_on_challenge_timer_timeout"]
 [connection signal="onPlayed" from="GameManager/LemonSounder" to="GameManager" method="_on_lemon_sounder_started_sound"]
-[connection signal="timeout" from="GameManager/TimerUntilTickBoost (For Challenge)" to="GameManager" method="_tick_boost_timeout"]
-[connection signal="finished" from="GameManager/TicksAboutToBoostGrow (For Challenge)" to="GameManager" method="_tick_boost"]
 [connection signal="finished" from="DynamicMusic" to="DynamicMusic" method="AfterResolve"]
 [connection signal="timeout" from="DynamicMusic/ResetMusicLevelTimer" to="DynamicMusic" method="AfterResolve"]
 [connection signal="finished" from="Music/Lead" to="Music" method="_on_lead_finished"]

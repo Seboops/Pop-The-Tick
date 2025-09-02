@@ -1,6 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://dvmg14he51qn8"]
+[gd_scene load_steps=13 format=3 uid="uid://dvmg14he51qn8"]
 
 [ext_resource type="Script" uid="uid://bs2ld6jxa6cp" path="res://Scripts/hammer.gd" id="1_kepmk"]
+[ext_resource type="PackedScene" uid="uid://d0e2a7xqtbka" path="res://objects/lemon_indicator.tscn" id="2_xp8wc"]
 [ext_resource type="Texture2D" uid="uid://dacmcp67ostew" path="res://Sprites/Weapons/HammerSheet.png" id="2_y1max"]
 [ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="3_csig7"]
 [ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="4_80xi3"]
@@ -62,6 +63,9 @@ radius = 15.0
 
 [node name="Hammer" type="Node2D"]
 script = ExtResource("1_kepmk")
+
+[node name="LemonIndicator" parent="." instance=ExtResource("2_xp8wc")]
+position = Vector2(35, 0)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 z_index = 10

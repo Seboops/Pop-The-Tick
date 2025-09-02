@@ -1,16 +1,20 @@
 extends Node2D
 class_name Weapon
+var combo_indicator : PackedScene = load("res://objects/combo_indicator.tscn")
 @onready var mouseDown = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) 
 @onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
 
-func _kill_ticks_in_area(area :Area2D, sound : AudioStreamPlayer):
+func _kill_ticks_in_area(area :Area2D, sound : AudioStreamPlayer,damage : int = 1,lemonJuiceIncrease : int = 1,lemonsIncrease : int = 0):
 	for tick in area.get_overlapping_areas():
 		if(tick != null):
 			if(tick.get_parent().dead == false):
-				tick.get_parent()._onPop()
+				tick.get_parent()._onPop(lemonJuiceIncrease,lemonsIncrease,damage)
+				if tick is Node2D:
+					print("tick.globalposition" + str(tick.global_position))
 				if(sound):
 					sound.play()
 

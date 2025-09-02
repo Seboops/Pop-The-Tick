@@ -3,12 +3,15 @@ class_name TableTop
 @onready var shaderMat : ShaderMaterial = material
 var imageForTable : Image
 var timeCount : float
+var maxStamps : int = 6
+var stampsDoneThisFrame : int = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	init_image()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	stampsDoneThisFrame = 0
 	#shaderMat.set_shader_parameter("stainOffset",size / 2)
 	if Vector2i(ceil(size)) != imageForTable.get_size():
 		var originalImage : Image = Image.new()
@@ -74,6 +77,8 @@ func verticalSkew(image : Image, angle_radians : float) -> Image:
 		cloneImg.blit_rect(stripCopy,Rect2i(Vector2i(0,0),Vector2i(1,image.get_height())),Vector2i(column,((column - image.get_width()*0.5)  * shearSlope) + totalDistanceWillTravel))
 	return cloneImg.get_region(cloneImg.get_used_rect())
 func stampImage(inputImage : Image, inputGlobalPosition : Vector2, inputRotation : float, inputScale : Vector2):
+	if stampsDoneThisFrame >= maxStamps: return
+	stampsDoneThisFrame += 1
 	var rotatedPicture = rotate_image(inputImage,inputRotation)
 	var targetSize : Vector2 = Vector2(rotatedPicture.get_size()) * inputScale
 	var inputCanvasPosition = (inputGlobalPosition + size/2) - global_position

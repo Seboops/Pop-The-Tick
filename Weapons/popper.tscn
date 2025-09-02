@@ -79,7 +79,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_gal0a")
 position = Vector2(12, -13)
 sprite_frames = SubResource("SpriteFrames_md3br")
-animation = &"Pop"
+animation = &"Idle"
 autoplay = "Idle"
 
 [node name="Marker2D" type="Marker2D" parent="."]
@@ -115,6 +115,7 @@ stream = ExtResource("3_5l5rc")
 max_polyphony = 3
 
 [node name="Ring" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
 texture_filter = 1
 position = Vector2(0.5, -0.5)
 scale = Vector2(0.14, 0.14)

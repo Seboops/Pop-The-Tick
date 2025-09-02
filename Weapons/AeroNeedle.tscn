@@ -90,7 +90,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_gal0a")
 position = Vector2(12, -30)
 sprite_frames = SubResource("SpriteFrames_jls4c")
-animation = &"ReadyPop"
+animation = &"Idle"
 autoplay = "Idle"
 
 [node name="Marker2D" type="Marker2D" parent="."]
