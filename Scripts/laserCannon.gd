@@ -17,6 +17,7 @@ var removing = false
 var nextWeapon : PackedScene
 
 @onready var spriteStartPosition = $AnimatedSprite2D.position
+@onready var aimIndicator = $AimIndicator
 var time = 0.0
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -40,6 +41,7 @@ func _process(delta):
 	if(cooldown): return
 	
 	if(charging):
+		if(timeCharged > 0.2): look_at(get_global_mouse_position())
 		timeCharged += delta
 		var distanceToMouse = (position - get_global_mouse_position()).length()
 		lemonDepleteTimer.wait_time = clampf(1 / (distanceToMouse * 0.07),0.07,1) * depletionTimeMultiplier
@@ -52,18 +54,16 @@ func _process(delta):
 		$chargeSound.pitch_scale = clampf(chargeProgress * 8,0.01,chargeProgress * 8)
 		$AnimatedSprite2D.speed_scale = $chargeSound.pitch_scale
 		reflectionPower = floor(chargedPower)
-	
-
+		aimIndicator.visible = true
+		aimIndicator.global_position = get_global_mouse_position()
+		aimIndicator.frame = chargedPower
+	else:
+		position = get_global_mouse_position()
+		aimIndicator.visible = false
 	
 	if(charging && lemonDepleteTimer.is_stopped()):
 		lemonDepleteTimer.start()
 		$chargeSound.play()
-	
-	if(!charging):
-		position = get_global_mouse_position()
-	else:
-		
-		if(timeCharged > 0.2): look_at(get_global_mouse_position())
 	if(mouseDown&& !charging):
 		charging = true
 		

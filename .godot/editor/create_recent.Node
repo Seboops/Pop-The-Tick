@@ -1,9 +1,9 @@
+Sprite2D
 AudioStreamPlayer
 Node
 Node2D
 Label
 GPUParticlesAttractorVectorField3D
-Sprite2D
 AnimatedSprite2D
 TextureRect
 ColorRect

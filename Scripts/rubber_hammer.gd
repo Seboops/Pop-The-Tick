@@ -16,7 +16,9 @@ var didPopTicks = false
 const minimumVelocityForShockwave : float = 340
 const shockwaveSizeMultiplierToVelocity : float = 0.05
 var highSpeedReached : bool = false
-var lastSmashVelocity : float = 0
+var lastSmashVelocity : float = 1
+var lastSpriteOffset : float = 0
+var timeSinceLastSmash : float = 0
 
 func _switch_weapon(newWeapon = GameManager.popper):
 	if(bouncing || !allowPop): removing = true; nextWeapon = newWeapon; return
@@ -33,6 +35,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _process(delta):
+	timeSinceLastSmash += delta
 	didPopTicks = false
 	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
 	
@@ -46,8 +49,12 @@ func _process(delta):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 	if(bouncing):
-		SpriteOffset -= SpriteVelocity * delta
-		SpriteVelocity += gravity * delta
+		lastSpriteOffset = SpriteOffset
+		
+		SpriteOffset = 0 + lastSmashVelocity*timeSinceLastSmash + 0.5*(-gravity)*pow(timeSinceLastSmash,2)
+		print(SpriteOffset)
+		#SpriteOffset -= SpriteVelocity * delta
+		SpriteVelocity =  lastSmashVelocity + 0.5*(-gravity)*pow(timeSinceLastSmash,2)
 		
 		if abs(SpriteVelocity) > minimumVelocityForShockwave:
 			highSpeedReached = true
@@ -64,11 +71,12 @@ func _process(delta):
 			else:
 				$HammerSprite.play("ReadyPop")
 	if(SpriteOffset < 0):
+		timeSinceLastSmash = 0
 		print("SpriteVelocity: " + str(SpriteVelocity))
-		lastSmashVelocity = abs(SpriteVelocity)
+		lastSmashVelocity *= 1.1
 		_pop()
 		
-		SpriteVelocity *= -1.1
+		#SpriteVelocity *= -1.1
 		bounceLevel += 1 
 		SpriteOffset = 0
 		
@@ -95,6 +103,7 @@ func _process(delta):
 		if !bouncing:
 			bounceLevel = 0
 		bouncing = true
+
 func _pop():
 	$HammerSprite.play("Pop")
 	
@@ -112,8 +121,6 @@ func _pop():
 					tick.get_parent()._onPop()
 					didPopTicks = true
 					$pop.play()
-	
-	
 
 func _SpawnParticles(size_px):
 	var shockwave : CPUParticles2D = shockwaveParticles.instantiate()

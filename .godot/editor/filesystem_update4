@@ -1,4 +1,4 @@
-res://Game Scenes/GameMain.tscn
+res://Weapons/rubberhammer.tscn
 res://Scripts/fullscreen_handler.gd
 res://Saved Resources/MainFirstRoundChain.tres
 res://SpriteFrame Assets/Tick.tres
@@ -8,7 +8,8 @@ res://Scripts/fusion_gun.gd
 res://table_stain.gdshader
 res://PixelCamera.gdshader
 res://Ticks/normalTick.gdshader
-res://Game Scenes/LemonJuiceSounder.gd
+res://Scripts/rubber_hammer.gd
+res://Game Scenes/GameMain.tscn
 res://objects/shop.tscn
 res://Weapons/hammer.tscn
 res://objects/lemon_indicator.tscn
@@ -19,7 +20,4 @@ res://Weapons/laser.tscn
 res://Weapons/laser_cannon.tscn
 res://Weapons/popper.tscn
 res://Weapons/flamethrower.tscn
-res://Weapons/rubberhammer.tscn
 res://Weapons/AeroNeedle.tscn
-res://Scripts/GameManager.gd
-res://Scripts/Ticks/Tick.gd

@@ -24,19 +24,19 @@ shader = SubResource("Shader_qi27n")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i0ppe"]
 atlas = ExtResource("2_ad1jh")
-region = Rect2(0, 0, 38, 67)
+region = Rect2(0, 0, 37, 58)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jls4c"]
 atlas = ExtResource("2_ad1jh")
-region = Rect2(76, 0, 38, 67)
+region = Rect2(74, 0, 37, 58)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hrdy0"]
 atlas = ExtResource("2_ad1jh")
-region = Rect2(38, 0, 38, 67)
+region = Rect2(37, 0, 37, 58)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6cjc0"]
 atlas = ExtResource("2_ad1jh")
-region = Rect2(38, 0, 38, 67)
+region = Rect2(37, 0, 37, 58)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jls4c"]
 animations = [{
@@ -88,10 +88,11 @@ script = ExtResource("1_3bjug")
 z_index = 10
 texture_filter = 1
 material = SubResource("ShaderMaterial_gal0a")
-position = Vector2(12, -30)
+position = Vector2(9, -20)
 sprite_frames = SubResource("SpriteFrames_jls4c")
 animation = &"Idle"
 autoplay = "Idle"
+frame_progress = 0.659508
 
 [node name="Marker2D" type="Marker2D" parent="."]
 
