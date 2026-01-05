@@ -13,7 +13,7 @@ config_version=5
 config/name="Pop The Tick!"
 config/description="It's the Simply Sensationally Satisfying Squashing making your parents sick, it's Pop the Tick!"
 run/main_scene="res://Game Scenes/Title.tscn"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://Sprites/BigCursor.png"
 
 [autoload]
