@@ -109,8 +109,8 @@ func _overeat():
 	tick_animated_sprite.animation_finished.connect(stainOvereat)
 	get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)
 	var splat : Node2D = overeatSplatObject.instantiate()
-	var splatDir = GameManager.splatDir
-	splatDir.add_child(splat)
+	var splat_directory = GameManager.splat_directory
+	splat_directory.add_child(splat)
 	splat.position = global_position
 	splat.endScale = scale/5
 
@@ -174,8 +174,8 @@ func _flame_ticks_in_area(area :Area2D, sound : AudioStreamPlayer):
 
 func _splat():
 	var splat : Node2D = splatObject.instantiate()
-	var splatDir = GameManager.splatDir
-	splatDir.add_child(splat)
+	var splat_directory = GameManager.splat_directory
+	splat_directory.add_child(splat)
 	splat.position = global_position
 	splat.endScale = scale/5
 

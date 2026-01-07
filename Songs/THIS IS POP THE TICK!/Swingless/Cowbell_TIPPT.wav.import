@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://q8wakw3yg2ms"
+path="res://.godot/imported/Cowbell_TIPPT.wav-1d707ee7312d891cd55caa74a3a94a8e.sample"
+
+[deps]
+
+source_file="res://Songs/THIS IS POP THE TICK!/Swingless/Cowbell_TIPPT.wav"
+dest_files=["res://.godot/imported/Cowbell_TIPPT.wav-1d707ee7312d891cd55caa74a3a94a8e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

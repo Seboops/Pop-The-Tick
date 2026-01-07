@@ -1,4 +1,4 @@
-[gd_scene load_steps=139 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=144 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -68,6 +68,7 @@
 [ext_resource type="Texture2D" uid="uid://f2bcr25lku4h" path="res://Sprites/Title Screen/SettingsExitDoor.png" id="40_uodqv"]
 [ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="41_fukmu"]
 [ext_resource type="Script" uid="uid://bslstoyqnlym1" path="res://Game Scenes/to_scene.gd" id="41_s1bra"]
+[ext_resource type="Script" uid="uid://b110ti8ev0s4c" path="res://Game Scenes/lemon_meter.gd" id="42_7bn6q"]
 [ext_resource type="AudioStream" uid="uid://y162anwqcdef" path="res://Sounds/WeaponButtonPress.wav" id="42_heyhj"]
 [ext_resource type="AudioStream" uid="uid://cbmmx68br501q" path="res://Sounds/WeaponSelectF#.wav" id="43_heyhj"]
 [ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://objects/lemon_sounder.tscn" id="45_8ogd6"]
@@ -76,6 +77,7 @@
 [ext_resource type="FontFile" uid="uid://cgnr8btmr8kp5" path="res://Sprites/UI/BlackOutlineCooper.fnt" id="49_71nsh"]
 [ext_resource type="Texture2D" uid="uid://tasbn61ye8c2" path="res://Sprites/UI/ChallengeIcons/DoubleLemons.png" id="49_wlaby"]
 [ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="51_wlaby"]
+[ext_resource type="PackedScene" uid="uid://dwbga665px65k" path="res://Game Scenes/challenge_balloon.tscn" id="78_bbus3"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
 clip_count = 5
@@ -161,6 +163,81 @@ func _process(delta: float) -> void:
 	else:
 		visible = false
 "
+
+[sub_resource type="Animation" id="Animation_wtc3p"]
+resource_name = "increase"
+length = 0.1563
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LemonMeter:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.052078124, 0.10417187, 0.15625),
+"transitions": PackedFloat32Array(1.2311445, 2.5491216, 0.48296815, 0.48296815),
+"update": 0,
+"values": [0.0, 0.12217304763960307, -0.12217304763960307, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LemonMeter:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0781, 0.15625),
+"transitions": PackedFloat32Array(4.924576, 2.0705297, 0.48296815),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0781),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_lemons_update"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_7bn6q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LemonMeter:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LemonMeter:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wdo02"]
+_data = {
+&"RESET": SubResource("Animation_7bn6q"),
+&"increase": SubResource("Animation_wtc3p")
+}
 
 [sub_resource type="LabelSettings" id="LabelSettings_hhpop"]
 font = ExtResource("32_v6dd8")
@@ -762,13 +839,14 @@ normal = Vector2(1, 0)
 normal = Vector2(-1, 0)
 
 [node name="Node2D2" type="Node2D"]
+texture_filter = 1
 
 [node name="MainSoundSpawner" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("16_t2066")
 metadata/_custom_type_script = "uid://cmh505seonhp1"
 
-[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "LemonMeter", "LemonCounter", "weaponButtonContainer", "splatDir", "ShopSpawnLocation")]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "splat_directory", "ShopSpawnLocation")]
 unique_name_in_owner = true
 process_mode = 3
 process_priority = 1
@@ -786,13 +864,14 @@ HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer")
 LoseTitle = NodePath("../UI/OverlayUI/Control/Control")
 BigCursor = ExtResource("9_jlhln")
 SmallCursor = ExtResource("10_0o04k")
-LemonMeter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/LemonMeter")
+lemon_meter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer")
 LemonCounter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/Label")
 LemonSounder = ExtResource("45_8ogd6")
 popper = ExtResource("11_xym2i")
 weaponButtonContainer = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer")
-splatDir = NodePath("../Splats")
-challengeIcons = Array[Texture2D]([null, ExtResource("49_wlaby"), ExtResource("13_n2ske"), ExtResource("14_t2066")])
+splat_directory = NodePath("../Splats")
+challengeBalloon = ExtResource("78_bbus3")
+challengeIcons = Array[Texture2D]([null, ExtResource("13_n2ske"), ExtResource("14_t2066")])
 ShopObject = ExtResource("16_08p1n")
 ShopSpawnLocation = NodePath("../UI/OverlayUI/Control")
 
@@ -944,6 +1023,12 @@ offset_bottom = 32.0
 grow_horizontal = 0
 pivot_offset = Vector2(40, 0)
 mouse_filter = 1
+script = ExtResource("42_7bn6q")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/LemonMeterContainer"]
+libraries = {
+&"": SubResource("AnimationLibrary_wdo02")
+}
 
 [node name="Label" type="Label" parent="UI/OverlayUI/Control/LemonMeterContainer"]
 z_index = 1
@@ -968,9 +1053,10 @@ justification_flags = 160
 
 [node name="LemonMeter" type="Sprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer"]
 texture_filter = 1
-position = Vector2(-7, 0)
+position = Vector2(14, 17)
 texture = ExtResource("2_n5m4i")
 centered = false
+offset = Vector2(-21, -17)
 hframes = 6
 
 [node name="HealthbarContainer" type="Control" parent="UI/OverlayUI/Control"]
@@ -1499,8 +1585,8 @@ texture = ExtResource("49_wlaby")
 layout_mode = 0
 offset_left = 14.7368
 offset_top = 16.8421
-offset_right = 31.7368
-offset_bottom = 41.8421
+offset_right = 31.736801
+offset_bottom = 41.842102
 pivot_offset = Vector2(8.42305, 12.3849)
 texture = ExtResource("51_wlaby")
 
@@ -1510,6 +1596,26 @@ libraries = {
 }
 autoplay = "appear"
 next/appear = &"inbetween"
+
+[node name="Tutorial" type="CanvasLayer" parent="UI"]
+visible = false
+
+[node name="Control" type="Control" parent="UI/Tutorial"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/Tutorial/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.627451)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 script = ExtResource("28_vju87")

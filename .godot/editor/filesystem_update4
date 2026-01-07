@@ -1,0 +1,16 @@
+res://Game Scenes/GameMain.tscn
+res://Saved Resources/MainFirstRoundChain.tres
+res://SpriteFrame Assets/Tick.tres
+res://table_stain.gdshader
+res://Game Scenes/palette_swap_4.gdshader
+res://PixelCamera.gdshader
+res://Ticks/normalTick.gdshader
+res://palette_swap_4.gdshader
+res://Scripts/challenge_balloon.gd
+res://Scripts/GameManager.gd
+res://Scripts/Ticks/Tick.gd
+res://Game Scenes/lemon_meter.gd
+res://Game Scenes/challenge_balloon.tscn
+res://Songs/THIS IS POP THE TICK!/Swingless/This Is Pop The Tick Synchronized Stream.tres
+res://Game Scenes/EvolvingMusic.gd
+res://Scripts/rubber_hammer.gd

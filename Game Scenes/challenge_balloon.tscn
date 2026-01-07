@@ -1,0 +1,132 @@
+[gd_scene load_steps=19 format=3 uid="uid://dwbga665px65k"]
+
+[ext_resource type="Script" uid="uid://7hawgmq8htje" path="res://Scripts/challenge_balloon.gd" id="1_vl03c"]
+[ext_resource type="Shader" uid="uid://cy7emyv3enbhp" path="res://palette_swap_4.gdshader" id="2_frc1o"]
+[ext_resource type="Texture2D" uid="uid://bj65w6tppn67p" path="res://Sprites/baloon-sheet.png" id="3_cyfrj"]
+[ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="4_c5x1m"]
+[ext_resource type="AudioStream" uid="uid://dp0f24c7rp38h" path="res://Sounds/BalloonPop.wav" id="5_frc1o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7bn6q"]
+shader = ExtResource("2_frc1o")
+shader_parameter/base_color_one = Color(0, 0, 1, 1)
+shader_parameter/base_color_two = Color(1, 0, 0, 1)
+shader_parameter/base_color_three = Color(1, 1, 0, 1)
+shader_parameter/base_color_four = Color(0, 1, 0, 1)
+shader_parameter/replacement_color_one = Color(0.023529412, 0.023529412, 0.03137255, 1)
+shader_parameter/replacement_color_two = Color(0.7058824, 0.1254902, 0.16470589, 1)
+shader_parameter/replacement_color_three = Color(0.8745098, 0.24313726, 0.13725491, 1)
+shader_parameter/replacement_color_four = Color(0.4509804, 0.09019608, 0.1764706, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bn6q"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(0, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdo02"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(98, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x85fe"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(196, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s2yx"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(294, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uyc5"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(392, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2addk"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(490, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl62n"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(588, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykpt2"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(686, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr85p"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(784, 0, 98, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4pph"]
+atlas = ExtResource("3_cyfrj")
+region = Rect2(882, 0, 98, 116)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ykpt2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bn6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdo02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x85fe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0s2yx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uyc5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2addk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wl62n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykpt2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nr85p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4pph")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"pop",
+"speed": 34.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wtc3p"]
+radius = 26.076809
+
+[node name="Challenge Balloon" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_vl03c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_7bn6q")
+sprite_frames = SubResource("SpriteFrames_ykpt2")
+autoplay = "default"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -17)
+rotation = 0.261799
+texture = ExtResource("4_c5x1m")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_wtc3p")
+
+[node name="Pop Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_frc1o")
+
+[connection signal="finished" from="Pop Sound" to="." method="_on_audio_stream_player_finished"]

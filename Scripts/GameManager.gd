@@ -20,6 +20,7 @@ var lastMousePositionOnPause : Vector2
 @export var massiveTick : PackedScene
 @export var goldenTick : PackedScene
 @export var splitterTick : PackedScene
+@export var speedTick : PackedScene
 
 #Tick SpawningVariables
 var ticksPerSpawnCycle = 1
@@ -30,7 +31,8 @@ var teleportWeight = 0
 var armoredWeight = 0
 var massiveWeight = 0
 var splitterWeight = 0
-
+var speedWeight = 0
+#special weight
 var goldenWeight = 0.5
 
 @export var HealthBar : LimeHealthBar
@@ -42,25 +44,26 @@ var gameOver = false
 
 var lemonPower = 5
 var lemons = 0
-@export var LemonMeter : Sprite2D
+@export var lemon_meter : LemonMeter
 @export var LemonCounter : Label
 @export var LemonSounder : PackedScene
 
 @export var popper : PackedScene
 @export var weaponButtonContainer : Control
 
-@export var splatDir : Node2D
+@export var splat_directory : Node2D
 
 
 
 #Callenge Variables
+@export var challengeBalloon : PackedScene
 @export var challengeIcons : Array[Texture2D]
 @onready var ChallengeAlert : Control = %ChallengeAlert
 @onready var ChallengeDisplay : Control = %ChallengeDisplay
 
 var inChallenge : bool = false
 var challengeEffect : int = 0
-enum CHALLENGE_EFFECTS {NONE, DOUBLE_LEMONS, FAST_TICK_MOVE, TELEPORT_ONLY}
+enum CHALLENGE_EFFECTS {NONE, FAST_TICK_MOVE, TELEPORT_ONLY}
 var min_challenge_delay : float = 120
 var max_challenge_delay : float =  300
 var min_challenge_length : float = 60
@@ -131,17 +134,18 @@ func _process(_delta):
 		if(LoseTitle != null):
 			LoseTitle.visible = gameOver
 	
-	if(LemonMeter != null):
-		if(lemonPower < 0): lemonPower = 0
-		
-		if(lemonPower < 5 && lemons < 3): LemonMeter.modulate.a = 0.5
-		else: LemonMeter.modulate.a = 1
-		
-		
-		LemonMeter.frame = clampi(lemonPower,0,LemonMeter.hframes -1)
-		if(lemonPower > LemonMeter.hframes - 1):
-			_increase_lemons(floori(lemonPower / (LemonMeter.hframes - 1)))
-			lemonPower = lemonPower % (LemonMeter.hframes-1)
+	if(lemon_meter != null):
+		#if(lemonPower < 0): lemonPower = 0
+		#
+		#if(lemonPower < 5 && lemons < 3): lemon_meter.modulate.a = 0.5
+		#else: lemon_meter.modulate.a = 1
+		#
+		#
+		##lemon_meter.juice = clampi(lemonPower,0,lemon_meter.max_juice)
+		if(lemonPower > lemon_meter.max_juice):
+			_increase_lemons(floori(lemonPower / lemon_meter.max_juice))
+			lemonPower = lemonPower % (lemon_meter.max_juice)
+			lemon_meter.juice = lemonPower
 		LemonCounter.text = str(lemons)
 	challengeProcess(_delta)
 	if _get_alive_ticks() <= 0 and yearnsForTheShop and not inShop:
@@ -311,13 +315,12 @@ func _increase_lemon_juice(amount : int):
 		lemonPower += amount
 		if lemonPower < 0:
 			lemonPower = 0
+		lemon_meter.juice = lemonPower
 		return
 	var amountToIncrease = amount
-	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.DOUBLE_LEMONS:
-		pass
-		#amountToIncrease *= 2
 	$LemonJuiceSounder.increase_lemon_juice(lemonPower,amountToIncrease)
 	lemonPower += amountToIncrease
+	lemon_meter.juice = lemonPower
 
 func _increase_lemons(amount : int,fromShop : bool = false):
 	if amount < 0:
@@ -331,7 +334,7 @@ func _increase_lemons(amount : int,fromShop : bool = false):
 	#sfx.amount = amount
 	#LemonSounder.onPlayed.connect(_on_lemon_sounder_started_sound)
 	var amountProcess = amount
-	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.DOUBLE_LEMONS:
+	if inChallenge:
 		amountProcess *= 2
 	grapefruits += amountProcess
 	$LemonSounder._add_lemons(amountProcess)
@@ -484,15 +487,33 @@ func _endEventDecorations():
 
 
 func _on_challenge_timer_timeout() -> void:
+	if inChallenge:
+		end_challenge()
+		return
+	var new_challenge_balloon = challengeBalloon.instantiate()
+	get_tree().root.add_child.call_deferred(new_challenge_balloon)
+	if new_challenge_balloon is ChallengeBalloon:
+		new_challenge_balloon.start_challenge.connect(start_challenge)
+		new_challenge_balloon.balloon_timeout.connect(challenge_balloon_timeout)
+
+func challenge_balloon_timeout():
+	if !inChallenge:
+		challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
+		challengeTimer.start()
+
+func start_challenge():
 	if !inChallenge:
 		inChallenge = true
-		challengeEffect = randi_range(1,CHALLENGE_EFFECTS.size() - 1)
+		challengeEffect = randi_range(1,CHALLENGE_EFFECTS.size()-1) #lower limit is 1 because 0 stands for no challenge
 		print("challengeEffect: " + str(challengeEffect))
 		_startEventDecorations()
 		challengeTimer.wait_time = randf_range(min_challenge_length,max_challenge_length)
-		challengeTimer.start()
 		startChallengeEffects()
-	else:
+		challengeTimer.start()
+
+
+func end_challenge():
+	if inChallenge:
 		inChallenge = false
 		_endEventDecorations()
 		endChallengeEffects()

@@ -109,7 +109,7 @@ func _pop():
 	
 	$miss.play()
 	_kill_ticks_in_area($Area2D,$pop,2)
-	var shockwaveRadius = SpriteVelocity * shockwaveSizeMultiplierToVelocity
+	var shockwaveRadius = abs(SpriteVelocity) * shockwaveSizeMultiplierToVelocity
 	shockwaveColliderShape.shape.radius = shockwaveRadius
 	if abs(SpriteVelocity) > minimumVelocityForShockwave:
 		$Smash.play()

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckbk5ad185dkd"
+path="res://.godot/imported/Cowbell_TIPPT.ogg-1440f413e5c6f3506e36d19917458ca1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Songs/THIS IS POP THE TICK!/Swingless/Cowbell_TIPPT.ogg"
+dest_files=["res://.godot/imported/Cowbell_TIPPT.ogg-1440f413e5c6f3506e36d19917458ca1.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
