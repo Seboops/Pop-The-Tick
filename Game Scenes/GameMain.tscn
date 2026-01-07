@@ -1,4 +1,4 @@
-[gd_scene load_steps=144 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=145 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://blmtavxw0fdae" path="res://Ticks/massiveTick.tscn" id="8_vscd4"]
 [ext_resource type="Texture2D" uid="uid://bx7ym2he7biku" path="res://Sprites/BigCursor.png" id="9_jlhln"]
 [ext_resource type="Texture2D" uid="uid://ck6gy40iujo1q" path="res://Sprites/Cursor.png" id="10_0o04k"]
+[ext_resource type="PackedScene" uid="uid://c837hhiuc5kbv" path="res://Ticks/speed_tick.tscn" id="10_wtc3p"]
 [ext_resource type="AudioStream" uid="uid://dqdrpk8vbw0ou" path="res://Sounds/goldTickGot.wav" id="11_5g5wn"]
 [ext_resource type="AudioStream" uid="uid://ce6fef4dvrfxa" path="res://Songs/THIS IS POP THE TICK!/Swingless/Lead.ogg" id="11_f4fel"]
 [ext_resource type="PackedScene" uid="uid://yp3gajjrfax0" path="res://Weapons/popper.tscn" id="11_xym2i"]
@@ -859,6 +860,7 @@ armoredTick = ExtResource("7_gf2p4")
 massiveTick = ExtResource("8_vscd4")
 goldenTick = ExtResource("26_qq2te")
 splitterTick = ExtResource("38_6dxic")
+speedTick = ExtResource("10_wtc3p")
 tickSpawnDirectory = NodePath("../Ticks_Only_SpawnLocation")
 HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer")
 LoseTitle = NodePath("../UI/OverlayUI/Control/Control")
@@ -1626,6 +1628,12 @@ script = ExtResource("28_vju87")
 
 [node name="Tick" parent="Ticks_Only_SpawnLocation" instance=ExtResource("5_j4cnm")]
 roundID = -1
+
+[node name="Tick2" parent="Ticks_Only_SpawnLocation" instance=ExtResource("10_wtc3p")]
+
+[node name="Tick3" parent="Ticks_Only_SpawnLocation" instance=ExtResource("10_wtc3p")]
+
+[node name="Tick4" parent="Ticks_Only_SpawnLocation" instance=ExtResource("10_wtc3p")]
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 

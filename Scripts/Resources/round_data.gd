@@ -8,6 +8,7 @@ class_name RoundData
 @export var armored_weight : float = 0
 @export var massive_weight : float = 0
 @export var splitter_weight : float = 0
+@export var speed_weight : float = 0
 @export_group("")
 
 @export var ticks_per_spawn_cycle_modifier : int = 0

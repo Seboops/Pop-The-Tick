@@ -1,8 +1,8 @@
 extends Node2D
 class_name Tick
 @onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
-var targetPosition = Vector2.ZERO
-var oldPosition
+var targetPosition := Vector2.ZERO
+var oldPosition : Vector2
 
 @export var roundID : int = 0
 var do_not_initialize_position : bool
@@ -88,8 +88,6 @@ func _process(delta):
 		_onFire(delta)
 	_preprocessPostDeathCheck(delta)
 	
-	#newPosition.x = move_toward(position.x,targetPosition.x,moveSpeed * delta)
-	#newPosition.y = move_toward(position.y, targetPosition.y,moveSpeed * delta)
 	_move(delta)
 	grow(delta)
 	_postProcess(delta)
@@ -139,11 +137,10 @@ func _move(delta):
 	var newPosition = position
 	newPosition.x = lerpf(oldPosition.x,targetPosition.x,moveProgress)
 	newPosition.y = lerpf(oldPosition.y,targetPosition.y,moveProgress)
-	moveProgress += ((1.0/moveSpeed) * delta) * speedMultiplier * moveSpeedStaticMultiplierForChallenge
+	moveProgress += (moveSpeed * delta) * speedMultiplier * moveSpeedStaticMultiplierForChallenge
 	position = newPosition
 	
-	#moveSpeed += delta * speedUpSpeed
-	moveSpeed = 1.5 - (scale.x/70)
+	#moveSpeed = 1.5 - (scale.x/70)
 	if instantiatedFire: instantiatedFire.global_rotation = 0
 	rotation_degrees = rad_to_deg(position.angle_to_point(get_global_mouse_position())) + 180
 

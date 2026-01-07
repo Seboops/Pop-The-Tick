@@ -143,7 +143,7 @@ func _process(_delta):
 		#
 		##lemon_meter.juice = clampi(lemonPower,0,lemon_meter.max_juice)
 		if(lemonPower > lemon_meter.max_juice):
-			_increase_lemons(floori(lemonPower / lemon_meter.max_juice))
+			_increase_lemons(floori(lemonPower as float / lemon_meter.max_juice as float))
 			lemonPower = lemonPower % (lemon_meter.max_juice)
 			lemon_meter.juice = lemonPower
 		LemonCounter.text = str(lemons)
@@ -174,7 +174,7 @@ func process_round_data(round_to_process : RoundData):
 		armoredWeight = round_to_process.armored_weight
 		massiveWeight = round_to_process.massive_weight
 		splitterWeight = round_to_process.splitter_weight
-	
+		speedWeight = round_to_process.speed_weight
 	
 	if round_to_process.musicChange == RoundData.MUSIC_CHANGE_TYPE.ADVANCES_OR_STAYS:
 		music.advance_or_stay()
@@ -355,10 +355,10 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
 	if(Game_Paused or inShop or yearnsForTheShop): return
 	
 	var tickWeights : PackedFloat32Array = PackedFloat32Array([
-	normalWeight,teleportWeight,armoredWeight,massiveWeight,splitterWeight
+	normalWeight,teleportWeight,armoredWeight,massiveWeight,splitterWeight,speedTick
 	])
 	var ticks : Array[PackedScene] = [
-	normalTick  ,teleportTick  ,armoredTick  ,massiveTick  , splitterTick  
+	normalTick  ,teleportTick  ,armoredTick  ,massiveTick  , splitterTick , speedTick
 	]
 	#var tickOptions : Array[PackedScene]
 	#for i in normalWeight:

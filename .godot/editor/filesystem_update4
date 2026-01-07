@@ -14,3 +14,7 @@ res://Game Scenes/challenge_balloon.tscn
 res://Songs/THIS IS POP THE TICK!/Swingless/This Is Pop The Tick Synchronized Stream.tres
 res://Game Scenes/EvolvingMusic.gd
 res://Scripts/rubber_hammer.gd
+res://Scripts/Resources/round_data.gd
+res://Scripts/Ticks/speed_tick.gd
+res://Ticks/normalTick.tscn
+res://Ticks/speed_tick.tscn
