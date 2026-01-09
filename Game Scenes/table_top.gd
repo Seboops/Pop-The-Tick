@@ -10,7 +10,7 @@ func _ready() -> void:
 	init_image()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	stampsDoneThisFrame = 0
 	#shaderMat.set_shader_parameter("stainOffset",size / 2)
 	if Vector2i(ceil(size)) != imageForTable.get_size():
@@ -86,4 +86,17 @@ func stampImage(inputImage : Image, inputGlobalPosition : Vector2, inputRotation
 	rotatedPicture.resize(targetSize.x,targetSize.y,Image.INTERPOLATE_NEAREST)
 	
 	imageForTable.blend_rect(rotatedPicture,Rect2i(Vector2.ZERO,rotatedPicture.get_size()),inputCanvasPosition - rotatedPicture.get_size()*0.5)
+	shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
+
+func stampImageWithoutRotation(inputImage : Image, inputGlobalPosition : Vector2, inputScale : Vector2):
+	if stampsDoneThisFrame >= maxStamps: return
+	stampsDoneThisFrame += 1
+	var targetSize : Vector2 = Vector2(inputImage.get_size()) * inputScale
+	var inputCanvasPosition = (inputGlobalPosition + size/2) - global_position
+	print("original Position:" + str(inputGlobalPosition) + ", canvas space: %" + str(inputCanvasPosition))
+	var imageCopy = Image.new()
+	imageCopy.copy_from(inputImage)
+	imageCopy.resize(targetSize.x,targetSize.y,Image.INTERPOLATE_NEAREST)
+	
+	imageForTable.blend_rect(imageCopy,Rect2i(Vector2.ZERO,inputImage.get_size()),inputCanvasPosition - imageCopy.get_size()*0.5)
 	shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))

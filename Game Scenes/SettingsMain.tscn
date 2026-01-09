@@ -1,7 +1,8 @@
-[gd_scene load_steps=32 format=3 uid="uid://6ywy52be1vu0"]
+[gd_scene load_steps=36 format=3 uid="uid://6ywy52be1vu0"]
 
 [ext_resource type="Texture2D" uid="uid://b2bki7vr4l8gh" path="res://Sprites/Title Screen/Settings/SettingsBG.png" id="1_dwnxu"]
 [ext_resource type="AudioStream" uid="uid://cwd0a8ggkosy5" path="res://Songs/Settings1/Setting The Beat.ogg" id="1_mll2j"]
+[ext_resource type="AudioStream" uid="uid://8d8usoqm20vm" path="res://Songs/THIS IS POP THE TICK!/Swingless/Setting The Beat_Cowbell.ogg" id="2_km0sd"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="2_mll2j"]
 [ext_resource type="Texture2D" uid="uid://dp6nl3njlwl63" path="res://Sprites/Title Screen/SettingsConfirmButton.png" id="5_dbeqn"]
 [ext_resource type="Texture2D" uid="uid://ckbdage0d5qqb" path="res://Sprites/Title Screen/SettingsRecycleBin.png" id="6_6pn33"]
@@ -129,6 +130,25 @@ _data = {
 &"exit": SubResource("Animation_km0sd")
 }
 
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ynftu"]
+stream_count = 2
+stream_0/stream = ExtResource("1_mll2j")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("2_km0sd")
+stream_1/volume = 0.0
+
+[sub_resource type="GDScript" id="GDScript_1s8qk"]
+resource_name = "SettingSongCowbellModifier"
+script/source = "extends AudioStreamPlayer
+
+func _process(delta: float) -> void:
+	if stream is AudioStreamSynchronized:
+		if SettingsManager.moreCowbell:
+			stream.set_sync_stream_volume(1, linear_to_db(1))
+		else:
+			stream.set_sync_stream_volume(1, linear_to_db(0))
+"
+
 [sub_resource type="GDScript" id="GDScript_ttdrl"]
 resource_name = "FullscreenCheckbox"
 script/source = "extends CheckBox
@@ -170,6 +190,16 @@ func _ready() -> void:
 
 func _on_drag_ended(value_set_to: bool) -> void:
 	SettingsManager.sfxVolume = value
+"
+
+[sub_resource type="GDScript" id="GDScript_ky2i3"]
+resource_name = "MoreCowbellCheckmark"
+script/source = "extends CheckBox
+func _process(_delta : float) -> void:
+	button_pressed = SettingsManager.moreCowbell
+
+func _on_pressed() -> void:
+	SettingsManager.moreCowbell = button_pressed
 "
 
 [sub_resource type="GDScript" id="GDScript_jbbbo"]
@@ -295,8 +325,9 @@ libraries = {
 }
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." groups=["Music Audio Stream Players"]]
-stream = ExtResource("1_mll2j")
+stream = SubResource("AudioStreamSynchronized_ynftu")
 autoplay = true
+script = SubResource("GDScript_1s8qk")
 metadata/ExtraVolume = 0.0
 
 [node name="Black" type="ColorRect" parent="."]
@@ -351,7 +382,7 @@ offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
-current_tab = 2
+current_tab = 1
 
 [node name="Video" type="Control" parent="Menu1/TabContainer"]
 visible = false
@@ -402,7 +433,6 @@ text = "VSync"
 script = SubResource("GDScript_lome8")
 
 [node name="Audio" type="Control" parent="Menu1/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -416,6 +446,7 @@ offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
 follow_focus = true
+scroll_vertical = 42
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
@@ -455,7 +486,14 @@ step = 0.01
 value = 1.0
 script = SubResource("GDScript_km0sd")
 
+[node name="MoreCowbell" type="CheckBox" parent="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "More Cowbell"
+script = SubResource("GDScript_ky2i3")
+
 [node name="Controls" type="Control" parent="Menu1/TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -553,6 +591,7 @@ texture_focused = SubResource("AtlasTexture_i4n43")
 [connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale2" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale2" method="_on_pressed"]
 [connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" method="_on_drag_ended"]
 [connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
+[connection signal="pressed" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MoreCowbell" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MoreCowbell" method="_on_pressed"]
 [connection signal="toggled" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton" method="_on_toggled"]
 [connection signal="pressed" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton2" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton2" method="_on_pressed"]
 [connection signal="toggled" from="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton2" to="Menu1/TabContainer/Controls/ScrollContainer/MarginContainer/VBoxContainer/CheckButton2" method="_on_toggled"]

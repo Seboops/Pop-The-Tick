@@ -25,7 +25,7 @@ func SetLevel(level : int):
 	$ResetMusicLevelTimer.stop()
 	var syncStream = interactiveStream.get_clip_stream(0)
 	for i in syncStream.stream_count:
-		if i <= level-1 or i == syncStream.stream_count - 1:
+		if i <= level-1 or (i == syncStream.stream_count - 1 and SettingsManager.moreCowbell):
 			syncStream.set_sync_stream_volume(i,0)
 		else:
 			syncStream.set_sync_stream_volume(i,-60)

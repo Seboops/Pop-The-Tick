@@ -89,14 +89,14 @@ var totalOfTickPositions : Vector2 = Vector2.ZERO
 var comboIndicator : PackedScene = load("res://objects/combo_indicator.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	if(DebugModeHandler.enableDebug):
-		_debugSetup()
 	
 	challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
 	print(challengeTimer.wait_time)
 	challengeTimer.start()
 	print("purchaseGrapefruitCost: " + str(purchaseGrapefruitCost))
 	process_round_data(roundChain.rounds[0])
+	if(DebugModeHandler.enableDebug):
+		_debugSetup()
 
 func _gameOver():
 	gameOver = true
@@ -165,12 +165,15 @@ func unpause():
 	get_window().warp_mouse(lastMousePositionOnPause)
 
 func process_round_data(round_to_process : RoundData):
+	print("processing round: " + str(currentRound))
 	ticksCountedForRoundAdvance = 0
 	ticksUntilNextRound = round_to_process.ticks_to_pop_until_next_round
 	print(round_to_process.check_if_should_set_weights())
 	if round_to_process.check_if_should_set_weights():
 		normalWeight = round_to_process.normal_weight
+		print("normalWeight: " + str(normalWeight))
 		teleportWeight = round_to_process.teleport_weight
+		print("teleportWeight: " + str(teleportWeight))
 		armoredWeight = round_to_process.armored_weight
 		massiveWeight = round_to_process.massive_weight
 		splitterWeight = round_to_process.splitter_weight
@@ -217,98 +220,6 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int,tickP
 		currentRound += 1
 		process_round_data(roundChain.rounds[currentRound])
 	
-	#match ticksCountedForRoundAdvance:
-		#15:
-			#currentRound += 1
-			#music.SetLevel(1)
-			#ticksPerSpawnCycle = 2
-			#spawnTimer.wait_time = 1.25
-		#30:
-			#currentRound += 1
-			#music.SetLevel(2)
-			#teleportWeight = 1
-		#50:
-			#currentRound += 1
-			#music.SetLevel(3)
-			#armoredWeight = 1
-		#100:
-			#currentRound += 1
-			#music.SetLevel(4)
-			#massiveWeight = 1
-			#armoredWeight = 4
-			#teleportWeight = 4
-			#normalWeight = 10
-		#175:
-			#currentRound += 1
-			#music.SetLevel(5)
-			#massiveWeight = 2
-			#armoredWeight = 5
-			#teleportWeight = 5
-			#normalWeight = 6
-		#250:
-			#currentRound += 1
-			#music.resolve()
-			#_wantShop()
-			#spawnTimer.wait_time = 3
-			#massiveWeight = 0
-			#armoredWeight = 0
-			#teleportWeight = 0
-			#normalWeight = 3
-			#splitterWeight = 1
-		#300:
-			#currentRound += 1
-			#music.SetLevel(1)
-			#spawnTimer.wait_time = 1.5
-			#massiveWeight = 0
-			#armoredWeight = 1
-			#teleportWeight = 1
-			#normalWeight = 3
-			#splitterWeight = 3
-		#360:
-			#currentRound += 1
-			#music.SetLevel(2)
-			#massiveWeight = 2
-			#armoredWeight = 9
-			#teleportWeight = 9
-			#normalWeight = 27
-			#splitterWeight = 27
-		#450:
-			#currentRound += 1
-			#music.SetLevel(3)
-			#massiveWeight = 2
-			#armoredWeight = 3
-			#teleportWeight = 3
-			#normalWeight = 2
-			#splitterWeight = 4
-		#520:
-			#currentRound += 1
-			#music.SetLevel(4)
-			#massiveWeight = 3
-			#armoredWeight = 4
-			#teleportWeight = 4
-			#normalWeight = 1
-			#splitterWeight = 5
-			##goldenWeight = 0.2
-		#750:
-			#currentRound += 1
-			#music.SetLevel(5)
-			#ticksPerSpawnCycle = 3
-			#spawnTimer.wait_time = 1.1
-			#massiveWeight = 4
-			#armoredWeight = 4
-			#teleportWeight = 4
-			#normalWeight = 1
-			#splitterWeight = 6
-			##goldenWeight = 0.2
-		#1000:
-			#currentRound += 1
-			#_wantShop()
-		#1750:
-			#currentRound += 1
-			#_wantShop()
-		#2750:
-			#currentRound += 1 
-			#_wantShop()
 
 func _increase_lemon_juice(amount : int):
 	if amount < 0: 
@@ -355,7 +266,7 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
 	if(Game_Paused or inShop or yearnsForTheShop): return
 	
 	var tickWeights : PackedFloat32Array = PackedFloat32Array([
-	normalWeight,teleportWeight,armoredWeight,massiveWeight,splitterWeight,speedTick
+	normalWeight,teleportWeight,armoredWeight,massiveWeight,splitterWeight,speedWeight
 	])
 	var ticks : Array[PackedScene] = [
 	normalTick  ,teleportTick  ,armoredTick  ,massiveTick  , splitterTick , speedTick

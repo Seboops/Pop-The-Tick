@@ -1,3 +1,8 @@
+Label
+VBoxContainer
+Button
+Panel
+TextureButton
 ColorRect
 Control
 CanvasLayer
@@ -8,7 +13,3 @@ Area2D
 Sprite2D
 AnimatedSprite2D
 Node2D
-Node
-Label
-GPUParticlesAttractorVectorField3D
-TextureRect

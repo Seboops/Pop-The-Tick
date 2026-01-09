@@ -1,4 +1,4 @@
-[gd_scene load_steps=145 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=153 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -79,6 +79,8 @@
 [ext_resource type="Texture2D" uid="uid://tasbn61ye8c2" path="res://Sprites/UI/ChallengeIcons/DoubleLemons.png" id="49_wlaby"]
 [ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="51_wlaby"]
 [ext_resource type="PackedScene" uid="uid://dwbga665px65k" path="res://Game Scenes/challenge_balloon.tscn" id="78_bbus3"]
+[ext_resource type="Texture2D" uid="uid://bx46mthjd6qft" path="res://Sprites/UI/Pause.png" id="79_7bn6q"]
+[ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="80_wdo02"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
 clip_count = 5
@@ -165,6 +167,33 @@ func _process(delta: float) -> void:
 		visible = false
 "
 
+[sub_resource type="Animation" id="Animation_7bn6q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LemonMeter:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LemonMeter:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_wtc3p"]
 resource_name = "increase"
 length = 0.1563
@@ -178,7 +207,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.052078124, 0.10417187, 0.15625),
 "transitions": PackedFloat32Array(1.2311445, 2.5491216, 0.48296815, 0.48296815),
 "update": 0,
-"values": [0.0, 0.12217304763960307, -0.12217304763960307, 0.0]
+"values": [0.0, 0.12217304763960309, -0.12217304763960309, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -205,33 +234,6 @@ tracks/2/keys = {
 "args": [],
 "method": &"animation_lemons_update"
 }]
-}
-
-[sub_resource type="Animation" id="Animation_7bn6q"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("LemonMeter:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("LemonMeter:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wdo02"]
@@ -828,6 +830,27 @@ _data = {
 &"inbetween": SubResource("Animation_2x6s5")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdo02"]
+atlas = ExtResource("79_7bn6q")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x85fe"]
+load_path = "res://.godot/imported/Pause.png-ea6aef157df878de5e2ed3f4a704f3da.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s2yx"]
+atlas = SubResource("CompressedTexture2D_x85fe")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7uyc5"]
+load_path = "res://.godot/imported/Pause.png-ea6aef157df878de5e2ed3f4a704f3da.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2addk"]
+atlas = SubResource("CompressedTexture2D_7uyc5")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wdo02"]
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
 normal = Vector2(0, 1)
 
@@ -1060,6 +1083,7 @@ texture = ExtResource("2_n5m4i")
 centered = false
 offset = Vector2(-21, -17)
 hframes = 6
+frame = 5
 
 [node name="HealthbarContainer" type="Control" parent="UI/OverlayUI/Control"]
 layout_mode = 1
@@ -1599,6 +1623,57 @@ libraries = {
 autoplay = "appear"
 next/appear = &"inbetween"
 
+[node name="PauseButton" type="TextureButton" parent="UI/OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -27.0
+offset_right = 28.0
+offset_bottom = -3.0
+grow_vertical = 0
+texture_normal = SubResource("AtlasTexture_wdo02")
+texture_pressed = SubResource("AtlasTexture_0s2yx")
+texture_focused = SubResource("AtlasTexture_2addk")
+
+[node name="Panel" type="Panel" parent="UI/OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -83.0
+offset_right = 90.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("80_wdo02")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 15.0
+offset_right = -9.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="_Pause Menu_" type="Label" parent="UI/OverlayUI/Control/Panel/VBoxContainer"]
+layout_mode = 2
+text = "~Pause Menu~"
+label_settings = SubResource("LabelSettings_wdo02")
+horizontal_alignment = 1
+
+[node name="Save and Quit To Title" type="Button" parent="UI/OverlayUI/Control/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Save and quit to title"
+
 [node name="Tutorial" type="CanvasLayer" parent="UI"]
 visible = false
 
@@ -1628,12 +1703,6 @@ script = ExtResource("28_vju87")
 
 [node name="Tick" parent="Ticks_Only_SpawnLocation" instance=ExtResource("5_j4cnm")]
 roundID = -1
-
-[node name="Tick2" parent="Ticks_Only_SpawnLocation" instance=ExtResource("10_wtc3p")]
-
-[node name="Tick3" parent="Ticks_Only_SpawnLocation" instance=ExtResource("10_wtc3p")]
-
-[node name="Tick4" parent="Ticks_Only_SpawnLocation" instance=ExtResource("10_wtc3p")]
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 

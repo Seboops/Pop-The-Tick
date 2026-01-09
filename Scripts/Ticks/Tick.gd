@@ -14,7 +14,7 @@ var speedUpSpeed : float = 0.2
 
 var moveProgress : float = 0
 
-var spawnRange : Vector2 = Vector2(100,100)
+var spawnRange : Vector2 = Vector2(100,80)
 
 var dead : bool = false
 var flaming := false
@@ -119,7 +119,7 @@ func _onFlamed(chainAmount : int) -> void:
 	for table_top in get_tree().get_nodes_in_group("TableTop"):
 		if table_top is TableTop:
 			var tex : Texture2D = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
-			table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
+			table_top.stampImageWithoutRotation(tex.get_image(),global_position,scale/5)
 	if !flaming:
 		instantiatedFire = fireObject.instantiate()
 		add_child(instantiatedFire)

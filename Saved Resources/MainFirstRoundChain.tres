@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoundChain" load_steps=17 format=3 uid="uid://ds20yr8pi3nqa"]
+[gd_resource type="Resource" script_class="RoundChain" load_steps=22 format=3 uid="uid://ds20yr8pi3nqa"]
 
 [ext_resource type="Script" uid="uid://b4fw85nn7hp3f" path="res://Scripts/Resources/round_data.gd" id="1_pqrxa"]
 [ext_resource type="Script" uid="uid://crimu4cpxdyfe" path="res://Scripts/Resources/round_chain.gd" id="2_ko0nk"]
@@ -112,7 +112,7 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 [sub_resource type="Resource" id="Resource_wf8sp"]
 resource_name = "Ticks to Reach : 472"
 script = ExtResource("1_pqrxa")
-ticks_to_pop_until_next_round = 230
+ticks_to_pop_until_next_round = 60
 normal_weight = 1.0
 teleport_weight = 4.0
 armored_weight = 4.0
@@ -121,7 +121,7 @@ splitter_weight = 5.0
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_2lv1q"]
-resource_name = "Ticks to Reach : 702"
+resource_name = "Ticks to Reach : 532"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 50
 normal_weight = 1.0
@@ -136,20 +136,75 @@ set_seconds_between_spawn_cycles_instead_of_modify = true
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_ibrpg"]
-resource_name = "(shop) Ticks to Reach : 752"
+resource_name = "(music reset) (shop) Ticks to Reach : 582"
 script = ExtResource("1_pqrxa")
-ticks_to_pop_until_next_round = 300
+ticks_to_pop_until_next_round = 10
+speed_weight = 1.0
+ticks_per_spawn_cycle_modifier = 1
+set_ticks_per_spawn_cycle_instead_of_modify = true
+seconds_between_spawn_cycles_modifier = 1.0
+set_seconds_between_spawn_cycles_instead_of_modify = true
 summonsShop = true
-musicChange = 2
+musicChange = 1
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_pqrxa"]
-resource_name = "(shop) Ticks to Reach : 1052"
+resource_name = "Ticks to Reach : 592"
 script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 20
+normal_weight = 1.0
+speed_weight = 1.0
+ticks_per_spawn_cycle_modifier = 2
+seconds_between_spawn_cycles_modifier = 2.0
+set_seconds_between_spawn_cycles_instead_of_modify = true
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_ko0nk"]
+resource_name = "Ticks to Reach : 612"
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 40
+normal_weight = 1.0
+teleport_weight = 1.0
+speed_weight = 2.0
+ticks_per_spawn_cycle_modifier = 2
+seconds_between_spawn_cycles_modifier = 1.0
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_d1f38"]
+resource_name = "Ticks to Reach : 652"
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 50
+massive_weight = 1.0
+speed_weight = 5.0
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_vkotc"]
+resource_name = "Ticks to Reach : 702"
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 100
+normal_weight = 2.0
+teleport_weight = 1.0
+armored_weight = 1.0
+massive_weight = 1.0
+splitter_weight = 0.1
+speed_weight = 10.0
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_0famt"]
+resource_name = "(shop) Ticks to Reach : 802"
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 1000
+summonsShop = true
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_p0jdp"]
+resource_name = "(shop) Ticks to Reach : 1802"
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 1000
 summonsShop = true
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [resource]
 script = ExtResource("2_ko0nk")
-rounds = Array[ExtResource("1_pqrxa")]([SubResource("Resource_t8b4m"), SubResource("Resource_pox36"), SubResource("Resource_jhja1"), SubResource("Resource_u8huq"), SubResource("Resource_840rk"), SubResource("Resource_waosp"), SubResource("Resource_xj5xx"), SubResource("Resource_ndsx2"), SubResource("Resource_makqj"), SubResource("Resource_d81cf"), SubResource("Resource_wf8sp"), SubResource("Resource_2lv1q"), SubResource("Resource_ibrpg"), SubResource("Resource_pqrxa")])
+rounds = Array[ExtResource("1_pqrxa")]([SubResource("Resource_t8b4m"), SubResource("Resource_pox36"), SubResource("Resource_jhja1"), SubResource("Resource_u8huq"), SubResource("Resource_840rk"), SubResource("Resource_waosp"), SubResource("Resource_xj5xx"), SubResource("Resource_ndsx2"), SubResource("Resource_makqj"), SubResource("Resource_d81cf"), SubResource("Resource_wf8sp"), SubResource("Resource_2lv1q"), SubResource("Resource_ibrpg"), SubResource("Resource_pqrxa"), SubResource("Resource_ko0nk"), SubResource("Resource_d1f38"), SubResource("Resource_vkotc"), SubResource("Resource_0famt"), SubResource("Resource_p0jdp")])
 metadata/_custom_type_script = "uid://crimu4cpxdyfe"
