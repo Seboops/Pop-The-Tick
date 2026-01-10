@@ -37,7 +37,7 @@ func _ready():
 func _process(delta):
 	timeSinceLastSmash += delta
 	didPopTicks = false
-	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
+	if(GameManager.lemonJuice > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
 	
 	if(GameManager.gameOver):
 		#Input.set_custom_mouse_cursor(BigCursor)

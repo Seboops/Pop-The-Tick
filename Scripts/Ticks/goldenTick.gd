@@ -5,8 +5,8 @@ extends Tick
 func post_ready():
 	stainTexture = load("res://Sprites/Ticks/StainGolden.png")
 
-func die(_lemonPowerIncrease = 1, _lemonsIncrease = 0):
-	super.die(_lemonPowerIncrease, _lemonsIncrease)
+func die(_lemonJuiceIncrease = 1, _lemonsIncrease = 0):
+	super.die(_lemonJuiceIncrease, _lemonsIncrease)
 	GameManager._golden_tick_dead()
 	$GPUParticles2D.queue_free()
 

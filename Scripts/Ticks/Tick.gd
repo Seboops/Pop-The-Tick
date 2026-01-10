@@ -52,13 +52,13 @@ func _ready():
 func _post_ready():
 	pass
 
-func _onPop(lemonPowerIncrease = 1, lemonsIncrease = 0, damage = 1):
+func _onPop(lemonJuiceIncrease = 1, lemonsIncrease = 0, damage = 1):
 	health -= damage
-	_checkDamage(lemonPowerIncrease,lemonsIncrease)
+	_checkDamage(lemonJuiceIncrease,lemonsIncrease)
 
-func _checkDamage(lemonPowerIncrease = 1, lemonsIncrease = 0):
+func _checkDamage(lemonJuiceIncrease = 1, lemonsIncrease = 0):
 	if(health <= 0):
-		die(lemonPowerIncrease,lemonsIncrease)
+		die(lemonJuiceIncrease,lemonsIncrease)
 
 func die(lemonJuiceIncrease = 1, lemonsIncrease = 0):
 	if instantiatedFire:

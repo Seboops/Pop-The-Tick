@@ -21,10 +21,11 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		
 
 func _duplicate():
+	
 	var topTick : Tick = (load(splitterTickObject) as PackedScene).instantiate()
-	get_tree().current_scene.add_child.call_deferred(topTick)
+	get_parent().add_child.call_deferred(topTick)
 	var bottomTick : Tick = (load(splitterTickObject) as PackedScene).instantiate()
-	get_tree().current_scene.add_child.call_deferred(bottomTick)
+	get_parent().add_child.call_deferred(bottomTick)
 	topTick.do_not_initialize_position = true
 	bottomTick.do_not_initialize_position = true
 	topTick.global_position = topSpawnPos.global_position

@@ -1,5 +1,10 @@
 class_name GameManagerClass
 extends Node
+
+#Save Variables
+static var load_on_start : bool = false
+var save_path : String = "user://game.sav"
+
 var ticksPopped = 0
 var ticksCountedForRoundAdvance = 0
 @export var roundChain : RoundChain
@@ -42,7 +47,7 @@ var goldenWeight = 0.5
 var health = 5
 var gameOver = false
 
-var lemonPower = 5
+var lemonJuice = 5
 var lemons = 0
 @export var lemon_meter : LemonMeter
 @export var LemonCounter : Label
@@ -52,7 +57,7 @@ var lemons = 0
 @export var weaponButtonContainer : Control
 
 @export var splat_directory : Node2D
-
+@export var title_path : String
 
 
 #Callenge Variables
@@ -60,6 +65,9 @@ var lemons = 0
 @export var challengeIcons : Array[Texture2D]
 @onready var ChallengeAlert : Control = %ChallengeAlert
 @onready var ChallengeDisplay : Control = %ChallengeDisplay
+
+@export var pause_button : Control
+@export var pause_menu : Control
 
 var inChallenge : bool = false
 var challengeEffect : int = 0
@@ -81,15 +89,23 @@ var purchaseGrapefruitMultiplier : Array[float] = [1.1,1.2,1.05,0]
 ## The Limit of how many times you can buy an upgrade
 var purchaseAmountLimit : Array[int] = [10,9,20,1]
 enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease,MoreGoldens,NonSingleLaser}
+
 ## How many upgrades you currently have, all start at 0 at the beginning of the game.
 var upgradeLevels : Array[int] = [0,0,0,0]
+var upgradeLevelsDictionary : Dictionary[String,int] = {PopperCooldownDecrease = 0}
 
 var ticksCountedForComboIndicator : int = 0
 var totalOfTickPositions : Vector2 = Vector2.ZERO
 var comboIndicator : PackedScene = load("res://objects/combo_indicator.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	if load_on_start:
+		load_game(save_path)
+	load_on_start = false
 	
+	for i in upgradeNames:
+		print("Hi")
+		print(str(i))
 	challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
 	print(challengeTimer.wait_time)
 	challengeTimer.start()
@@ -97,6 +113,55 @@ func _ready():
 	process_round_data(roundChain.rounds[0])
 	if(DebugModeHandler.enableDebug):
 		_debugSetup()
+
+func save() -> Error:
+	var saveFile : ConfigFile = ConfigFile.new()
+	
+	saveFile.set_value("Ticks","ticks_popped",ticksPopped)
+	saveFile.set_value("Ticks","amount_of_ticks",_get_alive_ticks())
+	saveFile.set_value("Player","lemons",lemons)
+	saveFile.set_value("Player","lemon_juice",lemonJuice)
+	saveFile.set_value("Player","grapefruits",grapefruits)
+	var upgrades : Dictionary[String,int]
+	var i = 0
+	for upgradeName in upgradeNames:
+		upgrades.set(upgradeName,upgradeLevels[i])
+		i += 1
+	saveFile.set_value("Player","upgrades",upgrades)
+	saveFile.set_value("Player","health",health)
+	#saveFile.set_value("Player","unlocked_weapons",what)
+	
+	
+	
+	return saveFile.save(save_path)
+
+func load_game(path : String) -> Error:
+	var saveFile : ConfigFile = ConfigFile.new()
+	if !FileAccess.file_exists(path):
+		return Error.ERR_FILE_NOT_FOUND
+	saveFile.load(path)
+	for i in saveFile.get_value("Ticks","ticks_popped", ticksPopped):
+		_onTickPopped(-1,0,0,Vector2(0,0))
+	for i in saveFile.get_value("Ticks","amount_of_ticks", _get_alive_ticks()):
+		_spawnTick()
+	lemons = saveFile.get_value("Player","lemons", lemons)
+	lemonJuice = saveFile.get_value("Player","lemon_juice", lemonJuice)
+	lemon_meter.juice = lemonJuice
+	grapefruits = saveFile.get_value("Player","grapefruits",grapefruits)
+	
+	
+	var loaded_upgrades : Dictionary[String,int] = saveFile.get_value("Player","upgrades")
+	if loaded_upgrades:
+		var i = 0
+		for upgrade_name in upgradeNames:
+			if loaded_upgrades.has(upgrade_name):
+				upgradeLevels[i] = loaded_upgrades[upgrade_name]
+	return Error.OK
+
+func save_and_exit():
+	save()
+	unpause()
+	get_tree().change_scene_to_file(title_path)
 
 func _gameOver():
 	gameOver = true
@@ -135,31 +200,39 @@ func _process(_delta):
 			LoseTitle.visible = gameOver
 	
 	if(lemon_meter != null):
-		#if(lemonPower < 0): lemonPower = 0
+		#if(lemonJuice < 0): lemonJuice = 0
 		#
-		#if(lemonPower < 5 && lemons < 3): lemon_meter.modulate.a = 0.5
+		#if(lemonJuice < 5 && lemons < 3): lemon_meter.modulate.a = 0.5
 		#else: lemon_meter.modulate.a = 1
 		#
 		#
-		##lemon_meter.juice = clampi(lemonPower,0,lemon_meter.max_juice)
-		if(lemonPower > lemon_meter.max_juice):
-			_increase_lemons(floori(lemonPower as float / lemon_meter.max_juice as float))
-			lemonPower = lemonPower % (lemon_meter.max_juice)
-			lemon_meter.juice = lemonPower
+		##lemon_meter.juice = clampi(lemonJuice,0,lemon_meter.max_juice)
+		if(lemonJuice > lemon_meter.max_juice):
+			_increase_lemons(floori(lemonJuice as float / lemon_meter.max_juice as float))
+			lemonJuice = lemonJuice % (lemon_meter.max_juice)
+			lemon_meter.juice = lemonJuice
 		LemonCounter.text = str(lemons)
 	challengeProcess(_delta)
 	if _get_alive_ticks() <= 0 and yearnsForTheShop and not inShop:
 		_enterShop()
 
+func toggle_pause():
+	if Game_Paused:
+		unpause()
+	else:
+		pause()
+
 func pause():
 	Game_Paused = true
 	get_tree().paused = Game_Paused
+	pause_menu.visible = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	lastMousePositionOnPause = get_window().get_mouse_position()
 
 func unpause():
 	Game_Paused = false
 	get_tree().paused = Game_Paused
+	pause_menu.visible = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
 	get_window().warp_mouse(lastMousePositionOnPause)
@@ -223,15 +296,15 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int,tickP
 
 func _increase_lemon_juice(amount : int):
 	if amount < 0: 
-		lemonPower += amount
-		if lemonPower < 0:
-			lemonPower = 0
-		lemon_meter.juice = lemonPower
+		lemonJuice += amount
+		if lemonJuice < 0:
+			lemonJuice = 0
+		lemon_meter.juice = lemonJuice
 		return
 	var amountToIncrease = amount
-	$LemonJuiceSounder.increase_lemon_juice(lemonPower,amountToIncrease)
-	lemonPower += amountToIncrease
-	lemon_meter.juice = lemonPower
+	$LemonJuiceSounder.increase_lemon_juice(lemonJuice,amountToIncrease)
+	lemonJuice += amountToIncrease
+	lemon_meter.juice = lemonJuice
 
 func _increase_lemons(amount : int,fromShop : bool = false):
 	if amount < 0:
@@ -363,6 +436,8 @@ func _debugSetup():
 	if DebugModeHandler.TenSecondChallengeDelay:
 		min_challenge_delay = 10
 		max_challenge_delay = 10
+		challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
+		challengeTimer.start()
 	_increase_lemons(DebugModeHandler.lemonsStartOutWith)
 	
 func _debugProcess():
@@ -390,17 +465,20 @@ func _startEventDecorations():
 	var DisplayPlayer : AnimationPlayer = ChallengeDisplay.get_node("AnimationPlayer")
 	DisplayPlayer.play("appear")
 	#DisplayPlayer.animation_set_next(DisplayPlayer.autoplay,"inbetween")
+	pause_button.visible = false
 
 func _endEventDecorations():
 	music.EndBattleSong()
 	var DisplayPlayer : AnimationPlayer = ChallengeDisplay.get_node("AnimationPlayer")
 	DisplayPlayer.play_backwards(DisplayPlayer.autoplay)
+	pause_button.visible = true
 
 
 func _on_challenge_timer_timeout() -> void:
 	if inChallenge:
 		end_challenge()
 		return
+	print("spawning a new balloon")
 	var new_challenge_balloon = challengeBalloon.instantiate()
 	get_tree().root.add_child.call_deferred(new_challenge_balloon)
 	if new_challenge_balloon is ChallengeBalloon:

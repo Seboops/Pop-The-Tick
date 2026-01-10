@@ -4,6 +4,7 @@ var interactiveStream : AudioStreamInteractive = stream
 @export var syncStreamIndex : int = 0
 
 var startingLevel = 1
+var music_level = 1
 func _ready():
 	interactiveStream = stream
 	SetLevel(startingLevel)

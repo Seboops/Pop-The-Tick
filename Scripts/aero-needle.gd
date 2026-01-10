@@ -26,7 +26,7 @@ func _switch_weapon(newWeapon = GameManager.popper, force = false):
 
 func _process(delta):
 	if shattered: return
-	if(GameManager.lemonPower > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
+	if(GameManager.lemonJuice > 0 && $LemonDepleteTimer.is_stopped()): $LemonDepleteTimer.start()
 		
 	if timerForCooldown > 0:
 		timerForCooldown -= delta
@@ -94,7 +94,7 @@ func _RestoreMovement():
 		$AnimatedSprite2D.play("ReadyPop")
 
 func _on_lemon_deplete():
-	GameManager.lemonPower -= 1
+	GameManager.lemonJuice -= 1
 
 func shatter():
 	shattered = true

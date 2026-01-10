@@ -1,4 +1,4 @@
-[gd_scene load_steps=153 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=154 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -848,6 +848,17 @@ load_path = "res://.godot/imported/Pause.png-ea6aef157df878de5e2ed3f4a704f3da.ct
 atlas = SubResource("CompressedTexture2D_7uyc5")
 region = Rect2(24, 0, 24, 24)
 
+[sub_resource type="GDScript" id="GDScript_wdo02"]
+resource_name = "PauseButton"
+script/source = "extends TextureButton
+@export var pause_menu : Control
+
+
+
+func _on_pressed() -> void:
+	%GameManager.toggle_pause()
+"
+
 [sub_resource type="LabelSettings" id="LabelSettings_wdo02"]
 font_color = Color(0, 0, 0, 1)
 
@@ -870,7 +881,7 @@ unique_name_in_owner = true
 script = ExtResource("16_t2066")
 metadata/_custom_type_script = "uid://cmh505seonhp1"
 
-[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "splat_directory", "ShopSpawnLocation")]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "splat_directory", "pause_button", "pause_menu", "ShopSpawnLocation")]
 unique_name_in_owner = true
 process_mode = 3
 process_priority = 1
@@ -895,8 +906,11 @@ LemonSounder = ExtResource("45_8ogd6")
 popper = ExtResource("11_xym2i")
 weaponButtonContainer = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer")
 splat_directory = NodePath("../Splats")
+title_path = "res://Game Scenes/Title.tscn"
 challengeBalloon = ExtResource("78_bbus3")
 challengeIcons = Array[Texture2D]([null, ExtResource("13_n2ske"), ExtResource("14_t2066")])
+pause_button = NodePath("../UI/OverlayUI/Control/PauseButton")
+pause_menu = NodePath("../UI/OverlayUI/Control/PauseMenu")
 ShopObject = ExtResource("16_08p1n")
 ShopSpawnLocation = NodePath("../UI/OverlayUI/Control")
 
@@ -1109,7 +1123,6 @@ position = Vector2(240, 0)
 stream = ExtResource("5_n0t46")
 
 [node name="Control" type="Control" parent="UI/OverlayUI/Control"]
-visible = false
 z_index = 3
 layout_mode = 1
 anchors_preset = 15
@@ -1623,7 +1636,7 @@ libraries = {
 autoplay = "appear"
 next/appear = &"inbetween"
 
-[node name="PauseButton" type="TextureButton" parent="UI/OverlayUI/Control"]
+[node name="PauseButton" type="TextureButton" parent="UI/OverlayUI/Control" node_paths=PackedStringArray("pause_menu")]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -1636,8 +1649,11 @@ grow_vertical = 0
 texture_normal = SubResource("AtlasTexture_wdo02")
 texture_pressed = SubResource("AtlasTexture_0s2yx")
 texture_focused = SubResource("AtlasTexture_2addk")
+script = SubResource("GDScript_wdo02")
+pause_menu = NodePath("../PauseMenu")
 
-[node name="Panel" type="Panel" parent="UI/OverlayUI/Control"]
+[node name="PauseMenu" type="Panel" parent="UI/OverlayUI/Control"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1652,7 +1668,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("80_wdo02")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/Panel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/PauseMenu"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1664,13 +1680,13 @@ offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="_Pause Menu_" type="Label" parent="UI/OverlayUI/Control/Panel/VBoxContainer"]
+[node name="_Pause Menu_" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer"]
 layout_mode = 2
 text = "~Pause Menu~"
 label_settings = SubResource("LabelSettings_wdo02")
 horizontal_alignment = 1
 
-[node name="Save and Quit To Title" type="Button" parent="UI/OverlayUI/Control/Panel/VBoxContainer"]
+[node name="Save and Quit To Title" type="Button" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer"]
 layout_mode = 2
 text = "Save and quit to title"
 
@@ -1745,3 +1761,5 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" method="_switchWeapon"]
 [connection signal="animation_finished" from="UI/OverlayUI/Control/ChallengeAlert/AnimationPlayer" to="UI/OverlayUI/Control/ChallengeAlert" method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="UI/OverlayUI/Control/PauseButton" to="UI/OverlayUI/Control/PauseButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/Save and Quit To Title" to="GameManager" method="save_and_exit"]

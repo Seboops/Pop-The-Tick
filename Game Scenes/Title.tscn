@@ -1,4 +1,4 @@
-[gd_scene load_steps=116 format=3 uid="uid://r76m73adnov6"]
+[gd_scene load_steps=124 format=3 uid="uid://r76m73adnov6"]
 
 [ext_resource type="Texture2D" uid="uid://dhyphkmtoacl8" path="res://Sprites/Title Screen/TitleScreenBackground/Background1/BG.png" id="1_3r8jp"]
 [ext_resource type="AudioStream" uid="uid://c8jnfjhkh0gb8" path="res://Songs/THIS IS POP THE TICK!/Swingless/SupportDrums.ogg" id="1_6numo"]
@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://6ywy52be1vu0" path="res://Game Scenes/SettingsMain.tscn" id="22_w1a3n"]
 [ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="27_4j3us"]
 [ext_resource type="AudioStream" uid="uid://2sbccemia6ff" path="res://Sounds/Splatter.ogg" id="27_mnhea"]
+[ext_resource type="Texture2D" uid="uid://bd5j8x72fr610" path="res://Sprites/UI/new_game.png" id="36_jbtwd"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_3r8jp"]
 stream_count = 2
@@ -819,6 +820,31 @@ func _resetDeleteCounter():
 	delete = -10
 "
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2gn3"]
+atlas = ExtResource("36_jbtwd")
+region = Rect2(0, 0, 35, 9)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3bdyl"]
+load_path = "res://.godot/imported/new_game.png-cf578b25895d7d45faeaf79c8561d8ed.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g61vo"]
+atlas = SubResource("CompressedTexture2D_3bdyl")
+region = Rect2(0, 18, 35, 9)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_505qe"]
+load_path = "res://.godot/imported/new_game.png-cf578b25895d7d45faeaf79c8561d8ed.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfkeo"]
+atlas = SubResource("CompressedTexture2D_505qe")
+region = Rect2(0, 9, 35, 9)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pjwyu"]
+load_path = "res://.godot/imported/new_game.png-cf578b25895d7d45faeaf79c8561d8ed.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58u6w"]
+atlas = SubResource("CompressedTexture2D_pjwyu")
+region = Rect2(0, 27, 35, 9)
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_chfjm"]
 
 [node name="Node2D" type="Node2D"]
@@ -969,7 +995,6 @@ centered = false
 stream = ExtResource("3_kbg8e")
 
 [node name="P2" type="Control" parent="CanvasLayer/Title/Name"]
-layout_mode = 3
 anchors_preset = 0
 offset_left = -70.0
 offset_top = -15.0
@@ -997,7 +1022,6 @@ centered = false
 stream = ExtResource("3_kbg8e")
 
 [node name="T" type="Control" parent="CanvasLayer/Title/Name"]
-layout_mode = 3
 anchors_preset = 0
 offset_left = -43.0
 offset_top = -15.0
@@ -1025,7 +1049,6 @@ centered = false
 stream = ExtResource("3_kbg8e")
 
 [node name="H" type="Control" parent="CanvasLayer/Title/Name"]
-layout_mode = 3
 anchors_preset = 0
 offset_left = -24.0
 offset_top = -15.0
@@ -1053,7 +1076,6 @@ centered = false
 stream = ExtResource("3_kbg8e")
 
 [node name="E" type="Control" parent="CanvasLayer/Title/Name"]
-layout_mode = 3
 anchors_preset = 0
 offset_left = -1.0
 offset_top = -15.0
@@ -1084,7 +1106,6 @@ centered = false
 stream = ExtResource("3_kbg8e")
 
 [node name="T2" type="Control" parent="CanvasLayer/Title/Name"]
-layout_mode = 3
 anchors_preset = 0
 offset_left = 33.0
 offset_top = -15.0
@@ -1121,7 +1142,6 @@ centered = false
 stream = ExtResource("3_kbg8e")
 
 [node name="I" type="Control" parent="CanvasLayer/Title/Name"]
-layout_mode = 3
 anchors_preset = 0
 offset_left = 49.0
 offset_top = -15.0
@@ -1152,7 +1172,6 @@ centered = false
 stream = ExtResource("3_kbg8e")
 
 [node name="C" type="Control" parent="CanvasLayer/Title/Name"]
-layout_mode = 3
 anchors_preset = 0
 offset_left = 66.0
 offset_top = -15.0
@@ -1182,7 +1201,6 @@ centered = false
 stream = ExtResource("3_kbg8e")
 
 [node name="K" type="Control" parent="CanvasLayer/Title/Name"]
-layout_mode = 3
 anchors_preset = 0
 offset_left = 88.0
 offset_top = -15.0
@@ -1247,14 +1265,16 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -155.0
-offset_top = -129.0
-offset_right = -3.0
-offset_bottom = -81.0
+offset_top = -114.0
+offset_right = -13.0
+offset_bottom = -96.0
 grow_horizontal = 2
 grow_vertical = 0
 toggle_mode = true
 texture_normal = ExtResource("14_vi0yd")
 texture_hover = SubResource("AnimatedTexture_4o367")
+ignore_texture_size = true
+stretch_mode = 3
 script = ExtResource("22_k1auk")
 splatTex = SubResource("AnimatedTexture_k1auk")
 
@@ -1264,10 +1284,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -78.0
-offset_top = 48.0
-offset_right = 78.0
-offset_bottom = 23.0
+offset_left = 22.0
+offset_top = 25.0
+offset_right = -22.0
+offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_fru6m")
@@ -1295,6 +1315,16 @@ one_shot = true
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Infestation" groups=["SFX Audio Stream Players"]]
 stream = ExtResource("27_mnhea")
 
+[node name="New Game" type="TextureButton" parent="CanvasLayer/Title/Infestation"]
+layout_mode = 0
+offset_top = -12.0
+offset_right = 35.0
+offset_bottom = -3.0
+texture_normal = SubResource("AtlasTexture_b2gn3")
+texture_pressed = SubResource("AtlasTexture_g61vo")
+texture_hover = SubResource("AtlasTexture_vfkeo")
+texture_focused = SubResource("AtlasTexture_58u6w")
+
 [node name="Camera2D" type="Camera2D" parent="."]
 material = SubResource("CanvasItemMaterial_chfjm")
 
@@ -1311,3 +1341,4 @@ stream = ExtResource("14_f0u3q")
 [connection signal="button_up" from="CanvasLayer/Title/Infestation/Button" to="CanvasLayer/Title/Infestation/Button" method="_on_button_up"]
 [connection signal="timeout" from="CanvasLayer/Title/Infestation/Button/Timer" to="CanvasLayer/Title/Infestation/Button" method="_resetDeleteCounter"]
 [connection signal="timeout" from="CanvasLayer/Title/Infestation/WaitTilLoad" to="CanvasLayer/Title/Infestation/SceneLoader" method="_load"]
+[connection signal="pressed" from="CanvasLayer/Title/Infestation/New Game" to="CanvasLayer/Title/Infestation/WaitTilLoad" method="start"]
