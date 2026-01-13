@@ -1,9 +1,8 @@
 extends TextureButton
 class_name WeaponButton
-@onready var GameManager = %GameManager
-@onready var weaponToSwitchTo = get_tree().current_scene.get_node("GameManager").popper
-@export var weapon : PackedScene #willberemovedlater
-@export var WeaponContainer : Node2D
+@onready var GameManager : GameManagerClass = %GameManager
+@export var weapon : PackedScene #willberemovedlater # why though
+@export_multiline var tutorial_text : String = ""
 @export var lemonRequirement : int
 @onready var hiddenLemonRequirement : float = lemonRequirement
 @export var lemonsForPreview : int
@@ -16,7 +15,6 @@ class_name WeaponButton
 @export var one_shot_removal_particle : CPUParticles2D
 func ready():
 	pressed.connect(_switchWeapon)
-	weaponToSwitchTo = weapon #removelater
 
 func _process(_delta):
 	visible = !(GameManager.lemons < lemonsForPreview)
@@ -35,7 +33,7 @@ func _process(_delta):
 
 func _switchWeapon():
 	if(GameManager.lemons < lemonRequirement): return
-	WeaponContainer.get_child(0)._switch_weapon(weapon)
+	GameManager.switch_weapon(weapon,tutorial_text)
 	hiddenLemonRequirement *= increaseMultiplier
 	lemonRequirement = roundi(hiddenLemonRequirement)
 	if(one_shot): isDisabled = true

@@ -4,7 +4,18 @@ var interactiveStream : AudioStreamInteractive = stream
 @export var syncStreamIndex : int = 0
 
 var startingLevel = 1
-var music_level = 1
+var music_level = 1:
+	set(value):
+		if interactiveStream == null:
+			startingLevel = value
+			return
+		$ResetMusicLevelTimer.stop()
+		var syncStream = interactiveStream.get_clip_stream(0)
+		for i in syncStream.stream_count:
+			if i <= value-1 or (i == syncStream.stream_count - 1 and SettingsManager.moreCowbell):
+				syncStream.set_sync_stream_volume(i,0)
+			else:
+				syncStream.set_sync_stream_volume(i,-60)
 func _ready():
 	interactiveStream = stream
 	SetLevel(startingLevel)
@@ -17,7 +28,7 @@ func resolve():
 
 func AfterResolve():
 	print("Finished")
-	SetLevel(1)
+	music_level = 1
 
 func SetLevel(level : int):
 	if interactiveStream == null:
@@ -39,7 +50,7 @@ func GetLevel() -> int:
 			currentLevel += 1
 	return currentLevel
 func maxLevel() -> int:
-	return interactiveStream.get_clip_stream(0).stream_count
+	return interactiveStream.get_clip_stream(0).stream_count - 1 ## minus one because of more cowbelll
 func StartBattleSong():
 	get_stream_playback().switch_to_clip_by_name("BattleIntro")
 func EndBattleSong():
@@ -47,11 +58,11 @@ func EndBattleSong():
 
 
 func advance_or_stay():
-	if GetLevel() + 1 > maxLevel():
+	if music_level + 1 > maxLevel():
 		return
-	SetLevel(GetLevel() + 1)
+	music_level += 1
 func advance_or_reset():
-	if GetLevel() + 1 > maxLevel():
+	if music_level + 1 > maxLevel():
 		resolve()
 		return
-	SetLevel(GetLevel() + 1)
+	music_level += 1

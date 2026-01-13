@@ -1,14 +1,14 @@
-Control
 AudioStreamPlayer
+Label      - Matches the "text" keyword.
+TutorialDisplay
+VBoxContainer
+TextureRect
+ColorRect
+Control
+Label
 AnimatedSprite2D
 TextureButton
-Label
-VBoxContainer
 Button
 Panel
-ColorRect
 CanvasLayer
 AnimationPlayer
-CollisionShape2D
-Area2D
-Sprite2D

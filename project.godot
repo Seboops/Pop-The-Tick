@@ -23,6 +23,7 @@ SaveManager="*res://Scripts/save_manager.gd"
 CursorManager="*res://Scripts/cursor_manager.gd"
 SettingsManager="*res://settings_manager.gd"
 DebugModeHandler="*res://Scripts/debug_mode_handler.gd"
+TutorialProgressManager="*res://tutorial_progress_manager.gd"
 
 [display]
 

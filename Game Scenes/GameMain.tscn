@@ -1,4 +1,4 @@
-[gd_scene load_steps=154 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=161 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
 [ext_resource type="AudioStream" uid="uid://blcbicflg2fqk" path="res://Songs/Torrential Terror/Torrential Terror Outro.ogg" id="17_n2ske"]
 [ext_resource type="AudioStream" uid="uid://ckosv85qxmjk2" path="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg" id="18_0sckc"]
+[ext_resource type="Resource" uid="uid://g2r4nnd848e6" path="res://objects/TutorialSet - English.tres" id="19_0s2yx"]
 [ext_resource type="Texture2D" uid="uid://4sehryuqyqq3" path="res://Sprites/Weapons/Icons/FusionGunIcon.png" id="19_au6pd"]
 [ext_resource type="Script" uid="uid://doxpmdp3f5urf" path="res://Game Scenes/EvolvingMusic.gd" id="19_jcssb"]
 [ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
@@ -78,9 +79,12 @@
 [ext_resource type="FontFile" uid="uid://cgnr8btmr8kp5" path="res://Sprites/UI/BlackOutlineCooper.fnt" id="49_71nsh"]
 [ext_resource type="Texture2D" uid="uid://tasbn61ye8c2" path="res://Sprites/UI/ChallengeIcons/DoubleLemons.png" id="49_wlaby"]
 [ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="51_wlaby"]
+[ext_resource type="Script" uid="uid://ba7eyss1y7uu4" path="res://Game Scenes/tutorial_text.gd" id="75_7uyc5"]
+[ext_resource type="AudioStream" uid="uid://0db6e3rdurbe" path="res://Sounds/tiss.ogg" id="76_2addk"]
 [ext_resource type="PackedScene" uid="uid://dwbga665px65k" path="res://Game Scenes/challenge_balloon.tscn" id="78_bbus3"]
 [ext_resource type="Texture2D" uid="uid://bx46mthjd6qft" path="res://Sprites/UI/Pause.png" id="79_7bn6q"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="80_wdo02"]
+[ext_resource type="Script" uid="uid://crepe4ld8j6dt" path="res://Game Scenes/tutorial_displayer.gd" id="81_x85fe"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
 clip_count = 5
@@ -458,6 +462,14 @@ region = Rect2(96, 0, 24, 24)
 [sub_resource type="AtlasTexture" id="AtlasTexture_vvg2f"]
 atlas = ExtResource("40_2lr23")
 region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2addk"]
+line_spacing = 0.0
+font = ExtResource("32_v6dd8")
+font_size = 4
+font_color = Color(0.6117647, 0.85882354, 0.2627451, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_wlaby"]
 base_font = ExtResource("49_71nsh")
@@ -862,6 +874,20 @@ func _on_pressed() -> void:
 [sub_resource type="LabelSettings" id="LabelSettings_wdo02"]
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_0s2yx"]
+font = ExtResource("32_v6dd8")
+font_size = 8
+font_color = Color(0.1254902, 0.8392157, 0.78039217, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7uyc5"]
+font = ExtResource("32_v6dd8")
+font_size = 8
+font_color = Color(0.9098039, 0.41568628, 0.4509804, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
 normal = Vector2(0, 1)
 
@@ -881,7 +907,7 @@ unique_name_in_owner = true
 script = ExtResource("16_t2066")
 metadata/_custom_type_script = "uid://cmh505seonhp1"
 
-[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "splat_directory", "pause_button", "pause_menu", "ShopSpawnLocation")]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "weapon_container", "weapon_tutorial_text", "splat_directory", "pause_button", "pause_menu", "ShopSpawnLocation", "tutorial_display")]
 unique_name_in_owner = true
 process_mode = 3
 process_priority = 1
@@ -897,7 +923,7 @@ splitterTick = ExtResource("38_6dxic")
 speedTick = ExtResource("10_wtc3p")
 tickSpawnDirectory = NodePath("../Ticks_Only_SpawnLocation")
 HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer")
-LoseTitle = NodePath("../UI/OverlayUI/Control/Control")
+LoseTitle = NodePath("../UI/OverlayUI/Control/Lose Stuff")
 BigCursor = ExtResource("9_jlhln")
 SmallCursor = ExtResource("10_0o04k")
 lemon_meter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer")
@@ -905,6 +931,8 @@ LemonCounter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/Label")
 LemonSounder = ExtResource("45_8ogd6")
 popper = ExtResource("11_xym2i")
 weaponButtonContainer = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer")
+weapon_container = NodePath("../WeaponContainer")
+weapon_tutorial_text = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/TutorialText")
 splat_directory = NodePath("../Splats")
 title_path = "res://Game Scenes/Title.tscn"
 challengeBalloon = ExtResource("78_bbus3")
@@ -913,6 +941,8 @@ pause_button = NodePath("../UI/OverlayUI/Control/PauseButton")
 pause_menu = NodePath("../UI/OverlayUI/Control/PauseMenu")
 ShopObject = ExtResource("16_08p1n")
 ShopSpawnLocation = NodePath("../UI/OverlayUI/Control")
+tutorial_set = ExtResource("19_0s2yx")
+tutorial_display = NodePath("../UI/Tutorial")
 
 [node name="SpawnTimer" type="Timer" parent="GameManager"]
 wait_time = 4.0
@@ -1122,7 +1152,7 @@ region_rect = Rect2(0, 0, 32, 33)
 position = Vector2(240, 0)
 stream = ExtResource("5_n0t46")
 
-[node name="Control" type="Control" parent="UI/OverlayUI/Control"]
+[node name="Lose Stuff" type="Control" parent="UI/OverlayUI/Control"]
 z_index = 3
 layout_mode = 1
 anchors_preset = 15
@@ -1132,7 +1162,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/Control"]
+[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -1152,7 +1182,7 @@ size_flags_stretch_ratio = 11.45
 texture = ExtResource("3_75ou1")
 stretch_mode = 5
 
-[node name="TickPopCounter" type="Label" parent="UI/OverlayUI/Control/Control"]
+[node name="TickPopCounter" type="Label" parent="UI/OverlayUI/Control/Lose Stuff"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 3
@@ -1172,7 +1202,7 @@ text = "TICKS POPPED: 100"
 label_settings = SubResource("LabelSettings_hhpop")
 script = SubResource("GDScript_wkewg")
 
-[node name="restartButton" type="TextureButton" parent="UI/OverlayUI/Control/Control"]
+[node name="restartButton" type="TextureButton" parent="UI/OverlayUI/Control/Lose Stuff"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 3
@@ -1191,7 +1221,7 @@ texture_pressed = SubResource("AtlasTexture_4a8pq")
 texture_hover = SubResource("AtlasTexture_1xq0j")
 script = SubResource("GDScript_l6fnw")
 
-[node name="ExitButton" type="TextureButton" parent="UI/OverlayUI/Control/Control"]
+[node name="ExitButton" type="TextureButton" parent="UI/OverlayUI/Control/Lose Stuff"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -1257,7 +1287,7 @@ offset_right = 127.0
 offset_bottom = 30.0
 grow_horizontal = 0
 
-[node name="PopperButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+[node name="PopperButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1268,9 +1298,8 @@ texture_focused = SubResource("AtlasTexture_tqbqk")
 texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("11_xym2i")
-WeaponContainer = NodePath("../../../../../../WeaponContainer")
 
-[node name="HammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+[node name="HammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1282,7 +1311,6 @@ texture_focused = SubResource("AtlasTexture_tgixf")
 texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("20_ott56")
-WeaponContainer = NodePath("../../../../../../WeaponContainer")
 lemonRequirement = 2
 
 [node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton"]
@@ -1295,7 +1323,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RubberHammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+[node name="RubberHammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1307,7 +1335,7 @@ texture_focused = SubResource("AtlasTexture_adnfy")
 texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("23_evrdk")
-WeaponContainer = NodePath("../../../../../../WeaponContainer")
+tutorial_text = "Hold down the button to bounce higher and higher!"
 lemonRequirement = 3
 lemonsForPreview = 2
 
@@ -1329,7 +1357,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FlamethrowerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+[node name="FlamethrowerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1341,7 +1369,7 @@ texture_focused = SubResource("AtlasTexture_lfig5")
 texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("12_gmf7o")
-WeaponContainer = NodePath("../../../../../../WeaponContainer")
+tutorial_text = "Hold down the button to charge up a flame attack"
 lemonRequirement = 18
 lemonsForPreview = 4
 increaseMultiplier = 1.2
@@ -1364,7 +1392,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LaserCannonButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer", "one_shot_label_to_remove", "one_shot_removal_particle")]
+[node name="LaserCannonButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("one_shot_label_to_remove", "one_shot_removal_particle")]
 texture_filter = 1
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_go6qq")
@@ -1375,7 +1403,7 @@ texture_focused = SubResource("AtlasTexture_ngtex")
 texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("24_rri1o")
-WeaponContainer = NodePath("../../../../../../WeaponContainer")
+tutorial_text = "The more you charge, the more the laser bounces"
 lemonRequirement = 14
 one_shot = true
 isDisabled = true
@@ -1438,7 +1466,7 @@ linear_accel_max = 0.65
 angle_max = 560.8
 angle_curve = SubResource("Curve_v6dd8")
 
-[node name="FusionGunButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+[node name="FusionGunButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
 texture_filter = 1
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_myk64")
@@ -1449,7 +1477,7 @@ texture_focused = SubResource("AtlasTexture_nd3ak")
 texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("26_bm88s")
-WeaponContainer = NodePath("../../../../../../WeaponContainer")
+tutorial_text = "Hold down the button to randomly zap ticks and turn them into lemons."
 lemonRequirement = 2
 isDisabled = true
 
@@ -1482,7 +1510,7 @@ spread = 56.11
 gravity = Vector2(0, -10)
 scale_amount_curve = SubResource("Curve_w8pl3")
 
-[node name="AeroNeedleButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("WeaponContainer")]
+[node name="AeroNeedleButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1494,7 +1522,7 @@ texture_focused = SubResource("AtlasTexture_vvg2f")
 texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("41_fukmu")
-WeaponContainer = NodePath("../../../../../../WeaponContainer")
+tutorial_text = "Instantly attack, but don't miss! It will break."
 isDisabled = true
 
 [node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton"]
@@ -1525,6 +1553,25 @@ emission_sphere_radius = 23.12
 spread = 56.11
 gravity = Vector2(0, -10)
 scale_amount_curve = SubResource("Curve_w8pl3")
+
+[node name="TutorialText" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 38.0
+offset_bottom = 61.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_2addk")
+autowrap_mode = 2
+visible_characters = 64
+visible_characters_behavior = 1
+visible_ratio = 1.6842105
+script = ExtResource("75_7uyc5")
+
+[node name="click" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/TutorialText"]
+stream = ExtResource("76_2addk")
 
 [node name="ChallengeAlert" type="Control" parent="UI/OverlayUI/Control"]
 unique_name_in_owner = true
@@ -1690,25 +1737,57 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Save and quit to title"
 
-[node name="Tutorial" type="CanvasLayer" parent="UI"]
+[node name="Tutorial" type="CanvasLayer" parent="UI" node_paths=PackedStringArray("icon", "label")]
+process_mode = 3
 visible = false
+script = ExtResource("81_x85fe")
+icon = NodePath("ColorRect/Tutorial Icons/Tutorial Icon")
+label = NodePath("ColorRect/Tutorial Icons/Label")
+metadata/_custom_type_script = "uid://crepe4ld8j6dt"
 
-[node name="Control" type="Control" parent="UI/Tutorial"]
-layout_mode = 3
+[node name="ColorRect" type="ColorRect" parent="UI/Tutorial"]
+texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0, 0, 0, 0.56078434)
 
-[node name="ColorRect" type="ColorRect" parent="UI/Tutorial/Control"]
+[node name="Tutorial Icons" type="VBoxContainer" parent="UI/Tutorial/ColorRect"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.627451)
+alignment = 1
+
+[node name="Tutorial Icon" type="TextureRect" parent="UI/Tutorial/ColorRect/Tutorial Icons"]
+layout_mode = 2
+texture = ExtResource("2_n5m4i")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/Tutorial/ColorRect/Tutorial Icons"]
+layout_mode = 2
+text = "EVERY TIME YOU USE THE POPPER,
+YOU LOSE SOME OF THE JUICE IN THE LEMON IN THE TOP-RIGHT. EVERY TIME YOU POP A TICK, YOU GAIN SOME JUICE IN THE LEMON. IF YOU POP TWO OR MORE TICKS IN ONE SHOT, YOU GAIN MORE JUICE THAN YOU LOST. TRY TO GO FOR COMBOS, AND FILL UP THE LEMON!"
+label_settings = SubResource("LabelSettings_0s2yx")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Escape to unpause" type="Label" parent="UI/Tutorial/ColorRect/Tutorial Icons"]
+custom_minimum_size = Vector2(0, 18.645)
+layout_mode = 2
+text = "<PRESS ESCAPE TO UNPAUSE>"
+label_settings = SubResource("LabelSettings_7uyc5")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Camera2D" type="Camera2D" parent="."]
 script = ExtResource("28_vju87")
@@ -1751,8 +1830,8 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="timeout" from="DynamicMusic/ResetMusicLevelTimer" to="DynamicMusic" method="AfterResolve"]
 [connection signal="finished" from="Music/Lead" to="Music" method="_on_lead_finished"]
 [connection signal="finished" from="Music/Resolution" to="Music" method="_on_resolution_finished"]
-[connection signal="pressed" from="UI/OverlayUI/Control/Control/restartButton" to="UI/OverlayUI/Control/Control/restartButton" method="_on_pressed"]
-[connection signal="pressed" from="UI/OverlayUI/Control/Control/ExitButton" to="UI/OverlayUI/Control/Control/ExitButton" method="switch_to_scene"]
+[connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/restartButton" to="UI/OverlayUI/Control/Lose Stuff/restartButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/ExitButton" to="UI/OverlayUI/Control/Lose Stuff/ExitButton" method="switch_to_scene"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" method="_switchWeapon"]

@@ -1,8 +1,11 @@
-res://objects/shop.tscn
+res://Game Scenes/GameMain.tscn
 res://Saved Resources/MainFirstRoundChain.tres
 res://SpriteFrame Assets/Tick.tres
-res://table_stain.gdshader
-res://palette_swap_4.gdshader
+res://objects/TutorialSet - English.tres
 res://Themes/Settings1.tres
-res://PixelCamera.gdshader
-res://Ticks/normalTick.gdshader
+res://shaders/tutorial_background.gdshader
+res://Game Scenes/tutorial_text.gd
+res://Scripts/WeaponButton.gd
+res://Scripts/GameManager.gd
+res://Weapons/rubberhammer.tscn
+res://Scripts/rubber_hammer.gd

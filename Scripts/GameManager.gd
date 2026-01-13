@@ -47,7 +47,7 @@ var goldenWeight = 0.5
 var health = 5
 var gameOver = false
 
-var lemonJuice = 5
+var lemonJuice = 0
 var lemons = 0
 @export var lemon_meter : LemonMeter
 @export var LemonCounter : Label
@@ -55,6 +55,8 @@ var lemons = 0
 
 @export var popper : PackedScene
 @export var weaponButtonContainer : Control
+@export var weapon_container : Node
+@export var weapon_tutorial_text : TutorialText
 
 @export var splat_directory : Node2D
 @export var title_path : String
@@ -97,12 +99,18 @@ var upgradeLevelsDictionary : Dictionary[String,int] = {PopperCooldownDecrease =
 var ticksCountedForComboIndicator : int = 0
 var totalOfTickPositions : Vector2 = Vector2.ZERO
 var comboIndicator : PackedScene = load("res://objects/combo_indicator.tscn")
+
+
+#tutorial stuff
+@export var tutorial_set : TutorialSet
+@export var tutorial_display : TutorialDisplay
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if load_on_start:
 		load_game(save_path)
 	load_on_start = false
-	
+	lemon_meter.juice = lemonJuice
 	for i in upgradeNames:
 		print("Hi")
 		print(str(i))
@@ -171,12 +179,17 @@ func _gameOver():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+	#combo indicator stuff
 	var combo : ComboLevelIndicator = comboIndicator.instantiate()
 	get_tree().root.add_child.call_deferred(combo)
 	combo.comboLevel = ticksCountedForComboIndicator
 	combo.global_position = totalOfTickPositions / ticksCountedForComboIndicator
+	#- combo tutorial:
+	if ticksCountedForComboIndicator > 1:
+		display_tutorial(TutorialSet.TUTORIAL_IDS.LEMON_JUICE)
 	ticksCountedForComboIndicator = 0
 	totalOfTickPositions = Vector2.ZERO
+
 	
 	if DebugModeHandler.enableDebug:
 		_debugProcess()
@@ -222,10 +235,14 @@ func toggle_pause():
 	else:
 		pause()
 
-func pause():
+## pauses the game. 
+##Properties:
+## no_menu : won't bring up the pause menu if true.
+func pause(no_menu : bool = false):
 	Game_Paused = true
 	get_tree().paused = Game_Paused
-	pause_menu.visible = true
+	if !no_menu:
+		pause_menu.visible = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	lastMousePositionOnPause = get_window().get_mouse_position()
 
@@ -236,6 +253,7 @@ func unpause():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
 	get_window().warp_mouse(lastMousePositionOnPause)
+	tutorial_display.visible = false
 
 func process_round_data(round_to_process : RoundData):
 	print("processing round: " + str(currentRound))
@@ -307,7 +325,7 @@ func _increase_lemon_juice(amount : int):
 	lemon_meter.juice = lemonJuice
 
 func _increase_lemons(amount : int,fromShop : bool = false):
-	if amount < 0:
+	if amount <= 0:
 		if (not inShop) or fromShop: 
 			lemons += amount
 		if lemons < 0:
@@ -322,6 +340,7 @@ func _increase_lemons(amount : int,fromShop : bool = false):
 		amountProcess *= 2
 	grapefruits += amountProcess
 	$LemonSounder._add_lemons(amountProcess)
+	display_tutorial(TutorialSet.TUTORIAL_IDS.EARNING_LEMONS)
 
 func decrease_grapefruits(amount : int):
 	grapefruits = max(0,grapefruits - amount)
@@ -492,6 +511,7 @@ func challenge_balloon_timeout():
 
 func start_challenge():
 	if !inChallenge:
+		display_tutorial(TutorialSet.TUTORIAL_IDS.CHALLENGE)
 		inChallenge = true
 		challengeEffect = randi_range(1,CHALLENGE_EFFECTS.size()-1) #lower limit is 1 because 0 stands for no challenge
 		print("challengeEffect: " + str(challengeEffect))
@@ -533,6 +553,7 @@ func _onShopLeave():
 	challengeTimer.paused = false
 	inShop = false
 	yearnsForTheShop = false
+	display_tutorial(TutorialSet.TUTORIAL_IDS.GRAPEFRUITS)
 
 func _wantShop():
 	if inShop: return
@@ -553,3 +574,17 @@ func _tick_boost_timeout() -> void:
 
 func _tick_boost() -> void:
 	$TickBoostSound.play()
+
+func display_tutorial(tutorial_id : TutorialSet.TUTORIAL_IDS, force : bool = false):
+	var tutorials_retrieved : Dictionary[TutorialSet.TUTORIAL_IDS,bool] = TutorialProgressManager.tutorials_seen
+	if tutorials_retrieved.has(tutorial_id):
+		if (!force and tutorials_retrieved[tutorial_id]): return
+	pause(true)
+	tutorial_display.tutorial_data = tutorial_set.tutorials[tutorial_id]
+	tutorial_display.visible = true
+	tutorials_retrieved[tutorial_id] = true
+	TutorialProgressManager.tutorials_seen = tutorials_retrieved
+
+func switch_weapon(weapon : PackedScene, tutorial_text : String):
+	weapon_container.get_child(0)._switch_weapon(weapon)
+	weapon_tutorial_text.tutorial_text = tutorial_text

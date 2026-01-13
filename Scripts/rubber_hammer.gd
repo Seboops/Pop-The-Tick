@@ -16,7 +16,7 @@ var didPopTicks = false
 const minimumVelocityForShockwave : float = 340
 const shockwaveSizeMultiplierToVelocity : float = 0.05
 var highSpeedReached : bool = false
-var lastSmashVelocity : float = 1
+var lastSmashVelocity : float = 2
 var lastSpriteOffset : float = 0
 var timeSinceLastSmash : float = 0
 
@@ -87,6 +87,8 @@ func _process(delta):
 			#_switch_weapon(nextWeapon) #uncomment if you want to make it come back as soon as lemons are out
 			$EndlagTime.start()
 			SpriteVelocity = 0
+			SpriteOffset = 0
+			lastSmashVelocity = 2
 			doMove = false
 			allowPop = false
 		
@@ -109,9 +111,9 @@ func _pop():
 	
 	$miss.play()
 	_kill_ticks_in_area($Area2D,$pop,2)
-	var shockwaveRadius = abs(SpriteVelocity) * shockwaveSizeMultiplierToVelocity
+	var shockwaveRadius = max(0, lastSmashVelocity * shockwaveSizeMultiplierToVelocity)
 	shockwaveColliderShape.shape.radius = shockwaveRadius
-	if abs(SpriteVelocity) > minimumVelocityForShockwave:
+	if lastSmashVelocity > minimumVelocityForShockwave:
 		$Smash.play()
 		_SpawnParticles(shockwaveRadius)
 		_kill_ticks_in_area($ShockwaveArea,$pop)
