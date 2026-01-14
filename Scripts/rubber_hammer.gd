@@ -13,7 +13,7 @@ var didPopTicks = false
 
 @export var shockwaveParticles : PackedScene
 @export var shockwaveColliderShape : CollisionShape2D
-const minimumVelocityForShockwave : float = 340
+const minimumVelocityForShockwave : float = 500
 const shockwaveSizeMultiplierToVelocity : float = 0.05
 var highSpeedReached : bool = false
 var lastSmashVelocity : float = 2
@@ -52,27 +52,31 @@ func _process(delta):
 		lastSpriteOffset = SpriteOffset
 		
 		SpriteOffset = 0 + lastSmashVelocity*timeSinceLastSmash + 0.5*(-gravity)*pow(timeSinceLastSmash,2)
-		print(SpriteOffset)
 		#SpriteOffset -= SpriteVelocity * delta
-		SpriteVelocity =  lastSmashVelocity + 0.5*(-gravity)*pow(timeSinceLastSmash,2)
+		SpriteVelocity =  lastSmashVelocity + (-gravity)*timeSinceLastSmash
+		
+		print("Sprite Velocity :" + str(SpriteVelocity))
+		print("highSpeedReached? : " + str(highSpeedReached))
 		
 		if abs(SpriteVelocity) > minimumVelocityForShockwave:
 			highSpeedReached = true
 		
 		$Shadow.modulate.a = clampf((0.1+(abs(SpriteVelocity) / lastSmashVelocity)*0.8),0.1,0.8)
 		
-		$HammerSprite.speed_scale = abs(SpriteVelocity) / 40
+		$HammerSprite.speed_scale = abs(SpriteVelocity) / 80
 		if highSpeedReached:
 			if !$HammerSprite.animation == "spin":
 				$HammerSprite.play("spin")
 		else:
-			if(SpriteVelocity > 0):
+			if(SpriteVelocity <= 0):
+				print("just Pop")
 				$HammerSprite.play("Pop")
 			else:
+				print("Ready Pop")
 				$HammerSprite.play("ReadyPop")
 	if(SpriteOffset < 0):
 		timeSinceLastSmash = 0
-		print("SpriteVelocity: " + str(SpriteVelocity))
+		print("Collided with table. SpriteVelocity: " + str(SpriteVelocity))
 		lastSmashVelocity *= 1.1
 		_pop()
 		
@@ -97,15 +101,15 @@ func _process(delta):
 	
 	if(doMove):
 		if bouncing:
-			position += get_local_mouse_position().normalized() * minf(get_local_mouse_position().length(),(bounceLevel*0.01))
+			position += get_local_mouse_position().normalized() * minf(get_local_mouse_position().length(),(abs(SpriteVelocity/400)))
 		else:
 			position = get_global_mouse_position()
 	$HammerSprite.position = OriginalSpritePosition + (Vector2.UP * SpriteOffset)
 	if(mouseDown && allowPop):
 		if !bouncing:
 			bounceLevel = 0
+			timeSinceLastSmash = 0
 		bouncing = true
-
 func _pop():
 	$HammerSprite.play("Pop")
 	

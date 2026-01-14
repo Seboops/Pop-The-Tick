@@ -9,3 +9,5 @@ res://Scripts/WeaponButton.gd
 res://Scripts/GameManager.gd
 res://Weapons/rubberhammer.tscn
 res://Scripts/rubber_hammer.gd
+res://Weapons/flamethrower.tscn
+res://Scripts/Flamethrower.gd

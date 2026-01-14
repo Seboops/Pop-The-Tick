@@ -132,7 +132,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_gal0a")
 position = Vector2(0, 18)
 sprite_frames = SubResource("SpriteFrames_r0sw2")
-animation = &"spin"
+animation = &"Pop"
 autoplay = "Idle"
 
 [node name="Marker2D" type="Marker2D" parent="."]
