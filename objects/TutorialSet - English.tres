@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="TutorialSet" load_steps=10 format=3 uid="uid://g2r4nnd848e6"]
+[gd_resource type="Resource" script_class="TutorialSet" load_steps=13 format=3 uid="uid://g2r4nnd848e6"]
 
 [ext_resource type="Script" uid="uid://bty3wonhntcft" path="res://Scripts/Resources/tutorial_set.gd" id="1_yykwd"]
 [ext_resource type="Script" uid="uid://lhr2lpbxh30l" path="res://Scripts/Resources/tutorial_data.gd" id="2_jmhdf"]
 [ext_resource type="Texture2D" uid="uid://jkat7tybbcpi" path="res://Sprites/LemonMeter.png" id="3_jmhdf"]
 [ext_resource type="Texture2D" uid="uid://cqsbwc7l84iun" path="res://Sprites/UI/Shop/Grapefruit-small.png" id="4_dpnj8"]
 [ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="5_xjr0c"]
+[ext_resource type="Texture2D" uid="uid://bhe75tepu5j38" path="res://Sprites/Weapons/Icons/HammerIcon.png" id="6_a6u1u"]
 
 [sub_resource type="Resource" id="Resource_dpnj8"]
 script = ExtResource("2_jmhdf")
@@ -31,12 +32,23 @@ texture = ExtResource("3_jmhdf")
 text = "You earned your first lemon! Lemons are earned when you fill up the lemon meter with juice. Lemons let you unlock and use better weapons, so save them up!"
 metadata/_custom_type_script = "uid://lhr2lpbxh30l"
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgcb1"]
+atlas = ExtResource("6_a6u1u")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="Resource" id="Resource_d8wqy"]
+script = ExtResource("2_jmhdf")
+texture = SubResource("AtlasTexture_dgcb1")
+text = "The hammer is a special weapon. They consume lemons as you use them. When lemons run out, you fall back to the popper. Use keys 1-9 to quickly select a weapon, then press space to use it."
+metadata/_custom_type_script = "uid://lhr2lpbxh30l"
+
 [resource]
 script = ExtResource("1_yykwd")
 tutorials = Dictionary[int, ExtResource("2_jmhdf")]({
 0: SubResource("Resource_dpnj8"),
 1: SubResource("Resource_xjr0c"),
 2: SubResource("Resource_a6u1u"),
-3: SubResource("Resource_dgcb1")
+3: SubResource("Resource_dgcb1"),
+4: SubResource("Resource_d8wqy")
 })
 metadata/_custom_type_script = "uid://bty3wonhntcft"

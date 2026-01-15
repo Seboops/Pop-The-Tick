@@ -55,6 +55,7 @@ var lemons = 0
 
 @export var popper : PackedScene
 @export var weaponButtonContainer : Control
+@export var SmallTutorialText : TutorialText
 @export var weapon_container : Node
 @export var weapon_tutorial_text : TutorialText
 
@@ -108,7 +109,10 @@ var comboIndicator : PackedScene = load("res://objects/combo_indicator.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if load_on_start:
-		load_game(save_path)
+		if load_game(save_path) != Error.OK:
+			process_round_data(roundChain.rounds[0])
+	else:
+		process_round_data(roundChain.rounds[0])
 	load_on_start = false
 	lemon_meter.juice = lemonJuice
 	for i in upgradeNames:
@@ -118,7 +122,6 @@ func _ready():
 	print(challengeTimer.wait_time)
 	challengeTimer.start()
 	print("purchaseGrapefruitCost: " + str(purchaseGrapefruitCost))
-	process_round_data(roundChain.rounds[0])
 	if(DebugModeHandler.enableDebug):
 		_debugSetup()
 
@@ -126,7 +129,6 @@ func save() -> Error:
 	var saveFile : ConfigFile = ConfigFile.new()
 	
 	saveFile.set_value("Ticks","ticks_popped",ticksPopped)
-	saveFile.set_value("Ticks","amount_of_ticks",_get_alive_ticks())
 	saveFile.set_value("Player","lemons",lemons)
 	saveFile.set_value("Player","lemon_juice",lemonJuice)
 	saveFile.set_value("Player","grapefruits",grapefruits)
@@ -137,6 +139,10 @@ func save() -> Error:
 		i += 1
 	saveFile.set_value("Player","upgrades",upgrades)
 	saveFile.set_value("Player","health",health)
+	saveFile.set_value("Game","round_id",currentRound)
+	saveFile.set_value("Game","music_level",music.GetLevel())
+	saveFile.set_value("Game","ticks_until_next_round",ticksUntilNextRound)
+	print(roundChain)
 	#saveFile.set_value("Player","unlocked_weapons",what)
 	
 	
@@ -148,10 +154,11 @@ func load_game(path : String) -> Error:
 	if !FileAccess.file_exists(path):
 		return Error.ERR_FILE_NOT_FOUND
 	saveFile.load(path)
-	for i in saveFile.get_value("Ticks","ticks_popped", ticksPopped):
-		_onTickPopped(-1,0,0,Vector2(0,0))
-	for i in saveFile.get_value("Ticks","amount_of_ticks", _get_alive_ticks()):
-		_spawnTick()
+	#for i in saveFile.get_value("Ticks","ticks_popped", ticksPopped):
+		#_onTickPopped(-1,0,0,Vector2(0,0))
+	#for i in saveFile.get_value("Ticks","amount_of_ticks", _get_alive_ticks()):
+		#_spawnTick()
+	ticksPopped = saveFile.get_value("Ticks","ticks_popped", ticksPopped)
 	lemons = saveFile.get_value("Player","lemons", lemons)
 	lemonJuice = saveFile.get_value("Player","lemon_juice", lemonJuice)
 	lemon_meter.juice = lemonJuice
@@ -164,12 +171,23 @@ func load_game(path : String) -> Error:
 		for upgrade_name in upgradeNames:
 			if loaded_upgrades.has(upgrade_name):
 				upgradeLevels[i] = loaded_upgrades[upgrade_name]
+	
+	currentRound = saveFile.get_value("Game","round_id")
+	for i : int in currentRound:
+		process_round_tick_weights(roundChain.rounds[i])
+	music.SetLevel(saveFile.get_value("Game","music_level"))
+	ticksUntilNextRound = saveFile.get_value("Game","ticks_until_next_round")
 	return Error.OK
 
 func save_and_exit():
 	save()
 	unpause()
 	get_tree().change_scene_to_file(title_path)
+
+func exit():
+	unpause()
+	get_tree().change_scene_to_file(title_path)
+	Input.set_custom_mouse_cursor(CursorManager.BigCursor)
 
 func _gameOver():
 	gameOver = true
@@ -179,13 +197,13 @@ func _gameOver():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	#combo indicator stuff
-	var combo : ComboLevelIndicator = comboIndicator.instantiate()
-	get_tree().root.add_child.call_deferred(combo)
-	combo.comboLevel = ticksCountedForComboIndicator
-	combo.global_position = totalOfTickPositions / ticksCountedForComboIndicator
-	#- combo tutorial:
 	if ticksCountedForComboIndicator > 1:
+		#combo indicator stuff
+		var combo : ComboLevelIndicator = comboIndicator.instantiate()
+		get_tree().root.add_child.call_deferred(combo)
+		combo.comboLevel = ticksCountedForComboIndicator
+		combo.global_position = totalOfTickPositions / ticksCountedForComboIndicator
+		#tutorial
 		display_tutorial(TutorialSet.TUTORIAL_IDS.LEMON_JUICE)
 	ticksCountedForComboIndicator = 0
 	totalOfTickPositions = Vector2.ZERO
@@ -260,15 +278,8 @@ func process_round_data(round_to_process : RoundData):
 	ticksCountedForRoundAdvance = 0
 	ticksUntilNextRound = round_to_process.ticks_to_pop_until_next_round
 	print(round_to_process.check_if_should_set_weights())
-	if round_to_process.check_if_should_set_weights():
-		normalWeight = round_to_process.normal_weight
-		print("normalWeight: " + str(normalWeight))
-		teleportWeight = round_to_process.teleport_weight
-		print("teleportWeight: " + str(teleportWeight))
-		armoredWeight = round_to_process.armored_weight
-		massiveWeight = round_to_process.massive_weight
-		splitterWeight = round_to_process.splitter_weight
-		speedWeight = round_to_process.speed_weight
+	
+	process_round_tick_weights(round_to_process)
 	
 	if round_to_process.musicChange == RoundData.MUSIC_CHANGE_TYPE.ADVANCES_OR_STAYS:
 		music.advance_or_stay()
@@ -290,6 +301,16 @@ func process_round_data(round_to_process : RoundData):
 	
 	if round_to_process.summonsShop:
 		_wantShop()
+
+func process_round_tick_weights(round_to_process : RoundData):
+	if round_to_process.check_if_should_set_weights():
+		normalWeight = round_to_process.normal_weight
+		teleportWeight = round_to_process.teleport_weight
+		armoredWeight = round_to_process.armored_weight
+		massiveWeight = round_to_process.massive_weight
+		splitterWeight = round_to_process.splitter_weight
+		speedWeight = round_to_process.speed_weight
+
 func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int,tickPositionGlobal : Vector2):
 	if gameOver: return
 	_increase_lemons(lemonsIncrease)
@@ -414,23 +435,23 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
 	
 	
 func _golden_tick_dead():
-	var availableActions = range(5)
+	var availableActions = range(4)
 	
-	if weaponButtonContainer.get_node("FusionGunButton").isDisabled == false: 
-		availableActions.erase(1) 
+	#if weaponButtonContainer.get_node("FusionGunButton").isDisabled == false: 
+		#availableActions.erase(1) 
 	if weaponButtonContainer.get_node("LaserCannonButton").isDisabled == false:
-		availableActions.erase(2) 
+		availableActions.erase(1) 
 	if weaponButtonContainer.get_node("AeroNeedleButton").isDisabled == false:
-		availableActions.erase(3) 
-	if health < HealthBar.maxHealth:
-		availableActions.erase(4)
+		availableActions.erase(2) 
+	if health >= HealthBar.maxHealth:
+		availableActions.erase(3)
 	
 	var action = availableActions.pick_random()
 	if action == 0: _increase_lemons(10)
-	if action == 1: weaponButtonContainer.get_node("FusionGunButton").isDisabled = false 
-	if action == 2: weaponButtonContainer.get_node("LaserCannonButton").isDisabled = false 
-	if action == 3: weaponButtonContainer.get_node("AeroNeedleButton").isDisabled = false 
-	if action == 4: health += 1
+	#if action == 1: weaponButtonContainer.get_node("FusionGunButton").isDisabled = false 
+	if action == 1: weaponButtonContainer.get_node("LaserCannonButton").isDisabled = false 
+	if action == 2: weaponButtonContainer.get_node("AeroNeedleButton").isDisabled = false 
+	if action == 3: health += 1
 	
 	$GoldenTickSound.play()
 func _debugSetup():
@@ -550,6 +571,10 @@ func purchase(purchaseType : int) -> bool:
 	return true
 
 func _onShopLeave():
+	if save() == Error.OK:
+		SmallTutorialText.tutorial_text = "GAME SAVED!"
+	else:
+		SmallTutorialText.tutorial_text = "ERROR OCCURED DURING SAVE"
 	challengeTimer.paused = false
 	inShop = false
 	yearnsForTheShop = false
@@ -588,3 +613,7 @@ func display_tutorial(tutorial_id : TutorialSet.TUTORIAL_IDS, force : bool = fal
 func switch_weapon(weapon : PackedScene, tutorial_text : String):
 	weapon_container.get_child(0)._switch_weapon(weapon)
 	weapon_tutorial_text.tutorial_text = tutorial_text
+
+
+func _on_hammer_button_pressed() -> void:
+	display_tutorial(TutorialSet.TUTORIAL_IDS.HAMMER)

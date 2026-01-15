@@ -1,5 +1,7 @@
-[gd_scene load_steps=93 format=3 uid="uid://dhyxj74pynfah"]
+[gd_scene load_steps=109 format=3 uid="uid://dhyxj74pynfah"]
 
+[ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_6y3uc"]
+[ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="1_hiivs"]
 [ext_resource type="Script" uid="uid://bcksi3a5kut5s" path="res://Scripts/LoadGame.gd" id="3_03p7o"]
 [ext_resource type="PackedScene" uid="uid://by3jb11lb040q" path="res://Game Scenes/GameMain.tscn" id="4_fh84x"]
 [ext_resource type="Texture2D" uid="uid://bbrxy5s7gukmu" path="res://Sprites/Ticks/ArmoredTick.png" id="5_7lswn"]
@@ -33,10 +35,24 @@
 [ext_resource type="AudioStream" uid="uid://cgutfcoyhylj2" path="res://Sounds/FlameThrower/Empty.wav" id="29_o57wt"]
 [ext_resource type="AudioStream" uid="uid://chb4dm45aa8gs" path="res://Sounds/FlameThrower/End.wav" id="30_b83d0"]
 [ext_resource type="Texture2D" uid="uid://dp6nl3njlwl63" path="res://Sprites/Title Screen/SettingsConfirmButton.png" id="31_1sw4n"]
+[ext_resource type="AudioStream" uid="uid://0db6e3rdurbe" path="res://Sounds/tiss.ogg" id="32_akncg"]
 [ext_resource type="Texture2D" uid="uid://ni00qi562eb" path="res://Sprites/Title Screen/SettingsConfirmButtonFocus.png" id="32_eu5lx"]
+[ext_resource type="AudioStream" uid="uid://nbqlwvsk8l7a" path="res://Sounds/shopkeeper.ogg" id="33_5wwbw"]
 [ext_resource type="Script" uid="uid://b4bpbwikdxfsu" path="res://Scripts/debug_save_default_button.gd" id="33_eu5lx"]
 [ext_resource type="Texture2D" uid="uid://bueykleekojuy" path="res://Sprites/Title Screen/SettingsCheckbox1.png" id="34_6y3uc"]
+[ext_resource type="AudioStream" uid="uid://di71b3diqs6f1" path="res://Sounds/BuyClick.ogg" id="34_a1j5q"]
+[ext_resource type="AudioStream" uid="uid://bn611uhkhds2u" path="res://Sounds/BuyFail.ogg" id="35_1e7um"]
 [ext_resource type="Texture2D" uid="uid://w1kuugpnio5c" path="res://Sprites/Title Screen/SettingsCheckbox2.png" id="35_hiivs"]
+[ext_resource type="AudioStream" uid="uid://wn4s38x7xi26" path="res://Sounds/fusion_gun_backfire.ogg" id="36_d1jgd"]
+[ext_resource type="AudioStream" uid="uid://dvykh2drf7jbi" path="res://Sounds/fusion_gun_miss.ogg" id="37_sgksq"]
+[ext_resource type="AudioStream" uid="uid://c3wfpsyid6cfo" path="res://Sounds/Lemon Juice/LemonJuice1.wav" id="38_y76xx"]
+[ext_resource type="AudioStream" uid="uid://dwi6pk3h1l7i6" path="res://Sounds/Lemon Juice/LemonJuice3.wav" id="39_mo2gp"]
+[ext_resource type="AudioStream" uid="uid://cuirt8qqwq7ga" path="res://Sounds/Lemon Juice/LemonJuice5.wav" id="40_klv75"]
+[ext_resource type="AudioStream" uid="uid://vxmb4n77pull" path="res://Sounds/Lemon Juice/LemonJuice6.wav" id="41_ll3ea"]
+[ext_resource type="AudioStream" uid="uid://d3fym83pb0i1j" path="res://Sounds/Lemon Juice/LemonJuiceFlat7.wav" id="42_7ucem"]
+[ext_resource type="AudioStream" uid="uid://nwbh5lw13w8m" path="res://Sounds/Lemon Juice/LemonJuice9.wav" id="43_48bqn"]
+[ext_resource type="AudioStream" uid="uid://xdgojmtbljax" path="res://Songs/cowbell_sample.ogg" id="44_akg5u"]
+[ext_resource type="AudioStream" uid="uid://cfhgyxnwklvj6" path="res://Sounds/to_settings_button.ogg" id="45_qweu0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o6nkq"]
 
@@ -579,6 +595,7 @@ func _increase():
 	$Label.text = str(chosenSound)
 
 func _decrease():
+	chosenSound -= 1
 	if chosenSound < 0:
 		chosenSound = AudioStreams.size() -1 
 	$Label.text = str(chosenSound)
@@ -707,6 +724,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme = ExtResource("1_hiivs")
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Title"]
@@ -720,6 +738,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("1_6y3uc")
 expand_mode = 1
 stretch_mode = 1
 
@@ -858,7 +877,6 @@ theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("14_bvqa7")
 theme_override_font_sizes/font_size = 32
 text = "Disable Difficulty Changes: Disabled"
-flat = true
 script = SubResource("GDScript_i2qe7")
 
 [node name="Play" type="Button" parent="CanvasLayer/Title"]
@@ -1244,7 +1262,7 @@ texture_pressed = SubResource("AtlasTexture_3xr7r")
 texture_hover = SubResource("AtlasTexture_6ht77")
 texture_focused = SubResource("AtlasTexture_m12o2")
 script = SubResource("GDScript_ajtey")
-AudioStreams = Array[AudioStream]([ExtResource("15_ehmeu"), ExtResource("16_v7623"), ExtResource("17_1sw4n"), ExtResource("18_eu5lx"), ExtResource("19_uyhjo"), ExtResource("20_6y3uc"), ExtResource("17_10plx"), ExtResource("22_hiivs"), ExtResource("23_52du3"), ExtResource("24_vfo6e"), ExtResource("25_6xv3q"), ExtResource("26_xqidr"), ExtResource("27_ej67o"), ExtResource("28_yd284"), ExtResource("29_o57wt"), ExtResource("30_b83d0")])
+AudioStreams = Array[AudioStream]([ExtResource("15_ehmeu"), ExtResource("16_v7623"), ExtResource("17_1sw4n"), ExtResource("18_eu5lx"), ExtResource("19_uyhjo"), ExtResource("20_6y3uc"), ExtResource("17_10plx"), ExtResource("22_hiivs"), ExtResource("23_52du3"), ExtResource("24_vfo6e"), ExtResource("25_6xv3q"), ExtResource("26_xqidr"), ExtResource("27_ej67o"), ExtResource("28_yd284"), ExtResource("29_o57wt"), ExtResource("30_b83d0"), ExtResource("32_akncg"), ExtResource("33_5wwbw"), ExtResource("34_a1j5q"), ExtResource("35_1e7um"), ExtResource("36_d1jgd"), ExtResource("37_sgksq"), ExtResource("38_y76xx"), ExtResource("39_mo2gp"), ExtResource("40_klv75"), ExtResource("41_ll3ea"), ExtResource("42_7ucem"), ExtResource("43_48bqn"), ExtResource("44_akg5u"), ExtResource("45_qweu0")])
 
 [node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/SoundTest"]
 texture_filter = 1

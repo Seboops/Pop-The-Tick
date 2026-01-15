@@ -4,8 +4,8 @@ extends Weapon
 @onready var ShockTimer3 = $ShockTimer3
 @onready var chargeTimer = $chargeTimer
 @onready var unchargeTimer = $unchargeTimer
-
-
+@onready var lightning : AnimatedSprite2D = $Lightning
+var lightningTargetPosition : Vector2
 var charging
 var removing
 
@@ -33,6 +33,8 @@ func _process(delta):
 	charging = mouseDown
 	
 	targetPitch = 1 + level*0.5
+	update_lighting()
+	
 	
 	if(mouseDown):
 		GunSprite.speed_scale = 1
@@ -55,23 +57,21 @@ func _shock():
 	if(!mouseDown || GameManager.gameOver): return
 	
 	var theTick : Node2D
+	if $Area2D.get_overlapping_areas().size() == 0:
+		miss()
 	for tick in $Area2D.get_overlapping_areas():
 		if(!tick.get_parent().dead): 
-			tick.get_parent()._onPop(0,lemonsIncrease)
+			tick.get_parent()._onPop(0,1) # if you want it to get more lemons over time, switch the 1 to lemonsIncrease
 			$shockSound.play()
 			theTick = tick.get_parent()
 			break
 	
 	if(!theTick): return
 	
-	var lightning : AnimatedSprite2D
-	lightning = $Lightning
-	
 	lightning.position = [$leftSpoke,$midSpoke,$rightSpoke].pick_random().position
-	lightning.look_at(theTick.global_position)
+	lightningTargetPosition = theTick.global_position
+	update_lighting()
 	lightning.play()
-	lightning.scale.x = (lightning.global_position - theTick.global_position).length() / lightning.sprite_frames.get_frame_texture(lightning.animation,lightning.frame_progress).get_width() 
-	
 
 
 
@@ -99,7 +99,9 @@ func _switch_weapon(newWeapon):
 
 
 func _charge_levelup():
-	if !(level < AnimationNames.size() - 1): return
+	if !(level < AnimationNames.size() - 1): 
+		$overcharge_ball.play("default")
+		return
 	level += 1
 	lemonsIncrease += 1
 	GunSprite.play(AnimationNames[level])
@@ -111,3 +113,32 @@ func _uncharge():
 	if (level <= 0): return
 	level -= 1
 	GunSprite.play(AnimationNames[level])
+
+
+func _on_overcharge_ball_animation_finished() -> void:
+	if $overcharge_ball.animation == "default":
+		$overcharge_ball.play("loop")
+		$overcharge_timer.start()
+		$overcharge_ball.visible = true
+		
+
+
+func _on_overcharge_timer_timeout() -> void:
+	
+	$overcharge_particles.emitting = true
+	$overcharge.play()
+	level = 0
+	charging = false
+	GunSprite.play(AnimationNames[level])
+	$overcharge_ball.stop()
+	$overcharge_ball.visible = false
+
+func update_lighting() -> void:
+	lightning.look_at(lightningTargetPosition)
+	lightning.scale.x = (lightning.global_position - lightningTargetPosition).length() / lightning.sprite_frames.get_frame_texture(lightning.animation,lightning.frame_progress).get_width()
+	
+
+func miss():
+	$Miss.play()
+	$miss_sound.play()
+	GameManager._increase_lemons(-1)

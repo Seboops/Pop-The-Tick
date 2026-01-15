@@ -1,10 +1,11 @@
-[gd_scene load_steps=24 format=3 uid="uid://buvgyo4uf4s8x"]
+[gd_scene load_steps=25 format=3 uid="uid://buvgyo4uf4s8x"]
 
 [ext_resource type="Script" uid="uid://dyesydlwcteay" path="res://Scripts/rubber_hammer.gd" id="1_2uuq8"]
 [ext_resource type="PackedScene" uid="uid://dsi6i8kjy0548" path="res://Weapons/bouncy_shockwave.tscn" id="2_1dpfc"]
 [ext_resource type="AudioStream" uid="uid://s6tvc5l7wphi" path="res://Sounds/MissPopper.wav" id="2_3uun8"]
 [ext_resource type="Texture2D" uid="uid://dueicgxfi5g36" path="res://Sprites/Weapons/RubberHammerSheet.png" id="2_8q5br"]
 [ext_resource type="Texture2D" uid="uid://ba65re83gif7g" path="res://Sprites/Weapons/HammerShadow.png" id="2_y6vyv"]
+[ext_resource type="Texture2D" uid="uid://8w42vqcnrxrj" path="res://Sprites/Ring_R128_TH16.png" id="3_4bv4n"]
 [ext_resource type="AudioStream" uid="uid://8gcdm56hjd6e" path="res://Sounds/pop.wav" id="3_5dq7p"]
 [ext_resource type="Texture2D" uid="uid://ctf24k05cr6qf" path="res://Sprites/Weapons/RubberHammerSpin.png" id="4_41ef8"]
 [ext_resource type="AudioStream" uid="uid://bdqvvmbhqrm8p" path="res://Sounds/BouncySmashPowerful.wav" id="8_xk65s"]
@@ -119,6 +120,14 @@ radius = 1.0
 script = ExtResource("1_2uuq8")
 shockwaveParticles = ExtResource("2_1dpfc")
 shockwaveColliderShape = NodePath("ShockwaveArea/ShockwaveCollider")
+
+[node name="Ring" type="Node2D" parent="."]
+
+[node name="Ring" type="Sprite2D" parent="Ring"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, 7.9999995)
+scale = Vector2(0.234375, 0.234375)
+texture = ExtResource("3_4bv4n")
 
 [node name="Shadow" type="Sprite2D" parent="."]
 z_index = 10

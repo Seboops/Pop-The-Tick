@@ -1912,6 +1912,8 @@ stream = ExtResource("29_kxbl5")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Shopkeeper"]
 sprite_frames = SubResource("SpriteFrames_qo1al")
 autoplay = "nothing"
+frame = 89
+frame_progress = 1.0
 
 [connection signal="pressed" from="PurchaseButton" to="." method="_purchase"]
 [connection signal="pressed" from="LeaveButton" to="." method="_leave"]

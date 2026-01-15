@@ -78,3 +78,7 @@ func _updateMusicLevel() -> void:
 	if(wantToResolve): 
 		$Resolution.play()
 		wantToResolve = false
+
+func override_music_level(level : int):
+	MusicLevel = level
+	internalMusicLevel = level

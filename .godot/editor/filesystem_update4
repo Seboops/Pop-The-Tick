@@ -11,3 +11,12 @@ res://Weapons/rubberhammer.tscn
 res://Scripts/rubber_hammer.gd
 res://Weapons/flamethrower.tscn
 res://Scripts/Flamethrower.gd
+res://Scripts/Resources/round_list_list.gd
+res://Weapons/fusion_gun.tscn
+res://Scripts/fusion_gun.gd
+res://objects/shop.tscn
+res://Game Scenes/ShopManager.gd
+res://Game Scenes/DebugMenu.tscn
+res://Scripts/DynamicMusic.gd
+res://Game Scenes/EvolvingMusic.gd
+res://Scripts/Resources/tutorial_set.gd

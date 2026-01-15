@@ -1,7 +1,8 @@
-[gd_scene load_steps=43 format=3 uid="uid://b4hh8bo1smael"]
+[gd_scene load_steps=64 format=3 uid="uid://b4hh8bo1smael"]
 
 [ext_resource type="Script" uid="uid://d1n7vapttkwi7" path="res://Scripts/fusion_gun.gd" id="1_q8t8c"]
 [ext_resource type="Texture2D" uid="uid://bjk78v46g4fqu" path="res://Sprites/Weapons/FusionGun.png" id="1_wg2po"]
+[ext_resource type="Texture2D" uid="uid://dhuk74a12owsl" path="res://Sprites/Weapons/fusion_miss.png" id="2_4a78t"]
 [ext_resource type="Texture2D" uid="uid://d0bf0crxgev71" path="res://Sprites/FusionGun/FusionGunLevel1.png" id="2_jg3ey"]
 [ext_resource type="Texture2D" uid="uid://bxnm0syib3oyk" path="res://Sprites/Weapons/FusionLightning.png" id="2_xmy6g"]
 [ext_resource type="Texture2D" uid="uid://dw11d4b1wjp2" path="res://Sprites/FusionGun/FusionGunLevel2.png" id="3_d8451"]
@@ -10,6 +11,42 @@
 [ext_resource type="Texture2D" uid="uid://cout8mnx2l2no" path="res://Sprites/FusionGun/FusionGunLevel4.png" id="5_j7fqy"]
 [ext_resource type="AudioStream" uid="uid://dqr7k15fcijfp" path="res://Sounds/FusionGun.wav" id="9_ot7cp"]
 [ext_resource type="AudioStream" uid="uid://bw48dh25gw1c4" path="res://Sounds/FusionGunElectricity.wav" id="10_s7nfg"]
+[ext_resource type="Texture2D" uid="uid://c7onme0hg7ge5" path="res://Sprites/Weapons/LaserContactBall.png" id="11_w1drw"]
+[ext_resource type="Texture2D" uid="uid://b0fm1wnnsfu15" path="res://Sprites/Particles/ScorchMarks.png" id="12_e8ccs"]
+[ext_resource type="AudioStream" uid="uid://wn4s38x7xi26" path="res://Sounds/fusion_gun_backfire.ogg" id="13_e8ccs"]
+[ext_resource type="AudioStream" uid="uid://dvykh2drf7jbi" path="res://Sounds/fusion_gun_miss.ogg" id="15_l1mmc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikfcs"]
+atlas = ExtResource("2_4a78t")
+region = Rect2(0, 0, 27, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ba8k5"]
+atlas = ExtResource("2_4a78t")
+region = Rect2(27, 0, 27, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwxu0"]
+atlas = ExtResource("2_4a78t")
+region = Rect2(54, 0, 27, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aspse"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikfcs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ba8k5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwxu0")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"default",
+"speed": 24.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s8s76"]
 atlas = ExtResource("2_jg3ey")
@@ -274,11 +311,108 @@ animations = [{
 radius = 32.0
 height = 92.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4a78t"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(132, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1mmc"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(110, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kgtt"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(88, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1upuh"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(66, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4muwy"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(44, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emql8"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(0, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s10b"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(22, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1y2j6"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(0, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chyo2"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(44, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eg1qq"]
+atlas = ExtResource("11_w1drw")
+region = Rect2(22, 0, 22, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ikfcs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4a78t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1mmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kgtt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1upuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4muwy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emql8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4s10b")
+}],
+"loop": false,
+"name": &"default",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1y2j6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chyo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1y2j6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eg1qq")
+}],
+"loop": true,
+"name": &"loop",
+"speed": 24.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_ba8k5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
 [node name="FusionGun" type="Node2D"]
+texture_filter = 1
 script = ExtResource("1_q8t8c")
 minTimerLength = 2
 maxTimerLength = 5
 AnimationNames = ["default", "Level1", "Level2", "Level3", "Level4"]
+
+[node name="Miss" type="AnimatedSprite2D" parent="."]
+z_index = 11
+position = Vector2(0, 21)
+sprite_frames = SubResource("SpriteFrames_aspse")
+frame = 3
+frame_progress = 1.0
 
 [node name="GunSprite" type="AnimatedSprite2D" parent="."]
 z_index = 10
@@ -336,8 +470,37 @@ autoplay = true
 wait_time = 0.25
 one_shot = true
 
+[node name="overcharge_ball" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 7)
+sprite_frames = SubResource("SpriteFrames_ikfcs")
+
+[node name="overcharge_timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="overcharge_particles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 16
+texture = ExtResource("12_e8ccs")
+one_shot = true
+explosiveness = 0.98
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 121.21
+initial_velocity_max = 121.21
+linear_accel_min = -9.7
+color_ramp = SubResource("Gradient_ba8k5")
+
+[node name="overcharge" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_e8ccs")
+
+[node name="miss_sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_l1mmc")
+
 [connection signal="timeout" from="ShockTimer" to="." method="_on_shockTimer1_timeout"]
 [connection signal="timeout" from="ShockTimer2" to="." method="_on_shockTimer2_timeout"]
 [connection signal="timeout" from="ShockTimer3" to="." method="_on_shockTimer3_timeout"]
 [connection signal="timeout" from="chargeTimer" to="." method="_charge_levelup"]
 [connection signal="timeout" from="unchargeTimer" to="." method="_uncharge"]
+[connection signal="animation_finished" from="overcharge_ball" to="." method="_on_overcharge_ball_animation_finished"]
+[connection signal="timeout" from="overcharge_timer" to="." method="_on_overcharge_timer_timeout"]

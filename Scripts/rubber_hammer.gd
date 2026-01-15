@@ -62,6 +62,7 @@ func _process(delta):
 			highSpeedReached = true
 		
 		$Shadow.modulate.a = clampf((0.1+(abs(SpriteVelocity) / lastSmashVelocity)*0.8),0.1,0.8)
+		$Ring.modulate.a = clampf((0.1+(lastSmashVelocity / abs(SpriteVelocity))*0.8) - (global_position - get_global_mouse_position()).length()/500,0.1,0.8)
 		
 		$HammerSprite.speed_scale = abs(SpriteVelocity) / 80
 		if highSpeedReached:
@@ -98,10 +99,13 @@ func _process(delta):
 		
 	
 	$Shadow.visible = bouncing
+	$Ring.visible = bouncing
 	
 	if(doMove):
 		if bouncing:
 			position += get_local_mouse_position().normalized() * minf(get_local_mouse_position().length(),(abs(SpriteVelocity/400)))
+			$Ring.global_position = get_global_mouse_position()
+			$Ring.visible = true
 		else:
 			position = get_global_mouse_position()
 	$HammerSprite.position = OriginalSpritePosition + (Vector2.UP * SpriteOffset)

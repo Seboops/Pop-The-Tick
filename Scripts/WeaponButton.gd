@@ -8,6 +8,7 @@ class_name WeaponButton
 @export var lemonsForPreview : int
 @export var one_shot : bool
 @export var isDisabled = false
+@export var removed_from_game : bool = false ## for weapons that just can't make the cut; it won't appear ever 
 @export var increaseMultiplier : float = 1
 @export var remove_one_shot_on_upgrade : bool
 @export var remove_one_shot_upgrade_ID : int = -1
@@ -17,14 +18,14 @@ func ready():
 	pressed.connect(_switchWeapon)
 
 func _process(_delta):
-	visible = !(GameManager.lemons < lemonsForPreview)
-	disabled = GameManager.lemons < lemonRequirement
+	visible = (GameManager.lemons >= lemonsForPreview)
+	disabled = (GameManager.lemons < lemonRequirement) || removed_from_game
 	if get_node_or_null("Label") != null:
 		$Label.text = str(lemonRequirement - GameManager.lemons)
 		$Label.visible = GameManager.lemons < lemonRequirement
-	if(isDisabled): visible = false
 	if(DebugModeHandler.enableDebug && DebugModeHandler.allWeaponsEnabled):
 		isDisabled = false
+	if(isDisabled): visible = false
 	
 	if remove_one_shot_on_upgrade and one_shot and GameManager.upgradeLevels[remove_one_shot_upgrade_ID] > 0:
 		one_shot = false
