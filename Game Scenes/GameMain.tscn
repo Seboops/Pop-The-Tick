@@ -1,4 +1,4 @@
-[gd_scene load_steps=163 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=162 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -903,13 +903,6 @@ font_color = Color(0.1254902, 0.8392157, 0.78039217, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_7uyc5"]
-font = ExtResource("32_v6dd8")
-font_size = 8
-font_color = Color(0.9098039, 0.41568628, 0.4509804, 1)
-outline_size = 1
-outline_color = Color(0, 0, 0, 1)
-
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
 normal = Vector2(0, 1)
 
@@ -1589,9 +1582,7 @@ offset_bottom = 61.0
 grow_horizontal = 0
 label_settings = SubResource("LabelSettings_2addk")
 autowrap_mode = 2
-visible_characters = 64
 visible_characters_behavior = 1
-visible_ratio = 1.6842105
 script = ExtResource("75_7uyc5")
 
 [node name="click" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/TutorialText"]
@@ -1785,7 +1776,6 @@ script = SubResource("GDScript_wl62n")
 
 [node name="Tutorial" type="CanvasLayer" parent="UI" node_paths=PackedStringArray("icon", "label")]
 process_mode = 3
-visible = false
 script = ExtResource("81_x85fe")
 icon = NodePath("ColorRect/Tutorial Icons/Tutorial Icon")
 label = NodePath("ColorRect/Tutorial Icons/Label")
@@ -1826,13 +1816,16 @@ label_settings = SubResource("LabelSettings_0s2yx")
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Escape to unpause" type="Label" parent="UI/Tutorial/ColorRect/Tutorial Icons"]
+[node name="Escape to unpause" type="Button" parent="UI/Tutorial/ColorRect/Tutorial Icons"]
 custom_minimum_size = Vector2(0, 18.645)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.41568628, 0.4509804, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("32_v6dd8")
+theme_override_font_sizes/font_size = 8
 text = "<PRESS ESCAPE TO UNPAUSE>"
-label_settings = SubResource("LabelSettings_7uyc5")
-horizontal_alignment = 1
-vertical_alignment = 1
+flat = true
 autowrap_mode = 2
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -1891,3 +1884,4 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="pressed" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/Save and Quit To Title" to="GameManager" method="save_and_exit"]
 [connection signal="drag_ended" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider" to="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider" method="_on_drag_ended"]
 [connection signal="drag_ended" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider2" to="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
+[connection signal="pressed" from="UI/Tutorial/ColorRect/Tutorial Icons/Escape to unpause" to="GameManager" method="unpause"]

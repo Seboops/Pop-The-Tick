@@ -1,3 +1,4 @@
+Button
 Node2D
 Sprite2D
 AudioStreamPlayer
@@ -12,4 +13,3 @@ ColorRect
 Control
 Label
 TextureButton
-Button

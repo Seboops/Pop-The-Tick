@@ -62,13 +62,15 @@ func _process(delta):
 			highSpeedReached = true
 		
 		$Shadow.modulate.a = clampf((0.1+(abs(SpriteVelocity) / lastSmashVelocity)*0.8),0.1,0.8)
-		$Ring.modulate.a = clampf((0.1+(lastSmashVelocity / abs(SpriteVelocity))*0.8) - (global_position - get_global_mouse_position()).length()/500,0.1,0.8)
+		$Ring.modulate.a = clampf((0.1+(lastSmashVelocity / abs(SpriteVelocity))*0.8) - (global_position - get_global_mouse_position()).length()/50,0.1,0.8)
 		
 		$HammerSprite.speed_scale = abs(SpriteVelocity) / 80
 		if highSpeedReached:
+			$LemonDepleteTimer.wait_time = 1
 			if !$HammerSprite.animation == "spin":
 				$HammerSprite.play("spin")
 		else:
+			$LemonDepleteTimer.wait_time = 2
 			if(SpriteVelocity <= 0):
 				print("just Pop")
 				$HammerSprite.play("Pop")
@@ -86,7 +88,7 @@ func _process(delta):
 		SpriteOffset = 0
 		
 		
-		if(!mouseDown || (removing && !didPopTicks)):
+		if(!mouseDown || removing): #(removing && !didPopTicks)):
 			bouncing = false
 			highSpeedReached = false
 			#_switch_weapon(nextWeapon) #uncomment if you want to make it come back as soon as lemons are out
@@ -149,5 +151,6 @@ func _RestoreMovement():
 	if(removing): _switch_weapon(nextWeapon); return
 
 func _on_lemon_deplete():
+	if !bouncing: return
 	if(GameManager.lemons == 0): _switch_weapon(GameManager.popper)
 	else: GameManager._increase_lemons(-1)
