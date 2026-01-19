@@ -849,7 +849,7 @@ region = Rect2(0, 27, 35, 9)
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Music" type="AudioStreamPlayer" parent="." groups=["Music Audio Stream Players"]]
+[node name="Music" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamSynchronized_3r8jp")
 autoplay = true
 
@@ -1250,7 +1250,7 @@ texture_focused = ExtResource("20_jbtwd")
 [node name="Timer" type="Timer" parent="CanvasLayer/Title/Settings"]
 one_shot = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Settings" groups=["SFX Audio Stream Players"]]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Settings"]
 
 [node name="SceneLoader" type="Node" parent="CanvasLayer/Title/Settings"]
 script = ExtResource("15_78keb")
@@ -1312,7 +1312,7 @@ allowDebug = true
 [node name="WaitTilLoad" type="Timer" parent="CanvasLayer/Title/Infestation"]
 one_shot = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Infestation" groups=["SFX Audio Stream Players"]]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Infestation"]
 stream = ExtResource("27_mnhea")
 
 [node name="New Game" type="TextureButton" parent="CanvasLayer/Title/Infestation"]

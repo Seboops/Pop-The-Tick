@@ -110,14 +110,16 @@ shape = SubResource("SeparationRayShape2D_aa8qd")
 [node name="LemonDepleteTimer" type="Timer" parent="."]
 autostart = true
 
-[node name="miss" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="miss" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_ws3ul")
 volume_db = 7.0
 max_polyphony = 3
+bus = &"Sound Effects"
 
-[node name="pop" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="pop" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_ou8p2")
 max_polyphony = 3
+bus = &"Sound Effects"
 
 [node name="Fin" parent="." instance=ExtResource("5_i0ppe")]
 material = SubResource("CanvasItemMaterial_6cjc0")
@@ -177,8 +179,9 @@ initial_velocity_max = 160.49
 angular_velocity_min = -720.0
 angular_velocity_max = 720.0
 
-[node name="Shatter" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="Shatter" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("8_hrdy0")
+bus = &"Sound Effects"
 
 [node name="TimeToDie" type="Timer" parent="."]
 wait_time = 2.0

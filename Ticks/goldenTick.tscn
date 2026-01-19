@@ -157,6 +157,6 @@ texture = ExtResource("3_j3qry")
 randomness = 0.18
 process_material = SubResource("ParticleProcessMaterial_xoox4")
 
-[node name="Appear" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="Appear" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_5ibd6")
 autoplay = true

@@ -7,3 +7,17 @@ res://shaders/tutorial_background.gdshader
 res://Scripts/rubber_hammer.gd
 res://Scripts/GameManager.gd
 res://Game Scenes/GameMain.tscn
+res://Saved Resources/audio_bus_layout.tres
+res://Scripts/SfxSpawner.gd
+res://Scripts/save_manager.gd
+res://settings_manager.gd
+res://Weapons/popper.tscn
+res://Weapons/laser_cannon.tscn
+res://Weapons/AeroNeedle.tscn
+res://Weapons/flamethrower.tscn
+res://Weapons/hammer.tscn
+res://Weapons/fusion_gun.tscn
+res://objects/shop.tscn
+res://Ticks/goldenTick.tscn
+res://Game Scenes/Title.tscn
+res://Game Scenes/SettingsMain.tscn

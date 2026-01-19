@@ -16,6 +16,10 @@ run/main_scene="res://Game Scenes/Title.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://Sprites/BigCursor.png"
 
+[audio]
+
+buses/default_bus_layout="uid://hkyrr64t02gx"
+
 [autoload]
 
 FullscreenHandler="*res://Scripts/fullscreen_handler.gd"
@@ -39,8 +43,6 @@ movie_writer/movie_file="C:/Users/slsch/Documents/Pop the Tick Website/Movie/mov
 [global_group]
 
 MenagerieErodeNavigation="For Menagerie. Add to Polygon2Ds that will make holes in Navigation"
-"Music Audio Stream Players"="For AudioStreamPlayers that their volume will be affected by Music Volume"
-"SFX Audio Stream Players"="Will get their volume changed by the SFX Volume slider "
 TableTop=""
 
 [input]

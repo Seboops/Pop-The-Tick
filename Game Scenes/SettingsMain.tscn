@@ -324,9 +324,10 @@ libraries = {
 &"": SubResource("AnimationLibrary_ynftu")
 }
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." groups=["Music Audio Stream Players"]]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamSynchronized_ynftu")
 autoplay = true
+bus = &"Music"
 script = SubResource("GDScript_1s8qk")
 metadata/ExtraVolume = 0.0
 

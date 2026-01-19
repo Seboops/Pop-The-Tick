@@ -24,7 +24,7 @@ func random_pitch_play_node_settings():
 	SFX.stream = audio
 	SFX.pitch_scale = randf_range(min_pitch,max_pitch)
 	SFX.autoplay = true
-	SFX.add_to_group("SFX Audio Stream Players")
+	SFX.bus = AudioServer.get_bus_name(SettingsManager.SFX_AUDIO_INDEX)
 
 func random_pitch_play(inputAudio : AudioStream, minPitch : float = 1, maxPitch : float = 1):
 	if minPitch > maxPitch:

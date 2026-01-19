@@ -214,13 +214,15 @@ shape = SubResource("SeparationRayShape2D_ctpa2")
 
 [node name="recurringLemonDepleteTimer" type="Timer" parent="."]
 
-[node name="blastSound" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="blastSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_i7lp2")
+bus = &"Sound Effects"
 
-[node name="chargeSound" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="chargeSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_ws5ha")
 volume_db = 3.0
 autoplay = true
+bus = &"Sound Effects"
 
 [node name="laser" type="TextureRect" parent="."]
 texture_filter = 1

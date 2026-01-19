@@ -1882,11 +1882,11 @@ libraries = {
 }
 autoplay = "RESET"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GrapefruitCounter" groups=["SFX Audio Stream Players"]]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GrapefruitCounter"]
 stream = ExtResource("28_5umxr")
 autoplay = true
 
-[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="GrapefruitCounter" groups=["SFX Audio Stream Players"]]
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="GrapefruitCounter"]
 stream = ExtResource("6_dceou")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

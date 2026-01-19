@@ -3,9 +3,9 @@ res://_MenagerieMode/Objects/rock.tscn::03e8706a47c672eb54664aafc9e6f525::175173
 res://_MenagerieMode/Ticks/menagerie_tick.tscn::985911dcbbdb8ac543b51a93dbbbe68e::1751731949::res://.godot/exported/133200997/export-84168edb1ab82f77e3e3becc232ae8e7-menagerie_tick.scn
 res://_MenagerieMode/Menagerie.tscn::423968194a1b176e66a9829c89c30a2d::1751731949::res://.godot/exported/133200997/export-885ba70d2b98ef8aa78b1f599383d757-Menagerie.scn
 res://Game Scenes/DebugMenu.tscn::cfe5b481e96e0e2fe22059e62ed2b3ae::1768432999::res://.godot/exported/133200997/export-9bdbe346f86e4afa469fa366a6baf4ed-DebugMenu.scn
-res://Game Scenes/GameMain.tscn::2d85693a5c550ce40c2b29d74098ddae::1768609196::res://.godot/exported/133200997/export-d4a6f43a502a6c89126f1e35b91ed93e-GameMain.scn
-res://Game Scenes/SettingsMain.tscn::6f765eb20ce3a5fe79891816f02794fe::1767888768::res://.godot/exported/133200997/export-6eb224e9f9321025f27ef5cb77479e8c-SettingsMain.scn
-res://Game Scenes/Title.tscn::322cf562ff408a62eff00f26def6286c::1768055015::res://.godot/exported/133200997/export-eaca67889436fd5fd50b524ee14da732-Title.scn
+res://Game Scenes/GameMain.tscn::874a99d34d426f0302f7eb794d1fbf10::1768839378::res://.godot/exported/133200997/export-d4a6f43a502a6c89126f1e35b91ed93e-GameMain.scn
+res://Game Scenes/SettingsMain.tscn::4e2ed079260ef9b03ddbfc7b9a8fad51::1768839643::res://.godot/exported/133200997/export-6eb224e9f9321025f27ef5cb77479e8c-SettingsMain.scn
+res://Game Scenes/Title.tscn::35b4c4f64cd3154178b1489ed8c9c3df::1768839253::res://.godot/exported/133200997/export-eaca67889436fd5fd50b524ee14da732-Title.scn
 res://Songs/THIS IS POP THE TICK!/Swingless/This Is Pop The Tick Synchronized Stream.tres::b7ba88ad618f1ffc1488199b39df797f::1767785890::res://.godot/exported/133200997/export-5c382245dbcd13b4aecfb5031b38aa91-This Is Pop The Tick Synchronized Stream.res
 res://SpriteFrame Assets/Tick.tres::de0b0ce916dc40613674eca7fd622299::1768607409::res://.godot/exported/133200997/export-f3c892c5151e870bcb4adfd9a9122828-Tick.res
 res://Sprites/Ticks/normalTick1x_animation.tres::e197a94a125cae8bd56ee3b44530eb02::1749827852::res://.godot/exported/133200997/export-77ee372761f27c0e9a8f0205c559cba0-normalTick1x_animation.res
@@ -16,21 +16,21 @@ res://Ticks/Splats/DefaultSplat.tscn::ff8c9b08b7010fb644d5a4c1a1f376a5::17557460
 res://Ticks/Splats/OvereatSplat.tscn::0911ddd6c38895c5703cad258e184d88::1749923534::res://.godot/exported/133200997/export-a4d55e6621792a01d5c71bac2523bff7-OvereatSplat.scn
 res://Ticks/armoredTick.tscn::04b1e4d7f238db0372a15fa266526db0::1749923534::res://.godot/exported/133200997/export-70fb3f24d5f9ba498876e56fe1812088-armoredTick.scn
 res://Ticks/frog.tscn::d5ab45c81571fdef595c6ec1bee55064::1749486800::res://.godot/exported/133200997/export-df69fac8a182435ed33bdc35b5c01b6c-frog.scn
-res://Ticks/goldenTick.tscn::ca3c4782ed5e8f0222f680d97ad42b85::1755785541::res://.godot/exported/133200997/export-aab5aa3a25571c9f3bbb1e4429d743f3-goldenTick.scn
+res://Ticks/goldenTick.tscn::a8c024bd0003755612c992a3180c4b35::1768839231::res://.godot/exported/133200997/export-aab5aa3a25571c9f3bbb1e4429d743f3-goldenTick.scn
 res://Ticks/massiveTick.tscn::8537f21dbe817aa88bff641cfb26be62::1749486800::res://.godot/exported/133200997/export-02246bd41765a05742b567ae30e52f39-massiveTick.scn
 res://Ticks/normalTick.tscn::9c5f886f3c7db3975bf900b3902f13f4::1767974309::res://.godot/exported/133200997/export-9528b5d98b2dd13ac899bea4a3560a16-normalTick.scn
 res://Ticks/splitterTick.tscn::58e2d6b91530afa1bd34c59d7d48af8b::1757710823::res://.godot/exported/133200997/export-745a53537846385453662d94ca2342c9-splitterTick.scn
 res://Ticks/teleportTick.tscn::21c553336a6800945725876e2f2d08b2::1749925413::res://.godot/exported/133200997/export-46c724a70aea28b94c972190904f8edc-teleportTick.scn
 res://Ticks/tick_fire.tscn::b2df3976ae7c078b0100d189d2e0e2b8::1751731950::res://.godot/exported/133200997/export-5a4cc960cf93c0ced57ba53cb0e4b904-tick_fire.scn
-res://Weapons/AeroNeedle.tscn::e006ccd020dc312975bcdb886af1a63b::1757710824::res://.godot/exported/133200997/export-764ce6ee8a9558cead4d1040a57da1c9-AeroNeedle.scn
+res://Weapons/AeroNeedle.tscn::5cb5a6d7f4d38e94071092e52170d8f4::1768839231::res://.godot/exported/133200997/export-764ce6ee8a9558cead4d1040a57da1c9-AeroNeedle.scn
 res://Weapons/bouncy_shockwave.tscn::271c1bf40f87c88261ce24d9d3d08218::1755746031::res://.godot/exported/133200997/export-d0c3483e526249191a9855bb4e20b163-bouncy_shockwave.scn
-res://Weapons/flamethrower.tscn::2f79846d08515fed454a52e8232d6f89::1768354613::res://.godot/exported/133200997/export-d5e6a944935a04c0a572ecd0ef03a3ff-flamethrower.scn
-res://Weapons/fusion_gun.tscn::546ae537767674d328aea0b4e427d296::1768429385::res://.godot/exported/133200997/export-f14ff782a907fe6491afd114c1032cfa-fusion_gun.scn
-res://Weapons/hammer.tscn::72f692ea93b19a13fcfd6b1b0b925eb4::1757710822::res://.godot/exported/133200997/export-c48a084480712830e12fca94661cabd9-hammer.scn
+res://Weapons/flamethrower.tscn::51a96d635e1c4c002b036ace9469f3b2::1768839231::res://.godot/exported/133200997/export-d5e6a944935a04c0a572ecd0ef03a3ff-flamethrower.scn
+res://Weapons/fusion_gun.tscn::20d143bd50e5bccb78899541e307a735::1768839230::res://.godot/exported/133200997/export-f14ff782a907fe6491afd114c1032cfa-fusion_gun.scn
+res://Weapons/hammer.tscn::85a74a81715694b53a49d257d5e93e8e::1768839231::res://.godot/exported/133200997/export-c48a084480712830e12fca94661cabd9-hammer.scn
 res://Weapons/laser.tscn::be4a1f77e276bb9552b8a4eec985f06c::1757710823::res://.godot/exported/133200997/export-fe44c343c44d8994bed267550f61afa3-laser.scn
-res://Weapons/laser_cannon.tscn::b60af49e4260bb6bec13f336ffd39dab::1757710823::res://.godot/exported/133200997/export-4fc6aed23507cc999c6fce616ddbcbde-laser_cannon.scn
-res://Weapons/popper.tscn::905dfd6df7a3d4123766955854b44d8d::1757710823::res://.godot/exported/133200997/export-2593087a56bb511bc47b3d54f88e3719-popper.scn
-res://Weapons/rubberhammer.tscn::1fc9d89d74fb4abacaecff61a5ebc179::1768608999::res://.godot/exported/133200997/export-be4882aa1994fd451cc33d780371f6f8-rubberhammer.scn
+res://Weapons/laser_cannon.tscn::9b7fc20862555ecc71f41c4eae5ced46::1768839231::res://.godot/exported/133200997/export-4fc6aed23507cc999c6fce616ddbcbde-laser_cannon.scn
+res://Weapons/popper.tscn::f1f18dff06b2c4d2693b1f49cd02a437::1768839231::res://.godot/exported/133200997/export-2593087a56bb511bc47b3d54f88e3719-popper.scn
+res://Weapons/rubberhammer.tscn::59d9a555fb34724d9b1d17a1664aa386::1768839254::res://.godot/exported/133200997/export-be4882aa1994fd451cc33d780371f6f8-rubberhammer.scn
 res://Game Scenes/challenge_balloon.tscn::3934015427acacf65c54e966eead3b03::1767753146::res://.godot/exported/133200997/export-08da3280b90feec2cc19d3f17d0d925f-challenge_balloon.scn
 res://objects/palettes/aap-64.tres::083e53843af3ed29179b28a0de941e09::1767656008::res://.godot/exported/133200997/export-d8fb0e6dcb2ea56b959201e14c65ab62-aap-64.res
 res://objects/ShopButtons/golden_lemon_more.tscn::211b264365465fbccbe94b736d0fabaa::1751731948::res://.godot/exported/133200997/export-d76e0fc6c6547dfc4a0957e0298edfc8-golden_lemon_more.scn
@@ -40,8 +40,9 @@ res://objects/ShopButtons/popper_cooldown_decrease.tscn::5f65b39055d2af4effa7f77
 res://objects/combo_indicator.tscn::0d7175f381ad41caeff08fca2169aa7f::1757710822::res://.godot/exported/133200997/export-2c1fab710f68eec49721310026ca9c10-combo_indicator.scn
 res://objects/lemon_indicator.tscn::417f46295f374a9271f98a191ee1868b::1757710822::res://.godot/exported/133200997/export-42bc7b4afdbf166ddfb618da20126752-lemon_indicator.scn
 res://objects/lemon_sounder.tscn::9b630d658c85df1d9e16de35964af1d5::1749486801::res://.godot/exported/133200997/export-0ad3790b5c641c9888ee46273acb2261-lemon_sounder.scn
-res://objects/shop.tscn::f222d3f1ede849f1a8b006a47f440cc5::1768439998::res://.godot/exported/133200997/export-9c41fec140b23bdfa8627c7d0498adcb-shop.scn
+res://objects/shop.tscn::149571e89610251d6fef826a0ce8bed0::1768839230::res://.godot/exported/133200997/export-9c41fec140b23bdfa8627c7d0498adcb-shop.scn
 res://Saved Resources/IndicationText.tres::4668e87ab26860755ec092f100ee1c7f::1757706260::res://.godot/exported/133200997/export-0af6fd7204288876128af2374eeb4e10-IndicationText.res
 res://Saved Resources/MainFirstRoundChain.tres::c071d40d83900cf20d0ee94de495a198::1768607409::res://.godot/exported/133200997/export-242107bc0635a71009ceb4c082be0dde-MainFirstRoundChain.res
 res://Ticks/speed_tick.tscn::2d114795eb7baaf02e8e1ad8e9e99f21::1767841184::res://.godot/exported/133200997/export-f7fe1d831295f16f909822136458fc90-speed_tick.scn
 res://objects/TutorialSet - English.tres::9c751ad242b75eae312a7cb442e18e2a::1768607409::res://.godot/exported/133200997/export-03b2de228ed6502b445e85568bf04b78-TutorialSet - English.res
+res://Saved Resources/audio_bus_layout.tres::a64f425deca28b6e0ba65b05adf7e276::1768838757::res://.godot/exported/133200997/export-ce4fbab1cad7d7963fa0eebcd61545ba-audio_bus_layout.res

@@ -968,12 +968,14 @@ autostart = true
 process_mode = 1
 one_shot = true
 
-[node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager" groups=["SFX Audio Stream Players"]]
+[node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager"]
 stream = ExtResource("11_5g5wn")
+bus = &"Sound Effects"
 
-[node name="LemonSounder" parent="GameManager" groups=["SFX Audio Stream Players"] instance=ExtResource("45_8ogd6")]
+[node name="LemonSounder" parent="GameManager" instance=ExtResource("45_8ogd6")]
 volume_db = 1.0
 autoplay = false
+bus = &"Sound Effects"
 amount = 0
 permanent = true
 
@@ -982,22 +984,28 @@ script = ExtResource("21_pox36")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
 stream = ExtResource("22_bbus3")
+bus = &"Sound Effects"
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
 stream = ExtResource("23_wtc3p")
+bus = &"Sound Effects"
 
 [node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
 stream = ExtResource("24_7bn6q")
+bus = &"Sound Effects"
 
 [node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
 stream = ExtResource("25_bbus3")
+bus = &"Sound Effects"
 
 [node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
 stream = ExtResource("26_wtc3p")
+bus = &"Sound Effects"
 
-[node name="DynamicMusic" type="AudioStreamPlayer" parent="." groups=["Music Audio Stream Players"]]
+[node name="DynamicMusic" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamInteractive_w8pl3")
 autoplay = true
+bus = &"Music"
 script = ExtResource("19_jcssb")
 
 [node name="ResetMusicLevelTimer" type="Timer" parent="DynamicMusic"]
@@ -1011,29 +1019,36 @@ MusicLevel = 1
 [node name="Lead" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("11_f4fel")
 autoplay = true
+bus = &"Music"
 
 [node name="SynthSupport" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("12_xi8hc")
 autoplay = true
+bus = &"Music"
 
 [node name="SupportDrums" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("13_0ns3u")
 autoplay = true
+bus = &"Music"
 
 [node name="UpbeatDrums" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("14_dabwu")
 autoplay = true
+bus = &"Music"
 
 [node name="HeavySynth" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("15_7amnu")
 autoplay = true
+bus = &"Music"
 
 [node name="Bass" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("16_48lfp")
 autoplay = true
+bus = &"Music"
 
 [node name="Resolution" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("18_0sckc")
+bus = &"Music"
 
 [node name="UI" type="Node" parent="."]
 process_mode = 3
@@ -1167,6 +1182,7 @@ region_rect = Rect2(0, 0, 32, 33)
 [node name="HurtSound" type="AudioStreamPlayer2D" parent="UI/OverlayUI/Control/HealthbarContainer/Healthbar"]
 position = Vector2(240, 0)
 stream = ExtResource("5_n0t46")
+bus = &"Sound Effects"
 
 [node name="Lose Stuff" type="Control" parent="UI/OverlayUI/Control"]
 z_index = 3
@@ -1270,10 +1286,12 @@ script = ExtResource("39_0rgux")
 
 [node name="WeaponPress" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
 stream = ExtResource("42_heyhj")
+bus = &"Sound Effects"
 
 [node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
 stream = ExtResource("43_heyhj")
 pitch_scale = 1.08
+bus = &"Sound Effects"
 
 [node name="SelectionIndicator" type="Control" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
 anchors_preset = 0
@@ -1587,6 +1605,7 @@ script = ExtResource("75_7uyc5")
 
 [node name="click" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/TutorialText"]
 stream = ExtResource("76_2addk")
+bus = &"Sound Effects"
 
 [node name="ChallengeAlert" type="Control" parent="UI/OverlayUI/Control"]
 unique_name_in_owner = true
@@ -1776,6 +1795,7 @@ script = SubResource("GDScript_wl62n")
 
 [node name="Tutorial" type="CanvasLayer" parent="UI" node_paths=PackedStringArray("icon", "label")]
 process_mode = 3
+visible = false
 script = ExtResource("81_x85fe")
 icon = NodePath("ColorRect/Tutorial Icons/Tutorial Icon")
 label = NodePath("ColorRect/Tutorial Icons/Label")

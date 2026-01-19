@@ -171,18 +171,21 @@ collision_layer = 0
 position = Vector2(0, 8)
 shape = SubResource("CircleShape2D_1uy43")
 
-[node name="miss" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="miss" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_3uun8")
 volume_db = 24.0
 max_polyphony = 3
+bus = &"Sound Effects"
 metadata/ExtraVolume = 24.0
 
-[node name="pop" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="pop" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_5dq7p")
 max_polyphony = 3
+bus = &"Sound Effects"
 
-[node name="Smash" type="AudioStreamPlayer" parent="." groups=["SFX Audio Stream Players"]]
+[node name="Smash" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("8_xk65s")
+bus = &"Sound Effects"
 
 [node name="ShockwaveArea" type="Area2D" parent="."]
 collision_layer = 0

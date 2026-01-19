@@ -2,6 +2,10 @@ extends Node
 static var settingsConfigFile : ConfigFile = ConfigFile.new()
 const configPath : String = "user://settings.cfg"
 
+const SFX_AUDIO_INDEX : int = 1
+const MUSIC_AUDIO_BUS_INDEX : int = 2
+
+
 #Video
 var fullscreen : bool
 var integerScaling : bool
@@ -36,18 +40,9 @@ func doSettingsStuff():
 	FullscreenHandler.set_fullscreen(fullscreen)
 
 func _process(_delta: float) -> void:
-	var musicNodes = get_tree().get_nodes_in_group("Music Audio Stream Players")
-	var setMusicVolume = musicVolume
-	for node : Node in musicNodes:
-		if node is AudioStreamPlayer:
-			
-			node.volume_db = linear_to_db(setMusicVolume) + node.get_meta("ExtraVolume",0)
-	var sfxNodes = get_tree().get_nodes_in_group("SFX Audio Stream Players")
-	var setSfxVolume = sfxVolume
-	for node : Node in sfxNodes:
-		if node is AudioStreamPlayer:
-			
-			node.volume_db = linear_to_db(setSfxVolume) + node.get_meta("ExtraVolume",0)
+	AudioServer.set_bus_volume_linear(MUSIC_AUDIO_BUS_INDEX,musicVolume)
+	AudioServer.set_bus_volume_linear(SFX_AUDIO_INDEX,sfxVolume)
+
 
 func save_changes():
 	settingsConfigFile.set_value("Video","Fullscreen",fullscreen)
