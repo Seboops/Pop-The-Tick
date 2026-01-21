@@ -1,0 +1,64 @@
+[gd_scene load_steps=17 format=3 uid="uid://bnkbafhvk6vov"]
+
+[ext_resource type="Script" uid="uid://c710qvnmciljv" path="res://objects/weapon_info.gd" id="1_qxpfo"]
+[ext_resource type="Script" uid="uid://bs1snd531eiaa" path="res://objects/weapon_data.gd" id="2_lphdh"]
+[ext_resource type="PackedScene" uid="uid://yp3gajjrfax0" path="res://Weapons/popper.tscn" id="3_84krd"]
+[ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="4_crfgx"]
+[ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="5_mdnfv"]
+[ext_resource type="PackedScene" uid="uid://dmewdaos7mbi7" path="res://Weapons/flamethrower.tscn" id="6_wae1d"]
+[ext_resource type="PackedScene" uid="uid://h5xa8p12w0n8" path="res://Weapons/laser_cannon.tscn" id="7_du3r2"]
+[ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="8_vlln1"]
+[ext_resource type="PackedScene" uid="uid://dv0cl5vw1qlm7" path="res://Weapons/remote_bomb_planter.tscn" id="9_du3r2"]
+
+[sub_resource type="Resource" id="Resource_1261q"]
+script = ExtResource("2_lphdh")
+weapon_object = ExtResource("3_84krd")
+metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="Resource" id="Resource_wgf0h"]
+script = ExtResource("2_lphdh")
+weapon_object = ExtResource("4_crfgx")
+weapon_cost = 10
+metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="Resource" id="Resource_j6ebt"]
+script = ExtResource("2_lphdh")
+weapon_object = ExtResource("5_mdnfv")
+weapon_cost = 10
+metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="Resource" id="Resource_rc20w"]
+script = ExtResource("2_lphdh")
+weapon_object = ExtResource("6_wae1d")
+weapon_cost = 20
+metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="Resource" id="Resource_yqjfo"]
+script = ExtResource("2_lphdh")
+weapon_object = ExtResource("7_du3r2")
+weapon_cost = 20
+metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="Resource" id="Resource_7mh2a"]
+script = ExtResource("2_lphdh")
+weapon_object = ExtResource("8_vlln1")
+weapon_cost = 20
+metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="Resource" id="Resource_vlln1"]
+script = ExtResource("2_lphdh")
+weapon_object = ExtResource("9_du3r2")
+weapon_cost = 20
+metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[node name="WeaponInfo" type="Node"]
+script = ExtResource("1_qxpfo")
+weapon_data = Dictionary[int, ExtResource("2_lphdh")]({
+0: SubResource("Resource_1261q"),
+1: SubResource("Resource_wgf0h"),
+2: SubResource("Resource_j6ebt"),
+3: SubResource("Resource_rc20w"),
+4: SubResource("Resource_yqjfo"),
+5: SubResource("Resource_7mh2a"),
+6: SubResource("Resource_vlln1")
+})

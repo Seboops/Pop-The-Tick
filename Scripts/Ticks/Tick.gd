@@ -33,7 +33,7 @@ var splatObject : PackedScene = load("res://Ticks/Splats/DefaultSplat.tscn")
 var overeatSplatObject : PackedScene = load("res://Ticks/Splats/OvereatSplat.tscn")
 var stainTexture : Texture2D = load("res://Sprites/Ticks/Stain1.png")
 var stainTextureOvereat : Texture2D = load("res://Sprites/Ticks/Stain2.png")
-var burnTexture : Texture2D = load("res://Sprites/Particles/ScorchMarks.png")
+var burnTexture : Image = load("res://Sprites/Particles/ScorchMarks.png")
 
 
 var growthIndicatorTime : float = 0
@@ -118,8 +118,8 @@ func _onFlamed(chainAmount : int) -> void:
 		fireChainsLeft = chainAmount
 	for table_top in get_tree().get_nodes_in_group("TableTop"):
 		if table_top is TableTop:
-			var tex : Texture2D = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
-			table_top.stampImageWithoutRotation(tex.get_image(),global_position,scale/5)
+			var tex : Image = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
+			table_top.stampImageWithoutRotation(tex,global_position,scale/5)
 	if !flaming:
 		instantiatedFire = fireObject.instantiate()
 		add_child(instantiatedFire)
@@ -170,6 +170,8 @@ func _flame_ticks_in_area(area :Area2D, sound : AudioStreamPlayer):
 						sound.play()
 
 func _splat():
+	if !(GameManager.inChallenge and GameManager.challengeEffect == GameManager.CHALLENGE_EFFECTS.SPLATS):
+		return
 	var splat : Node2D = splatObject.instantiate()
 	var splat_directory = GameManager.splat_directory
 	splat_directory.add_child(splat)

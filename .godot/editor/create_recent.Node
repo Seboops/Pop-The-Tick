@@ -1,15 +1,14 @@
+AudioStreamPlayer
+Weapon
+CPUParticles2D
+CollisionShape2D
+Area2D
+Sprite2D
 Button
 Node2D
-Sprite2D
-AudioStreamPlayer
 AnimatedSprite2D
-CPUParticles2D
 Timer
 Label      - Matches the "text" keyword.
 TutorialDisplay
 VBoxContainer
 TextureRect
-ColorRect
-Control
-Label
-TextureButton

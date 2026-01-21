@@ -1,23 +1,12 @@
-res://Weapons/rubberhammer.tscn
+res://objects/ShopButtons/hammer_cooldown_decrease.tscn
 res://Saved Resources/MainFirstRoundChain.tres
 res://SpriteFrame Assets/Tick.tres
 res://objects/TutorialSet - English.tres
 res://Themes/Settings1.tres
 res://shaders/tutorial_background.gdshader
-res://Scripts/rubber_hammer.gd
-res://Scripts/GameManager.gd
+res://objects/ShopButtons/popper_cooldown_decrease.tscn
+res://objects/ShopButtons/weapon_button.tscn
+res://objects/ShopButtons/weapon_button.gd
+res://Scripts/Resources/round_list_list.gd
 res://Game Scenes/GameMain.tscn
-res://Saved Resources/audio_bus_layout.tres
-res://Scripts/SfxSpawner.gd
-res://Scripts/save_manager.gd
-res://settings_manager.gd
-res://Weapons/popper.tscn
-res://Weapons/laser_cannon.tscn
-res://Weapons/AeroNeedle.tscn
-res://Weapons/flamethrower.tscn
-res://Weapons/hammer.tscn
-res://Weapons/fusion_gun.tscn
-res://objects/shop.tscn
-res://Ticks/goldenTick.tscn
-res://Game Scenes/Title.tscn
-res://Game Scenes/SettingsMain.tscn
+res://Scripts/noise_generator.gd

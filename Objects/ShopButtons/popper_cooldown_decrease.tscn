@@ -31,6 +31,6 @@ texture_focused = ExtResource("2_to758")
 texture_click_mask = ExtResource("3_u6f13")
 script = ExtResource("4_5c4l8")
 description = "Quicker Popper Stop
-Makes the Popper's cooldown 0.8x the length"
+Makes the Popper's cooldown 25% faster"
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

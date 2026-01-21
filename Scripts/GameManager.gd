@@ -74,7 +74,7 @@ var lemons = 0
 
 var inChallenge : bool = false
 var challengeEffect : int = 0
-enum CHALLENGE_EFFECTS {NONE, FAST_TICK_MOVE, TELEPORT_ONLY}
+enum CHALLENGE_EFFECTS {NONE, FAST_TICK_MOVE, TELEPORT_ONLY,SPLATS}
 var min_challenge_delay : float = 120
 var max_challenge_delay : float =  300
 var min_challenge_length : float = 60
@@ -87,11 +87,14 @@ var grapefruits : int
 var grapefruitsDiscovered : int
 @export var ShopObject : PackedScene
 @export var ShopSpawnLocation : Control
-var purchaseGrapefruitCost : Array[int] = [10,20,50,100]
-var purchaseGrapefruitMultiplier : Array[float] = [1.1,1.2,1.05,0]
+var purchaseGrapefruitCost : Array[int] = [2,5,5,100]
+var purchaseGrapefruitMultiplier : Array[float] = [1.5,1.5,1.5,0]
 ## The Limit of how many times you can buy an upgrade
 var purchaseAmountLimit : Array[int] = [10,9,20,1]
 enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease,MoreGoldens,NonSingleLaser}
+
+
+
 
 ## How many upgrades you currently have, all start at 0 at the beginning of the game.
 var upgradeLevels : Array[int] = [0,0,0,0]

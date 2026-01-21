@@ -383,10 +383,9 @@ offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
-current_tab = 1
+current_tab = 0
 
 [node name="Video" type="Control" parent="Menu1/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -395,8 +394,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -14.0
-offset_bottom = -14.0
+offset_left = -15.0
+offset_top = -21.0
+offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 follow_focus = true
@@ -434,6 +434,7 @@ text = "VSync"
 script = SubResource("GDScript_lome8")
 
 [node name="Audio" type="Control" parent="Menu1/TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -442,12 +443,12 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -14.0
-offset_bottom = -14.0
+offset_left = -15.0
+offset_top = -21.0
+offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 follow_focus = true
-scroll_vertical = 42
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
@@ -503,8 +504,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -14.0
-offset_bottom = -14.0
+offset_left = -18.0
+offset_top = -21.0
+offset_right = 14.0
+offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 follow_focus = true

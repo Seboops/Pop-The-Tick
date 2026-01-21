@@ -18,7 +18,7 @@ func _ready() -> void:
 		splatsprite.texture = sprites.pick_random()
 		splatsprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		add_child(splatsprite)
-		splatsprite.global_position = global_position + Vector2(randf_range(-spread,spread),randf_range(-spread,spread))
+		splatsprite.position = Vector2(randf_range(-spread,spread),randf_range(-spread,spread))
 		splatsprite.rotation_degrees = randf_range(0,360)
 		splatsprite.z_as_relative = true
 		

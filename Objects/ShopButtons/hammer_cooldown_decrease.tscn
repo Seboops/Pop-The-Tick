@@ -32,6 +32,6 @@ texture_click_mask = ExtResource("3_nhv3d")
 script = ExtResource("4_vbkhi")
 PurchaseType = 1
 description = "Hammer
-Makes the hammer 0.8x faster"
+Makes the hammer 25% faster"
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

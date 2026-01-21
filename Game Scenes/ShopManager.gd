@@ -6,6 +6,7 @@ var instantiatedButtons : Array[ShopButton]
 @export var amountOfButtonsToSpawn : int
 @onready var buttonContainer : Control = $ButtonContainer
 @export var button_scenes_in_upgrade_id_order : Array[PackedScene]
+@export var button_scenes : Dictionary[GameManagerClass.upgradeNames,PackedScene]
 @onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
 @onready var description : Label = $Description
 @onready var cost_text_control : Control = get_node("Cost Text Control")
@@ -13,24 +14,26 @@ var selectedPurchaseType : int = -1
 
 
 func _ready() -> void:
-	var availableButtons = button_scenes_in_upgrade_id_order.duplicate()
-	
-	for buttonID : int in range(availableButtons.size()-1,-1,-1):
+	var availableButtons : Dictionary[GameManagerClass.upgradeNames,PackedScene] = button_scenes.duplicate()
+	var availableButtonIDs = button_scenes.keys()
+	var availableButtonIDsReversed = availableButtonIDs
+	availableButtonIDsReversed.reverse()
+	for buttonID : GameManagerClass.upgradeNames in availableButtonIDsReversed:
 		print("Removing Shop Buttons by purchase amount limit")
 		print("checking button: " + str(buttonID))
 		
 		if GameManager.upgradeLevels[buttonID] > GameManager.purchaseAmountLimit[buttonID]:
 			print("removing button " + str(buttonID))
-			if availableButtons.size() > 1: availableButtons.remove_at(buttonID)
+			if availableButtons.size() > 1: availableButtons.erase(buttonID)
 	for i : int in amountOfButtonsToSpawn:
 		print("startingSpawnReady")
 		print(i)
-		var pickedButton : int = randi_range(0,max(availableButtons.size() - 1,0))
+		var pickedButton : int = availableButtons.keys().pick_random()
 		print("amount of available Buttons:" + str(availableButtons.size()))
 		print("picked button ID:" + str(pickedButton))
 		var instantiatedButton : ShopButton = availableButtons[pickedButton].instantiate()
 		buttonContainer.add_child.call_deferred(instantiatedButton)
-		if availableButtons.size() > 1: availableButtons.remove_at(pickedButton)
+		if availableButtons.size() > 1: availableButtons.erase(pickedButton)
 		print("available buttons remaining:" + str(availableButtons))
 		instantiatedButton.shopManager = self
 

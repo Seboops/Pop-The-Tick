@@ -18,9 +18,13 @@ func _kill_ticks_in_area(area :Area2D, sound : AudioStreamPlayer,damage : int = 
 				if(sound):
 					sound.play()
 
+func _on_mouse_pressed():
+	pass
+
 func _unhandled_input(event):
 	if(event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT): 
 		if(event.is_pressed()):
+			_on_mouse_pressed()
 			mouseDown = true
 		if(event.is_released()):
 			mouseDown = false

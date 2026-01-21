@@ -1,4 +1,4 @@
-[gd_scene load_steps=162 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=166 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
 [ext_resource type="AudioStream" uid="uid://blcbicflg2fqk" path="res://Songs/Torrential Terror/Torrential Terror Outro.ogg" id="17_n2ske"]
 [ext_resource type="AudioStream" uid="uid://ckosv85qxmjk2" path="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg" id="18_0sckc"]
+[ext_resource type="Texture2D" uid="uid://efjtic5gqi5o" path="res://Sprites/UI/ChallengeIcons/splat_challenge.png" id="18_wl62n"]
 [ext_resource type="Resource" uid="uid://g2r4nnd848e6" path="res://objects/TutorialSet - English.tres" id="19_0s2yx"]
 [ext_resource type="Texture2D" uid="uid://4sehryuqyqq3" path="res://Sprites/Weapons/Icons/FusionGunIcon.png" id="19_au6pd"]
 [ext_resource type="Script" uid="uid://doxpmdp3f5urf" path="res://Game Scenes/EvolvingMusic.gd" id="19_jcssb"]
@@ -85,6 +86,8 @@
 [ext_resource type="Texture2D" uid="uid://bx46mthjd6qft" path="res://Sprites/UI/Pause.png" id="79_7bn6q"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="80_wdo02"]
 [ext_resource type="Script" uid="uid://crepe4ld8j6dt" path="res://Game Scenes/tutorial_displayer.gd" id="81_x85fe"]
+[ext_resource type="Script" uid="uid://chy0wbcx8ai5q" path="res://Game Scenes/missile_launcher.gd" id="87_ykpt2"]
+[ext_resource type="Script" uid="uid://se2o53de6me1" path="res://Scripts/noise_generator.gd" id="88_nr85p"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
 clip_count = 5
@@ -903,6 +906,8 @@ font_color = Color(0.1254902, 0.8392157, 0.78039217, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_w4pph"]
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
 normal = Vector2(0, 1)
 
@@ -952,7 +957,7 @@ weapon_tutorial_text = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerCo
 splat_directory = NodePath("../Splats")
 title_path = "res://Game Scenes/Title.tscn"
 challengeBalloon = ExtResource("78_bbus3")
-challengeIcons = Array[Texture2D]([null, ExtResource("13_n2ske"), ExtResource("14_t2066")])
+challengeIcons = Array[Texture2D]([null, ExtResource("13_n2ske"), ExtResource("14_t2066"), ExtResource("18_wl62n")])
 pause_button = NodePath("../UI/OverlayUI/Control/PauseButton")
 pause_menu = NodePath("../UI/OverlayUI/Control/PauseMenu")
 ShopObject = ExtResource("16_08p1n")
@@ -1860,7 +1865,13 @@ roundID = -1
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 
-[node name="Popper" parent="WeaponContainer" instance=ExtResource("11_xym2i")]
+[node name="Weapon" type="Node2D" parent="WeaponContainer"]
+script = ExtResource("87_ykpt2")
+metadata/_custom_type_script = "uid://0pvirhkp05l"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="WeaponContainer/Weapon"]
+stream = SubResource("AudioStreamGenerator_w4pph")
+script = ExtResource("88_nr85p")
 
 [node name="LaserBoundaries" type="Area2D" parent="."]
 collision_layer = 2
