@@ -1,4 +1,4 @@
-[gd_scene load_steps=166 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=168 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -87,7 +87,9 @@
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="80_wdo02"]
 [ext_resource type="Script" uid="uid://crepe4ld8j6dt" path="res://Game Scenes/tutorial_displayer.gd" id="81_x85fe"]
 [ext_resource type="Script" uid="uid://chy0wbcx8ai5q" path="res://Game Scenes/missile_launcher.gd" id="87_ykpt2"]
-[ext_resource type="Script" uid="uid://se2o53de6me1" path="res://Scripts/noise_generator.gd" id="88_nr85p"]
+[ext_resource type="Texture2D" uid="uid://cnq1v3l3xqus7" path="res://Sprites/UI/ButtonHover.png" id="88_nr85p"]
+[ext_resource type="PackedScene" uid="uid://cb7k7f5leitkk" path="res://Weapons/missile_tracking_indicator.tscn" id="88_w4pph"]
+[ext_resource type="PackedScene" uid="uid://b66nj6j5rlbem" path="res://Weapons/rocket_missile.tscn" id="89_1n87l"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
 clip_count = 5
@@ -906,7 +908,7 @@ font_color = Color(0.1254902, 0.8392157, 0.78039217, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_w4pph"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_nr85p"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
 normal = Vector2(0, 1)
@@ -1865,13 +1867,24 @@ roundID = -1
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 
-[node name="Weapon" type="Node2D" parent="WeaponContainer"]
+[node name="MissileLauncher" type="Node2D" parent="WeaponContainer"]
 script = ExtResource("87_ykpt2")
+missile_tracking_indicator = ExtResource("88_w4pph")
+missile = ExtResource("89_1n87l")
 metadata/_custom_type_script = "uid://0pvirhkp05l"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="WeaponContainer/Weapon"]
-stream = SubResource("AudioStreamGenerator_w4pph")
-script = ExtResource("88_nr85p")
+[node name="Remote" type="Sprite2D" parent="WeaponContainer/MissileLauncher"]
+texture = ExtResource("88_nr85p")
+
+[node name="Area2D" type="Area2D" parent="WeaponContainer/MissileLauncher/Remote"]
+scale = Vector2(9.18, 9.18)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponContainer/MissileLauncher/Remote/Area2D"]
+shape = SubResource("CircleShape2D_nr85p")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="WeaponContainer/MissileLauncher"]
+stream = ExtResource("22_bbus3")
 
 [node name="LaserBoundaries" type="Area2D" parent="."]
 collision_layer = 2

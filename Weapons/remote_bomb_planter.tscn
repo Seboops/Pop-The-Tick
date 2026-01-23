@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cgcyy0clcu4jb" path="res://Weapons/remote_bomb.tscn" id="2_il2t7"]
 
 [node name="RemoteBombPlanter" type="Node2D"]
+texture_filter = 1
 script = ExtResource("1_ww202")
 bomb = ExtResource("2_il2t7")
 metadata/_custom_type_script = "uid://0pvirhkp05l"

@@ -14,6 +14,7 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.9206815, 0.0, 0, 0]
 point_count = 2
 
 [node name="RemoteBomb" type="Node2D"]
+texture_filter = 1
 script = ExtResource("1_7esis")
 explosion_image = ExtResource("2_lbmro")
 metadata/_custom_type_script = "uid://0pvirhkp05l"

@@ -1,0 +1,112 @@
+[gd_scene load_steps=15 format=3 uid="uid://b66nj6j5rlbem"]
+
+[ext_resource type="Script" uid="uid://dtv803ov6xyex" path="res://Game Scenes/rocket.gd" id="1_a0d8d"]
+[ext_resource type="Script" uid="uid://se2o53de6me1" path="res://Scripts/noise_generator.gd" id="2_jxmis"]
+[ext_resource type="Texture2D" uid="uid://bbtiy57c4vker" path="res://Sprites/Weapons/Rocket.png" id="3_8aa5m"]
+[ext_resource type="Texture2D" uid="uid://qidcb5p52fkc" path="res://Sprites/Particles/ScorchMarks_texture.png" id="4_cg5xq"]
+[ext_resource type="Texture2D" uid="uid://dsfrmoc4lkoaw" path="res://Sprites/Weapons/explosion_1.png" id="5_incko"]
+[ext_resource type="AudioStream" uid="uid://wn4s38x7xi26" path="res://Sounds/fusion_gun_backfire.ogg" id="6_udc2a"]
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_3hbvo"]
+buffer_length = 0.1
+
+[sub_resource type="Curve" id="Curve_gb4ud"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.9206815, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44odb"]
+atlas = ExtResource("5_incko")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpbfv"]
+atlas = ExtResource("5_incko")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxrqd"]
+atlas = ExtResource("5_incko")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iccpk"]
+atlas = ExtResource("5_incko")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sqpcu"]
+animations = [{
+"frames": [],
+"loop": false,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44odb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpbfv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxrqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iccpk")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"explode",
+"speed": 18.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_44odb"]
+radius = 13.038404
+
+[node name="Rocket_Missile" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_a0d8d")
+metadata/_custom_type_script = "uid://0pvirhkp05l"
+
+[node name="NoiseGenerator" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamGenerator_3hbvo")
+volume_db = -12.0
+script = ExtResource("2_jxmis")
+pulse_hz = 30000.0
+metadata/_custom_type_script = "uid://se2o53de6me1"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+texture = ExtResource("3_8aa5m")
+hframes = 3
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 24
+texture = ExtResource("4_cg5xq")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.92
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+linear_accel_min = -100.0
+linear_accel_max = -80.0
+scale_amount_min = 0.1
+scale_amount_max = 0.3
+scale_amount_curve = SubResource("Curve_gb4ud")
+
+[node name="explosion" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_sqpcu")
+animation = &"empty"
+autoplay = "empty"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_udc2a")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_44odb")
+
+[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]

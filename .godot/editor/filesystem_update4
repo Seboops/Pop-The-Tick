@@ -1,12 +1,23 @@
-res://objects/ShopButtons/hammer_cooldown_decrease.tscn
+res://Game Scenes/GameMain.tscn
 res://Saved Resources/MainFirstRoundChain.tres
 res://SpriteFrame Assets/Tick.tres
 res://objects/TutorialSet - English.tres
 res://Themes/Settings1.tres
 res://shaders/tutorial_background.gdshader
-res://objects/ShopButtons/popper_cooldown_decrease.tscn
-res://objects/ShopButtons/weapon_button.tscn
-res://objects/ShopButtons/weapon_button.gd
-res://Scripts/Resources/round_list_list.gd
-res://Game Scenes/GameMain.tscn
 res://Scripts/noise_generator.gd
+res://Game Scenes/missile_launcher.gd
+res://Scripts/Weapon.gd
+res://Weapons/popper.tscn
+res://Game Scenes/missile_tracking_indicator.gd
+res://Weapons/missile_tracking_indicator.tscn
+res://Game Scenes/rocket.gd
+res://Weapons/remote_bomb.tscn
+res://Weapons/rocket_missile.tscn
+res://Scripts/challenge_balloon.gd
+res://Scripts/Ticks/TeleportTick.gd
+res://Game Scenes/ShopManager.gd
+res://Game Scenes/table_top.gd
+res://Weapons/remote_bomb_planter.tscn
+res://objects/ShopButtons/weapon_button.tscn
+res://shaders/single_color.gdshader
+res://palette_swap_4.gdshader

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cb7k7f5leitkk"]
+
+[ext_resource type="Texture2D" uid="uid://bq785mrg6idsp" path="res://Sprites/UI/WeaponSelect.png" id="1_ykdm4"]
+[ext_resource type="Script" uid="uid://dsdsk5owl0db8" path="res://Game Scenes/missile_tracking_indicator.gd" id="2_wwc43"]
+
+[node name="MissileTrackingIndicator" type="Sprite2D"]
+z_index = 15
+texture = ExtResource("1_ykdm4")
+script = ExtResource("2_wwc43")

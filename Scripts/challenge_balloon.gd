@@ -15,7 +15,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	global_position.y -= delta * (abs(global_position.y-0)+1)
-	print(global_position.y)
 	balloon_timeout.emit()
 	if !cam:
 		return

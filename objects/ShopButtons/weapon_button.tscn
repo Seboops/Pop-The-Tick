@@ -1,37 +1,71 @@
-[gd_scene load_steps=9 format=3 uid="uid://d3raaktjrisav"]
+[gd_scene load_steps=13 format=3 uid="uid://d3raaktjrisav"]
 
-[ext_resource type="Texture2D" uid="uid://dak0yprg38ind" path="res://Sprites/UI/Shop/PurchaseIcons/HammerCooldownDecrease.png" id="1_01ryp"]
+[ext_resource type="Texture2D" uid="uid://que6467bc12w" path="res://Sprites/UI/Shop/PurchaseIcons/empty_shop_button.png" id="1_iq3b4"]
 [ext_resource type="Texture2D" uid="uid://st2vqkqqa2b4" path="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsSelectionRing.png" id="2_g23lf"]
 [ext_resource type="BitMap" uid="uid://c471sln53m66i" path="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsClickMask.png" id="3_pms7b"]
 [ext_resource type="Script" uid="uid://dj5lvwbdycpq4" path="res://objects/ShopButtons/weapon_button.gd" id="4_01ryp"]
+[ext_resource type="Texture2D" uid="uid://c8mysbgb60gfy" path="res://Sprites/UI/Shop/PurchaseIcons/ShopVisibilityMask.png" id="5_iq3b4"]
+[ext_resource type="Texture2D" uid="uid://dacmcp67ostew" path="res://Sprites/Weapons/HammerSheet.png" id="6_rlw4t"]
+[ext_resource type="Shader" uid="uid://bt37e1b6gm108" path="res://shaders/single_color.gdshader" id="7_fmxra"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7h384"]
-atlas = ExtResource("1_01ryp")
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlw4t"]
+atlas = ExtResource("1_iq3b4")
 region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nhv3d"]
-atlas = ExtResource("1_01ryp")
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmxra"]
+atlas = ExtResource("1_iq3b4")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vbkhi"]
-atlas = ExtResource("1_01ryp")
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx1dq"]
+atlas = ExtResource("1_iq3b4")
 region = Rect2(48, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yw7mv"]
-atlas = ExtResource("1_01ryp")
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0rkd"]
+atlas = ExtResource("1_iq3b4")
 region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cx1dq"]
+shader = ExtResource("7_fmxra")
+shader_parameter/color = Color(0.4509804, 0.09019608, 0.1764706, 1)
 
 [node name="Weapon" type="TextureButton"]
 texture_filter = 1
-texture_normal = SubResource("AtlasTexture_7h384")
-texture_pressed = SubResource("AtlasTexture_nhv3d")
-texture_hover = SubResource("AtlasTexture_vbkhi")
-texture_disabled = SubResource("AtlasTexture_yw7mv")
+texture_normal = SubResource("AtlasTexture_rlw4t")
+texture_pressed = SubResource("AtlasTexture_fmxra")
+texture_hover = SubResource("AtlasTexture_cx1dq")
+texture_disabled = SubResource("AtlasTexture_y0rkd")
 texture_focused = ExtResource("2_g23lf")
 texture_click_mask = ExtResource("3_pms7b")
 script = ExtResource("4_01ryp")
 PurchaseType = 1
 description = "Hammer
 Click to smash with a wide area."
+
+[node name="ShopVisibilityMask" type="TextureRect" parent="."]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_iq3b4")
+
+[node name="MainWeaponTexture" type="TextureRect" parent="ShopVisibilityMask"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -7.0
+offset_right = 134.0
+offset_bottom = 83.0
+texture = ExtResource("6_rlw4t")
+
+[node name="Shadow" type="TextureRect" parent="ShopVisibilityMask/MainWeaponTexture"]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_cx1dq")
+layout_mode = 0
+offset_top = 2.0
+offset_right = 132.0
+offset_bottom = 92.0
+texture = ExtResource("6_rlw4t")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

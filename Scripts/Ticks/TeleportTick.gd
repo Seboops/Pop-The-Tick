@@ -71,7 +71,7 @@ func _process(delta):
 	
 	if(teleported):
 		$AnimatedSprite2D.modulate.a = clampf($AnimatedSprite2D.modulate.a - 0.5*delta,0,1)
-		print($AnimatedSprite2D.modulate.a)
+		#print($AnimatedSprite2D.modulate.a)
 	else:
 		$AnimatedSprite2D.modulate.a = clampf($AnimatedSprite2D.modulate.a + 0.5*delta,0,1)
 	

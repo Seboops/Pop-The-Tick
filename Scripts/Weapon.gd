@@ -14,10 +14,23 @@ func _kill_ticks_in_area(area :Area2D, sound : AudioStreamPlayer,damage : int = 
 			if(tick.get_parent().dead == false):
 				tick.get_parent()._onPop(lemonJuiceIncrease,lemonsIncrease,damage)
 				if tick is Node2D:
-					print("tick.globalposition" + str(tick.global_position))
+					pass
+					#print("tick.globalposition" + str(tick.global_position))
 				if(sound):
 					sound.play()
 
+func get_ticks_in_area(area :Area2D, sound : AudioStreamPlayer):
+	var ticks : Array[Area2D]
+	for tick in area.get_overlapping_areas():
+		if(tick != null):
+			if(tick.get_parent().dead == false):
+				ticks.append(tick)
+				if tick is Node2D:
+					pass
+					#print("tick.globalposition" + str(tick.global_position))
+				if(sound):
+					sound.play()
+	return ticks
 func _on_mouse_pressed():
 	pass
 

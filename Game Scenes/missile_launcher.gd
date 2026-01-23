@@ -1,6 +1,12 @@
 extends Weapon
-
-
+@export var missile_tracking_indicator : PackedScene
+@export var missile : PackedScene
+@onready var remote_sprite : Sprite2D = $Remote
+var tick_areas_detected : Array[Area2D]
+var tracking_indicators : Array[MissileTrackingIndicator]
+var max_ticks : int = 30
+var cooldown_for_detect : float = 0 
+var detection_cooldown_amount : float = 0.1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -8,4 +14,38 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	cooldown_for_detect = maxf(cooldown_for_detect - delta,-1)
+	remote_sprite.global_position = get_global_mouse_position()
+	if mouseDown:
+		
+		for tick in get_ticks_in_area($Remote/Area2D,null):
+			if cooldown_for_detect <= 0 and tick_areas_detected.size() < max_ticks and !tick_areas_detected.has(tick):
+				tick_areas_detected.append(tick)
+				$AudioStreamPlayer.play()
+				var instantiated_tracking_indicator = missile_tracking_indicator.instantiate()
+				if instantiated_tracking_indicator is MissileTrackingIndicator:
+					cooldown_for_detect = detection_cooldown_amount
+					add_child.call_deferred(instantiated_tracking_indicator)
+					instantiated_tracking_indicator.target = tick
+					tracking_indicators.append(instantiated_tracking_indicator)
+				else:
+					instantiated_tracking_indicator.queue_free()
+	else:
+		if tracking_indicators.size() > 0:
+			for indicator in tracking_indicators:
+				indicator.remove = true
+		tracking_indicators.clear()
+		for tick in tick_areas_detected:
+			var missile_inst = missile.instantiate()
+			if missile_inst is Rocket:
+				get_tree().root.add_child.call_deferred(missile_inst)
+				if tick:
+					missile_inst.target = tick
+			else:
+				missile_inst.queue_free()
+		tick_areas_detected.clear()
+func _switch_weapon(newWeapon = GameManager.popper):
+	var spawnedWeapon = newWeapon.instantiate() 
+	get_parent().add_child.call_deferred(spawnedWeapon)
+	queue_free()
+	

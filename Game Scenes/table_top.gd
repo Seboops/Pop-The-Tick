@@ -93,7 +93,6 @@ func stampImageWithoutRotation(inputImage : Image, inputGlobalPosition : Vector2
 	stampsDoneThisFrame += 1
 	var targetSize : Vector2 = Vector2(inputImage.get_size()) * inputScale
 	var inputCanvasPosition = (inputGlobalPosition + size/2) - global_position
-	print("original Position:" + str(inputGlobalPosition) + ", canvas space: %" + str(inputCanvasPosition))
 	var imageCopy = Image.new()
 	imageCopy.copy_from(inputImage)
 	imageCopy.resize(targetSize.x,targetSize.y,Image.INTERPOLATE_NEAREST)
