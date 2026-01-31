@@ -6,7 +6,7 @@ var oldPosition
 var dead : bool = false
 var roundID : int = 0
 var rotateAround = false
-@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	targetRot = randf_range(0,3 * PI)

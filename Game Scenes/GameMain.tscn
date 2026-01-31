@@ -1,4 +1,4 @@
-[gd_scene load_steps=168 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=165 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -83,13 +83,11 @@
 [ext_resource type="Script" uid="uid://ba7eyss1y7uu4" path="res://Game Scenes/tutorial_text.gd" id="75_7uyc5"]
 [ext_resource type="AudioStream" uid="uid://0db6e3rdurbe" path="res://Sounds/tiss.ogg" id="76_2addk"]
 [ext_resource type="PackedScene" uid="uid://dwbga665px65k" path="res://Game Scenes/challenge_balloon.tscn" id="78_bbus3"]
+[ext_resource type="Script" uid="uid://cgq562r4prvyn" path="res://Game Scenes/weapon_slots_container.gd" id="78_gb4ud"]
 [ext_resource type="Texture2D" uid="uid://bx46mthjd6qft" path="res://Sprites/UI/Pause.png" id="79_7bn6q"]
+[ext_resource type="PackedScene" uid="uid://b4vyv7r4b8m4q" path="res://objects/weapon_slot.tscn" id="79_fa3vx"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="80_wdo02"]
 [ext_resource type="Script" uid="uid://crepe4ld8j6dt" path="res://Game Scenes/tutorial_displayer.gd" id="81_x85fe"]
-[ext_resource type="Script" uid="uid://chy0wbcx8ai5q" path="res://Game Scenes/missile_launcher.gd" id="87_ykpt2"]
-[ext_resource type="Texture2D" uid="uid://cnq1v3l3xqus7" path="res://Sprites/UI/ButtonHover.png" id="88_nr85p"]
-[ext_resource type="PackedScene" uid="uid://cb7k7f5leitkk" path="res://Weapons/missile_tracking_indicator.tscn" id="88_w4pph"]
-[ext_resource type="PackedScene" uid="uid://b66nj6j5rlbem" path="res://Weapons/rocket_missile.tscn" id="89_1n87l"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
 clip_count = 5
@@ -167,7 +165,7 @@ resource_name = "ShopNotification"
 script/source = "extends Label
 @onready var GameManager = %GameManager
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if GameManager.yearnsForTheShop and not GameManager.inShop and not GameManager.gameOver:
 		visible = true
 		text = \"SHOP INCOMING!
@@ -908,8 +906,6 @@ font_color = Color(0.1254902, 0.8392157, 0.78039217, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_nr85p"]
-
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
 normal = Vector2(0, 1)
 
@@ -929,7 +925,7 @@ unique_name_in_owner = true
 script = ExtResource("16_t2066")
 metadata/_custom_type_script = "uid://cmh505seonhp1"
 
-[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "SmallTutorialText", "weapon_container", "weapon_tutorial_text", "splat_directory", "pause_button", "pause_menu", "ShopSpawnLocation", "tutorial_display")]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "SmallTutorialText", "weapon_container", "weapon_tutorial_text", "splat_directory", "pause_button", "pause_menu", "ShopSpawnLocation", "weapon_slots", "tutorial_display")]
 unique_name_in_owner = true
 process_mode = 3
 process_priority = 1
@@ -953,9 +949,9 @@ LemonCounter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/Label")
 LemonSounder = ExtResource("45_8ogd6")
 popper = ExtResource("11_xym2i")
 weaponButtonContainer = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer")
-SmallTutorialText = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/TutorialText")
+SmallTutorialText = NodePath("../UI/OverlayUI/Control/TutorialText")
 weapon_container = NodePath("../WeaponContainer")
-weapon_tutorial_text = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/TutorialText")
+weapon_tutorial_text = NodePath("../UI/OverlayUI/Control/TutorialText")
 splat_directory = NodePath("../Splats")
 title_path = "res://Game Scenes/Title.tscn"
 challengeBalloon = ExtResource("78_bbus3")
@@ -964,6 +960,7 @@ pause_button = NodePath("../UI/OverlayUI/Control/PauseButton")
 pause_menu = NodePath("../UI/OverlayUI/Control/PauseMenu")
 ShopObject = ExtResource("16_08p1n")
 ShopSpawnLocation = NodePath("../UI/OverlayUI/Control")
+weapon_slots = NodePath("../UI/OverlayUI/Control/WeaponSlots")
 tutorial_set = ExtResource("19_0s2yx")
 tutorial_display = NodePath("../UI/Tutorial")
 
@@ -1138,7 +1135,7 @@ libraries = {
 }
 
 [node name="Label" type="Label" parent="UI/OverlayUI/Control/LemonMeterContainer"]
-z_index = 1
+z_index = 2
 texture_filter = 3
 layout_mode = 1
 anchors_preset = 3
@@ -1281,6 +1278,8 @@ script = ExtResource("41_s1bra")
 scenePath = "res://Game Scenes/Title.tscn"
 
 [node name="WeaponButtonContainerContainer" type="Control" parent="UI/OverlayUI/Control"]
+process_mode = 4
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -1596,23 +1595,67 @@ spread = 56.11
 gravity = Vector2(0, -10)
 scale_amount_curve = SubResource("Curve_w8pl3")
 
-[node name="TutorialText" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+[node name="TutorialText" type="Label" parent="UI/OverlayUI/Control"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -140.0
-offset_top = 38.0
-offset_bottom = 61.0
+offset_top = 37.0
+offset_bottom = 60.0
 grow_horizontal = 0
 label_settings = SubResource("LabelSettings_2addk")
 autowrap_mode = 2
 visible_characters_behavior = 1
 script = ExtResource("75_7uyc5")
 
-[node name="click" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/TutorialText"]
+[node name="click" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/TutorialText"]
 stream = ExtResource("76_2addk")
 bus = &"Sound Effects"
+
+[node name="WeaponSlots" type="Control" parent="UI/OverlayUI/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -79.0
+offset_top = 1.0
+offset_right = -43.0
+offset_bottom = 33.0
+grow_horizontal = 0
+script = ExtResource("78_gb4ud")
+weapon_slot_object = ExtResource("79_fa3vx")
+
+[node name="Slot Levels" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots"]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 68.0
+offset_bottom = 16.0
+grow_vertical = 2
+alignment = 2
+
+[node name="DefaultSlot" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels" instance=ExtResource("79_fa3vx")]
+layout_mode = 2
+
+[node name="Level2" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels"]
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponSlots"]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 36.0
+offset_bottom = 32.0
+pivot_offset = Vector2(16, 16)
+texture = ExtResource("40_0p6ak")
+
+[node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponSlots"]
+stream = ExtResource("43_heyhj")
 
 [node name="ChallengeAlert" type="Control" parent="UI/OverlayUI/Control"]
 unique_name_in_owner = true
@@ -1867,24 +1910,7 @@ roundID = -1
 
 [node name="WeaponContainer" type="Node2D" parent="."]
 
-[node name="MissileLauncher" type="Node2D" parent="WeaponContainer"]
-script = ExtResource("87_ykpt2")
-missile_tracking_indicator = ExtResource("88_w4pph")
-missile = ExtResource("89_1n87l")
-metadata/_custom_type_script = "uid://0pvirhkp05l"
-
-[node name="Remote" type="Sprite2D" parent="WeaponContainer/MissileLauncher"]
-texture = ExtResource("88_nr85p")
-
-[node name="Area2D" type="Area2D" parent="WeaponContainer/MissileLauncher/Remote"]
-scale = Vector2(9.18, 9.18)
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponContainer/MissileLauncher/Remote/Area2D"]
-shape = SubResource("CircleShape2D_nr85p")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="WeaponContainer/MissileLauncher"]
-stream = ExtResource("22_bbus3")
+[node name="Popper" parent="WeaponContainer" instance=ExtResource("11_xym2i")]
 
 [node name="LaserBoundaries" type="Area2D" parent="."]
 collision_layer = 2

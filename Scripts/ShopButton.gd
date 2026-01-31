@@ -2,10 +2,9 @@ extends TextureButton
 class_name ShopButton
 @export var PurchaseType : GameManagerClass.upgradeNames
 var shopManager : ShopManager
-@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 @export_multiline var description : String
 func _process(delta: float) -> void:
-	
 	if GameManager.upgradeLevels[PurchaseType] >= GameManager.purchaseAmountLimit[PurchaseType]:
 		disabled = true
 	else:

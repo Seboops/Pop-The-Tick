@@ -1,14 +1,20 @@
-[gd_scene load_steps=4 format=3 uid="uid://dv0cl5vw1qlm7"]
+[gd_scene load_steps=5 format=3 uid="uid://dv0cl5vw1qlm7"]
 
 [ext_resource type="Script" uid="uid://vwmy183fc6qk" path="res://Game Scenes/remote_bomb_planter.gd" id="1_ww202"]
-[ext_resource type="Texture2D" uid="uid://boomsyvdrcedb" path="res://Sprites/Weapons/LaserDebug.png" id="2_cs6df"]
 [ext_resource type="PackedScene" uid="uid://cgcyy0clcu4jb" path="res://Weapons/remote_bomb.tscn" id="2_il2t7"]
+[ext_resource type="Texture2D" uid="uid://cjmvae0sijprq" path="res://Sprites/Weapons/remote_bomb_remote.png" id="3_cs6df"]
+[ext_resource type="Texture2D" uid="uid://d075ujikoiosm" path="res://Sprites/Weapons/remote_bomb.png" id="4_il2t7"]
 
 [node name="RemoteBombPlanter" type="Node2D"]
+z_index = 10
 texture_filter = 1
 script = ExtResource("1_ww202")
 bomb = ExtResource("2_il2t7")
 metadata/_custom_type_script = "uid://0pvirhkp05l"
 
-[node name="Planter" type="Sprite2D" parent="."]
-texture = ExtResource("2_cs6df")
+[node name="remote" type="Sprite2D" parent="."]
+texture = ExtResource("3_cs6df")
+hframes = 2
+
+[node name="bomb_location" type="Sprite2D" parent="."]
+texture = ExtResource("4_il2t7")

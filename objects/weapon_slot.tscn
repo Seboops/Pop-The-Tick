@@ -1,0 +1,292 @@
+[gd_scene load_steps=19 format=3 uid="uid://b4vyv7r4b8m4q"]
+
+[ext_resource type="Texture2D" uid="uid://qp1fsd6o50i7" path="res://Sprites/Weapons/Icons/red_weapon_slot.png" id="1_dnu4f"]
+[ext_resource type="Script" uid="uid://cvim3ag8aga1w" path="res://Game Scenes/weapon_slot.gd" id="2_y4qxd"]
+[ext_resource type="Texture2D" uid="uid://ghoajjs7jvrj" path="res://Sprites/Weapons/Icons/PopperIcon.png" id="3_4bbtp"]
+[ext_resource type="Texture2D" uid="uid://he4mmwr823bj" path="res://Sprites/Weapons/Icons/green_weapon_slot.png" id="3_ggh6f"]
+[ext_resource type="BitMap" uid="uid://cvkf1bk87jno1" path="res://Sprites/CircleClickMask.BMP" id="4_ggh6f"]
+[ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="5_y4qxd"]
+[ext_resource type="AudioStream" uid="uid://kpv4xc0ngty0" path="res://Sounds/weapon_slot_filled_alt.ogg" id="6_4bbtp"]
+[ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="6_6ivfy"]
+
+[sub_resource type="Animation" id="Animation_ggh6f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Button:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Button:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ComeIn:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Button/lemon_label:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_4bbtp"]
+resource_name = "click_in"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Button:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.43333334, 0.46666667, 0.5, 0.55, 0.6),
+"transitions": PackedFloat32Array(1, 9.513639, 0.00027089127, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(5, 5), Vector2(1.225, 1.225), Vector2(1.1381614, 1.1381614), Vector2(0.8, 0.8), Vector2(1.25, 0.8), Vector2(0.8, 1.25), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Button:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.06666667, 0.43333334, 0.46666667),
+"transitions": PackedFloat32Array(9.513639, 0.00027089127, 1),
+"update": 0,
+"values": [0.2897246558310591, 0.17790565, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.06666667, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ComeIn:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_y4qxd"]
+resource_name = "click_in"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Button:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.43333334, 0.46666667, 0.5),
+"transitions": PackedFloat32Array(1, 9.513639, 0.00027089127, 1, 1),
+"update": 0,
+"values": [Vector2(5, 5), Vector2(1.225, 1.225), Vector2(1.1381614, 1.1381614), Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Button:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.06666667, 0.43333334, 0.46666667, 0.5),
+"transitions": PackedFloat32Array(9.513639, 0.24148405, 1, 1),
+"update": 0,
+"values": [0.2897246558310591, 0.17790565, -0.2617993877991494, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.06666667, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ComeIn:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Button/lemon_label:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6ivfy"]
+_data = {
+&"RESET": SubResource("Animation_ggh6f"),
+&"click_in": SubResource("Animation_4bbtp"),
+&"click_in (2)": SubResource("Animation_y4qxd")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvwq7"]
+atlas = ExtResource("3_4bbtp")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydtxe"]
+atlas = ExtResource("3_4bbtp")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnvcr"]
+atlas = ExtResource("3_4bbtp")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqbqk"]
+atlas = ExtResource("3_4bbtp")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_abh48"]
+font = ExtResource("6_6ivfy")
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Curve" id="Curve_y4qxd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.81386864, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -10.251439, 0.0, 0, 0]
+point_count = 3
+
+[node name="Slot" type="TextureRect"]
+texture_filter = 1
+texture = ExtResource("1_dnu4f")
+stretch_mode = 3
+script = ExtResource("2_y4qxd")
+always_on = true
+slot_textures = Dictionary[int, Texture2D]({
+0: ExtResource("1_dnu4f"),
+1: ExtResource("3_ggh6f")
+})
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_6ivfy")
+}
+autoplay = "RESET"
+
+[node name="Button" type="TextureButton" parent="."]
+z_index = 1
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(12, 12)
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_gvwq7")
+texture_pressed = SubResource("AtlasTexture_ydtxe")
+texture_hover = SubResource("AtlasTexture_rnvcr")
+texture_focused = SubResource("AtlasTexture_tqbqk")
+texture_click_mask = ExtResource("4_ggh6f")
+
+[node name="lemon_label" type="Label" parent="Button"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 28.0
+offset_bottom = 28.0
+text = "16"
+label_settings = SubResource("LabelSettings_abh48")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(16, 16)
+emitting = false
+amount = 16
+texture = ExtResource("5_y4qxd")
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+scale_amount_curve = SubResource("Curve_y4qxd")
+color = Color(1, 0.8352941, 0.25490198, 1)
+
+[node name="ComeIn" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_4bbtp")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

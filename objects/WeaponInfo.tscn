@@ -1,54 +1,298 @@
-[gd_scene load_steps=17 format=3 uid="uid://bnkbafhvk6vov"]
+[gd_scene load_steps=69 format=3 uid="uid://bnkbafhvk6vov"]
 
 [ext_resource type="Script" uid="uid://c710qvnmciljv" path="res://objects/weapon_info.gd" id="1_qxpfo"]
 [ext_resource type="Script" uid="uid://bs1snd531eiaa" path="res://objects/weapon_data.gd" id="2_lphdh"]
 [ext_resource type="PackedScene" uid="uid://yp3gajjrfax0" path="res://Weapons/popper.tscn" id="3_84krd"]
+[ext_resource type="Texture2D" uid="uid://ghoajjs7jvrj" path="res://Sprites/Weapons/Icons/PopperIcon.png" id="3_1261q"]
+[ext_resource type="Texture2D" uid="uid://b0diiijroexi3" path="res://Sprites/Popper.png" id="3_vlln1"]
 [ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="4_crfgx"]
 [ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="5_mdnfv"]
 [ext_resource type="PackedScene" uid="uid://dmewdaos7mbi7" path="res://Weapons/flamethrower.tscn" id="6_wae1d"]
+[ext_resource type="Texture2D" uid="uid://bhe75tepu5j38" path="res://Sprites/Weapons/Icons/HammerIcon.png" id="6_yqjfo"]
+[ext_resource type="Texture2D" uid="uid://dacmcp67ostew" path="res://Sprites/Weapons/HammerSheet.png" id="7_7mh2a"]
 [ext_resource type="PackedScene" uid="uid://h5xa8p12w0n8" path="res://Weapons/laser_cannon.tscn" id="7_du3r2"]
+[ext_resource type="Texture2D" uid="uid://qpatmdtigm41" path="res://Sprites/Weapons/Icons/RubberHammerIcon.png" id="8_7mh2a"]
 [ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="8_vlln1"]
 [ext_resource type="PackedScene" uid="uid://dv0cl5vw1qlm7" path="res://Weapons/remote_bomb_planter.tscn" id="9_du3r2"]
+[ext_resource type="Texture2D" uid="uid://cgoi83410us0n" path="res://Sprites/Weapons/Icons/FlamethrowerIcon.png" id="10_rc20w"]
+[ext_resource type="Texture2D" uid="uid://dueicgxfi5g36" path="res://Sprites/Weapons/RubberHammerSheet.png" id="10_v0upv"]
+[ext_resource type="Texture2D" uid="uid://dgrqvws1a01ic" path="res://Sprites/Weapons/FlameThrower.png" id="13_6wurp"]
+[ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="14_a1gae"]
+[ext_resource type="Texture2D" uid="uid://bglqnm0pcacks" path="res://Sprites/Weapons/LaserCannon1.png" id="14_gjjik"]
+[ext_resource type="Texture2D" uid="uid://b3nh64h4p8tjt" path="res://Sprites/Weapons/AeroNeedle.png" id="16_a1gae"]
+[ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="17_6xcks"]
+[ext_resource type="Texture2D" uid="uid://bw2hnegi80e5c" path="res://Sprites/Weapons/Icons/remote_bomb_icon.png" id="21_bnlo3"]
+[ext_resource type="Texture2D" uid="uid://nk7tkfc73sud" path="res://Sprites/Weapons/Icons/remote_bomb_logo_not_button.png" id="22_5j8nu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgf0h"]
+atlas = ExtResource("3_1261q")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6ebt"]
+atlas = ExtResource("3_1261q")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rc20w"]
+atlas = ExtResource("3_1261q")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqjfo"]
+atlas = ExtResource("3_1261q")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1261q"]
+atlas = ExtResource("3_vlln1")
+region = Rect2(10, 0, 37, 37)
 
 [sub_resource type="Resource" id="Resource_1261q"]
 script = ExtResource("2_lphdh")
 weapon_object = ExtResource("3_84krd")
+weapon_icon = SubResource("AtlasTexture_1261q")
+weapon_level = 0
+weapon_description = "The first weapon you get in the game. 
+A trusty and cheap weapon,
+only consumes lemon slices when you click."
+wbt_normal = SubResource("AtlasTexture_j6ebt")
+wbt_hover = SubResource("AtlasTexture_wgf0h")
+wbt_pressed = SubResource("AtlasTexture_rc20w")
+wbt_selected_overlay = SubResource("AtlasTexture_yqjfo")
 metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1gae"]
+atlas = ExtResource("6_yqjfo")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xcks"]
+atlas = ExtResource("6_yqjfo")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qohmu"]
+atlas = ExtResource("6_yqjfo")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wurp"]
+atlas = ExtResource("6_yqjfo")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnlo3"]
+atlas = ExtResource("6_yqjfo")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcmk0"]
+atlas = ExtResource("7_7mh2a")
+region = Rect2(0, 8, 44, 48)
 
 [sub_resource type="Resource" id="Resource_wgf0h"]
 script = ExtResource("2_lphdh")
 weapon_object = ExtResource("4_crfgx")
 weapon_cost = 10
+lemon_requirement = 3
+weapon_icon = SubResource("AtlasTexture_bcmk0")
+weapon_description = "Click to smash in a wider area 
+than the popper. "
+wbt_normal = SubResource("AtlasTexture_qohmu")
+wbt_hover = SubResource("AtlasTexture_6xcks")
+wbt_pressed = SubResource("AtlasTexture_6wurp")
+wbt_disabled = SubResource("AtlasTexture_a1gae")
+wbt_selected_overlay = SubResource("AtlasTexture_bnlo3")
 metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0upv"]
+atlas = ExtResource("8_7mh2a")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjjik"]
+atlas = ExtResource("8_7mh2a")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5j8nu"]
+atlas = ExtResource("8_7mh2a")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_474bi"]
+atlas = ExtResource("8_7mh2a")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4r66"]
+atlas = ExtResource("8_7mh2a")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi77r"]
+atlas = ExtResource("10_v0upv")
+region = Rect2(0, 8, 44, 48)
 
 [sub_resource type="Resource" id="Resource_j6ebt"]
 script = ExtResource("2_lphdh")
 weapon_object = ExtResource("5_mdnfv")
 weapon_cost = 10
+lemon_requirement = 5
+weapon_icon = SubResource("AtlasTexture_pi77r")
+weapon_description = "Hold down the mouse button to
+bounce higher and higher!"
+wbt_normal = SubResource("AtlasTexture_5j8nu")
+wbt_hover = SubResource("AtlasTexture_gjjik")
+wbt_pressed = SubResource("AtlasTexture_474bi")
+wbt_disabled = SubResource("AtlasTexture_v0upv")
+wbt_selected_overlay = SubResource("AtlasTexture_t4r66")
 metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mh2a"]
+atlas = ExtResource("10_rc20w")
+region = Rect2(72, 0, 24, 27)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a48b3"]
+atlas = ExtResource("10_rc20w")
+region = Rect2(24, 0, 24, 27)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xesnq"]
+atlas = ExtResource("10_rc20w")
+region = Rect2(0, 0, 24, 27)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtmrp"]
+atlas = ExtResource("10_rc20w")
+region = Rect2(48, 0, 24, 27)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24e2g"]
+atlas = ExtResource("10_rc20w")
+region = Rect2(96, 0, 24, 27)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ahqy"]
+atlas = ExtResource("13_6wurp")
+region = Rect2(0, 0, 36, 48)
 
 [sub_resource type="Resource" id="Resource_rc20w"]
 script = ExtResource("2_lphdh")
 weapon_object = ExtResource("6_wae1d")
 weapon_cost = 20
+lemon_requirement = 15
+weapon_icon = SubResource("AtlasTexture_2ahqy")
+weapon_description = "Hold the mouse button 
+to charge a flame attack!"
+wbt_normal = SubResource("AtlasTexture_xesnq")
+wbt_hover = SubResource("AtlasTexture_a48b3")
+wbt_pressed = SubResource("AtlasTexture_qtmrp")
+wbt_disabled = SubResource("AtlasTexture_7mh2a")
+wbt_selected_overlay = SubResource("AtlasTexture_24e2g")
 metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwhny"]
+atlas = ExtResource("14_a1gae")
+region = Rect2(96, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ya2p"]
+atlas = ExtResource("14_a1gae")
+region = Rect2(24, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykgsl"]
+atlas = ExtResource("14_a1gae")
+region = Rect2(0, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jql03"]
+atlas = ExtResource("14_a1gae")
+region = Rect2(48, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qiqfa"]
+atlas = ExtResource("14_a1gae")
+region = Rect2(72, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
 
 [sub_resource type="Resource" id="Resource_yqjfo"]
 script = ExtResource("2_lphdh")
 weapon_object = ExtResource("7_du3r2")
 weapon_cost = 20
+lemon_requirement = 15
+weapon_icon = ExtResource("14_gjjik")
+weapon_description = "The more you charge it, 
+the more the laser bounces."
+wbt_normal = SubResource("AtlasTexture_ykgsl")
+wbt_hover = SubResource("AtlasTexture_8ya2p")
+wbt_pressed = SubResource("AtlasTexture_jql03")
+wbt_disabled = SubResource("AtlasTexture_vwhny")
+wbt_selected_overlay = SubResource("AtlasTexture_qiqfa")
 metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_is8p2"]
+atlas = ExtResource("17_6xcks")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8m38"]
+atlas = ExtResource("17_6xcks")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsbb8"]
+atlas = ExtResource("17_6xcks")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx5q5"]
+atlas = ExtResource("17_6xcks")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_neab6"]
+atlas = ExtResource("17_6xcks")
+region = Rect2(72, 0, 24, 24)
 
 [sub_resource type="Resource" id="Resource_7mh2a"]
 script = ExtResource("2_lphdh")
 weapon_object = ExtResource("8_vlln1")
 weapon_cost = 20
+weapon_icon = ExtResource("16_a1gae")
+weapon_description = "Instantly pop ticks, but don't miss.
+It will be gone forever.
+(Very Fragile)"
+wbt_normal = SubResource("AtlasTexture_dsbb8")
+wbt_hover = SubResource("AtlasTexture_p8m38")
+wbt_pressed = SubResource("AtlasTexture_lx5q5")
+wbt_disabled = SubResource("AtlasTexture_is8p2")
+wbt_selected_overlay = SubResource("AtlasTexture_neab6")
 metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4a2t"]
+atlas = ExtResource("21_bnlo3")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf3tl"]
+atlas = ExtResource("21_bnlo3")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w81ba"]
+atlas = ExtResource("21_bnlo3")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51qp2"]
+atlas = ExtResource("21_bnlo3")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxaga"]
+atlas = ExtResource("21_bnlo3")
+region = Rect2(96, 0, 24, 24)
 
 [sub_resource type="Resource" id="Resource_vlln1"]
 script = ExtResource("2_lphdh")
 weapon_object = ExtResource("9_du3r2")
-weapon_cost = 20
+weapon_cost = 5
+lemon_requirement = 2
+weapon_icon = ExtResource("22_5j8nu")
+weapon_description = "Click to plant all your bombs, 
+then click again to detonate them."
+wbt_normal = SubResource("AtlasTexture_w81ba")
+wbt_hover = SubResource("AtlasTexture_sf3tl")
+wbt_pressed = SubResource("AtlasTexture_51qp2")
+wbt_disabled = SubResource("AtlasTexture_j4a2t")
+wbt_selected_overlay = SubResource("AtlasTexture_lxaga")
 metadata/_custom_type_script = "uid://bs1snd531eiaa"
 
 [node name="WeaponInfo" type="Node"]

@@ -1,23 +1,10 @@
 res://Game Scenes/GameMain.tscn
 res://Saved Resources/MainFirstRoundChain.tres
 res://SpriteFrame Assets/Tick.tres
+res://shaders/single_color.gdshader
 res://objects/TutorialSet - English.tres
+res://palette_swap_4.gdshader
 res://Themes/Settings1.tres
 res://shaders/tutorial_background.gdshader
-res://Scripts/noise_generator.gd
-res://Game Scenes/missile_launcher.gd
-res://Scripts/Weapon.gd
-res://Weapons/popper.tscn
-res://Game Scenes/missile_tracking_indicator.gd
-res://Weapons/missile_tracking_indicator.tscn
-res://Game Scenes/rocket.gd
-res://Weapons/remote_bomb.tscn
-res://Weapons/rocket_missile.tscn
-res://Scripts/challenge_balloon.gd
-res://Scripts/Ticks/TeleportTick.gd
+res://Scripts/GameManager.gd
 res://Game Scenes/ShopManager.gd
-res://Game Scenes/table_top.gd
-res://Weapons/remote_bomb_planter.tscn
-res://objects/ShopButtons/weapon_button.tscn
-res://shaders/single_color.gdshader
-res://palette_swap_4.gdshader

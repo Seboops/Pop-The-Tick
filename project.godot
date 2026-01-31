@@ -28,6 +28,8 @@ CursorManager="*res://Scripts/cursor_manager.gd"
 SettingsManager="*res://settings_manager.gd"
 DebugModeHandler="*res://Scripts/debug_mode_handler.gd"
 TutorialProgressManager="*res://tutorial_progress_manager.gd"
+WeaponInfo="*res://objects/WeaponInfo.tscn"
+UpgradeInformation="*res://objects/UpgradeInformation.tscn"
 
 [display]
 

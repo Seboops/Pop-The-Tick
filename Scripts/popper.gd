@@ -26,7 +26,7 @@ func _switch_weapon(newWeapon = GameManager.popper):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _process(_delta):
-	$EndlagTime.wait_time = normalEndlagTime * pow(0.8,GameManager.upgradeLevels[GameManager.upgradeNames.PopperCooldownDecrease])
+	$EndlagTime.wait_time = normalEndlagTime * pow((1/1.1),GameManager.upgradeLevels[UpgradeInfoClass.UPGRADES.POPPER_COOLDOWN_DECREASE])
 	if get_node_or_null("Ring") != null:
 		$Ring.scale = Vector2.ONE * ($PopTime.time_left + 0.14)
 		$Ring.modulate.a = (0.6 - $PopTime.time_left) * 2

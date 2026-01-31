@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://cgcyy0clcu4jb"]
+[gd_scene load_steps=9 format=3 uid="uid://cgcyy0clcu4jb"]
 
 [ext_resource type="Script" uid="uid://cmeqy0yxr2avu" path="res://Game Scenes/remote_bomb.gd" id="1_7esis"]
 [ext_resource type="Image" uid="uid://b0fm1wnnsfu15" path="res://Sprites/Particles/ScorchMarks.png" id="2_lbmro"]
 [ext_resource type="AudioStream" uid="uid://wn4s38x7xi26" path="res://Sounds/fusion_gun_backfire.ogg" id="3_3kaph"]
-[ext_resource type="Texture2D" uid="uid://dsv66j572sv2r" path="res://Sprites/UI/TinyGrapefruit.png" id="4_vlf8o"]
+[ext_resource type="Texture2D" uid="uid://ddeavox1hl0ij" path="res://Sprites/Weapons/remote_bomb_light.png" id="3_vlf8o"]
+[ext_resource type="Texture2D" uid="uid://d075ujikoiosm" path="res://Sprites/Weapons/remote_bomb.png" id="4_lbmro"]
 [ext_resource type="Texture2D" uid="uid://qidcb5p52fkc" path="res://Sprites/Particles/ScorchMarks_texture.png" id="5_lbmro"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3hbvo"]
@@ -19,6 +20,10 @@ script = ExtResource("1_7esis")
 explosion_image = ExtResource("2_lbmro")
 metadata/_custom_type_script = "uid://0pvirhkp05l"
 
+[node name="light" type="Sprite2D" parent="."]
+z_index = 10
+texture = ExtResource("3_vlf8o")
+
 [node name="Area2D" type="Area2D" parent="."]
 scale = Vector2(2, 2)
 collision_layer = 0
@@ -31,7 +36,8 @@ stream = ExtResource("3_3kaph")
 bus = &"Sound Effects"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("4_vlf8o")
+z_index = -1
+texture = ExtResource("4_lbmro")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 emitting = false

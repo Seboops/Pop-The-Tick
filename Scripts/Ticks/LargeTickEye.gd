@@ -4,7 +4,7 @@ var dead = false
 var fireLemonJuiceIncrease = 1
 var fireLemonIncrease = 0
 
-@onready var GameManager = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager = GameManagerClass.get_game_manager(self)
 @export var otherEye : Node2D
 # Called when the node enters the scene tree for the first time.
 func _onPop(lemonJuiceIncrease = 1, lemonsIncrease = 0,damage : int = 1): # bool is for pop sound

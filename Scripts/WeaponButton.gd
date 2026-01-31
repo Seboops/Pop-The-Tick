@@ -1,6 +1,6 @@
 extends TextureButton
 class_name WeaponButton
-@onready var GameManager : GameManagerClass = %GameManager
+@onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 @export var weapon : PackedScene #willberemovedlater # why though
 @export_multiline var tutorial_text : String = ""
 @export var lemonRequirement : int
@@ -11,7 +11,7 @@ class_name WeaponButton
 @export var removed_from_game : bool = false ## for weapons that just can't make the cut; it won't appear ever 
 @export var increaseMultiplier : float = 1
 @export var remove_one_shot_on_upgrade : bool
-@export var remove_one_shot_upgrade_ID : int = -1
+@export var remove_one_shot_upgrade_ID : UpgradeInfoClass.UPGRADES
 @export var one_shot_label_to_remove : TextureRect
 @export var one_shot_removal_particle : CPUParticles2D
 func ready():
@@ -27,14 +27,14 @@ func _process(_delta):
 		isDisabled = false
 	if(isDisabled): visible = false
 	
-	if remove_one_shot_on_upgrade and one_shot and GameManager.upgradeLevels[remove_one_shot_upgrade_ID] > 0:
-		one_shot = false
-		one_shot_label_to_remove.visible = false
-		one_shot_removal_particle.emitting = true
+	#if remove_one_shot_on_upgrade and one_shot and GameManager.upgradeLevels[remove_one_shot_upgrade_ID] > 0:
+		#one_shot = false
+		#one_shot_label_to_remove.visible = false
+		#one_shot_removal_particle.emitting = true
 
 func _switchWeapon():
 	if(GameManager.lemons < lemonRequirement): return
-	GameManager.switch_weapon(weapon,tutorial_text)
+	GameManager.switch_weapon(weapon)
 	hiddenLemonRequirement *= increaseMultiplier
 	lemonRequirement = roundi(hiddenLemonRequirement)
 	if(one_shot): isDisabled = true

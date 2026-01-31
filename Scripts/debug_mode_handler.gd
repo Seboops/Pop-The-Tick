@@ -18,6 +18,8 @@ var changeSpawnTime := false
 var musicLevel := 1
 var TenSecondChallengeDelay := false
 
+var AlwaysShop:= false
+
 var ChangeTickWeights := false
 var tickWeights = [1,0,0,0,0,0.1]
 enum tickID {normal,teleport,armored,giant,splitter,golden}

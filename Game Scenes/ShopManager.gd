@@ -5,48 +5,81 @@ class_name ShopManager
 var instantiatedButtons : Array[ShopButton]
 @export var amountOfButtonsToSpawn : int
 @onready var buttonContainer : Control = $ButtonContainer
-@export var button_scenes_in_upgrade_id_order : Array[PackedScene]
 @export var button_scenes : Dictionary[GameManagerClass.upgradeNames,PackedScene]
-@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 @onready var description : Label = $Description
 @onready var cost_text_control : Control = get_node("Cost Text Control")
-var selectedPurchaseType : int = -1
 
+@export var upgrade_button : PackedScene
+@export var weapon_button : PackedScene
+
+var selectedPurchaseType : int = -1:
+	set(value):
+		selectedPurchaseType = value
+		selected_weapon_not_upgrade = false
+var selectedWeaponType : int = -1:
+	set(value):
+		selectedWeaponType = value
+		selected_weapon_not_upgrade = true
+var selected_weapon_not_upgrade : bool = false
 
 func _ready() -> void:
-	var availableButtons : Dictionary[GameManagerClass.upgradeNames,PackedScene] = button_scenes.duplicate()
-	var availableButtonIDs = button_scenes.keys()
-	var availableButtonIDsReversed = availableButtonIDs
-	availableButtonIDsReversed.reverse()
-	for buttonID : GameManagerClass.upgradeNames in availableButtonIDsReversed:
-		
-		if GameManager.upgradeLevels[buttonID] > GameManager.purchaseAmountLimit[buttonID]:
-			if availableButtons.size() > 1: availableButtons.erase(buttonID)
+	#for buttonID : GameManagerClass.upgradeNames in availableButtonIDs:
+		#
+		#if GameManager.upgradeLevels[buttonID] > GameManager.purchaseAmountLimit[buttonID]:
+			#if availableButtons.size() > 1: availableButtons.erase(buttonID)
+	var valid_upgrades = UpgradeInformation.upgrade_data.keys().filter(GameManager.upgrade_viable)
+	var strict_valid_upgrades = UpgradeInformation.upgrade_data.keys().filter(func(value): GameManager.upgrade_viable(value,true))
+	var valid_weapons = WeaponInfo.weapon_data.keys().filter(GameManager.weapon_id_viable)
+	print("valid upgrades" + str(valid_upgrades))
+	print("valid weapons" + str(valid_weapons))
+	
+	var amount_of_strict_upgrades = 1
+	var amount_of_strict_upgrades_spawned = 0
 	for i : int in amountOfButtonsToSpawn:
-		var pickedButton : int = availableButtons.keys().pick_random()
-		var instantiatedButton : ShopButton = availableButtons[pickedButton].instantiate()
-		buttonContainer.add_child.call_deferred(instantiatedButton)
-		if availableButtons.size() > 1: availableButtons.erase(pickedButton)
-		instantiatedButton.shopManager = self
+		print("valid upgrades" + str(valid_upgrades))
+		print("valid weapons" + str(valid_weapons))
+		var spawn_weapons_instead_of_upgrade = randi_range(1, valid_upgrades.size()+valid_weapons.size()) > valid_upgrades.size()
+		if !spawn_weapons_instead_of_upgrade:
+			if valid_upgrades.size() > 0:
+				var selectedButtonID = randi_range(0,valid_upgrades.size()-1)
+				var pickedButton : UpgradeInfoClass.UPGRADES = valid_upgrades[selectedButtonID]
+				var instantiatedButton : UpgradeButtonShop = upgrade_button.instantiate()
+				instantiatedButton.upgrade_id = pickedButton
+				buttonContainer.add_child.call_deferred(instantiatedButton)
+				valid_upgrades.remove_at(selectedButtonID)
+				instantiatedButton.shopManager = self
+		else:
+			if valid_weapons.size() > 0:
+				var selectedButtonID = randi_range(0,valid_weapons.size()-1)
+				var pickedButton : WeaponInfoClass.WEAPON_TYPES = valid_weapons[selectedButtonID]
+				var instantiatedButton : WeaponButtonShop = weapon_button.instantiate()
+				instantiatedButton.weapon_id = pickedButton
+				buttonContainer.add_child.call_deferred(instantiatedButton)
+				valid_weapons.remove_at(selectedButtonID)
+				instantiatedButton.shopManager = self
 
 func _process(_delta : float):
-	if selectedPurchaseType >= 0:
-		cost_text_control.numberToDisplay = maxi(0,GameManager.purchaseGrapefruitCost[selectedPurchaseType])
+	if selectedPurchaseType >= 0 or selectedWeaponType >= 0:
+		if selected_weapon_not_upgrade:
+			var cost = WeaponInfo.weapon_data[selectedWeaponType].weapon_cost
+			cost_text_control.numberToDisplay = maxi(0,cost)
+		else:
+			cost_text_control.numberToDisplay = maxi(0,GameManager.get_cost_of_purchase(selectedPurchaseType))
 
 func _purchase() -> void:
+	if selected_weapon_not_upgrade:
+		_purchase_weapon()
+		return
 	if selectedPurchaseType < 0:
 		description.text = "You haven't selected anything silly!".to_upper()
 		return
-	if GameManager.upgradeLevels[selectedPurchaseType] >= GameManager.purchaseAmountLimit[selectedPurchaseType]:
+	if GameManager.upgradeLevels[selectedPurchaseType] >= UpgradeInformation.upgrade_data[selectedPurchaseType].maximum_level:
 		description.text = "You've reached the upgrade limit
 		for that".to_upper()
 		$BuyFail.play()
 	else:
-		print("testingPurchases")
-		print(GameManager.lemons)
-		print(GameManager.purchaseGrapefruitCost[selectedPurchaseType])
-		print(selectedPurchaseType)
-		if GameManager.grapefruits >= GameManager.purchaseGrapefruitCost[selectedPurchaseType]:
+		if GameManager.grapefruits >= GameManager.get_cost_of_purchase(selectedPurchaseType):
 			var success : bool = GameManager.purchase(selectedPurchaseType)
 			print("success: " + str(success))
 			if success:
@@ -57,6 +90,15 @@ func _purchase() -> void:
 			description.text = "Not Enough Grapefruits To Buy!".to_upper()
 			$BuyFail.play()
 
+func _purchase_weapon():
+	print("weapon purchase results: " + str(GameManager.purchase_weapon(selectedWeaponType)))
+
+func _select_weapon(weapon_id : int):
+	var weapon_data : WeaponData = WeaponInfo.weapon_data[weapon_id]
+	selectedPurchaseType = weapon_id
+	selected_weapon_not_upgrade = true
+	description.text = weapon_data.weapon_description.to_upper()
+	
 
 func _leave() -> void:
 	GameManager._onShopLeave()

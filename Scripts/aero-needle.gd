@@ -99,8 +99,7 @@ func _on_lemon_deplete():
 func shatter():
 	shattered = true
 	Input.set_custom_mouse_cursor(GameManager.BigCursor)
-	if GameManager.weaponButtonContainer.get_node("AeroNeedleButton"):
-		GameManager.weaponButtonContainer.get_node("AeroNeedleButton").isDisabled = true
+	GameManager.weapon_slots.remove_weapon_from_all_slots(WeaponInfoClass.WEAPON_TYPES.FAST_POPPER)
 	$AnimatedSprite2D.visible = false
 	$Break.emitting = true
 	$Fin.emitting = true

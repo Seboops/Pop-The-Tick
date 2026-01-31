@@ -1,6 +1,6 @@
 extends Node2D
 class_name Tick
-@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 var targetPosition := Vector2.ZERO
 var oldPosition : Vector2
 
@@ -105,7 +105,7 @@ func _overeat():
 	dead = true
 	tick_animated_sprite.play("overeat")
 	tick_animated_sprite.animation_finished.connect(stainOvereat)
-	get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)
+	GameManager._onHurtPlayer(1)
 	var splat : Node2D = overeatSplatObject.instantiate()
 	var splat_directory = GameManager.splat_directory
 	splat_directory.add_child(splat)

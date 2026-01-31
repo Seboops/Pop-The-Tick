@@ -80,6 +80,7 @@ var max_challenge_delay : float =  300
 var min_challenge_length : float = 60
 var max_challenge_length : float  = 80
 
+
 #Shop Variables
 var yearnsForTheShop : bool = false
 var inShop = false
@@ -87,17 +88,21 @@ var grapefruits : int
 var grapefruitsDiscovered : int
 @export var ShopObject : PackedScene
 @export var ShopSpawnLocation : Control
-var purchaseGrapefruitCost : Array[int] = [2,5,5,100]
-var purchaseGrapefruitMultiplier : Array[float] = [1.5,1.5,1.5,0]
+#var purchaseGrapefruitCost : Array[int] = [2,5,5,100]
+#var purchaseGrapefruitMultiplier : Array[float] = [1.5,1.5,1.5,0]
 ## The Limit of how many times you can buy an upgrade
-var purchaseAmountLimit : Array[int] = [10,9,20,1]
+#var purchaseAmountLimit : Array[int] = [10,9,20,1]
 enum upgradeNames {PopperCooldownDecrease,HammerCooldownDecrease,MoreGoldens,NonSingleLaser}
 
 
 
 
+#weapon slots
+@export var weapon_slots : WeaponSlotContainer
+enum WEAPON_PURCHASE_RESULT {SUCCESS,TOO_EXPENSIVE,SLOTS_FULL,HAS_DUPLICATE}
+
 ## How many upgrades you currently have, all start at 0 at the beginning of the game.
-var upgradeLevels : Array[int] = [0,0,0,0]
+var upgradeLevels : Dictionary[UpgradeInfoClass.UPGRADES,int]
 var upgradeLevelsDictionary : Dictionary[String,int] = {PopperCooldownDecrease = 0}
 
 var ticksCountedForComboIndicator : int = 0
@@ -109,8 +114,16 @@ var comboIndicator : PackedScene = load("res://objects/combo_indicator.tscn")
 @export var tutorial_set : TutorialSet
 @export var tutorial_display : TutorialDisplay
 
+## yourself: the node calling the function
+static func get_game_manager(yourself : Node) -> GameManagerClass:
+	return yourself.get_tree().current_scene.get_node("GameManager")
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	upgradeLevels.clear()
+	for key in UpgradeInformation.UPGRADES.values():
+		print("initializing key:" + str(key as int))
+		upgradeLevels.set(key,0)
 	if load_on_start:
 		if load_game(save_path) != Error.OK:
 			process_round_data(roundChain.rounds[0])
@@ -124,7 +137,6 @@ func _ready():
 	challengeTimer.wait_time = randf_range(min_challenge_delay,max_challenge_delay)
 	print(challengeTimer.wait_time)
 	challengeTimer.start()
-	print("purchaseGrapefruitCost: " + str(purchaseGrapefruitCost))
 	if(DebugModeHandler.enableDebug):
 		_debugSetup()
 
@@ -424,7 +436,7 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
 		if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
 			chosenTick = teleportTick
 		#Upgrade Stuff
-		var goldenWeightProcess = goldenWeight + (upgradeLevels[upgradeNames.MoreGoldens] * 0.05) 
+		var goldenWeightProcess = goldenWeight + (upgradeLevels[UpgradeInfoClass.UPGRADES.MORE_GOLDENS] * 0.5) 
 		if(randf_range(0,100) < goldenWeightProcess ): chosenTick = goldenTick
 		
 		var spawnedTick = chosenTick.instantiate()
@@ -488,7 +500,8 @@ func _debugProcess():
 		lemons = 9999999999
 	if DebugModeHandler.changeSpawnTime:
 		spawnTimer.wait_time = DebugModeHandler.tickSpawnTime
-
+	if DebugModeHandler.AlwaysShop:
+		_wantShop()
 func challengeProcess(delta : float):
 	if inChallenge and challengeEffect == CHALLENGE_EFFECTS.FAST_TICK_MOVE:
 		Tick.moveSpeedStaticMultiplierForChallenge = 2
@@ -565,12 +578,82 @@ func _enterShop():
 	inShop = true
 	
 
-func purchase(purchaseType : int) -> bool:
-	if grapefruits < purchaseGrapefruitCost[purchaseType]: return false
-	if upgradeLevels[purchaseType] >= purchaseAmountLimit[purchaseType]: return false
-	decrease_grapefruits(purchaseGrapefruitCost[purchaseType])
-	purchaseGrapefruitCost[purchaseType] = roundi(purchaseGrapefruitCost[purchaseType] *  purchaseGrapefruitMultiplier[purchaseType])
+func get_cost_of_purchase(purchaseType : UpgradeInfoClass.UPGRADES):
+	var upgrade_data = UpgradeInformation.upgrade_data[purchaseType]
+	
+	return floori(pow(upgrade_data.cost_multiplier,upgradeLevels[purchaseType])*upgrade_data.initial_cost)
+
+func purchase(purchaseType : UpgradeInfoClass.UPGRADES) -> bool:
+	if grapefruits < get_cost_of_purchase(purchaseType): return false
+	if upgradeLevels[purchaseType] >= UpgradeInformation.upgrade_data[purchaseType].maximum_level: return false
+	decrease_grapefruits(get_cost_of_purchase(purchaseType))
 	upgradeLevels[purchaseType] += 1
+	return true
+
+## tries to purchase a weapon of a certain ID. If it is too expensive, 
+func purchase_weapon(weapon_id : WeaponInfo.WEAPON_TYPES) -> WEAPON_PURCHASE_RESULT:
+	var purchasing_weapon_data : WeaponData = WeaponInfo.weapon_data[weapon_id]
+	if purchasing_weapon_data.weapon_cost > grapefruits:
+		return  WEAPON_PURCHASE_RESULT.TOO_EXPENSIVE
+	match purchasing_weapon_data.weapon_level:
+		WeaponInfoClass.WEAPON_LEVELS.DEFAULT_WEAPON:
+			if weapon_slots.level_one_weapon != weapon_id:
+				weapon_slots.level_one_weapon = weapon_id
+		WeaponInfoClass.WEAPON_LEVELS.SPECIAL_WEAPON:
+			if weapon_slots.level_two_weapons.has(weapon_id):
+				return WEAPON_PURCHASE_RESULT.HAS_DUPLICATE
+			
+			var was_set : bool = false
+			for i in weapon_slots.level_two_weapons.size():
+				if weapon_slots.level_two_weapons[i] < 0:
+					weapon_slots.level_two_weapons[i] = weapon_id
+					was_set = true
+					break;
+			if !was_set && weapon_slots.level_two_weapons.size() < weapon_slots.amount_of_level_two_slots:
+				weapon_slots.level_two_weapons.append(weapon_id)
+				was_set = true
+			if !was_set: return WEAPON_PURCHASE_RESULT.SLOTS_FULL
+	weapon_slots.update_slots()
+	decrease_grapefruits(purchasing_weapon_data.weapon_cost)
+	return WEAPON_PURCHASE_RESULT.SUCCESS
+
+func weapon_slots_contain(weapon_id : WeaponInfo.WEAPON_TYPES):
+	if weapon_slots.level_one_weapon == weapon_id: return true
+	if weapon_slots.level_two_weapons.has(weapon_id): return true
+	return false
+func weapon_id_viable(weapon_id : WeaponInfoClass.WEAPON_TYPES) -> bool:
+	var viability_weapon_data : WeaponData = WeaponInfo.weapon_data[weapon_id]
+	if weapon_slots.level_one_weapon == weapon_id: 
+		print("level 1 weapon is duplicated")
+		return false
+	if weapon_slots.level_two_weapons.has(weapon_id): 
+		print("level_two_weapons has weapon_id")
+		return false
+	
+	if viability_weapon_data.weapon_level == WeaponInfoClass.WEAPON_LEVELS.SPECIAL_WEAPON:
+		if weapon_slots.level_two_weapons.filter(func(val) -> bool: return val >= 0).size() >= weapon_slots.amount_of_level_two_slots:
+			print("weapon slots full, " + str(weapon_slots.level_two_weapons.filter(func(val) -> bool: return val >= 0).size()))
+			return false
+		if weapon_slots.level_two_weapons.has(weapon_id):
+			print("already has weapon")
+			return false
+	
+	return true
+## strict means it will try to account for grapefruit balance
+func upgrade_viable(upgrade_id : UpgradeInfoClass.UPGRADES, strict : bool) -> bool:
+	var viability_upgrade_data : UpgradeData = UpgradeInformation.upgrade_data[upgrade_id]
+	if upgradeLevels[upgrade_id] > viability_upgrade_data.maximum_level:
+		return false
+	if viability_upgrade_data.requires_weapon:
+		var weapon_required = viability_upgrade_data.weapon_requirement
+		var contains : bool = false
+		if weapon_slots.level_one_weapon == weapon_required: contains = true
+		if weapon_slots.level_two_weapons.has(weapon_required): contains = true
+		if !contains: return false
+	
+	if strict:
+		if viability_upgrade_data.initial_cost > grapefruits:
+			return false
 	return true
 
 func _onShopLeave():
@@ -613,10 +696,6 @@ func display_tutorial(tutorial_id : TutorialSet.TUTORIAL_IDS, force : bool = fal
 	tutorials_retrieved[tutorial_id] = true
 	TutorialProgressManager.tutorials_seen = tutorials_retrieved
 
-func switch_weapon(weapon : PackedScene, tutorial_text : String):
+func switch_weapon(weapon : PackedScene):
 	weapon_container.get_child(0)._switch_weapon(weapon)
-	weapon_tutorial_text.tutorial_text = tutorial_text
-
-
-func _on_hammer_button_pressed() -> void:
-	display_tutorial(TutorialSet.TUTORIAL_IDS.HAMMER)
+	#weapon_tutorial_text.tutorial_text = tutorial_text

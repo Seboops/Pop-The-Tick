@@ -98,6 +98,8 @@ collide_with_areas = true
 collide_with_bodies = false
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+monitorable = false
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("SegmentShape2D_rdtwm")

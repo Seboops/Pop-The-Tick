@@ -1,0 +1,73 @@
+[gd_scene load_steps=13 format=3 uid="uid://cyg5ibxa8rto7"]
+
+[ext_resource type="Texture2D" uid="uid://que6467bc12w" path="res://Sprites/UI/Shop/PurchaseIcons/empty_shop_button.png" id="1_5fnui"]
+[ext_resource type="Texture2D" uid="uid://st2vqkqqa2b4" path="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsSelectionRing.png" id="2_4lx63"]
+[ext_resource type="BitMap" uid="uid://c471sln53m66i" path="res://Sprites/UI/Shop/PurchaseIcons/PurchaseIconsClickMask.png" id="3_rljg2"]
+[ext_resource type="Script" uid="uid://bbdfycnt0i3yy" path="res://objects/ShopButtons/upgrade_button.gd" id="4_5fnui"]
+[ext_resource type="Texture2D" uid="uid://c8mysbgb60gfy" path="res://Sprites/UI/Shop/PurchaseIcons/ShopVisibilityMask.png" id="5_h2f80"]
+[ext_resource type="Texture2D" uid="uid://b6xigqp5xd6ro" path="res://Sprites/UI/Shop/PurchaseIcons/HammerCooldownDecrease_solo.png" id="6_4lx63"]
+[ext_resource type="Shader" uid="uid://bt37e1b6gm108" path="res://shaders/single_color.gdshader" id="7_s0ycn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlw4t"]
+atlas = ExtResource("1_5fnui")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmxra"]
+atlas = ExtResource("1_5fnui")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx1dq"]
+atlas = ExtResource("1_5fnui")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0rkd"]
+atlas = ExtResource("1_5fnui")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cx1dq"]
+shader = ExtResource("7_s0ycn")
+shader_parameter/color = Color(0.4509804, 0.09019608, 0.1764706, 1)
+
+[node name="Upgrade" type="TextureButton" node_paths=PackedStringArray("shadow_texture")]
+texture_filter = 1
+texture_normal = SubResource("AtlasTexture_rlw4t")
+texture_pressed = SubResource("AtlasTexture_fmxra")
+texture_hover = SubResource("AtlasTexture_cx1dq")
+texture_disabled = SubResource("AtlasTexture_y0rkd")
+texture_focused = ExtResource("2_4lx63")
+texture_click_mask = ExtResource("3_rljg2")
+script = ExtResource("4_5fnui")
+shadow_color_disabled = Color(0, 0, 0, 0)
+shadow_color_normal = Color(0.4509804, 0.09019608, 0.1764706, 1)
+shadow_color_hover = Color(0.7058824, 0.1254902, 0.16470589, 1)
+shadow_color_pressed = Color(0.23137255, 0.09019608, 0.14509805, 1)
+shadow_texture = NodePath("ShopVisibilityMask/MainUpgradeTexture/Shadow")
+
+[node name="ShopVisibilityMask" type="TextureRect" parent="."]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_h2f80")
+
+[node name="MainUpgradeTexture" type="TextureRect" parent="ShopVisibilityMask"]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("6_4lx63")
+stretch_mode = 3
+
+[node name="Shadow" type="TextureRect" parent="ShopVisibilityMask/MainUpgradeTexture"]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_cx1dq")
+layout_mode = 0
+offset_top = 2.0
+offset_right = 48.0
+offset_bottom = 50.0
+texture = ExtResource("6_4lx63")
+stretch_mode = 3
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

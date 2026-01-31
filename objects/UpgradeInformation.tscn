@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3 uid="uid://i8g8xynt6bwi"]
+
+[ext_resource type="Script" uid="uid://dc3bmwf2x3n4d" path="res://objects/upgrade_information.gd" id="1_nq8ve"]
+[ext_resource type="Script" uid="uid://8m3sr26afhg0" path="res://Scripts/upgrade_data.gd" id="2_apm08"]
+[ext_resource type="Texture2D" uid="uid://cp7gnkcumdo80" path="res://Sprites/UI/Shop/PurchaseIcons/PopperCooldownDecrease_solo.png" id="3_krre7"]
+[ext_resource type="Texture2D" uid="uid://b6xigqp5xd6ro" path="res://Sprites/UI/Shop/PurchaseIcons/HammerCooldownDecrease_solo.png" id="4_n8ixg"]
+[ext_resource type="Texture2D" uid="uid://d2qdiapb6qjws" path="res://Sprites/UI/Shop/PurchaseIcons/GoldenChanceUp_solo.png" id="5_tdqou"]
+[ext_resource type="Texture2D" uid="uid://cyu25gbkj1ggr" path="res://Sprites/UI/Shop/PurchaseIcons/EndlessLaser_solo.png" id="6_bija7"]
+
+[sub_resource type="Resource" id="Resource_vqcet"]
+script = ExtResource("2_apm08")
+name = "Popper Cooldown"
+description = "The popper's cooldown is 10% faster."
+initial_cost = 2
+cost_multiplier = 1.5
+maximum_level = 10
+upgrade_icon = ExtResource("3_krre7")
+requires_weapon = true
+metadata/_custom_type_script = "uid://8m3sr26afhg0"
+
+[sub_resource type="Resource" id="Resource_apm08"]
+script = ExtResource("2_apm08")
+name = "Hammer Speed"
+description = "The Hammer is 5% faster."
+initial_cost = 2
+cost_multiplier = 1.5
+maximum_level = 9
+upgrade_icon = ExtResource("4_n8ixg")
+requires_weapon = true
+weapon_requirement = 1
+metadata/_custom_type_script = "uid://8m3sr26afhg0"
+
+[sub_resource type="Resource" id="Resource_pps55"]
+script = ExtResource("2_apm08")
+name = "More Goldens"
+description = "Adds +0.5% chance for a tick to be golden."
+initial_cost = 5
+cost_multiplier = 1.5
+maximum_level = 20
+upgrade_icon = ExtResource("5_tdqou")
+metadata/_custom_type_script = "uid://8m3sr26afhg0"
+
+[sub_resource type="Resource" id="Resource_85a1n"]
+script = ExtResource("2_apm08")
+name = "Laser Cannon Bounces"
+description = "Makes the laser bounce one additional time."
+initial_cost = 10
+cost_multiplier = 1.5
+maximum_level = 15
+upgrade_icon = ExtResource("6_bija7")
+requires_weapon = true
+weapon_requirement = 4
+metadata/_custom_type_script = "uid://8m3sr26afhg0"
+
+[node name="UpgradeInformation" type="Node"]
+script = ExtResource("1_nq8ve")
+upgrade_data = Dictionary[int, ExtResource("2_apm08")]({
+0: SubResource("Resource_vqcet"),
+1: SubResource("Resource_apm08"),
+2: SubResource("Resource_pps55"),
+3: SubResource("Resource_85a1n")
+})

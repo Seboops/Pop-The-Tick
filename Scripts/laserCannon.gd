@@ -11,7 +11,7 @@ var reflectionPower = 50
 var raycast : RayCast2D
 var lemonDepleteTimer : Timer
 var depletionTimeMultiplier = 2
-var maxCharge = 6
+var maxCharge = 1
 
 var removing = false
 var nextWeapon : PackedScene
@@ -48,15 +48,17 @@ func _process(delta):
 		#chargedPower += 1 / lemonDepleteTimer.wait_time * delta * 0.2
 		chargeProgress += delta * distanceToMouse * (1/timeToChargeToFull) * 0.01
 		chargeProgress = clampf(chargeProgress,0,1)
-		chargedPower = lerpf(0,maxCharge,chargeProgress)
-		chargedPower = clampf(chargedPower,0,maxCharge)
+		
+		var real_max_charge = maxCharge + GameManager.upgradeLevels[UpgradeInfoClass.UPGRADES.LASER_BOUNCES]
+		chargedPower = lerpf(0,chargedPower + 1,chargeProgress)
+		chargedPower = clampf(chargedPower,0,real_max_charge)
 		if(lemonDepleteTimer.time_left > lemonDepleteTimer.wait_time): lemonDepleteTimer.start()
 		$chargeSound.pitch_scale = clampf(chargeProgress * 8,0.01,chargeProgress * 8)
 		$AnimatedSprite2D.speed_scale = $chargeSound.pitch_scale
 		reflectionPower = floor(chargedPower)
 		aimIndicator.visible = true
 		aimIndicator.global_position = get_global_mouse_position()
-		aimIndicator.frame = chargedPower
+		aimIndicator.frame = clamp(chargedPower,0,aimIndicator.vframes * aimIndicator.hframes)
 	else:
 		position = get_global_mouse_position()
 		aimIndicator.visible = false
@@ -116,10 +118,10 @@ func _restore_movement():
 
 
 func _on_lemon_deplete(forceDeplete = false):
-	if(GameManager.lemons == 0): 
+	if(GameManager.lemons <= 0): 
 		_switch_weapon()
 		return
-	if(reflectionPower != maxCharge || forceDeplete): GameManager.lemons -= 1
+	if(reflectionPower != maxCharge || forceDeplete): GameManager._increase_lemons(-1)
 	
 
 func _switch_weapon(newWeapon = GameManager.popper):

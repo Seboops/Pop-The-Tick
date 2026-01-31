@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3 uid="uid://dhcnu6dy8a7lt"]
+
+[ext_resource type="Script" uid="uid://chy0wbcx8ai5q" path="res://Game Scenes/missile_launcher.gd" id="1_bglht"]
+[ext_resource type="PackedScene" uid="uid://cb7k7f5leitkk" path="res://Weapons/missile_tracking_indicator.tscn" id="2_3q0vw"]
+[ext_resource type="PackedScene" uid="uid://b66nj6j5rlbem" path="res://Weapons/rocket_missile.tscn" id="3_udoe7"]
+[ext_resource type="Texture2D" uid="uid://cnq1v3l3xqus7" path="res://Sprites/UI/ButtonHover.png" id="4_db3vf"]
+[ext_resource type="AudioStream" uid="uid://c3wfpsyid6cfo" path="res://Sounds/Lemon Juice/LemonJuice1.wav" id="5_1rp43"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nr85p"]
+
+[node name="MissileLauncher" type="Node2D"]
+script = ExtResource("1_bglht")
+missile_tracking_indicator = ExtResource("2_3q0vw")
+missile = ExtResource("3_udoe7")
+metadata/_custom_type_script = "uid://0pvirhkp05l"
+
+[node name="Remote" type="Sprite2D" parent="."]
+texture = ExtResource("4_db3vf")
+
+[node name="Area2D" type="Area2D" parent="Remote"]
+scale = Vector2(9.18, 9.18)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Remote/Area2D"]
+shape = SubResource("CircleShape2D_nr85p")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_1rp43")

@@ -20,7 +20,6 @@ var teleported = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	GameManager = get_tree().current_scene.get_node("GameManager")
 	targetPosition.x = round(randf_range(-100,100))
 	targetPosition.y = round(randf_range(-100,100))
 	oldPosition = position
@@ -103,7 +102,7 @@ func _process(delta):
 		dead = true
 		$AnimatedSprite2D.modulate.a = 1
 		$AnimatedSprite2D.play("overeat")
-		get_tree().current_scene.get_node("GameManager")._onHurtPlayer(1)
+		GameManager._onHurtPlayer(1)
 		
 
 

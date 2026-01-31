@@ -1,7 +1,8 @@
 extends Weapon
 
 @export var bomb : PackedScene
-@onready var planter : Sprite2D = $Planter
+@onready var remote : Sprite2D = $remote
+@onready var bomb_display : Sprite2D = $bomb_location
 var planted_bombs : int = 0
 var max_bombs = 2
 
@@ -16,13 +17,26 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	planter.global_position = get_global_mouse_position()
-
+	
+	remote.global_position = get_global_mouse_position()
+	if mouseDown:
+		remote.frame = 1
+	else:
+		remote.frame = 0
+	bomb_display.global_position = get_global_mouse_position()
+	
+	if planted_bombs >= max_bombs or GameManager.lemons <= 0:
+		remote.visible = true
+		bomb_display.visible = false
+	else:
+		remote.visible = false
+		bomb_display.visible = true
 
 func _on_mouse_pressed():
-	if planted_bombs < max_bombs:
+	if planted_bombs < max_bombs and GameManager.lemons > 0:
 		var bomb_instance = bomb.instantiate()
 		if bomb_instance is RemoteBomb:
+			GameManager._increase_lemons(-1)
 			bomb_instance.global_position = get_global_mouse_position()
 			add_child.call_deferred(bomb_instance)
 			detonate.connect(bomb_instance.detonate)

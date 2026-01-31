@@ -1,14 +1,14 @@
+Sprite2D
+AudioStreamPlayer
 TextureRect
+Label
+CPUParticles2D
+AnimationPlayer
+HBoxContainer
+Control
 CollisionShape2D
 Area2D
-AudioStreamPlayer
 AnimatedSprite2D
-CPUParticles2D
-Sprite2D
 NoiseGenerator
 Weapon
 RayCast2D
-Button
-Node2D
-Timer
-Label      - Matches the "text" keyword.

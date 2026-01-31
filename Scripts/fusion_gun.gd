@@ -135,7 +135,7 @@ func _on_overcharge_timer_timeout() -> void:
 
 func update_lighting() -> void:
 	lightning.look_at(lightningTargetPosition)
-	lightning.scale.x = (lightning.global_position - lightningTargetPosition).length() / lightning.sprite_frames.get_frame_texture(lightning.animation,lightning.frame_progress).get_width()
+	lightning.scale.x = roundi((lightning.global_position - lightningTargetPosition).length() / lightning.sprite_frames.get_frame_texture(lightning.animation,lightning.frame_progress).get_width())
 	
 
 func miss():

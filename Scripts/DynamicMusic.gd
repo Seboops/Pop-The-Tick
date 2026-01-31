@@ -2,7 +2,7 @@ extends Node2D
 class_name DynamicMusic
 @export var MusicLevel : int
 @onready var internalMusicLevel = MusicLevel
-@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 var wantToResolve := false
 var changeFrequency = 4
 var lastSoundPoint = 0

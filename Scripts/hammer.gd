@@ -28,8 +28,8 @@ func _switch_weapon(newWeapon = GameManager.popper):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func _process(_delta):
-	endlagTimer.wait_time = normalEndlagTime * pow(0.8,GameManager.upgradeLevels[GameManager.upgradeNames.HammerCooldownDecrease])
-	popTimer.wait_time = normalEndlagTime * pow(0.8,GameManager.upgradeLevels[GameManager.upgradeNames.HammerCooldownDecrease])
+	endlagTimer.wait_time = normalEndlagTime * pow((1/1.05),GameManager.upgradeLevels[UpgradeInformation.UPGRADES.HAMMER_COOLDOWN_DECREASE])
+	popTimer.wait_time = normalEndlagTime * pow((1/1.05),GameManager.upgradeLevels[UpgradeInformation.UPGRADES.HAMMER_COOLDOWN_DECREASE])
 	if(GameManager.gameOver):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		return

@@ -2,7 +2,7 @@ extends Node2D
 class_name Weapon
 var combo_indicator : PackedScene = load("res://objects/combo_indicator.tscn")
 @onready var mouseDown = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) 
-@onready var GameManager : GameManagerClass = get_tree().current_scene.get_node("GameManager")
+@onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

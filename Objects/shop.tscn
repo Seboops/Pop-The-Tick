@@ -1,4 +1,4 @@
-[gd_scene load_steps=183 format=3 uid="uid://bg00q770hhqdx"]
+[gd_scene load_steps=185 format=3 uid="uid://bg00q770hhqdx"]
 
 [ext_resource type="Script" uid="uid://dcpj8aiof64pj" path="res://Game Scenes/ShopManager.gd" id="1_3l57v"]
 [ext_resource type="PackedScene" uid="uid://br21vye5ruk4f" path="res://objects/ShopButtons/popper_cooldown_decrease.tscn" id="2_7wh31"]
@@ -8,8 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://dwhuxkco08n2u" path="res://Sprites/Title Screen/Letters/S.png" id="4_7erpd"]
 [ext_resource type="PackedScene" uid="uid://dtexij7nsa0bg" path="res://objects/ShopButtons/laser_cannon_not_single.tscn" id="5_6kn0v"]
 [ext_resource type="Texture2D" uid="uid://dx8a8uqjqdbat" path="res://Sprites/Title Screen/Letters/P.png" id="5_urjlr"]
+[ext_resource type="PackedScene" uid="uid://cyg5ibxa8rto7" path="res://objects/ShopButtons/upgrade_button.tscn" id="6_8fghy"]
 [ext_resource type="AudioStream" uid="uid://j0meyvq5upie" path="res://Sounds/BuySound.ogg" id="6_dceou"]
 [ext_resource type="AudioStream" uid="uid://dp0f24c7rp38h" path="res://Sounds/BalloonPop.wav" id="6_no002"]
+[ext_resource type="PackedScene" uid="uid://d3raaktjrisav" path="res://objects/ShopButtons/weapon_button.tscn" id="6_s8p4i"]
 [ext_resource type="Texture2D" uid="uid://07ncg3dy5dxm" path="res://Sprites/Title Screen/Letters/H.png" id="7_ey10q"]
 [ext_resource type="AudioStream" uid="uid://bn611uhkhds2u" path="res://Sounds/BuyFail.ogg" id="7_g1osa"]
 [ext_resource type="Texture2D" uid="uid://d30rciq3ctqne" path="res://Sprites/Title Screen/Letters/O.png" id="8_q5i21"]
@@ -1402,13 +1404,14 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_3l57v")
 amountOfButtonsToSpawn = 3
-button_scenes_in_upgrade_id_order = Array[PackedScene]([ExtResource("2_7wh31"), ExtResource("3_md4v1"), ExtResource("3_stf6j"), ExtResource("5_6kn0v")])
 button_scenes = Dictionary[int, PackedScene]({
 0: ExtResource("2_7wh31"),
 1: ExtResource("3_md4v1"),
 2: ExtResource("3_stf6j"),
 3: ExtResource("5_6kn0v")
 })
+upgrade_button = ExtResource("6_8fghy")
+weapon_button = ExtResource("6_s8p4i")
 
 [node name="BuySuccess" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_dceou")
@@ -1872,7 +1875,6 @@ offset_top = -30.0
 offset_right = 48.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "1000"
 label_settings = SubResource("LabelSettings_6h412")
 horizontal_alignment = 1
 vertical_alignment = 1
