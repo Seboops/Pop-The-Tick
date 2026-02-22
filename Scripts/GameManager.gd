@@ -640,7 +640,7 @@ func weapon_id_viable(weapon_id : WeaponInfoClass.WEAPON_TYPES) -> bool:
 	
 	return true
 ## strict means it will try to account for grapefruit balance
-func upgrade_viable(upgrade_id : UpgradeInfoClass.UPGRADES, strict : bool) -> bool:
+func upgrade_viable(upgrade_id : UpgradeInfoClass.UPGRADES, strict : bool = false) -> bool:
 	var viability_upgrade_data : UpgradeData = UpgradeInformation.upgrade_data[upgrade_id]
 	if upgradeLevels[upgrade_id] > viability_upgrade_data.maximum_level:
 		return false
@@ -652,7 +652,10 @@ func upgrade_viable(upgrade_id : UpgradeInfoClass.UPGRADES, strict : bool) -> bo
 		if !contains: return false
 	
 	if strict:
-		if viability_upgrade_data.initial_cost > grapefruits:
+		print("testing strict upgrade cost:" + str(get_cost_of_purchase(upgrade_id)) + ". current grapefruits:" + str(grapefruits))
+		
+		if get_cost_of_purchase(upgrade_id) > grapefruits:
+			print('strict upgrade too expensive')
 			return false
 	return true
 

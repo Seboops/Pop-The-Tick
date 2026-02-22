@@ -1524,6 +1524,7 @@ stream = ExtResource("17_10plx")
 [node name="BugBreakingBeat" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("16_j1bm2")
 autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="CanvasLayer/Title/InfiniteLemonsToggle" to="CanvasLayer/Title/InfiniteLemonsToggle" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/AlwaysShop" to="CanvasLayer/Title/AlwaysShop" method="_on_pressed"]

@@ -29,14 +29,26 @@ func _ready() -> void:
 		#if GameManager.upgradeLevels[buttonID] > GameManager.purchaseAmountLimit[buttonID]:
 			#if availableButtons.size() > 1: availableButtons.erase(buttonID)
 	var valid_upgrades = UpgradeInformation.upgrade_data.keys().filter(GameManager.upgrade_viable)
-	var strict_valid_upgrades = UpgradeInformation.upgrade_data.keys().filter(func(value): GameManager.upgrade_viable(value,true))
+	var strict_valid_upgrades = UpgradeInformation.upgrade_data.keys().filter(func(value): return GameManager.upgrade_viable(value,true))
 	var valid_weapons = WeaponInfo.weapon_data.keys().filter(GameManager.weapon_id_viable)
 	print("valid upgrades" + str(valid_upgrades))
 	print("valid weapons" + str(valid_weapons))
 	
 	var amount_of_strict_upgrades = 1
 	var amount_of_strict_upgrades_spawned = 0
-	for i : int in amountOfButtonsToSpawn:
+	for i : int in amount_of_strict_upgrades:
+		if strict_valid_upgrades.is_empty(): break
+		var selectedButtonID = randi_range(0,max(strict_valid_upgrades.size()-1,0))
+		var pickedButton : UpgradeInfoClass.UPGRADES = strict_valid_upgrades[selectedButtonID]
+		var instantiatedButton : UpgradeButtonShop = upgrade_button.instantiate()
+		instantiatedButton.upgrade_id = pickedButton
+		buttonContainer.add_child.call_deferred(instantiatedButton)
+		valid_upgrades.erase(pickedButton)
+		strict_valid_upgrades.remove_at(selectedButtonID)
+		instantiatedButton.shopManager = self
+		amount_of_strict_upgrades_spawned += 1
+	print("amount of strict upgrades spawned :" + str(amount_of_strict_upgrades_spawned))
+	for i : int in amountOfButtonsToSpawn - amount_of_strict_upgrades_spawned:
 		print("valid upgrades" + str(valid_upgrades))
 		print("valid weapons" + str(valid_weapons))
 		var spawn_weapons_instead_of_upgrade = randi_range(1, valid_upgrades.size()+valid_weapons.size()) > valid_upgrades.size()
@@ -91,7 +103,18 @@ func _purchase() -> void:
 			$BuyFail.play()
 
 func _purchase_weapon():
-	print("weapon purchase results: " + str(GameManager.purchase_weapon(selectedWeaponType)))
+	var result : GameManagerClass.WEAPON_PURCHASE_RESULT = GameManager.purchase_weapon(selectedWeaponType)
+	if result != GameManagerClass.WEAPON_PURCHASE_RESULT.SUCCESS:
+		$BuyFail.play()
+		match result:
+			GameManagerClass.WEAPON_PURCHASE_RESULT.TOO_EXPENSIVE:
+				description.text = "Not enough grapefruits to buy!".to_upper()
+			GameManagerClass.WEAPON_PURCHASE_RESULT.HAS_DUPLICATE:
+				description.text = "Out of stock".to_upper()
+			GameManagerClass.WEAPON_PURCHASE_RESULT.SLOTS_FULL:
+				description.text = "No more room for weapons!".to_upper()
+	
+	print("weapon purchase results: " + str(result))
 
 func _select_weapon(weapon_id : int):
 	var weapon_data : WeaponData = WeaponInfo.weapon_data[weapon_id]

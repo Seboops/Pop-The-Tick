@@ -1,5 +1,6 @@
-Sprite2D
+Timer
 AudioStreamPlayer
+Sprite2D
 TextureRect
 Label
 CPUParticles2D

@@ -852,6 +852,7 @@ region = Rect2(0, 27, 35, 9)
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamSynchronized_3r8jp")
 autoplay = true
+bus = &"Music"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -964,6 +965,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/P/P"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="O" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -993,6 +995,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/O/O"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="P2" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -1020,6 +1023,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/P2/P2"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="T" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -1047,6 +1051,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/T/T"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="H" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -1074,6 +1079,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/H/H"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="E" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -1104,6 +1110,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/E/E"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="T2" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -1140,6 +1147,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/T2/T2"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="I" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -1170,6 +1178,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/I/i"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="C" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -1199,6 +1208,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/C/C"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="K" type="Control" parent="CanvasLayer/Title/Name"]
 anchors_preset = 0
@@ -1228,6 +1238,7 @@ centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Name/K/K"]
 stream = ExtResource("3_kbg8e")
+bus = &"Sound Effects"
 
 [node name="Settings" type="TextureButton" parent="CanvasLayer/Title"]
 layout_mode = 1
@@ -1251,6 +1262,7 @@ texture_focused = ExtResource("20_jbtwd")
 one_shot = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Settings"]
+bus = &"Sound Effects"
 
 [node name="SceneLoader" type="Node" parent="CanvasLayer/Title/Settings"]
 script = ExtResource("15_78keb")
@@ -1314,6 +1326,7 @@ one_shot = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Infestation"]
 stream = ExtResource("27_mnhea")
+bus = &"Sound Effects"
 
 [node name="New Game" type="TextureButton" parent="CanvasLayer/Title/Infestation"]
 layout_mode = 0
@@ -1330,6 +1343,7 @@ material = SubResource("CanvasItemMaterial_chfjm")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("14_f0u3q")
+bus = &"Sound Effects"
 
 [connection signal="pressed" from="CanvasLayer/Title/shuffle" to="CanvasLayer/Title/Name" method="_shuffle"]
 [connection signal="pressed" from="CanvasLayer/Title/Settings" to="CanvasLayer/Title/Settings/Timer" method="start"]

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dyo0wcj6reb0x" path="res://Sprites/Ticks/TeleportTick5x.png" id="2_k4gu0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]
-radius = 6.0
+radius = 8.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4kdcs"]
 atlas = ExtResource("2_k4gu0")

@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://c3yciyxf6sqdn" path="res://Sounds/Golden_Appear.wav" id="4_5ibd6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v8mly"]
-radius = 6.0
+radius = 8.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ksj5v"]
 atlas = ExtResource("2_0g5wi")
@@ -144,10 +144,7 @@ shape = SubResource("CircleShape2D_v8mly")
 texture_filter = 1
 position = Vector2(-6, 0)
 sprite_frames = SubResource("SpriteFrames_ew3wx")
-animation = &"die"
 autoplay = "default"
-frame = 4
-frame_progress = 1.0
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
 z_index = 12

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cgcyy0clcu4jb"]
+[gd_scene load_steps=10 format=3 uid="uid://cgcyy0clcu4jb"]
 
 [ext_resource type="Script" uid="uid://cmeqy0yxr2avu" path="res://Game Scenes/remote_bomb.gd" id="1_7esis"]
 [ext_resource type="Image" uid="uid://b0fm1wnnsfu15" path="res://Sprites/Particles/ScorchMarks.png" id="2_lbmro"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ddeavox1hl0ij" path="res://Sprites/Weapons/remote_bomb_light.png" id="3_vlf8o"]
 [ext_resource type="Texture2D" uid="uid://d075ujikoiosm" path="res://Sprites/Weapons/remote_bomb.png" id="4_lbmro"]
 [ext_resource type="Texture2D" uid="uid://qidcb5p52fkc" path="res://Sprites/Particles/ScorchMarks_texture.png" id="5_lbmro"]
+[ext_resource type="AudioStream" uid="uid://cvu5craoe3tdm" path="res://Sounds/bomb_plant.ogg" id="7_vlf8o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3hbvo"]
 radius = 11.045361
@@ -14,7 +15,7 @@ radius = 11.045361
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.9206815, 0.0, 0, 0]
 point_count = 2
 
-[node name="RemoteBomb" type="Node2D"]
+[node name="RemoteBomb" type="Node2D" groups=["Detonate on Remote Bomb Detonation"]]
 texture_filter = 1
 script = ExtResource("1_7esis")
 explosion_image = ExtResource("2_lbmro")
@@ -55,5 +56,11 @@ linear_accel_max = -80.0
 scale_amount_min = 0.1
 scale_amount_max = 0.3
 scale_amount_curve = SubResource("Curve_lbmro")
+
+[node name="plant" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_vlf8o")
+volume_db = -8.368
+autoplay = true
+bus = &"Sound Effects"
 
 [connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]
