@@ -55,8 +55,6 @@ func _process(delta):
 		#SpriteOffset -= SpriteVelocity * delta
 		SpriteVelocity =  lastSmashVelocity + (-gravity)*timeSinceLastSmash
 		
-		print("Sprite Velocity :" + str(SpriteVelocity))
-		print("highSpeedReached? : " + str(highSpeedReached))
 		
 		if abs(SpriteVelocity) > minimumVelocityForShockwave:
 			highSpeedReached = true
@@ -72,14 +70,11 @@ func _process(delta):
 		else:
 			$LemonDepleteTimer.wait_time = 2
 			if(SpriteVelocity <= 0):
-				print("just Pop")
 				$HammerSprite.play("Pop")
 			else:
-				print("Ready Pop")
 				$HammerSprite.play("ReadyPop")
 	if(SpriteOffset < 0):
 		timeSinceLastSmash = 0
-		print("Collided with table. SpriteVelocity: " + str(SpriteVelocity))
 		lastSmashVelocity *= 1.1
 		_pop()
 		

@@ -14,7 +14,7 @@ func _ready():
 
 func _spawnTick():
 	if(dead): return
-	GameManager._spawnTick(position, [GameManager.massiveTick])
+	#GameManager._spawnTick(position, [GameManager.TICKS.MASSIVE])
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

@@ -33,9 +33,11 @@ UpgradeInformation="*res://objects/UpgradeInformation.tscn"
 
 [display]
 
+window/size/transparent=true
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/stretch/scale=3.0
+window/per_pixel_transparency/allowed=true
 mouse_cursor/custom_image="res://Sprites/BigCursor.png"
 
 [editor]
@@ -123,6 +125,7 @@ Weapon10={
 
 renderer/rendering_method="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
-environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+environment/defaults/default_clear_color=Color(0, 0, 0, 0)
+viewport/transparent_background=true
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

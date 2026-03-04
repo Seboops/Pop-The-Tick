@@ -19,6 +19,8 @@ var lastMousePositionOnPause : Vector2
 @onready var challengeTimer : Timer = $ChallengeTimer
 @onready var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 
+enum TICKS {NORMAL,TELEPORT,ARMORED,MASSIVE,SPLITTER,SPEED}
+@export var tick_scenes : Dictionary[TICKS,PackedScene]
 @export var normalTick : PackedScene
 @export var teleportTick : PackedScene
 @export var armoredTick : PackedScene
@@ -27,10 +29,18 @@ var lastMousePositionOnPause : Vector2
 @export var splitterTick : PackedScene
 @export var speedTick : PackedScene
 
+
+#Infinite Mode
+var infinite_mode_enabled : bool = false
+var infinite_mode_difficulty : int = 1
+var infinite_mode_round_level  : int = 0
+var infinite_mode_levels_per_round : int = 5
+
 #Tick SpawningVariables
 var ticksPerSpawnCycle = 1
 @export var tickSpawnDirectory : Node
 #Probability weights for each tick
+var tickWeights : Dictionary[TICKS,float] = {TICKS.NORMAL : 3}
 var normalWeight = 3
 var teleportWeight = 0
 var armoredWeight = 0
@@ -319,6 +329,9 @@ func process_round_data(round_to_process : RoundData):
 
 func process_round_tick_weights(round_to_process : RoundData):
 	if round_to_process.check_if_should_set_weights():
+		tickWeights.merge(round_to_process.tick_weight_modifiers,true)
+		
+		
 		normalWeight = round_to_process.normal_weight
 		teleportWeight = round_to_process.teleport_weight
 		armoredWeight = round_to_process.armored_weight
@@ -343,9 +356,34 @@ func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int,tickP
 	if !((roundID == currentRound || roundID == -1) && !inChallenge): return
 	ticksCountedForRoundAdvance += 1
 	
-	if ticksCountedForRoundAdvance >= ticksUntilNextRound and currentRound < roundChain.rounds.size()-1:
-		currentRound += 1
-		process_round_data(roundChain.rounds[currentRound])
+	if !infinite_mode_enabled:
+		if ticksCountedForRoundAdvance >= ticksUntilNextRound and currentRound < roundChain.rounds.size()-1:
+			currentRound += 1
+			process_round_data(roundChain.rounds[currentRound])
+	else:
+		if ticksCountedForRoundAdvance >= ticksUntilNextRound:
+			advance_endless_mode()
+
+func advance_endless_mode():
+	infinite_mode_round_level += 1
+	infinite_mode_levels_per_round = 0
+	
+	var possible_changes : Array[String] = ["increase_tick_weight","increase_tick_spawnrate","increase_tick_quantity"]
+	for i in infinite_mode_difficulty:
+		match possible_changes.pick_random():
+			"increase_tick_weight":
+				pass
+				#for tickweight in
+			"increase_tick_spawnrate":
+				spawnTimer.wait_time = spawnTimer.wait_time*0.8
+			"increase_tick_quantity":
+				ticksPerSpawnCycle += 1
+		
+		
+		
+		
+		
+	
 	
 
 func _increase_lemon_juice(amount : int):
@@ -390,15 +428,11 @@ func _onHurtPlayer(dealDamage : int):
 	health -= 1
 	HealthBar.on_hurt()
 
-func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
+func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude : Array[TICKS] = []):
 	if(Game_Paused or inShop or yearnsForTheShop): return
 	
-	var tickWeights : PackedFloat32Array = PackedFloat32Array([
-	normalWeight,teleportWeight,armoredWeight,massiveWeight,splitterWeight,speedWeight
-	])
-	var ticks : Array[PackedScene] = [
-	normalTick  ,teleportTick  ,armoredTick  ,massiveTick  , splitterTick , speedTick
-	]
+	var tick_weights_duplicate = tickWeights.duplicate()
+	var ticks = tick_scenes.duplicate()
 	#var tickOptions : Array[PackedScene]
 	#for i in normalWeight:
 		#tickOptions.append(normalTick)
@@ -413,16 +447,9 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
 	#if(tickOptions.size() <= 0): return
 	
 	if(exclude.size() > 0):
-		var exclusionIDs : Array[int]
-		var id : int = 0
-		for tickEntry in ticks.duplicate():
-			if exclude.has(tickEntry):
-				exclusionIDs.append(id)
-			id += 1
-		exclusionIDs.reverse()
-		for exclusionID in exclusionIDs:
+		for exclusionID in exclude:
 			ticks.remove_at(exclusionID)
-			tickWeights.remove_at(exclusionID)
+			tick_weights_duplicate.remove_at(exclusionID)
 	
 	var amountOfTicks = ticksPerSpawnCycle
 	if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
@@ -431,14 +458,18 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude = Array()):
 	for i in round(randf_range(1,amountOfTicks)):
 		
 		#var chosenTick = tickOptions.pick_random()
-		var chosenTick = ticks[rng.rand_weighted(tickWeights)]
+		print(ticks.values())
+		var chosenTick = ticks[
+		tick_weights_duplicate.keys()[ rng.rand_weighted(tick_weights_duplicate.values()) ]
+		]
+		
 		#Challenge Overrides
 		if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
 			chosenTick = teleportTick
 		#Upgrade Stuff
 		var goldenWeightProcess = goldenWeight + (upgradeLevels[UpgradeInfoClass.UPGRADES.MORE_GOLDENS] * 0.5) 
 		if(randf_range(0,100) < goldenWeightProcess ): chosenTick = goldenTick
-		
+		if chosenTick == null: return
 		var spawnedTick = chosenTick.instantiate()
 		tickSpawnDirectory.add_child.call_deferred(spawnedTick)
 		

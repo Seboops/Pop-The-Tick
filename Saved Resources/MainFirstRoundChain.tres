@@ -7,6 +7,9 @@
 resource_name = "(music reset) Ticks to Reach : 0"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 7
+tick_weight_modifiers = Dictionary[int, float]({
+0: 1.0
+})
 normal_weight = 1.0
 ticks_per_spawn_cycle_modifier = 1
 set_ticks_per_spawn_cycle_instead_of_modify = true
@@ -29,6 +32,10 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 22"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 20
+tick_weight_modifiers = Dictionary[int, float]({
+0: 3.0,
+1: 0.5
+})
 normal_weight = 3.0
 teleport_weight = 0.5
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
@@ -37,6 +44,11 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "(shop) Ticks to Reach : 42"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 50
+tick_weight_modifiers = Dictionary[int, float]({
+0: 2.0,
+1: 0.5,
+2: 0.5
+})
 normal_weight = 2.0
 teleport_weight = 0.5
 armored_weight = 0.5
@@ -47,6 +59,12 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "(shop) Ticks to Reach : 92"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 75
+tick_weight_modifiers = Dictionary[int, float]({
+0: 10.0,
+1: 4.0,
+2: 4.0,
+3: 1.0
+})
 normal_weight = 10.0
 teleport_weight = 4.0
 armored_weight = 4.0
@@ -60,6 +78,12 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "(shop) Ticks to Reach : 167"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 75
+tick_weight_modifiers = Dictionary[int, float]({
+0: 6.0,
+1: 5.0,
+2: 5.0,
+3: 2.0
+})
 normal_weight = 6.0
 teleport_weight = 5.0
 armored_weight = 5.0
@@ -73,6 +97,10 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "(music reset) (shop) Ticks to Reach : 242"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 10
+tick_weight_modifiers = Dictionary[int, float]({
+0: 3.0,
+4: 1.0
+})
 normal_weight = 3.0
 splitter_weight = 1.0
 seconds_between_spawn_cycles_modifier = 3.0
@@ -85,6 +113,11 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 252"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 60
+tick_weight_modifiers = Dictionary[int, float]({
+0: 3.0,
+1: 1.0,
+4: 3.0
+})
 normal_weight = 3.0
 teleport_weight = 1.0
 splitter_weight = 3.0
@@ -96,6 +129,13 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "(shop) Ticks to Reach : 312"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 90
+tick_weight_modifiers = Dictionary[int, float]({
+0: 3.0,
+1: 1.0,
+2: 1.0,
+3: 0.222,
+4: 3.0
+})
 normal_weight = 3.0
 teleport_weight = 1.0
 armored_weight = 1.0
@@ -108,6 +148,13 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "(shop) Ticks to Reach : 402"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 50
+tick_weight_modifiers = Dictionary[int, float]({
+0: 2.0,
+1: 3.0,
+2: 3.0,
+3: 2.0,
+4: 4.0
+})
 normal_weight = 2.0
 teleport_weight = 3.0
 armored_weight = 3.0
@@ -120,6 +167,13 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 452"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 60
+tick_weight_modifiers = Dictionary[int, float]({
+0: 1.0,
+1: 4.0,
+2: 4.0,
+3: 3.0,
+4: 5.0
+})
 normal_weight = 1.0
 teleport_weight = 4.0
 armored_weight = 4.0
@@ -131,6 +185,13 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 512"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 50
+tick_weight_modifiers = Dictionary[int, float]({
+0: 1.0,
+1: 4.0,
+2: 4.0,
+3: 4.0,
+4: 6.0
+})
 normal_weight = 1.0
 teleport_weight = 4.0
 armored_weight = 4.0
@@ -147,6 +208,14 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "(music reset) (shop) Ticks to Reach : 562"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 10
+tick_weight_modifiers = Dictionary[int, float]({
+0: 0.0,
+1: 0.0,
+2: 0.0,
+3: 0.0,
+4: 0.0,
+5: 1.0
+})
 speed_weight = 1.0
 ticks_per_spawn_cycle_modifier = 1
 set_ticks_per_spawn_cycle_instead_of_modify = true
@@ -160,6 +229,10 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 572"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 20
+tick_weight_modifiers = Dictionary[int, float]({
+0: 1.0,
+4: 1.0
+})
 normal_weight = 1.0
 speed_weight = 1.0
 ticks_per_spawn_cycle_modifier = 2
@@ -171,6 +244,11 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 592"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 40
+tick_weight_modifiers = Dictionary[int, float]({
+0: 1.0,
+1: 1.0,
+5: 2.0
+})
 normal_weight = 1.0
 teleport_weight = 1.0
 speed_weight = 2.0
@@ -182,6 +260,10 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "(shop) Ticks to Reach : 632"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 50
+tick_weight_modifiers = Dictionary[int, float]({
+3: 1.0,
+5: 5.0
+})
 massive_weight = 1.0
 speed_weight = 5.0
 summonsShop = true
@@ -191,6 +273,14 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 682"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 100
+tick_weight_modifiers = Dictionary[int, float]({
+0: 2.0,
+1: 1.0,
+2: 1.0,
+3: 1.0,
+4: 0.1,
+5: 10.0
+})
 normal_weight = 2.0
 teleport_weight = 1.0
 armored_weight = 1.0

@@ -17,7 +17,8 @@ metadata/_custom_type_script = "uid://lhr2lpbxh30l"
 [sub_resource type="Resource" id="Resource_xjr0c"]
 script = ExtResource("2_jmhdf")
 texture = ExtResource("4_dpnj8")
-text = "When you reach a shop, every lemon you earned since the last shop is converted into grapefruits. Even if you used the lemons, you still earn grapefruits!"
+text = "When you reach a shop, every lemon you earned since the last shop is converted into grapefruits. Even if you used the lemons, you still earn grapefruits!
+You also get grapefruits if you leave a shop without buying anything."
 metadata/_custom_type_script = "uid://lhr2lpbxh30l"
 
 [sub_resource type="Resource" id="Resource_a6u1u"]

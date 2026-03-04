@@ -1,9 +1,10 @@
-[gd_scene load_steps=36 format=3 uid="uid://6ywy52be1vu0"]
+[gd_scene load_steps=39 format=3 uid="uid://6ywy52be1vu0"]
 
 [ext_resource type="Texture2D" uid="uid://b2bki7vr4l8gh" path="res://Sprites/Title Screen/Settings/SettingsBG.png" id="1_dwnxu"]
 [ext_resource type="AudioStream" uid="uid://cwd0a8ggkosy5" path="res://Songs/Settings1/Setting The Beat.ogg" id="1_mll2j"]
 [ext_resource type="AudioStream" uid="uid://8d8usoqm20vm" path="res://Songs/THIS IS POP THE TICK!/Swingless/Setting The Beat_Cowbell.ogg" id="2_km0sd"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="2_mll2j"]
+[ext_resource type="Script" uid="uid://clp14gc41tke1" path="res://Scripts/transparentable_background.gd" id="3_ynftu"]
 [ext_resource type="Texture2D" uid="uid://dp6nl3njlwl63" path="res://Sprites/Title Screen/SettingsConfirmButton.png" id="5_dbeqn"]
 [ext_resource type="Texture2D" uid="uid://ckbdage0d5qqb" path="res://Sprites/Title Screen/SettingsRecycleBin.png" id="6_6pn33"]
 [ext_resource type="Texture2D" uid="uid://ni00qi562eb" path="res://Sprites/Title Screen/SettingsConfirmButtonFocus.png" id="6_dbeqn"]
@@ -168,6 +169,52 @@ func _process(_delta : float) -> void:
 
 func _on_pressed() -> void:
 	SettingsManager.integerScaling = button_pressed
+"
+
+[sub_resource type="GDScript" id="GDScript_fqqos"]
+resource_name = "Transparent Background Checkmark"
+script/source = "extends CheckBox
+func _process(_delta : float) -> void:
+	button_pressed = SettingsManager.transparent_background
+
+func _on_pressed() -> void:
+	SettingsManager.transparent_background = button_pressed
+"
+
+[sub_resource type="GDScript" id="GDScript_i4n43"]
+resource_name = "vsync_option_button"
+script/source = "extends OptionButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	match SettingsManager.vsync:
+		DisplayServer.VSyncMode.VSYNC_ENABLED:
+			selected = 0
+		DisplayServer.VSyncMode.VSYNC_DISABLED:
+			selected = 1
+		DisplayServer.VSyncMode.VSYNC_MAILBOX:
+			selected = 2
+		DisplayServer.VSyncMode.VSYNC_ADAPTIVE:
+			selected=3
+
+func _on_item_selected(index: int) -> void:
+	var target_vsync : DisplayServer.VSyncMode
+	match index:
+		0:
+			target_vsync = DisplayServer.VSyncMode.VSYNC_ENABLED
+		1:
+			target_vsync = DisplayServer.VSyncMode.VSYNC_DISABLED
+		2:
+			target_vsync = DisplayServer.VSyncMode.VSYNC_MAILBOX
+		3:
+			target_vsync = DisplayServer.VSyncMode.VSYNC_ADAPTIVE
+	SettingsManager.vsync = target_vsync
 "
 
 [sub_resource type="GDScript" id="GDScript_6pn33"]
@@ -340,6 +387,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0235294, 0.0235294, 0.0313726, 1)
+script = ExtResource("3_ynftu")
 
 [node name="BG" type="TextureRect" parent="."]
 z_index = -5
@@ -358,6 +406,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_dwnxu")
 stretch_mode = 3
+script = ExtResource("3_ynftu")
 
 [node name="Menu1" type="Control" parent="."]
 layout_mode = 1
@@ -400,6 +449,7 @@ offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 follow_focus = true
+scroll_vertical = 43
 horizontal_scroll_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="Menu1/TabContainer/Video/ScrollContainer"]
@@ -427,11 +477,27 @@ button_pressed = true
 text = "Integer Scaling"
 script = SubResource("GDScript_lome8")
 
-[node name="IntegerScale2" type="CheckBox" parent="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer"]
+[node name="Transparent Background" type="CheckBox" parent="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 button_pressed = true
-text = "VSync"
-script = SubResource("GDScript_lome8")
+text = "Transparent Background
+"
+script = SubResource("GDScript_fqqos")
+
+[node name="OptionButton" type="OptionButton" parent="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "Vsync: Enabled"
+popup/item_0/id = 0
+popup/item_1/text = "Vsync: Disabled"
+popup/item_1/id = 1
+popup/item_2/text = "Vsync: Mailbox"
+popup/item_2/id = 2
+popup/item_3/text = "Vsync: Adaptive"
+popup/item_3/id = 3
+script = SubResource("GDScript_i4n43")
 
 [node name="Audio" type="Control" parent="Menu1/TabContainer"]
 visible = false
@@ -592,7 +658,8 @@ texture_focused = SubResource("AtlasTexture_i4n43")
 [connection signal="animation_finished" from="ExitManager/AnimationPlayer" to="ExitManager" method="_on_animation_player_animation_finished"]
 [connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/Fullscreen" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/Fullscreen" method="_on_pressed"]
 [connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale" method="_on_pressed"]
-[connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale2" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/IntegerScale2" method="_on_pressed"]
+[connection signal="pressed" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/Transparent Background" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/Transparent Background" method="_on_pressed"]
+[connection signal="item_selected" from="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/OptionButton" to="Menu1/TabContainer/Video/ScrollContainer/MarginContainer/VBoxContainer/OptionButton" method="_on_item_selected"]
 [connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider" method="_on_drag_ended"]
 [connection signal="drag_ended" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
 [connection signal="pressed" from="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MoreCowbell" to="Menu1/TabContainer/Audio/ScrollContainer/MarginContainer/VBoxContainer/MoreCowbell" method="_on_pressed"]

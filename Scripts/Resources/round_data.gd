@@ -3,6 +3,7 @@ class_name RoundData
 @export var ticks_to_pop_until_next_round : int = 1
 
 @export_group("Tick Weights")
+@export var tick_weight_modifiers : Dictionary[GameManagerClass.TICKS,float]
 @export var normal_weight : float = 0
 @export var teleport_weight : float = 0
 @export var armored_weight : float = 0
@@ -21,4 +22,5 @@ enum MUSIC_CHANGE_TYPE {ADVANCES_OR_STAYS,RESET,STAYS,ADVANCES_OR_RESETS}
 @export var RoundChainsToSwitchTo : Array[RoundChain] = []
 
 func check_if_should_set_weights() -> bool:
-	return !([normal_weight,teleport_weight,armored_weight,massive_weight,splitter_weight,speed_weight].all(func(x): return x == 0))
+	return tick_weight_modifiers.size() <= 0
+	#return !([normal_weight,teleport_weight,armored_weight,massive_weight,splitter_weight,speed_weight].all(func(x): return x == 0))

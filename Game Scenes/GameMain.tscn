@@ -151,6 +151,7 @@ Vector2i(4, 0): {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uq5ty"]
 shader = ExtResource("31_snht3")
 shader_parameter/stainOffset = Vector2(0, 0)
+shader_parameter/transparent_background = false
 
 [sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
 font = ExtResource("32_v6dd8")
@@ -932,6 +933,14 @@ process_priority = 1
 script = ExtResource("4_ge0pv")
 roundChain = ExtResource("3_frpc2")
 music = NodePath("../DynamicMusic")
+tick_scenes = Dictionary[int, PackedScene]({
+0: ExtResource("5_j4cnm"),
+1: ExtResource("6_wcrc6"),
+2: ExtResource("7_gf2p4"),
+3: ExtResource("8_vscd4"),
+4: ExtResource("38_6dxic"),
+5: ExtResource("38_6dxic")
+})
 normalTick = ExtResource("5_j4cnm")
 teleportTick = ExtResource("6_wcrc6")
 armoredTick = ExtResource("7_gf2p4")
@@ -1067,6 +1076,7 @@ z_as_relative = false
 texture_filter = 1
 texture_repeat = 2
 material = SubResource("ShaderMaterial_uq5ty")
+use_parent_material = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

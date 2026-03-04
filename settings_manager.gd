@@ -9,6 +9,8 @@ const MUSIC_AUDIO_BUS_INDEX : int = 2
 #Video
 var fullscreen : bool
 var integerScaling : bool
+var transparent_background : bool = false
+var vsync : DisplayServer.VSyncMode
 #Audio
 var musicVolume : float = 1 # ranges from 0 to 1
 var sfxVolume : float = 1
@@ -38,6 +40,7 @@ func doSettingsStuff():
 	else:
 		get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	FullscreenHandler.set_fullscreen(fullscreen)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 
 func _process(_delta: float) -> void:
 	AudioServer.set_bus_volume_linear(MUSIC_AUDIO_BUS_INDEX,musicVolume)

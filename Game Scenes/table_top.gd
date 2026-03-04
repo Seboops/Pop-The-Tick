@@ -19,6 +19,7 @@ func _process(_delta: float) -> void:
 		imageForTable = Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
 		imageForTable.blit_rect(originalImage,Rect2i(Vector2i.ZERO,originalImage.get_size()), (imageForTable.get_size()*0.5) - (originalImage.get_size()*0.5))
 		shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
+	shaderMat.set_shader_parameter("transparent_background",SettingsManager.transparent_background)
 	#imageForTable.fill(Color(0,0,0,0))
 	#imageForTable.set_pixelv(get_global_mouse_position().clamp(Vector2.ZERO,size - Vector2.ONE),Color.RED)
 	#timeCount += delta * PI
@@ -26,7 +27,6 @@ func _process(_delta: float) -> void:
 	#var rotatedPicture = rotate_image(stampPicture,timeCount)
 
 func init_image():
-	print("image Init")
 	imageForTable = Image.create_empty(ceil(size.x),ceil(size.y),false,Image.FORMAT_RGBA8)
 	#imageForTable.fill(Color(randf(),randf(),randf(),0.5))
 	#var sourceTextureSize : Vector2i = sourceTileTexture.get_size()
@@ -52,7 +52,6 @@ func rotate_image(input_image : Image, rotate_amount_radians : float) -> Image:
 	if working_rotation_amount_radians <= -0.5* PI:
 		working_rotation_amount_radians += 0.5*PI
 		cloneImg.rotate_90(CLOCKWISE)
-	print(working_rotation_amount_radians)
 	cloneImg = horizontalSkew(cloneImg,working_rotation_amount_radians/2)
 	cloneImg = verticalSkew(cloneImg,-atan(sin(working_rotation_amount_radians)))
 	cloneImg = horizontalSkew(cloneImg,working_rotation_amount_radians/2)
@@ -82,7 +81,6 @@ func stampImage(inputImage : Image, inputGlobalPosition : Vector2, inputRotation
 	var rotatedPicture = rotate_image(inputImage,inputRotation)
 	var targetSize : Vector2 = Vector2(rotatedPicture.get_size()) * inputScale
 	var inputCanvasPosition = (inputGlobalPosition + size/2) - global_position
-	print("original Position:" + str(inputGlobalPosition) + ", canvas space: %" + str(inputCanvasPosition))
 	rotatedPicture.resize(targetSize.x,targetSize.y,Image.INTERPOLATE_NEAREST)
 	
 	imageForTable.blend_rect(rotatedPicture,Rect2i(Vector2.ZERO,rotatedPicture.get_size()),inputCanvasPosition - rotatedPicture.get_size()*0.5)

@@ -13,6 +13,8 @@ var instantiatedButtons : Array[ShopButton]
 @export var upgrade_button : PackedScene
 @export var weapon_button : PackedScene
 
+var bought_anything : bool = false
+
 var selectedPurchaseType : int = -1:
 	set(value):
 		selectedPurchaseType = value
@@ -96,6 +98,7 @@ func _purchase() -> void:
 			print("success: " + str(success))
 			if success:
 				$BuySuccess.play()
+				bought_anything = true
 			else:
 				$BuyFail.play()
 		else:
@@ -113,7 +116,9 @@ func _purchase_weapon():
 				description.text = "Out of stock".to_upper()
 			GameManagerClass.WEAPON_PURCHASE_RESULT.SLOTS_FULL:
 				description.text = "No more room for weapons!".to_upper()
-	
+	else:
+		$BuySuccess.play()
+		bought_anything = true
 	print("weapon purchase results: " + str(result))
 
 func _select_weapon(weapon_id : int):
@@ -124,5 +129,9 @@ func _select_weapon(weapon_id : int):
 	
 
 func _leave() -> void:
+	if !bought_anything:
+		var grapefruits_multiplier = 0.33
+		var grapefruits_baseline = 5
+		GameManager.grapefruits += max(GameManager.grapefruits*grapefruits_multiplier,grapefruits_baseline)
 	GameManager._onShopLeave()
 	queue_free()
