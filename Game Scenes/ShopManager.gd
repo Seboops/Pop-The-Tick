@@ -4,7 +4,7 @@ class_name ShopManager
 
 var instantiatedButtons : Array[ShopButton]
 @export var amountOfButtonsToSpawn : int
-@onready var buttonContainer : Control = $ButtonContainer
+@onready var buttonContainer : Control = $HBoxContainer/ButtonContainer
 @export var button_scenes : Dictionary[GameManagerClass.upgradeNames,PackedScene]
 @onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 @onready var description : Label = $Description

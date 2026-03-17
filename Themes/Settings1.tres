@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=87 format=3 uid="uid://c13ld36fg7tx1"]
+[gd_resource type="Theme" load_steps=90 format=3 uid="uid://c13ld36fg7tx1"]
 
 [ext_resource type="FontFile" uid="uid://b6661ldgi4ckp" path="res://KimsBitHand.ttf" id="1_mepum"]
 [ext_resource type="Texture2D" uid="uid://w1kuugpnio5c" path="res://Sprites/Title Screen/SettingsCheckbox2.png" id="2_i6ipy"]
@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://c1gm526u5ybme" path="res://Sprites/Title Screen/TextBox1Readonly.png" id="18_ixot7"]
 [ext_resource type="Texture2D" uid="uid://d3gvp05b35c7r" path="res://Sprites/UI/dropdown.png" id="25_yff0e"]
 [ext_resource type="Texture2D" uid="uid://c4bmbq65xc6lw" path="res://Sprites/Title Screen/text_box_highlight.png" id="27_7cv8h"]
+[ext_resource type="Texture2D" uid="uid://ebgf2d3d4kde" path="res://Sprites/UI/simple_frame.png" id="27_8f2ry"]
 [ext_resource type="Texture2D" uid="uid://cgl6yq234gput" path="res://Sprites/UI/popup.png" id="28_8f2ry"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a7xoi"]
@@ -199,6 +200,14 @@ texture_margin_top = 32.0
 texture_margin_right = 28.0
 texture_margin_bottom = 28.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fa14j"]
+texture = ExtResource("27_8f2ry")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(0, 0, 7, 7)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_it28o"]
 texture = ExtResource("27_7cv8h")
 texture_margin_left = 16.0
@@ -341,6 +350,11 @@ texture_margin_top = 3.0
 texture_margin_bottom = 4.0
 axis_stretch_vertical = 1
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_bi1j7"]
+color = Color(0.73333335, 0.45882353, 0.2784314, 1)
+thickness = 2
+vertical = true
+
 [resource]
 Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_disabled_color = Color(0.45098, 0.0901961, 0.176471, 1)
@@ -399,6 +413,7 @@ LineEdit/styles/normal = SubResource("StyleBoxTexture_8f2ry")
 LineEdit/styles/read_only = SubResource("StyleBoxTexture_thfrx")
 OptionButton/icons/arrow = ExtResource("25_yff0e")
 Panel/styles/panel = SubResource("StyleBoxTexture_fmmur")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_fa14j")
 PopupMenu/colors/font_color = Color(0, 0, 0, 1)
 PopupMenu/fonts/font = ExtResource("1_mepum")
 PopupMenu/icons/checked = ExtResource("2_i6ipy")
@@ -434,3 +449,4 @@ VScrollBar/styles/grabber = SubResource("StyleBoxTexture_mqx67")
 VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_yff0e")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_rqms6")
 VScrollBar/styles/scroll = SubResource("StyleBoxTexture_llji7")
+VSeparator/styles/separator = SubResource("StyleBoxLine_bi1j7")

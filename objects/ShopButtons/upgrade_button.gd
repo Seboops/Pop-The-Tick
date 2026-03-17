@@ -21,7 +21,7 @@ var shopManager : ShopManager
 		shadow_texture.texture = upgrade_data.upgrade_icon
 		description = upgrade_data.description
 
-func _ready() -> void:
+func _process(_delta) -> void:
 	if GameManager.upgradeLevels[upgrade_id] >= UpgradeInformation.upgrade_data[upgrade_id].maximum_level:
 		disabled = true
 	else:

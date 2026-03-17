@@ -1,4 +1,4 @@
-[gd_scene load_steps=165 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=184 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
@@ -75,8 +75,10 @@
 [ext_resource type="AudioStream" uid="uid://y162anwqcdef" path="res://Sounds/WeaponButtonPress.wav" id="42_heyhj"]
 [ext_resource type="AudioStream" uid="uid://cbmmx68br501q" path="res://Sounds/WeaponSelectF#.wav" id="43_heyhj"]
 [ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://objects/lemon_sounder.tscn" id="45_8ogd6"]
+[ext_resource type="Texture2D" uid="uid://dbjipgle20w0w" path="res://Sprites/lemon_splat_foreground.png" id="47_1n87l"]
 [ext_resource type="Script" uid="uid://t4xelq6g6tbb" path="res://Game Scenes/challenge_alert.gd" id="47_vvg2f"]
 [ext_resource type="Texture2D" uid="uid://3kkj2d7h2n0d" path="res://Sprites/UI/ChallengeBG.png" id="48_71nsh"]
+[ext_resource type="Texture2D" uid="uid://ydqpsr1ugq20" path="res://Sprites/lemon_splat_background.png" id="48_ghpr0"]
 [ext_resource type="FontFile" uid="uid://cgnr8btmr8kp5" path="res://Sprites/UI/BlackOutlineCooper.fnt" id="49_71nsh"]
 [ext_resource type="Texture2D" uid="uid://tasbn61ye8c2" path="res://Sprites/UI/ChallengeIcons/DoubleLemons.png" id="49_wlaby"]
 [ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="51_wlaby"]
@@ -249,6 +251,149 @@ _data = {
 &"RESET": SubResource("Animation_7bn6q"),
 &"increase": SubResource("Animation_wtc3p")
 }
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hbvo"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(0, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fa3vx"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(54, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb4ud"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(108, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44odb"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(162, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpbfv"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(216, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxrqd"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(270, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iccpk"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(324, 0, 54, 49)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sqpcu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hbvo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fa3vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gb4ud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44odb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpbfv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxrqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iccpk")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"splat",
+"speed": 48.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gatk"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pkrr"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk8us"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bycb"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmbge"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(288, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1eu48"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(360, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1ef0"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(432, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6h4w"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(504, 0, 72, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kp1nj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gatk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pkrr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk8us")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bycb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmbge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1eu48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1ef0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6h4w")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"splat",
+"speed": 48.0
+}]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hhpop"]
 font = ExtResource("32_v6dd8")
@@ -1173,6 +1318,23 @@ centered = false
 offset = Vector2(-21, -17)
 hframes = 6
 frame = 5
+
+[node name="LemonSplatF" type="AnimatedSprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer/LemonMeter"]
+position = Vector2(6, 4)
+sprite_frames = SubResource("SpriteFrames_sqpcu")
+animation = &"splat"
+autoplay = "empty"
+frame = 7
+frame_progress = 1.0
+
+[node name="LemonSplatB" type="AnimatedSprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer/LemonMeter"]
+z_index = -1
+position = Vector2(-1, -2)
+sprite_frames = SubResource("SpriteFrames_kp1nj")
+animation = &"splat"
+autoplay = "empty"
+frame = 8
+frame_progress = 1.0
 
 [node name="HealthbarContainer" type="Control" parent="UI/OverlayUI/Control"]
 layout_mode = 1

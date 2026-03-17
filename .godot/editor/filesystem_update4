@@ -1,0 +1,18 @@
+res://Game Scenes/GameMain.tscn
+res://Saved Resources/MainFirstRoundChain.tres
+res://SpriteFrame Assets/Tick.tres
+res://shaders/single_color.gdshader
+res://objects/TutorialSet - English.tres
+res://table_stain.gdshader
+res://palette_swap_4.gdshader
+res://Themes/Settings1.tres
+res://shaders/tutorial_background.gdshader
+res://Game Scenes/lemon_meter.gd
+res://objects/shop.tscn
+res://Game Scenes/ShopManager.gd
+res://objects/shop_information_panel.gd
+res://objects/weapon_data.gd
+res://objects/WeaponInfo.tscn
+res://Scripts/GameManager.gd
+res://objects/ShopButtons/upgrade_button.tscn
+res://objects/ShopButtons/upgrade_button.gd

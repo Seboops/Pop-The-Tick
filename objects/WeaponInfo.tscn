@@ -46,12 +46,12 @@ region = Rect2(10, 0, 37, 37)
 
 [sub_resource type="Resource" id="Resource_1261q"]
 script = ExtResource("2_lphdh")
+weapon_name = "Popper"
 weapon_object = ExtResource("3_84krd")
 weapon_icon = SubResource("AtlasTexture_1261q")
 weapon_level = 0
 weapon_description = "The first weapon you get in the game. 
-A trusty and cheap weapon,
-only consumes lemon slices when you click."
+A trusty and cheap weapon, the [rainbow val=0.7 sat=1][tornado radius=4 freq=10]popper[/tornado][/rainbow] has a very narrow area of effect. It's slow, but it doesn't consume any lemons."
 wbt_normal = SubResource("AtlasTexture_j6ebt")
 wbt_hover = SubResource("AtlasTexture_wgf0h")
 wbt_pressed = SubResource("AtlasTexture_rc20w")
@@ -84,12 +84,13 @@ region = Rect2(0, 8, 44, 48)
 
 [sub_resource type="Resource" id="Resource_wgf0h"]
 script = ExtResource("2_lphdh")
+weapon_name = "Hammer"
 weapon_object = ExtResource("4_crfgx")
 weapon_cost = 10
 lemon_requirement = 3
 weapon_icon = SubResource("AtlasTexture_bcmk0")
-weapon_description = "Click to smash in a wider area 
-than the popper. "
+weapon_description = "A reliable weapon that can help you in a pinch, the  [rainbow val=0.7 sat=1][tornado radius=4 freq=10]hammer[/tornado][/rainbow]  will kill ticks in a respectable radius.
+Consumes 1 lemon per swing."
 wbt_normal = SubResource("AtlasTexture_qohmu")
 wbt_hover = SubResource("AtlasTexture_6xcks")
 wbt_pressed = SubResource("AtlasTexture_6wurp")
@@ -123,12 +124,16 @@ region = Rect2(0, 8, 44, 48)
 
 [sub_resource type="Resource" id="Resource_j6ebt"]
 script = ExtResource("2_lphdh")
+weapon_name = "Rubber Hammer"
 weapon_object = ExtResource("5_mdnfv")
 weapon_cost = 10
 lemon_requirement = 5
 weapon_icon = SubResource("AtlasTexture_pi77r")
 weapon_description = "Hold down the mouse button to
-bounce higher and higher!"
+bounce higher and higher!
+How high does it go?
+
+Consumes lemons over time as it swings."
 wbt_normal = SubResource("AtlasTexture_5j8nu")
 wbt_hover = SubResource("AtlasTexture_gjjik")
 wbt_pressed = SubResource("AtlasTexture_474bi")
@@ -172,12 +177,16 @@ region = Rect2(0, 0, 36, 48)
 
 [sub_resource type="Resource" id="Resource_rc20w"]
 script = ExtResource("2_lphdh")
+weapon_name = "Flamethrower"
 weapon_object = ExtResource("6_wae1d")
 weapon_cost = 20
 lemon_requirement = 15
 weapon_icon = SubResource("AtlasTexture_2ahqy")
 weapon_description = "Hold the mouse button 
-to charge a flame attack!"
+to charge a flame attack!
+Burned ticks can burn other ticks too. It's a pain reaction!
+
+Consumes a large amount of lemons at the start, and a medium amount as it's burning."
 wbt_normal = SubResource("AtlasTexture_xesnq")
 wbt_hover = SubResource("AtlasTexture_a48b3")
 wbt_pressed = SubResource("AtlasTexture_qtmrp")
@@ -212,12 +221,13 @@ margin = Rect2(0, 1, 0, 0)
 
 [sub_resource type="Resource" id="Resource_yqjfo"]
 script = ExtResource("2_lphdh")
+weapon_name = "Laser Cannon"
 weapon_object = ExtResource("7_du3r2")
 weapon_cost = 20
 lemon_requirement = 15
 weapon_icon = ExtResource("14_gjjik")
 weapon_description = "The more you charge it, 
-the more the laser bounces."
+the more the laser bounces off the edges of the board."
 wbt_normal = SubResource("AtlasTexture_ykgsl")
 wbt_hover = SubResource("AtlasTexture_8ya2p")
 wbt_pressed = SubResource("AtlasTexture_jql03")
@@ -247,12 +257,11 @@ region = Rect2(72, 0, 24, 24)
 
 [sub_resource type="Resource" id="Resource_7mh2a"]
 script = ExtResource("2_lphdh")
+weapon_name = "Aeroneedle"
 weapon_object = ExtResource("8_vlln1")
 weapon_cost = 20
 weapon_icon = ExtResource("16_a1gae")
-weapon_description = "Instantly pop ticks, but don't miss.
-It will be gone forever.
-(Very Fragile)"
+weapon_description = "This is a super-speedy sibling to the slow-start popper. It's lightning fast, but it will be gone in a flash if you miss a tick. [u]It's fatally fragile! [/u]"
 wbt_normal = SubResource("AtlasTexture_dsbb8")
 wbt_hover = SubResource("AtlasTexture_p8m38")
 wbt_pressed = SubResource("AtlasTexture_lx5q5")
@@ -282,12 +291,12 @@ region = Rect2(96, 0, 24, 24)
 
 [sub_resource type="Resource" id="Resource_vlln1"]
 script = ExtResource("2_lphdh")
+weapon_name = "Remote Bomb Kit"
 weapon_object = ExtResource("9_du3r2")
 weapon_cost = 5
 lemon_requirement = 2
 weapon_icon = ExtResource("22_5j8nu")
-weapon_description = "Click to plant all your bombs, 
-then click again to detonate them."
+weapon_description = "Click to plant all your bombs, then click again to detonate them.It's like having hammers all set up to slam at once."
 wbt_normal = SubResource("AtlasTexture_w81ba")
 wbt_hover = SubResource("AtlasTexture_sf3tl")
 wbt_pressed = SubResource("AtlasTexture_51qp2")

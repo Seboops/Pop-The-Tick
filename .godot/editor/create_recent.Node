@@ -1,15 +1,14 @@
-OptionButton      - Matches the "dropdown" keyword.
-Timer
-AudioStreamPlayer
-Sprite2D
-TextureRect
+MarginContainer
 Label
-CPUParticles2D
-AnimationPlayer
+ScrollContainer
 HBoxContainer
+RichTextLabel
+VSeparator
+PanelContainer
+Container
+Panel
+TextureRect
+ColorRect
 Control
-CollisionShape2D
-Area2D
+VBoxContainer
 AnimatedSprite2D
-NoiseGenerator
-Weapon

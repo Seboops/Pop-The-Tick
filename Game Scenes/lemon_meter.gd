@@ -2,7 +2,11 @@ extends Control
 class_name LemonMeter
 var juice = 5:
 	set(value):
+		if value > juice:
+			$LemonMeter/LemonSplatB.play("splat")
+			$LemonMeter/LemonSplatF.play("splat")
 		juice = value
+		
 		if $AnimationPlayer.current_animation != "increase":
 			$AnimationPlayer.play("increase")
 var max_juice = 5
