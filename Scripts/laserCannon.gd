@@ -124,7 +124,7 @@ func _on_lemon_deplete(forceDeplete = false):
 	if(reflectionPower != maxCharge || forceDeplete): GameManager._increase_lemons(-1)
 	
 
-func _switch_weapon(newWeapon = GameManager.popper):
+func _switch_weapon(newWeapon = get_default_weapon()):
 	if($laserAnimator.is_playing() || charging): 
 		nextWeapon = newWeapon
 		if(charging && !removing): _blast()

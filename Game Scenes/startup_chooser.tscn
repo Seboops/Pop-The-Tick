@@ -1,0 +1,24 @@
+[gd_scene load_steps=7 format=3 uid="uid://ot00pkqsient"]
+
+[ext_resource type="Script" uid="uid://d1cybr5rnijpq" path="res://Game Scenes/startup_chooser.gd" id="1_gbvyo"]
+[ext_resource type="Script" uid="uid://6u330wp2ltq" path="res://Scripts/Resources/startup_data.gd" id="2_7htpq"]
+[ext_resource type="PackedScene" uid="uid://r76m73adnov6" path="res://Game Scenes/Title.tscn" id="3_c50uj"]
+[ext_resource type="PackedScene" uid="uid://t65r1bsiqtla" path="res://Game Scenes/underground_intro.tscn" id="4_bq21s"]
+
+[sub_resource type="Resource" id="Resource_qrwmm"]
+script = ExtResource("2_7htpq")
+scene = ExtResource("3_c50uj")
+weight = 1.0
+metadata/_custom_type_script = "uid://6u330wp2ltq"
+
+[sub_resource type="Resource" id="Resource_7htpq"]
+script = ExtResource("2_7htpq")
+scene = ExtResource("4_bq21s")
+weight = 0.2
+required_high_score = 500
+metadata/_custom_type_script = "uid://6u330wp2ltq"
+
+[node name="StartupChooser" type="Node"]
+script = ExtResource("1_gbvyo")
+startups = Array[ExtResource("2_7htpq")]([SubResource("Resource_qrwmm"), SubResource("Resource_7htpq")])
+fallback = ExtResource("3_c50uj")

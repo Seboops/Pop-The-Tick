@@ -41,12 +41,9 @@ func _process(delta):
 	
 	if(GameManager.gameOver):
 		#Input.set_custom_mouse_cursor(BigCursor)
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		GameManager.mouse_visible = true
 		return
-	if(doMove):
-		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		GameManager.mouse_visible = doMove
 	
 	if(bouncing):
 		lastSpriteOffset = SpriteOffset
@@ -147,5 +144,5 @@ func _RestoreMovement():
 
 func _on_lemon_deplete():
 	if !bouncing: return
-	if(GameManager.lemons == 0): _switch_weapon(GameManager.popper)
+	if(GameManager.lemons == 0): _switch_weapon(get_default_weapon())
 	else: GameManager._increase_lemons(-1)

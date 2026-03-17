@@ -130,7 +130,7 @@ func _select_weapon(weapon_id : int):
 
 func _leave() -> void:
 	if !bought_anything:
-		var grapefruits_multiplier = 0.33
+		var grapefruits_multiplier = 0.1
 		var grapefruits_baseline = 5
 		GameManager.grapefruits += max(GameManager.grapefruits*grapefruits_multiplier,grapefruits_baseline)
 	GameManager._onShopLeave()

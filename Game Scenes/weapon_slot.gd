@@ -11,7 +11,10 @@ class_name WeaponSlot
 		weapon_id = value
 		update_slot(weapon_id)
 var weapon_data : WeaponData
-
+var replace_mode = false
+var cracked = false
+var slot_id_under_level : int = -1
+var slot_manager : WeaponSlotContainer
 signal selected
 @onready var button : TextureButton = $Button
 # Called when the node enters the scene tree for the first time.
@@ -22,16 +25,25 @@ func _ready() -> void:
 		$AnimationPlayer.play("click_in (2)")
 
 func _process(_delta : float):
+	$Button/crack.visible = cracked
 	if weapon_data:
 		var button : TextureButton = $Button
+		
 		var lemons_left_to_enable = weapon_data.lemon_requirement - GameManagerClass.get_game_manager(self).lemons
-		button.disabled = lemons_left_to_enable > 0
+		if slot_manager:
+			button.disabled = lemons_left_to_enable > 0 and !(slot_manager.replacing and slot_manager.replacing_level == slot_level)
+		else:
+			button.disabled = lemons_left_to_enable > 0 
 		if lemons_left_to_enable > 0:
 			$Button/lemon_label.text = str(lemons_left_to_enable)
 		else:
 			$Button/lemon_label.text = ""
 	else:
 		$Button/lemon_label.text = ""
+	if slot_manager:
+		$break_indicator.visible = (slot_manager.replacing and slot_manager.replacing_level == slot_level)
+	else:
+		$break_indicator.visible = false
 func update_slot(new_weapon_id : WeaponInfo.WEAPON_TYPES):
 	var new_weapon_data : WeaponData
 	if new_weapon_id < 0:
@@ -62,8 +74,22 @@ func update_textures():
 
 func _on_button_pressed() -> void:
 	if !weapon_data: return
-	var weapon = GameManagerClass.get_game_manager(self).weapon_container.get_child(0)
-	if weapon is Weapon:
-		weapon._switch_weapon(weapon_data.weapon_object)
-	if slot_level == WeaponInfoClass.WEAPON_LEVELS.SPECIAL_WEAPON:
-		GameManagerClass.get_game_manager(self).display_tutorial(TutorialSet.TUTORIAL_IDS.SPECIAL_WEAPONS)
+	if slot_manager.replacing and slot_manager.replacing_level == slot_level:
+		if !cracked:
+			$AnimationPlayer.play("crack")
+			cracked = true
+			$crack_timeout.start()
+		else:
+			$crack_timeout.stop()
+			slot_manager.finish_replace_slot(slot_level,slot_id_under_level)
+			cracked = false
+			$smash.play()
+	else:
+		var weapon = GameManagerClass.get_game_manager(self).weapon_container.get_child(0)
+		if weapon is Weapon:
+			weapon._switch_weapon(weapon_data.weapon_object)
+		if slot_level == WeaponInfoClass.WEAPON_LEVELS.SPECIAL_WEAPON:
+			GameManagerClass.get_game_manager(self).display_tutorial(TutorialSet.TUTORIAL_IDS.SPECIAL_WEAPONS)
+
+func crack_timeout():
+	cracked=false

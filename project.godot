@@ -12,8 +12,11 @@ config_version=5
 
 config/name="Pop The Tick!"
 config/description="It's the Simply Sensationally Satisfying Squashing making your parents sick, it's Pop the Tick!"
-run/main_scene="res://Game Scenes/Title.tscn"
+run/main_scene="uid://ot00pkqsient"
 config/features=PackedStringArray("4.5", "Forward Plus")
+boot_splash/bg_color=Color(0.2509804, 0.2, 0.3254902, 1)
+boot_splash/use_filter=false
+boot_splash/image="uid://duwvpe67ho62g"
 config/icon="res://Sprites/BigCursor.png"
 
 [audio]

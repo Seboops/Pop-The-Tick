@@ -1,13 +1,17 @@
-[gd_scene load_steps=19 format=3 uid="uid://b4vyv7r4b8m4q"]
+[gd_scene load_steps=24 format=3 uid="uid://b4vyv7r4b8m4q"]
 
 [ext_resource type="Texture2D" uid="uid://qp1fsd6o50i7" path="res://Sprites/Weapons/Icons/red_weapon_slot.png" id="1_dnu4f"]
 [ext_resource type="Script" uid="uid://cvim3ag8aga1w" path="res://Game Scenes/weapon_slot.gd" id="2_y4qxd"]
 [ext_resource type="Texture2D" uid="uid://ghoajjs7jvrj" path="res://Sprites/Weapons/Icons/PopperIcon.png" id="3_4bbtp"]
 [ext_resource type="Texture2D" uid="uid://he4mmwr823bj" path="res://Sprites/Weapons/Icons/green_weapon_slot.png" id="3_ggh6f"]
 [ext_resource type="BitMap" uid="uid://cvkf1bk87jno1" path="res://Sprites/CircleClickMask.BMP" id="4_ggh6f"]
+[ext_resource type="AudioStream" uid="uid://d4c0pjssm2d0s" path="res://Sounds/Aero_Break.ogg" id="4_uk0ve"]
 [ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="5_y4qxd"]
 [ext_resource type="AudioStream" uid="uid://kpv4xc0ngty0" path="res://Sounds/weapon_slot_filled_alt.ogg" id="6_4bbtp"]
 [ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="6_6ivfy"]
+[ext_resource type="Texture2D" uid="uid://d3x8syupkywr1" path="res://Sprites/Weapons/Icons/weapon_icon_crack.png" id="7_xkd6l"]
+[ext_resource type="Texture2D" uid="uid://c7wdcwr66b7ls" path="res://Sprites/Weapons/Icons/slot_break_indicator.png" id="9_sucll"]
+[ext_resource type="AudioStream" uid="uid://dlctu5krlyxol" path="res://Sounds/slot_smash.ogg" id="11_xkd6l"]
 
 [sub_resource type="Animation" id="Animation_ggh6f"]
 length = 0.001
@@ -70,6 +74,18 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Button:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 4)]
 }
 
 [sub_resource type="Animation" id="Animation_4bbtp"]
@@ -188,11 +204,42 @@ tracks/4/keys = {
 "values": [false, true]
 }
 
+[sub_resource type="Animation" id="Animation_sucll"]
+resource_name = "crack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Button:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0375, 0.08125001, 0.125, 0.1625, 0.20000002),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(4, 4), Vector2(7.6, 1.71), Vector2(-0.675, 5.23), Vector2(10.071, 2.864), Vector2(2.054, 3.037), Vector2(4, 4)]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("crack")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_uk0ve")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6ivfy"]
 _data = {
 &"RESET": SubResource("Animation_ggh6f"),
 &"click_in": SubResource("Animation_4bbtp"),
-&"click_in (2)": SubResource("Animation_y4qxd")
+&"click_in (2)": SubResource("Animation_y4qxd"),
+&"crack": SubResource("Animation_sucll")
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gvwq7"]
@@ -249,8 +296,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -12.0
 offset_top = -12.0
-offset_right = 12.0
-offset_bottom = 12.0
+offset_right = 12.000004
+offset_bottom = 12.000019
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(12, 12)
@@ -260,6 +307,23 @@ texture_pressed = SubResource("AtlasTexture_ydtxe")
 texture_hover = SubResource("AtlasTexture_rnvcr")
 texture_focused = SubResource("AtlasTexture_tqbqk")
 texture_click_mask = ExtResource("4_ggh6f")
+
+[node name="crack" type="TextureRect" parent="Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.000002
+offset_bottom = 19.999998
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_xkd6l")
+stretch_mode = 3
 
 [node name="lemon_label" type="Label" parent="Button"]
 layout_mode = 0
@@ -271,6 +335,16 @@ text = "16"
 label_settings = SubResource("LabelSettings_abh48")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="break_indicator" type="TextureRect" parent="."]
+z_index = 1
+layout_mode = 0
+offset_left = 8.0
+offset_top = 22.0
+offset_right = 24.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("9_sucll")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 position = Vector2(16, 16)
@@ -289,4 +363,15 @@ color = Color(1, 0.8352941, 0.25490198, 1)
 [node name="ComeIn" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_4bbtp")
 
+[node name="crack" type="AudioStreamPlayer" parent="."]
+bus = &"Sound Effects"
+
+[node name="smash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_xkd6l")
+bus = &"Sound Effects"
+
+[node name="crack_timeout" type="Timer" parent="."]
+one_shot = true
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="crack_timeout" to="." method="crack_timeout"]

@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://chy0wbcx8ai5q" path="res://Game Scenes/missile_launcher.gd" id="1_bglht"]
 [ext_resource type="PackedScene" uid="uid://cb7k7f5leitkk" path="res://Weapons/missile_tracking_indicator.tscn" id="2_3q0vw"]
 [ext_resource type="PackedScene" uid="uid://b66nj6j5rlbem" path="res://Weapons/rocket_missile.tscn" id="3_udoe7"]
-[ext_resource type="Texture2D" uid="uid://cnq1v3l3xqus7" path="res://Sprites/UI/ButtonHover.png" id="4_db3vf"]
+[ext_resource type="Texture2D" uid="uid://bg68jqq740bpa" path="res://Sprites/Weapons/rocket_remote.png" id="4_bglht"]
 [ext_resource type="AudioStream" uid="uid://c3wfpsyid6cfo" path="res://Sounds/Lemon Juice/LemonJuice1.wav" id="5_1rp43"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nr85p"]
+radius = 6.876563
 
 [node name="MissileLauncher" type="Node2D"]
 script = ExtResource("1_bglht")
@@ -15,7 +16,7 @@ missile = ExtResource("3_udoe7")
 metadata/_custom_type_script = "uid://0pvirhkp05l"
 
 [node name="Remote" type="Sprite2D" parent="."]
-texture = ExtResource("4_db3vf")
+texture = ExtResource("4_bglht")
 
 [node name="Area2D" type="Area2D" parent="Remote"]
 scale = Vector2(9.18, 9.18)

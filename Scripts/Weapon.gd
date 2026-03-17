@@ -41,3 +41,6 @@ func _unhandled_input(event):
 			mouseDown = true
 		if(event.is_released()):
 			mouseDown = false
+
+func get_default_weapon() -> PackedScene:
+	return WeaponInfo.weapon_data[GameManager.weapon_slots.level_one_weapons[0]].weapon_object

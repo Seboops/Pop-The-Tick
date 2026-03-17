@@ -1502,15 +1502,13 @@ stream = ExtResource("7_g1osa")
 bus = &"Sound Effects"
 
 [node name="Name" type="Control" parent="."]
+visible = false
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -458.0
-offset_top = 33.0
-offset_right = -458.0
-offset_bottom = 33.0
-grow_horizontal = 2
+anchors_preset = 0
+offset_left = 94.0
+offset_top = 30.0
+offset_right = 94.0
+offset_bottom = 30.0
 pivot_offset = Vector2(-9, 0)
 
 [node name="S" type="Control" parent="Name"]
@@ -2050,7 +2048,7 @@ theme = ExtResource("38_x6m7l")
 
 [node name="WeaponTitle" type="Label" parent="HBoxContainer/Information/ScrollContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "No Weapon Selected"
+text = "Nothing Selected"
 label_settings = SubResource("LabelSettings_ismh8")
 horizontal_alignment = 1
 
@@ -2078,17 +2076,8 @@ texture = ExtResource("36_ismh8")
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/Information/ScrollContainer/MarginContainer/VBoxContainer/Frame/Mask"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -24.0
-offset_top = -24.0
-offset_right = 24.0
-offset_bottom = 24.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 48.0
+offset_bottom = 48.0
 stretch_mode = 3
 
 [node name="CostFrame" type="PanelContainer" parent="HBoxContainer/Information/ScrollContainer/MarginContainer/VBoxContainer"]
@@ -2113,11 +2102,6 @@ size_flags_vertical = 4
 layout_mode = 2
 theme = ExtResource("38_x6m7l")
 text = "NEED:0"
-
-[node name="had" type="Label" parent="HBoxContainer/Information/ScrollContainer/MarginContainer/VBoxContainer/CostFrame/Cost/VBoxContainer"]
-layout_mode = 2
-theme = ExtResource("38_x6m7l")
-text = "HAVE:0"
 
 [node name="TextureRect2" type="TextureRect" parent="HBoxContainer/Information/ScrollContainer/MarginContainer/VBoxContainer/CostFrame/Cost"]
 layout_mode = 2

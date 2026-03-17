@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=90 format=3 uid="uid://c13ld36fg7tx1"]
+[gd_resource type="Theme" load_steps=91 format=3 uid="uid://c13ld36fg7tx1"]
 
 [ext_resource type="FontFile" uid="uid://b6661ldgi4ckp" path="res://KimsBitHand.ttf" id="1_mepum"]
 [ext_resource type="Texture2D" uid="uid://w1kuugpnio5c" path="res://Sprites/Title Screen/SettingsCheckbox2.png" id="2_i6ipy"]
@@ -302,6 +302,14 @@ texture_margin_left = 4.0
 texture_margin_top = 7.0
 texture_margin_right = 5.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bi1j7"]
+texture = ExtResource("5_mqx67")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 3.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(0, 2, 11, 22)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_iebgr"]
 atlas = ExtResource("7_cm8pt")
 region = Rect2(9, 3, 10, 12)
@@ -445,6 +453,8 @@ TabContainer/styles/tab_focus = ExtResource("2_ji4l2")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxTexture_utagu")
 TabContainer/styles/tab_selected = SubResource("StyleBoxTexture_68v2u")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_pl4xc")
+TooltipPanel/constants/resize_margin = 10
+TooltipPanel/styles/panel = SubResource("StyleBoxTexture_bi1j7")
 VScrollBar/styles/grabber = SubResource("StyleBoxTexture_mqx67")
 VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_yff0e")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_rqms6")

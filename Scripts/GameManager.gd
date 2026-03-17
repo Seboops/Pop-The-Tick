@@ -52,8 +52,7 @@ var goldenWeight = 0.5
 
 @export var HealthBar : LimeHealthBar
 @export var LoseTitle : Control
-@export var BigCursor : Texture2D
-@export var SmallCursor : Texture2D
+
 var health = 5
 var gameOver = false
 
@@ -113,12 +112,17 @@ enum WEAPON_PURCHASE_RESULT {SUCCESS,TOO_EXPENSIVE,SLOTS_FULL,HAS_DUPLICATE}
 
 ## How many upgrades you currently have, all start at 0 at the beginning of the game.
 var upgradeLevels : Dictionary[UpgradeInfoClass.UPGRADES,int]
-var upgradeLevelsDictionary : Dictionary[String,int] = {PopperCooldownDecrease = 0}
 
 var ticksCountedForComboIndicator : int = 0
 var totalOfTickPositions : Vector2 = Vector2.ZERO
 var comboIndicator : PackedScene = load("res://objects/combo_indicator.tscn")
 
+#mouse variables
+var mouse_visible : bool = false
+enum MOUSE_MODES {BIG,SMALL}
+var mouse_mode : MOUSE_MODES = MOUSE_MODES.BIG
+@export var mouse_cursor_textures : Dictionary[MOUSE_MODES,Texture2D]
+@export var cursor_hotspots : Dictionary[MOUSE_MODES,Vector2]
 
 #tutorial stuff
 @export var tutorial_set : TutorialSet
@@ -157,12 +161,9 @@ func save() -> Error:
 	saveFile.set_value("Player","lemons",lemons)
 	saveFile.set_value("Player","lemon_juice",lemonJuice)
 	saveFile.set_value("Player","grapefruits",grapefruits)
-	var upgrades : Dictionary[String,int]
-	var i = 0
-	for upgradeName in upgradeNames:
-		upgrades.set(upgradeName,upgradeLevels[i])
-		i += 1
-	saveFile.set_value("Player","upgrades",upgrades)
+	saveFile.set_value("Player","upgrades",upgradeLevels)
+	saveFile.set_value("Player","level_one_weapons",weapon_slots.level_one_weapons)
+	saveFile.set_value("Player","level_two_weapons",weapon_slots.level_two_weapons)
 	saveFile.set_value("Player","health",health)
 	saveFile.set_value("Game","round_id",currentRound)
 	saveFile.set_value("Game","music_level",music.GetLevel())
@@ -190,16 +191,15 @@ func load_game(path : String) -> Error:
 	grapefruits = saveFile.get_value("Player","grapefruits",grapefruits)
 	
 	
-	var loaded_upgrades : Dictionary[String,int] = saveFile.get_value("Player","upgrades")
-	if loaded_upgrades:
-		var i = 0
-		for upgrade_name in upgradeNames:
-			if loaded_upgrades.has(upgrade_name):
-				upgradeLevels[i] = loaded_upgrades[upgrade_name]
+	upgradeLevels = saveFile.get_value("Player","upgrades")
 	
 	currentRound = saveFile.get_value("Game","round_id")
 	for i : int in currentRound:
 		process_round_tick_weights(roundChain.rounds[i])
+	weapon_slots.level_one_weapons = saveFile.get_value("Player","level_one_weapons")
+	weapon_slots.level_two_weapons = saveFile.get_value("Player","level_two_weapons")
+	if weapon_slots.initialized:
+		weapon_slots.update_slots()
 	music.SetLevel(saveFile.get_value("Game","music_level"))
 	ticksUntilNextRound = saveFile.get_value("Game","ticks_until_next_round")
 	return Error.OK
@@ -208,11 +208,17 @@ func save_and_exit():
 	save()
 	unpause()
 	get_tree().change_scene_to_file(title_path)
+	mouse_visible = true
+	mouse_mode = MOUSE_MODES.BIG
+	update_mouse()
+
 
 func exit():
 	unpause()
 	get_tree().change_scene_to_file(title_path)
-	Input.set_custom_mouse_cursor(CursorManager.BigCursor)
+	mouse_visible = true
+	mouse_mode = MOUSE_MODES.BIG
+	update_mouse()
 
 func _gameOver():
 	gameOver = true
@@ -237,6 +243,8 @@ func _process(_delta):
 	if DebugModeHandler.enableDebug:
 		_debugProcess()
 	
+	
+	pause_button.visible = !(inChallenge or inShop)
 	if(Input.is_action_just_pressed("Pause")):
 		if Game_Paused:
 			unpause()
@@ -245,7 +253,7 @@ func _process(_delta):
 
 
 	if(Game_Paused || gameOver):
-		Input.set_custom_mouse_cursor(BigCursor)
+		mouse_mode = MOUSE_MODES.BIG
 	
 	
 	if(HealthBar != null):
@@ -271,6 +279,17 @@ func _process(_delta):
 	challengeProcess(_delta)
 	if _get_alive_ticks() <= 0 and yearnsForTheShop and not inShop:
 		_enterShop()
+		
+	update_mouse()
+func update_mouse():
+	if mouse_visible or inShop or Game_Paused:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	if inShop:
+		mouse_mode = MOUSE_MODES.BIG
+	Input.set_custom_mouse_cursor(mouse_cursor_textures[mouse_mode],Input.CURSOR_ARROW,cursor_hotspots[mouse_mode])
+	
 
 func toggle_pause():
 	if Game_Paused:
@@ -293,8 +312,8 @@ func unpause():
 	Game_Paused = false
 	get_tree().paused = Game_Paused
 	pause_menu.visible = false
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	Input.set_custom_mouse_cursor(SmallCursor, Input.CURSOR_ARROW, Vector2(0.5,0.5) )
+	mouse_visible = true
+	mouse_mode = MOUSE_MODES.SMALL
 	get_window().warp_mouse(lastMousePositionOnPause)
 	tutorial_display.visible = false
 
@@ -463,6 +482,8 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude : Array[TICKS] = 
 		tick_weights_duplicate.keys()[ rng.rand_weighted(tick_weights_duplicate.values()) ]
 		]
 		
+		print(tick_weights_duplicate.values())
+		
 		#Challenge Overrides
 		if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
 			chosenTick = teleportTick
@@ -628,47 +649,42 @@ func purchase_weapon(weapon_id : WeaponInfo.WEAPON_TYPES) -> WEAPON_PURCHASE_RES
 		return  WEAPON_PURCHASE_RESULT.TOO_EXPENSIVE
 	match purchasing_weapon_data.weapon_level:
 		WeaponInfoClass.WEAPON_LEVELS.DEFAULT_WEAPON:
-			if weapon_slots.level_one_weapon != weapon_id:
-				weapon_slots.level_one_weapon = weapon_id
+			if weapon_slots.level_one_weapons.has(weapon_id):
+				return WEAPON_PURCHASE_RESULT.HAS_DUPLICATE
 		WeaponInfoClass.WEAPON_LEVELS.SPECIAL_WEAPON:
 			if weapon_slots.level_two_weapons.has(weapon_id):
 				return WEAPON_PURCHASE_RESULT.HAS_DUPLICATE
 			
-			var was_set : bool = false
-			for i in weapon_slots.level_two_weapons.size():
-				if weapon_slots.level_two_weapons[i] < 0:
-					weapon_slots.level_two_weapons[i] = weapon_id
-					was_set = true
-					break;
-			if !was_set && weapon_slots.level_two_weapons.size() < weapon_slots.amount_of_level_two_slots:
-				weapon_slots.level_two_weapons.append(weapon_id)
-				was_set = true
-			if !was_set: return WEAPON_PURCHASE_RESULT.SLOTS_FULL
+	weapon_slots.add_weapon(weapon_id,purchasing_weapon_data.weapon_level)
 	weapon_slots.update_slots()
 	decrease_grapefruits(purchasing_weapon_data.weapon_cost)
 	return WEAPON_PURCHASE_RESULT.SUCCESS
 
 func weapon_slots_contain(weapon_id : WeaponInfo.WEAPON_TYPES):
-	if weapon_slots.level_one_weapon == weapon_id: return true
+	if weapon_slots.level_one_weapons.has(weapon_id): return true
 	if weapon_slots.level_two_weapons.has(weapon_id): return true
 	return false
 func weapon_id_viable(weapon_id : WeaponInfoClass.WEAPON_TYPES) -> bool:
 	var viability_weapon_data : WeaponData = WeaponInfo.weapon_data[weapon_id]
-	if weapon_slots.level_one_weapon == weapon_id: 
+	if weapon_slots.level_one_weapons.has(weapon_id): 
 		print("level 1 weapon is duplicated")
 		return false
 	if weapon_slots.level_two_weapons.has(weapon_id): 
 		print("level_two_weapons has weapon_id")
 		return false
 	
-	if viability_weapon_data.weapon_level == WeaponInfoClass.WEAPON_LEVELS.SPECIAL_WEAPON:
-		if weapon_slots.level_two_weapons.filter(func(val) -> bool: return val >= 0).size() >= weapon_slots.amount_of_level_two_slots:
-			print("weapon slots full, " + str(weapon_slots.level_two_weapons.filter(func(val) -> bool: return val >= 0).size()))
+	if viability_weapon_data.weapon_level == WeaponInfoClass.WEAPON_LEVELS.DEFAULT_WEAPON:
+		if weapon_slots.level_one_weapons.has(weapon_id):
+			print("already has weapon")
 			return false
+	if viability_weapon_data.weapon_level == WeaponInfoClass.WEAPON_LEVELS.SPECIAL_WEAPON:
+		#if weapon_slots.level_two_weapons.filter(func(val) -> bool: return val >= 0).size() >= weapon_slots.amount_of_level_two_slots:
+			#print("weapon slots full, " + str(weapon_slots.level_two_weapons.filter(func(val) -> bool: return val >= 0).size()))
+			#return false
 		if weapon_slots.level_two_weapons.has(weapon_id):
 			print("already has weapon")
 			return false
-	
+
 	return true
 ## strict means it will try to account for grapefruit balance
 func upgrade_viable(upgrade_id : UpgradeInfoClass.UPGRADES, strict : bool = false) -> bool:
@@ -678,7 +694,7 @@ func upgrade_viable(upgrade_id : UpgradeInfoClass.UPGRADES, strict : bool = fals
 	if viability_upgrade_data.requires_weapon:
 		var weapon_required = viability_upgrade_data.weapon_requirement
 		var contains : bool = false
-		if weapon_slots.level_one_weapon == weapon_required: contains = true
+		if weapon_slots.level_one_weapons.has(weapon_required): contains = true
 		if weapon_slots.level_two_weapons.has(weapon_required): contains = true
 		if !contains: return false
 	

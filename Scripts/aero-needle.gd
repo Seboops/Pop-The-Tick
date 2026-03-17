@@ -38,13 +38,13 @@ func _process(delta):
 			_pop()
 	if(GameManager.gameOver):
 		#Input.set_custom_mouse_cursor(BigCursor)
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		GameManager.mouse_visible = true
 		return
 	if(doMove):
-		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-		Input.set_custom_mouse_cursor(GameManager.SmallCursor)
+		GameManager.mouse_visible = false
+		GameManager.mouse_mode = GameManagerClass.MOUSE_MODES.SMALL
 	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		GameManager.mouse_visible = true
 	
 	if(doMove):
 		position = get_global_mouse_position()
@@ -98,7 +98,7 @@ func _on_lemon_deplete():
 
 func shatter():
 	shattered = true
-	Input.set_custom_mouse_cursor(GameManager.BigCursor)
+	GameManager.mouse_mode = GameManagerClass.MOUSE_MODES.BIG
 	GameManager.weapon_slots.remove_weapon_from_all_slots(WeaponInfoClass.WEAPON_TYPES.FAST_POPPER)
 	$AnimatedSprite2D.visible = false
 	$Break.emitting = true

@@ -32,13 +32,13 @@ func _process(_delta):
 		$Ring.modulate.a = (0.6 - $PopTime.time_left) * 2
 		$Ring.visible = !$PopTime.is_stopped()
 	if(GameManager.gameOver):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		GameManager.mouse_visible = true
 		return
 	if(doMove):
-		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-		Input.set_custom_mouse_cursor(GameManager.SmallCursor)
+		GameManager.mouse_visible = false
+		GameManager.mouse_mode = GameManager.MOUSE_MODES.SMALL
 	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		GameManager.mouse_visible = true
 	
 	if(doMove):
 		position = get_global_mouse_position()

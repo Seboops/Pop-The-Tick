@@ -14,7 +14,7 @@ func _ready() -> void:
 	if depletesOverTime:
 		$LemonDepleteTimer.start()
 
-func _switch_weapon(newWeapon = GameManager.popper):
+func _switch_weapon(newWeapon : PackedScene):
 	if($AnimatedSprite2D.animation == "ReadyPop" || !doMove): removing = true; nextWeapon = newWeapon; return
 	var spawnedWeapon = newWeapon.instantiate() 
 	get_parent().add_child.call_deferred(spawnedWeapon)
@@ -31,13 +31,14 @@ func _process(_delta):
 	endlagTimer.wait_time = normalEndlagTime * pow((1/1.05),GameManager.upgradeLevels[UpgradeInformation.UPGRADES.HAMMER_COOLDOWN_DECREASE])
 	popTimer.wait_time = normalEndlagTime * pow((1/1.05),GameManager.upgradeLevels[UpgradeInformation.UPGRADES.HAMMER_COOLDOWN_DECREASE])
 	if(GameManager.gameOver):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		GameManager.mouse_visible = true
 		return
 	if(doMove):
-		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-		Input.set_custom_mouse_cursor(GameManager.SmallCursor)
+		GameManager.mouse_visible = false
+		GameManager.mouse_mode = GameManager.MOUSE_MODES.SMALL
 	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		GameManager.mouse_visible = true
+		
 	
 	if(doMove):
 		position = get_global_mouse_position()
@@ -66,7 +67,7 @@ func _RestoreMovement():
 func _on_lemon_deplete():
 	if(GameManager.lemons != 0):
 		GameManager._increase_lemons(-1)
-	if(GameManager.lemons <= 0): _switch_weapon(GameManager.popper)
+	if(GameManager.lemons <= 0): _switch_weapon(get_default_weapon())
 
 func _pop():
 	_on_lemon_deplete()

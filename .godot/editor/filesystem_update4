@@ -1,20 +1,22 @@
-res://Game Scenes/GameMain.tscn
+res://objects/UpgradeInformation.tscn
 res://Saved Resources/MainFirstRoundChain.tres
 res://SpriteFrame Assets/Tick.tres
 res://shaders/single_color.gdshader
+res://Themes/Settings1.tres
 res://objects/TutorialSet - English.tres
 res://table_stain.gdshader
 res://palette_swap_4.gdshader
-res://Themes/Settings1.tres
 res://shaders/tutorial_background.gdshader
-res://Game Scenes/lemon_meter.gd
-res://objects/shop.tscn
-res://Game Scenes/ShopManager.gd
-res://objects/shop_information_panel.gd
-res://objects/weapon_data.gd
-res://objects/WeaponInfo.tscn
-res://Scripts/GameManager.gd
-res://objects/ShopButtons/upgrade_button.tscn
-res://objects/ShopButtons/upgrade_button.gd
+res://Weapons/missile_launcher.tscn
+res://Game Scenes/missile_launcher.gd
+res://Game Scenes/startup_chooser.tscn
+res://Game Scenes/startup_chooser.gd
+res://Scripts/Resources/startup_data.gd
 res://Game Scenes/underground_intro.tscn
 res://Game Scenes/underground_intro.gd
+res://Scripts/GameManager.gd
+res://Game Scenes/weapon_slots_container.gd
+res://Game Scenes/Title.tscn
+res://Game Scenes/set_game_manager_load.gd
+res://Game Scenes/splatButtton.gd
+res://Game Scenes/visible_toggle.gd

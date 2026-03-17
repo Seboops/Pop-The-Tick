@@ -1096,8 +1096,6 @@ speedTick = ExtResource("10_wtc3p")
 tickSpawnDirectory = NodePath("../Ticks_Only_SpawnLocation")
 HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer")
 LoseTitle = NodePath("../UI/OverlayUI/Control/Lose Stuff")
-BigCursor = ExtResource("9_jlhln")
-SmallCursor = ExtResource("10_0o04k")
 lemon_meter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer")
 LemonCounter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/Label")
 LemonSounder = ExtResource("45_8ogd6")
@@ -1115,6 +1113,14 @@ pause_menu = NodePath("../UI/OverlayUI/Control/PauseMenu")
 ShopObject = ExtResource("16_08p1n")
 ShopSpawnLocation = NodePath("../UI/OverlayUI/Control")
 weapon_slots = NodePath("../UI/OverlayUI/Control/WeaponSlots")
+mouse_cursor_textures = Dictionary[int, Texture2D]({
+0: ExtResource("9_jlhln"),
+1: ExtResource("10_0o04k")
+})
+cursor_hotspots = Dictionary[int, Vector2i]({
+0: Vector2i(0, 0),
+1: Vector2(0.5, 0.5)
+})
 tutorial_set = ExtResource("19_0s2yx")
 tutorial_display = NodePath("../UI/Tutorial")
 
@@ -1810,7 +1816,12 @@ offset_bottom = 16.0
 grow_vertical = 2
 alignment = 2
 
-[node name="DefaultSlot" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels" instance=ExtResource("79_fa3vx")]
+[node name="Level1" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels"]
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DefaultSlot" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels/Level1" instance=ExtResource("79_fa3vx")]
 layout_mode = 2
 
 [node name="Level2" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels"]
@@ -1824,6 +1835,7 @@ offset_left = 4.0
 offset_right = 36.0
 offset_bottom = 32.0
 pivot_offset = Vector2(16, 16)
+mouse_filter = 2
 texture = ExtResource("40_0p6ak")
 
 [node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponSlots"]
@@ -2123,7 +2135,7 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" method="_switchWeapon"]
 [connection signal="animation_finished" from="UI/OverlayUI/Control/ChallengeAlert/AnimationPlayer" to="UI/OverlayUI/Control/ChallengeAlert" method="_on_animation_player_animation_finished"]
 [connection signal="pressed" from="UI/OverlayUI/Control/PauseButton" to="UI/OverlayUI/Control/PauseButton" method="_on_pressed"]
-[connection signal="pressed" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/Save and Quit To Title" to="GameManager" method="save_and_exit"]
+[connection signal="pressed" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/Save and Quit To Title" to="GameManager" method="exit"]
 [connection signal="drag_ended" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider" to="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider" method="_on_drag_ended"]
 [connection signal="drag_ended" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider2" to="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
 [connection signal="pressed" from="UI/Tutorial/ColorRect/Tutorial Icons/Escape to unpause" to="GameManager" method="unpause"]

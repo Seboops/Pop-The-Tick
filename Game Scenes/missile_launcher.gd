@@ -4,9 +4,10 @@ extends Weapon
 @onready var remote_sprite : Sprite2D = $Remote
 var tick_areas_detected : Array[Area2D]
 var tracking_indicators : Array[MissileTrackingIndicator]
-var max_ticks : int = 30
+var max_ticks : int = 4
 var cooldown_for_detect : float = 0 
 var detection_cooldown_amount : float = 0.1
+var lemon_cost_per_rocket : int = 1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -19,7 +20,8 @@ func _process(delta: float) -> void:
 	if mouseDown:
 		
 		for tick in get_ticks_in_area($Remote/Area2D,null):
-			if cooldown_for_detect <= 0 and tick_areas_detected.size() < max_ticks and !tick_areas_detected.has(tick):
+			if cooldown_for_detect <= 0 and tick_areas_detected.size() < max_ticks + GameManager.upgradeLevels[UpgradeInfoClass.UPGRADES.MISSILE_LAUNCHER_MORE_TARGETS] and !tick_areas_detected.has(tick) and lemon_cost_per_rocket<GameManager.lemons :
+				GameManager._increase_lemons(-lemon_cost_per_rocket)
 				tick_areas_detected.append(tick)
 				$AudioStreamPlayer.play()
 				var instantiated_tracking_indicator = missile_tracking_indicator.instantiate()

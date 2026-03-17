@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=3 uid="uid://bnkbafhvk6vov"]
+[gd_scene load_steps=83 format=3 uid="uid://bnkbafhvk6vov"]
 
 [ext_resource type="Script" uid="uid://c710qvnmciljv" path="res://objects/weapon_info.gd" id="1_qxpfo"]
 [ext_resource type="Script" uid="uid://bs1snd531eiaa" path="res://objects/weapon_data.gd" id="2_lphdh"]
@@ -23,6 +23,9 @@
 [ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="17_6xcks"]
 [ext_resource type="Texture2D" uid="uid://bw2hnegi80e5c" path="res://Sprites/Weapons/Icons/remote_bomb_icon.png" id="21_bnlo3"]
 [ext_resource type="Texture2D" uid="uid://nk7tkfc73sud" path="res://Sprites/Weapons/Icons/remote_bomb_logo_not_button.png" id="22_5j8nu"]
+[ext_resource type="Texture2D" uid="uid://bg68jqq740bpa" path="res://Sprites/Weapons/rocket_remote.png" id="24_5j8nu"]
+[ext_resource type="Texture2D" uid="uid://cnk1y6xsjsndf" path="res://Sprites/Weapons/Icons/rocket_launcher_icon.png" id="24_474bi"]
+[ext_resource type="PackedScene" uid="uid://dhcnu6dy8a7lt" path="res://Weapons/missile_launcher.tscn" id="26_t4r66"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wgf0h"]
 atlas = ExtResource("3_1261q")
@@ -255,12 +258,16 @@ region = Rect2(48, 0, 24, 24)
 atlas = ExtResource("17_6xcks")
 region = Rect2(72, 0, 24, 24)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1o18r"]
+atlas = ExtResource("16_a1gae")
+region = Rect2(0, 0, 148, 58)
+
 [sub_resource type="Resource" id="Resource_7mh2a"]
 script = ExtResource("2_lphdh")
 weapon_name = "Aeroneedle"
 weapon_object = ExtResource("8_vlln1")
 weapon_cost = 20
-weapon_icon = ExtResource("16_a1gae")
+weapon_icon = SubResource("AtlasTexture_1o18r")
 weapon_description = "This is a super-speedy sibling to the slow-start popper. It's lightning fast, but it will be gone in a flash if you miss a tick. [u]It's fatally fragile! [/u]"
 wbt_normal = SubResource("AtlasTexture_dsbb8")
 wbt_hover = SubResource("AtlasTexture_p8m38")
@@ -304,6 +311,56 @@ wbt_disabled = SubResource("AtlasTexture_j4a2t")
 wbt_selected_overlay = SubResource("AtlasTexture_lxaga")
 metadata/_custom_type_script = "uid://bs1snd531eiaa"
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_t4r66"]
+load_path = "res://.godot/imported/rocket_launcher_icon.png-5d0883a34145d4cc17bcf183e431fb85.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rfs8"]
+atlas = SubResource("CompressedTexture2D_t4r66")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w65dx"]
+load_path = "res://.godot/imported/rocket_launcher_icon.png-5d0883a34145d4cc17bcf183e431fb85.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btjlj"]
+atlas = SubResource("CompressedTexture2D_w65dx")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fe6gi"]
+atlas = ExtResource("24_474bi")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6ml10"]
+load_path = "res://.godot/imported/rocket_launcher_icon.png-5d0883a34145d4cc17bcf183e431fb85.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kr3d7"]
+atlas = SubResource("CompressedTexture2D_6ml10")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wmhah"]
+load_path = "res://.godot/imported/rocket_launcher_icon.png-5d0883a34145d4cc17bcf183e431fb85.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i28rg"]
+atlas = SubResource("CompressedTexture2D_wmhah")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="Resource" id="Resource_474bi"]
+script = ExtResource("2_lphdh")
+weapon_name = "Missile Launcher"
+weapon_object = ExtResource("26_t4r66")
+weapon_cost = 15
+lemon_requirement = 6
+weapon_icon = ExtResource("24_5j8nu")
+weapon_description = "Track many ticks at once, then [color=#b4202a][shake rate=25.0 level=17 connected=1]UNLEASH FIRE FROM THE SKIES[/shake][/color] as rockets rain down upon your enemies. Who are ticks. It takes some time for the rockets to come down, but you can switch to a different weapon while they arrive, or track even more ticks to rain down even more missiles!
+
+It consumes lemons when you track a tick.
+Lemon consumption: medium"
+wbt_normal = SubResource("AtlasTexture_fe6gi")
+wbt_hover = SubResource("AtlasTexture_btjlj")
+wbt_pressed = SubResource("AtlasTexture_kr3d7")
+wbt_disabled = SubResource("AtlasTexture_3rfs8")
+wbt_selected_overlay = SubResource("AtlasTexture_i28rg")
+metadata/_custom_type_script = "uid://bs1snd531eiaa"
+
 [node name="WeaponInfo" type="Node"]
 script = ExtResource("1_qxpfo")
 weapon_data = Dictionary[int, ExtResource("2_lphdh")]({
@@ -313,5 +370,6 @@ weapon_data = Dictionary[int, ExtResource("2_lphdh")]({
 3: SubResource("Resource_rc20w"),
 4: SubResource("Resource_yqjfo"),
 5: SubResource("Resource_7mh2a"),
-6: SubResource("Resource_vlln1")
+6: SubResource("Resource_vlln1"),
+7: SubResource("Resource_474bi")
 })
