@@ -31,7 +31,7 @@ res://Weapons/laser.tscn::be4a1f77e276bb9552b8a4eec985f06c::1757710823::res://.g
 res://Weapons/laser_cannon.tscn::9b7fc20862555ecc71f41c4eae5ced46::1772222228::res://.godot/exported/133200997/export-4fc6aed23507cc999c6fce616ddbcbde-laser_cannon.scn
 res://Weapons/popper.tscn::ae3c634d4dacf465b8bf8d1e8cbd8dd9::1770156744::res://.godot/exported/133200997/export-2593087a56bb511bc47b3d54f88e3719-popper.scn
 res://Weapons/rubberhammer.tscn::59d9a555fb34724d9b1d17a1664aa386::1772225205::res://.godot/exported/133200997/export-be4882aa1994fd451cc33d780371f6f8-rubberhammer.scn
-res://Game Scenes/challenge_balloon.tscn::3934015427acacf65c54e966eead3b03::1767753146::res://.godot/exported/133200997/export-08da3280b90feec2cc19d3f17d0d925f-challenge_balloon.scn
+res://Game Scenes/challenge_balloon.tscn::fa4fa2c3c2318cf28459f82a53a71f6b::1773781705::res://.godot/exported/133200997/export-08da3280b90feec2cc19d3f17d0d925f-challenge_balloon.scn
 res://objects/palettes/aap-64.tres::083e53843af3ed29179b28a0de941e09::1767656008::res://.godot/exported/133200997/export-d8fb0e6dcb2ea56b959201e14c65ab62-aap-64.res
 res://objects/ShopButtons/golden_lemon_more.tscn::211b264365465fbccbe94b736d0fabaa::1751731948::res://.godot/exported/133200997/export-d76e0fc6c6547dfc4a0957e0298edfc8-golden_lemon_more.scn
 res://objects/ShopButtons/hammer_cooldown_decrease.tscn::c6ee054309a389250abc097ca0b292a7::1769017876::res://.godot/exported/133200997/export-ddb40bc2b2daccb2f054751b368eb483-hammer_cooldown_decrease.scn
@@ -50,11 +50,11 @@ res://objects/ShopButtons/upgrade_button.tscn::147066c013e07859cfc43df374a025f7:
 res://objects/ShopButtons/weapon_button.tscn::32c2883417f8fa299a4ba600bae614a2::1773766721::res://.godot/exported/133200997/export-fe25c8c27b2f36644320be29a5c7ccbc-weapon_button.scn
 res://objects/UpgradeInformation.tscn::822ea4eaa253b7d9545a43ab6ff1f709::1773775210::res://.godot/exported/133200997/export-ca37b29631c3d6c2886740461265755e-UpgradeInformation.scn
 res://objects/WeaponInfo.tscn::72df12deb469573c7fd935bb21235716::1773772994::res://.godot/exported/133200997/export-7def72a3b51c25ebb59c84222683a725-WeaponInfo.scn
-res://objects/weapon_slot.tscn::ff19650528eb5d84e4748b36e75785f2::1773766466::res://.godot/exported/133200997/export-38af32bc20057e6cee5b51fe94cb06fe-weapon_slot.scn
-res://Weapons/missile_launcher.tscn::541f109c57b25785769cab7aeadc2075::1773781204::res://.godot/exported/133200997/export-0404abb5fc352742a81802e1ed1049d5-missile_launcher.scn
+res://objects/weapon_slot.tscn::e6c0af378ab972d3be2a3db331c7b9dc::1773781635::res://.godot/exported/133200997/export-38af32bc20057e6cee5b51fe94cb06fe-weapon_slot.scn
+res://Weapons/missile_launcher.tscn::423fbcf790252231e0852b770bdf297d::1773781683::res://.godot/exported/133200997/export-0404abb5fc352742a81802e1ed1049d5-missile_launcher.scn
 res://Weapons/missile_tracking_indicator.tscn::7e66657349720f18abf299b4d4310aca::1769051036::res://.godot/exported/133200997/export-72bcd919451c99b28bddbf2b0b9c95ff-missile_tracking_indicator.scn
 res://Weapons/remote_bomb.tscn::8964de33299194d001ef018d440dff78::1770157420::res://.godot/exported/133200997/export-8ed2e0e7284aea667ec285cfda46da63-remote_bomb.scn
 res://Weapons/remote_bomb_planter.tscn::aa7b93b48c5903f8f2bb6d78c690b40b::1770159024::res://.godot/exported/133200997/export-7375ca8c70b3fb0574964864da707ad5-remote_bomb_planter.scn
 res://Weapons/rocket_missile.tscn::58b20c17783985d338b85006efa252b7::1769050475::res://.godot/exported/133200997/export-e604e4ef5144a3438bc71fb0a189133d-rocket_missile.scn
 res://Game Scenes/startup_chooser.tscn::15431c0f82e569ccb5668fdd087f9b75::1773780272::res://.godot/exported/133200997/export-01786466b4688b3ae4267052a105de32-startup_chooser.scn
-res://Game Scenes/underground_intro.tscn::6af49f120a233070dc80390ce5235362::1773780278::res://.godot/exported/133200997/export-d8e0255ac426ca65f35aac4404fb5055-underground_intro.scn
+res://Game Scenes/underground_intro.tscn::27de30791e3dbe78d9e6a1dbd35dc7f0::1773781679::res://.godot/exported/133200997/export-d8e0255ac426ca65f35aac4404fb5055-underground_intro.scn
