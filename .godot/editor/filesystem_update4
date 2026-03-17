@@ -23,3 +23,5 @@ res://Game Scenes/visible_toggle.gd
 res://objects/shop.tscn
 res://Game Scenes/ShopManager.gd
 res://Game Scenes/GameMain.tscn
+res://objects/weapon_slot.tscn
+res://Game Scenes/challenge_balloon.tscn

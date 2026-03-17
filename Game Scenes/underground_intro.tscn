@@ -240,10 +240,12 @@ label_settings = SubResource("LabelSettings_kay4t")
 [node name="text_sound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_kay4t")
 max_polyphony = 8
+bus = &"Sound Effects"
 
 [node name="bgm" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_axm1l")
 autoplay = true
+bus = &"Music"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

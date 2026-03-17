@@ -362,6 +362,7 @@ color = Color(1, 0.8352941, 0.25490198, 1)
 
 [node name="ComeIn" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_4bbtp")
+bus = &"Sound Effects"
 
 [node name="crack" type="AudioStreamPlayer" parent="."]
 bus = &"Sound Effects"
