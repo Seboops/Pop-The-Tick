@@ -1375,6 +1375,7 @@ bus = &"Sound Effects"
 [connection signal="pressed" from="CanvasLayer/Title/Settings" to="CanvasLayer/Title/Settings/AudioStreamPlayer" method="play"]
 [connection signal="timeout" from="CanvasLayer/Title/Settings/Timer" to="CanvasLayer/Title/Settings/SceneLoader" method="_load"]
 [connection signal="pressed" from="CanvasLayer/Title/Infestation" to="CanvasLayer/Title/Infestation" method="_splat"]
+[connection signal="pressed" from="CanvasLayer/Title/Infestation" to="CanvasLayer/Title/Infestation/AudioStreamPlayer" method="play"]
 [connection signal="pressed" from="CanvasLayer/Title/Infestation" to="CanvasLayer/Title/Load or New Menu" method="set_to_visible"]
 [connection signal="button_up" from="CanvasLayer/Title/Infestation/Button" to="CanvasLayer/Title/Infestation/Button" method="_on_button_up"]
 [connection signal="timeout" from="CanvasLayer/Title/Infestation/Button/Timer" to="CanvasLayer/Title/Infestation/Button" method="_resetDeleteCounter"]

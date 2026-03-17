@@ -20,3 +20,5 @@ res://Game Scenes/Title.tscn
 res://Game Scenes/set_game_manager_load.gd
 res://Game Scenes/splatButtton.gd
 res://Game Scenes/visible_toggle.gd
+res://objects/shop.tscn
+res://Game Scenes/ShopManager.gd

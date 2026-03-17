@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://c3wfpsyid6cfo" path="res://Sounds/Lemon Juice/LemonJuice1.wav" id="5_1rp43"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nr85p"]
-radius = 6.876563
+radius = 5.029802
 
 [node name="MissileLauncher" type="Node2D"]
 script = ExtResource("1_bglht")

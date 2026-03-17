@@ -12,7 +12,7 @@ var instantiatedButtons : Array[ShopButton]
 
 @export var upgrade_button : PackedScene
 @export var weapon_button : PackedScene
-
+@export var leave_grapefruits_indicator : TextureRect
 var bought_anything : bool = false
 
 var selectedPurchaseType : int = -1:
@@ -80,7 +80,7 @@ func _process(_delta : float):
 			cost_text_control.numberToDisplay = maxi(0,cost)
 		else:
 			cost_text_control.numberToDisplay = maxi(0,GameManager.get_cost_of_purchase(selectedPurchaseType))
-
+	leave_grapefruits_indicator.visible = !bought_anything
 func _purchase() -> void:
 	if selected_weapon_not_upgrade:
 		_purchase_weapon()
