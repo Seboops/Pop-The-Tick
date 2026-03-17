@@ -16,3 +16,5 @@ res://objects/WeaponInfo.tscn
 res://Scripts/GameManager.gd
 res://objects/ShopButtons/upgrade_button.tscn
 res://objects/ShopButtons/upgrade_button.gd
+res://Game Scenes/underground_intro.tscn
+res://Game Scenes/underground_intro.gd
