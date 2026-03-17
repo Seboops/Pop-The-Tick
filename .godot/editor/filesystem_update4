@@ -22,3 +22,4 @@ res://Game Scenes/splatButtton.gd
 res://Game Scenes/visible_toggle.gd
 res://objects/shop.tscn
 res://Game Scenes/ShopManager.gd
+res://Game Scenes/GameMain.tscn

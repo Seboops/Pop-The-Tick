@@ -1,6 +1,5 @@
-[gd_scene load_steps=184 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=177 format=3 uid="uid://by3jb11lb040q"]
 
-[ext_resource type="Script" uid="uid://ctuf7wmb17yk1" path="res://Scripts/DynamicMusic.gd" id="1_h3anq"]
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
 [ext_resource type="Texture2D" uid="uid://ghoajjs7jvrj" path="res://Sprites/Weapons/Icons/PopperIcon.png" id="2_b4xhj"]
@@ -22,21 +21,15 @@
 [ext_resource type="Texture2D" uid="uid://ck6gy40iujo1q" path="res://Sprites/Cursor.png" id="10_0o04k"]
 [ext_resource type="PackedScene" uid="uid://c837hhiuc5kbv" path="res://Ticks/speed_tick.tscn" id="10_wtc3p"]
 [ext_resource type="AudioStream" uid="uid://dqdrpk8vbw0ou" path="res://Sounds/goldTickGot.wav" id="11_5g5wn"]
-[ext_resource type="AudioStream" uid="uid://ce6fef4dvrfxa" path="res://Songs/THIS IS POP THE TICK!/Swingless/Lead.ogg" id="11_f4fel"]
 [ext_resource type="PackedScene" uid="uid://yp3gajjrfax0" path="res://Weapons/popper.tscn" id="11_xym2i"]
 [ext_resource type="PackedScene" uid="uid://dmewdaos7mbi7" path="res://Weapons/flamethrower.tscn" id="12_gmf7o"]
-[ext_resource type="AudioStream" uid="uid://bknbxb0qddu0u" path="res://Songs/THIS IS POP THE TICK!/Swingless/SynthSupport.ogg" id="12_xi8hc"]
-[ext_resource type="AudioStream" uid="uid://c8jnfjhkh0gb8" path="res://Songs/THIS IS POP THE TICK!/Swingless/SupportDrums.ogg" id="13_0ns3u"]
 [ext_resource type="Texture2D" uid="uid://bhe75tepu5j38" path="res://Sprites/Weapons/Icons/HammerIcon.png" id="13_dcokg"]
 [ext_resource type="Texture2D" uid="uid://t2h1b0doo1wu" path="res://Sprites/UI/ChallengeIcons/FastGrow.png" id="13_n2ske"]
 [ext_resource type="Texture2D" uid="uid://qpatmdtigm41" path="res://Sprites/Weapons/Icons/RubberHammerIcon.png" id="13_ub6ib"]
 [ext_resource type="AudioStream" uid="uid://b5jsajqjuf2s2" path="res://Songs/THIS IS POP THE TICK!/Swingless/This Is Pop The Tick Synchronized Stream.tres" id="13_w8pl3"]
-[ext_resource type="AudioStream" uid="uid://cta7xb3hmuuxe" path="res://Songs/THIS IS POP THE TICK!/Swingless/UpbeatDrums.ogg" id="14_dabwu"]
 [ext_resource type="Texture2D" uid="uid://bg8ndrbwa0yry" path="res://Sprites/UI/ChallengeIcons/TeleportOnly.png" id="14_t2066"]
-[ext_resource type="AudioStream" uid="uid://otbp835noj3p" path="res://Songs/THIS IS POP THE TICK!/Swingless/HeavySynth.ogg" id="15_7amnu"]
 [ext_resource type="AudioStream" uid="uid://c4baf8bpk738p" path="res://Songs/Torrential Terror/Torrential Terror Intro.ogg" id="15_unlah"]
 [ext_resource type="PackedScene" uid="uid://bg00q770hhqdx" path="res://objects/shop.tscn" id="16_08p1n"]
-[ext_resource type="AudioStream" uid="uid://co0f41njymknm" path="res://Songs/THIS IS POP THE TICK!/Swingless/Bass.ogg" id="16_48lfp"]
 [ext_resource type="AudioStream" uid="uid://dkxyawvt4wuvs" path="res://Songs/Torrential Terror/Torrential Terror.ogg" id="16_l0yc8"]
 [ext_resource type="Script" uid="uid://cmh505seonhp1" path="res://Scripts/SfxSpawner.gd" id="16_t2066"]
 [ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
@@ -1117,9 +1110,9 @@ mouse_cursor_textures = Dictionary[int, Texture2D]({
 0: ExtResource("9_jlhln"),
 1: ExtResource("10_0o04k")
 })
-cursor_hotspots = Dictionary[int, Vector2i]({
-0: Vector2i(0, 0),
-1: Vector2(0.5, 0.5)
+cursor_hotspots = Dictionary[int, Vector2]({
+0: Vector2(0, 0),
+1: Vector2(0, 0)
 })
 tutorial_set = ExtResource("19_0s2yx")
 tutorial_display = NodePath("../UI/Tutorial")
@@ -1174,45 +1167,6 @@ script = ExtResource("19_jcssb")
 
 [node name="ResetMusicLevelTimer" type="Timer" parent="DynamicMusic"]
 wait_time = 2.0
-
-[node name="Music" type="Node2D" parent="."]
-process_mode = 4
-script = ExtResource("1_h3anq")
-MusicLevel = 1
-
-[node name="Lead" type="AudioStreamPlayer" parent="Music"]
-stream = ExtResource("11_f4fel")
-autoplay = true
-bus = &"Music"
-
-[node name="SynthSupport" type="AudioStreamPlayer" parent="Music"]
-stream = ExtResource("12_xi8hc")
-autoplay = true
-bus = &"Music"
-
-[node name="SupportDrums" type="AudioStreamPlayer" parent="Music"]
-stream = ExtResource("13_0ns3u")
-autoplay = true
-bus = &"Music"
-
-[node name="UpbeatDrums" type="AudioStreamPlayer" parent="Music"]
-stream = ExtResource("14_dabwu")
-autoplay = true
-bus = &"Music"
-
-[node name="HeavySynth" type="AudioStreamPlayer" parent="Music"]
-stream = ExtResource("15_7amnu")
-autoplay = true
-bus = &"Music"
-
-[node name="Bass" type="AudioStreamPlayer" parent="Music"]
-stream = ExtResource("16_48lfp")
-autoplay = true
-bus = &"Music"
-
-[node name="Resolution" type="AudioStreamPlayer" parent="Music"]
-stream = ExtResource("18_0sckc")
-bus = &"Music"
 
 [node name="UI" type="Node" parent="."]
 process_mode = 3
@@ -2121,8 +2075,6 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="onPlayed" from="GameManager/LemonSounder" to="GameManager" method="_on_lemon_sounder_started_sound"]
 [connection signal="finished" from="DynamicMusic" to="DynamicMusic" method="AfterResolve"]
 [connection signal="timeout" from="DynamicMusic/ResetMusicLevelTimer" to="DynamicMusic" method="AfterResolve"]
-[connection signal="finished" from="Music/Lead" to="Music" method="_on_lead_finished"]
-[connection signal="finished" from="Music/Resolution" to="Music" method="_on_resolution_finished"]
 [connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/restartButton" to="UI/OverlayUI/Control/Lose Stuff/restartButton" method="_on_pressed"]
 [connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/ExitButton" to="UI/OverlayUI/Control/Lose Stuff/ExitButton" method="switch_to_scene"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
