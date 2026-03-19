@@ -1,3 +1,4 @@
+res://Sprites/Weapons
 C:/Users/slsch/Documents/Pop-The-Tick_WebBuilds/Pop The Tick_3_17_2026_Shop_Upgrade
 C:/Users/slsch/Documents/Pop-The-Tick_Builds
 res://Sprites/UI/Shop
@@ -8,7 +9,6 @@ C:/Users/slsch/Documents/Pop-The-Tick_WebBuilds/Pop The Tick_1_16_2026_Weapon_Sl
 res://Weapons
 res://objects
 res://shaders
-res://Sprites/Weapons
 res://Saved Resources
 C:/Users/slsch/Documents/Pop-The-Tick_WebBuilds/Pop The Tick_1_16_2026_Saving_hotfix1
 C:/Users/slsch/Documents/Pop-The-Tick_WebBuilds/Pop The Tick_1_16_2026_Saving
@@ -20,4 +20,3 @@ res://Scripts
 res://Objects
 C:/Users/slsch/Documents/Pop-The-Tick_WebBuilds/test2
 res://Scripts/Settings
-res://Themes/Settings1

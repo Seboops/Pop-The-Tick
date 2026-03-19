@@ -7,6 +7,8 @@ var level_two_weapons : Array[WeaponInfoClass.WEAPON_TYPES] = []
 
 @onready var slot_container_1 : Container = $"Slot Levels/Level1"
 @onready var slot_container_2 : Container = $"Slot Levels/Level2"
+#unused for now, but might be nice to replace with this
+@onready var slot_containers : Dictionary[WeaponInfoClass.WEAPON_LEVELS,Container] = {WeaponInfoClass.WEAPON_LEVELS.DEFAULT_WEAPON : slot_container_1,WeaponInfoClass.WEAPON_LEVELS.SPECIAL_WEAPON : slot_container_2}
 
 
 var amount_of_level_one_slots : int = 1
@@ -60,7 +62,7 @@ func _process(_delta: float) -> void:
 
 func get_every_slot() -> Array[WeaponSlot]:
 	var every_slot : Array[WeaponSlot]
-	every_slot.append_array(slot_container_2.get_children().filter(func(val): return val is WeaponSlot))
+	every_slot.append_array(slot_container_1.get_children().filter(func(val): return val is WeaponSlot))
 	every_slot.append_array(slot_container_2.get_children().filter(func(val): return val is WeaponSlot))
 	return every_slot
 

@@ -4,12 +4,7 @@ class_name RoundData
 
 @export_group("Tick Weights")
 @export var tick_weight_modifiers : Dictionary[GameManagerClass.TICKS,float]
-@export var normal_weight : float = 0
-@export var teleport_weight : float = 0
-@export var armored_weight : float = 0
-@export var massive_weight : float = 0
-@export var splitter_weight : float = 0
-@export var speed_weight : float = 0
+@export var reset_unlisted_weights : bool = false
 @export_group("")
 
 @export var ticks_per_spawn_cycle_modifier : int = 0

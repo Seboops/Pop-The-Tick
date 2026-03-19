@@ -41,12 +41,6 @@ var ticksPerSpawnCycle = 1
 @export var tickSpawnDirectory : Node
 #Probability weights for each tick
 var tickWeights : Dictionary[TICKS,float] = {TICKS.NORMAL : 3}
-var normalWeight = 3
-var teleportWeight = 0
-var armoredWeight = 0
-var massiveWeight = 0
-var splitterWeight = 0
-var speedWeight = 0
 #special weight
 var goldenWeight = 0.5
 
@@ -348,16 +342,11 @@ func process_round_data(round_to_process : RoundData):
 
 func process_round_tick_weights(round_to_process : RoundData):
 	if round_to_process.check_if_should_set_weights():
-		tickWeights.merge(round_to_process.tick_weight_modifiers,true)
+		if round_to_process.reset_unlisted_weights:
+			tickWeights = round_to_process.tick_weight_modifiers
+		else:
+			tickWeights.merge(round_to_process.tick_weight_modifiers,true)
 		
-		
-		normalWeight = round_to_process.normal_weight
-		teleportWeight = round_to_process.teleport_weight
-		armoredWeight = round_to_process.armored_weight
-		massiveWeight = round_to_process.massive_weight
-		splitterWeight = round_to_process.splitter_weight
-		speedWeight = round_to_process.speed_weight
-
 func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int,tickPositionGlobal : Vector2):
 	if gameOver: return
 	_increase_lemons(lemonsIncrease)
@@ -528,13 +517,12 @@ func _debugSetup():
 		print("debug changing weights")
 		var dbWeights = DebugModeHandler.tickWeights
 		var ids := DebugModeHandler.tickID
-		normalWeight = dbWeights[ids.normal]
-		teleportWeight = dbWeights[ids.teleport]
-		armoredWeight = dbWeights[ids.armored]
-		massiveWeight = dbWeights[ids.giant]
-		splitterWeight = dbWeights[ids.splitter]
+		tickWeights.set(TICKS.NORMAL,dbWeights[ids.normal])
+		tickWeights.set(TICKS.TELEPORT,dbWeights[ids.teleport])
+		tickWeights.set(TICKS.ARMORED,dbWeights[ids.armored])
+		tickWeights.set(TICKS.MASSIVE,dbWeights[ids.giant])
+		tickWeights.set(TICKS.SPLITTER,dbWeights[ids.splitter])
 		goldenWeight = dbWeights[ids.golden]
-		splitterWeight = dbWeights[ids.splitter]
 	if DebugModeHandler.changeSpawnTime:
 		spawnTimer.wait_time = DebugModeHandler.tickSpawnTime
 		spawnTimer.start()

@@ -61,7 +61,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_44odb"]
 radius = 13.038404
 
-[node name="Rocket_Missile" type="Node2D"]
+[node name="Rocket_Missile" type="Node2D" groups=["Prevents Missile Launcher"]]
 texture_filter = 1
 script = ExtResource("1_a0d8d")
 metadata/_custom_type_script = "uid://0pvirhkp05l"

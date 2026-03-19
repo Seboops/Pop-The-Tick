@@ -10,7 +10,6 @@ ticks_to_pop_until_next_round = 7
 tick_weight_modifiers = Dictionary[int, float]({
 0: 1.0
 })
-normal_weight = 1.0
 ticks_per_spawn_cycle_modifier = 1
 set_ticks_per_spawn_cycle_instead_of_modify = true
 seconds_between_spawn_cycles_modifier = 4.0
@@ -22,7 +21,6 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 7"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 15
-normal_weight = 1.0
 ticks_per_spawn_cycle_modifier = 1
 seconds_between_spawn_cycles_modifier = 1.5
 set_seconds_between_spawn_cycles_instead_of_modify = true
@@ -36,8 +34,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 0: 3.0,
 1: 0.5
 })
-normal_weight = 3.0
-teleport_weight = 0.5
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_u8huq"]
@@ -49,9 +45,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 1: 0.5,
 2: 0.5
 })
-normal_weight = 2.0
-teleport_weight = 0.5
-armored_weight = 0.5
 summonsShop = true
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
@@ -65,10 +58,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 2: 4.0,
 3: 1.0
 })
-normal_weight = 10.0
-teleport_weight = 4.0
-armored_weight = 4.0
-massive_weight = 1.0
 ticks_per_spawn_cycle_modifier = 1
 set_ticks_per_spawn_cycle_instead_of_modify = true
 summonsShop = true
@@ -84,10 +73,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 2: 5.0,
 3: 2.0
 })
-normal_weight = 6.0
-teleport_weight = 5.0
-armored_weight = 5.0
-massive_weight = 2.0
 ticks_per_spawn_cycle_modifier = 2
 set_ticks_per_spawn_cycle_instead_of_modify = true
 summonsShop = true
@@ -101,8 +86,7 @@ tick_weight_modifiers = Dictionary[int, float]({
 0: 3.0,
 4: 1.0
 })
-normal_weight = 3.0
-splitter_weight = 1.0
+reset_unlisted_weights = true
 seconds_between_spawn_cycles_modifier = 3.0
 set_seconds_between_spawn_cycles_instead_of_modify = true
 summonsShop = true
@@ -118,9 +102,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 1: 1.0,
 4: 3.0
 })
-normal_weight = 3.0
-teleport_weight = 1.0
-splitter_weight = 3.0
 seconds_between_spawn_cycles_modifier = 1.5
 set_seconds_between_spawn_cycles_instead_of_modify = true
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
@@ -136,11 +117,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 3: 0.222,
 4: 3.0
 })
-normal_weight = 3.0
-teleport_weight = 1.0
-armored_weight = 1.0
-massive_weight = 0.222
-splitter_weight = 3.0
 summonsShop = true
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
@@ -155,11 +131,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 3: 2.0,
 4: 4.0
 })
-normal_weight = 2.0
-teleport_weight = 3.0
-armored_weight = 3.0
-massive_weight = 2.0
-splitter_weight = 4.0
 summonsShop = true
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
@@ -174,11 +145,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 3: 3.0,
 4: 5.0
 })
-normal_weight = 1.0
-teleport_weight = 4.0
-armored_weight = 4.0
-massive_weight = 3.0
-splitter_weight = 5.0
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_2lv1q"]
@@ -192,11 +158,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 3: 4.0,
 4: 6.0
 })
-normal_weight = 1.0
-teleport_weight = 4.0
-armored_weight = 4.0
-massive_weight = 4.0
-splitter_weight = 6.0
 ticks_per_spawn_cycle_modifier = 3
 set_ticks_per_spawn_cycle_instead_of_modify = true
 seconds_between_spawn_cycles_modifier = 1.1
@@ -209,14 +170,9 @@ resource_name = "(music reset) (shop) Ticks to Reach : 562"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 10
 tick_weight_modifiers = Dictionary[int, float]({
-0: 0.0,
-1: 0.0,
-2: 0.0,
-3: 0.0,
-4: 0.0,
 5: 1.0
 })
-speed_weight = 1.0
+reset_unlisted_weights = true
 ticks_per_spawn_cycle_modifier = 1
 set_ticks_per_spawn_cycle_instead_of_modify = true
 seconds_between_spawn_cycles_modifier = 1.0
@@ -233,8 +189,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 0: 1.0,
 4: 1.0
 })
-normal_weight = 1.0
-speed_weight = 1.0
 ticks_per_spawn_cycle_modifier = 2
 seconds_between_spawn_cycles_modifier = 2.0
 set_seconds_between_spawn_cycles_instead_of_modify = true
@@ -249,9 +203,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 1: 1.0,
 5: 2.0
 })
-normal_weight = 1.0
-teleport_weight = 1.0
-speed_weight = 2.0
 ticks_per_spawn_cycle_modifier = 2
 seconds_between_spawn_cycles_modifier = 1.0
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
@@ -264,8 +215,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 3: 1.0,
 5: 5.0
 })
-massive_weight = 1.0
-speed_weight = 5.0
 summonsShop = true
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
@@ -281,12 +230,6 @@ tick_weight_modifiers = Dictionary[int, float]({
 4: 0.1,
 5: 10.0
 })
-normal_weight = 2.0
-teleport_weight = 1.0
-armored_weight = 1.0
-massive_weight = 1.0
-splitter_weight = 0.1
-speed_weight = 10.0
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_0famt"]

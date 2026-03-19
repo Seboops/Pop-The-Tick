@@ -25,3 +25,7 @@ res://Game Scenes/ShopManager.gd
 res://Game Scenes/GameMain.tscn
 res://objects/weapon_slot.tscn
 res://Game Scenes/challenge_balloon.tscn
+res://objects/WeaponInfo.tscn
+res://Ticks/normalTick.tscn
+res://Scripts/Resources/round_data.gd
+res://Weapons/rocket_missile.tscn

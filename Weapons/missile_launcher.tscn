@@ -1,10 +1,115 @@
-[gd_scene load_steps=7 format=3 uid="uid://dhcnu6dy8a7lt"]
+[gd_scene load_steps=23 format=3 uid="uid://dhcnu6dy8a7lt"]
 
 [ext_resource type="Script" uid="uid://chy0wbcx8ai5q" path="res://Game Scenes/missile_launcher.gd" id="1_bglht"]
 [ext_resource type="PackedScene" uid="uid://cb7k7f5leitkk" path="res://Weapons/missile_tracking_indicator.tscn" id="2_3q0vw"]
 [ext_resource type="PackedScene" uid="uid://b66nj6j5rlbem" path="res://Weapons/rocket_missile.tscn" id="3_udoe7"]
 [ext_resource type="Texture2D" uid="uid://bg68jqq740bpa" path="res://Sprites/Weapons/rocket_remote.png" id="4_bglht"]
-[ext_resource type="AudioStream" uid="uid://c3wfpsyid6cfo" path="res://Sounds/Lemon Juice/LemonJuice1.wav" id="5_1rp43"]
+[ext_resource type="AudioStream" uid="uid://brtgw12b4uu0k" path="res://Sounds/rocket_target.wav" id="5_3q0vw"]
+[ext_resource type="Texture2D" uid="uid://cemdtumae6rqp" path="res://Sprites/Weapons/rocket_remote_loading.png" id="5_db3vf"]
+[ext_resource type="Texture2D" uid="uid://kwi3twut0f3i" path="res://Sprites/Weapons/rocket_remote-sheet.png" id="5_udoe7"]
+[ext_resource type="AudioStream" uid="uid://behelu8taa6r6" path="res://Sounds/bombs_ready.ogg" id="6_3q0vw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3q0vw"]
+atlas = ExtResource("4_bglht")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1r7lu"]
+atlas = ExtResource("5_db3vf")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3eo83"]
+atlas = ExtResource("5_db3vf")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynhtj"]
+atlas = ExtResource("5_db3vf")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_db3vf"]
+atlas = ExtResource("5_udoe7")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rp43"]
+atlas = ExtResource("5_udoe7")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqwko"]
+atlas = ExtResource("5_udoe7")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fcxp"]
+atlas = ExtResource("5_udoe7")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rdik"]
+atlas = ExtResource("5_udoe7")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r3dh"]
+atlas = ExtResource("5_udoe7")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l67dc"]
+atlas = ExtResource("5_udoe7")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2p262"]
+atlas = ExtResource("5_udoe7")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_udoe7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3q0vw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1r7lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3eo83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynhtj")
+}],
+"loop": true,
+"name": &"reloading",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_db3vf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rp43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqwko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fcxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rdik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r3dh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l67dc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2p262")
+}],
+"loop": true,
+"name": &"targeting",
+"speed": 30.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nr85p"]
 radius = 5.029802
@@ -15,8 +120,10 @@ missile_tracking_indicator = ExtResource("2_3q0vw")
 missile = ExtResource("3_udoe7")
 metadata/_custom_type_script = "uid://0pvirhkp05l"
 
-[node name="Remote" type="Sprite2D" parent="."]
-texture = ExtResource("4_bglht")
+[node name="Remote" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_udoe7")
+autoplay = "default"
+frame_progress = 0.59183466
 
 [node name="Area2D" type="Area2D" parent="Remote"]
 scale = Vector2(9.18, 9.18)
@@ -26,5 +133,10 @@ collision_layer = 0
 shape = SubResource("CircleShape2D_nr85p")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("5_1rp43")
+stream = ExtResource("5_3q0vw")
+max_polyphony = 8
+bus = &"Sound Effects"
+
+[node name="ready" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_3q0vw")
 bus = &"Sound Effects"

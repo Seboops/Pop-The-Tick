@@ -89,7 +89,7 @@ region = Rect2(0, 8, 44, 48)
 script = ExtResource("2_lphdh")
 weapon_name = "Hammer"
 weapon_object = ExtResource("4_crfgx")
-weapon_cost = 10
+weapon_cost = 5
 lemon_requirement = 3
 weapon_icon = SubResource("AtlasTexture_bcmk0")
 weapon_description = "A reliable weapon that can help you in a pinch, the  [rainbow val=0.7 sat=1][tornado radius=4 freq=10]hammer[/tornado][/rainbow]  will kill ticks in a respectable radius.
@@ -129,7 +129,7 @@ region = Rect2(0, 8, 44, 48)
 script = ExtResource("2_lphdh")
 weapon_name = "Rubber Hammer"
 weapon_object = ExtResource("5_mdnfv")
-weapon_cost = 10
+weapon_cost = 6
 lemon_requirement = 5
 weapon_icon = SubResource("AtlasTexture_pi77r")
 weapon_description = "Hold down the mouse button to
@@ -260,7 +260,7 @@ region = Rect2(72, 0, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1o18r"]
 atlas = ExtResource("16_a1gae")
-region = Rect2(0, 0, 148, 58)
+region = Rect2(9, 0, 28, 49)
 
 [sub_resource type="Resource" id="Resource_7mh2a"]
 script = ExtResource("2_lphdh")
@@ -300,10 +300,10 @@ region = Rect2(96, 0, 24, 24)
 script = ExtResource("2_lphdh")
 weapon_name = "Remote Bomb Kit"
 weapon_object = ExtResource("9_du3r2")
-weapon_cost = 5
+weapon_cost = 7
 lemon_requirement = 2
 weapon_icon = ExtResource("22_5j8nu")
-weapon_description = "Click to plant all your bombs, then click again to detonate them.It's like having hammers all set up to slam at once."
+weapon_description = "Click to plant all your bombs, then click again to detonate them. It's like having hammers all set up to slam at once!"
 wbt_normal = SubResource("AtlasTexture_w81ba")
 wbt_hover = SubResource("AtlasTexture_sf3tl")
 wbt_pressed = SubResource("AtlasTexture_51qp2")

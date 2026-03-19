@@ -1,3 +1,6 @@
+AnimatedSprite2D
+AudioStreamPlayer
+Timer
 TextureRect
 Node
 Control
@@ -5,8 +8,6 @@ VBoxContainer
 PanelContainer
 Button
 Panel
-Timer
-AudioStreamPlayer
 Label
 ColorRect
 AnimationPlayer
