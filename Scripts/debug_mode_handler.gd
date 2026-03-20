@@ -24,7 +24,7 @@ var AlwaysShop:= false
 var ChangeTickWeights := false
 var tickWeights = [1,0,0,0,0,0.1]
 enum tickID {normal,teleport,armored,giant,splitter,golden}
-var tickSpawnTime = 5
+var tickSpawnTime = 0.1
 
 func _enter_tree() -> void:
 	debugDefaultConfigFile = ConfigFile.new()

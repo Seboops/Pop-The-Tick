@@ -5,6 +5,7 @@ var already_detonated : bool = false
 var light_toggle_timer : float = 0.1
 var light_toggle_time : float = 0.1
 
+var ready_to_detonate : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

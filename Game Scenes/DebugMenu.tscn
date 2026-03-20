@@ -1,4 +1,4 @@
-[gd_scene load_steps=115 format=3 uid="uid://dhyxj74pynfah"]
+[gd_scene load_steps=113 format=3 uid="uid://dhyxj74pynfah"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_6y3uc"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="1_hiivs"]
@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://he4mmwr823bj" path="res://Sprites/Weapons/Icons/green_weapon_slot.png" id="4_5wwbw"]
 [ext_resource type="PackedScene" uid="uid://by3jb11lb040q" path="res://Game Scenes/GameMain.tscn" id="4_fh84x"]
 [ext_resource type="Texture2D" uid="uid://bbrxy5s7gukmu" path="res://Sprites/Ticks/ArmoredTick.png" id="5_7lswn"]
-[ext_resource type="Texture2D" uid="uid://ghoajjs7jvrj" path="res://Sprites/Weapons/Icons/PopperIcon.png" id="5_a1j5q"]
 [ext_resource type="Texture2D" uid="uid://d0pmpfbcheudc" path="res://Sprites/Ticks/Tick.png" id="5_ekns3"]
 [ext_resource type="Texture2D" uid="uid://cah43oagxkkk5" path="res://Sprites/NavigationArrows.png" id="6_0q0ud"]
 [ext_resource type="Texture2D" uid="uid://c4uq8vkltbud1" path="res://Sprites/Ticks/TeleportTick.png" id="6_tansk"]
@@ -111,10 +110,6 @@ func cycle_right():
 		$button.texture = null
 	$AudioStreamPlayer.play()
 "
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1e7um"]
-atlas = ExtResource("5_a1j5q")
-region = Rect2(0, 0, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rjlap"]
 atlas = ExtResource("6_0q0ud")
@@ -839,7 +834,6 @@ offset_right = 12.0
 offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_1e7um")
 
 [node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/Weapon Slot"]
 texture_filter = 1
