@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dhcnu6dy8a7lt"]
+[gd_scene load_steps=24 format=3 uid="uid://dhcnu6dy8a7lt"]
 
 [ext_resource type="Script" uid="uid://chy0wbcx8ai5q" path="res://Game Scenes/missile_launcher.gd" id="1_bglht"]
 [ext_resource type="PackedScene" uid="uid://cb7k7f5leitkk" path="res://Weapons/missile_tracking_indicator.tscn" id="2_3q0vw"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cemdtumae6rqp" path="res://Sprites/Weapons/rocket_remote_loading.png" id="5_db3vf"]
 [ext_resource type="Texture2D" uid="uid://kwi3twut0f3i" path="res://Sprites/Weapons/rocket_remote-sheet.png" id="5_udoe7"]
 [ext_resource type="AudioStream" uid="uid://behelu8taa6r6" path="res://Sounds/bombs_ready.ogg" id="6_3q0vw"]
+[ext_resource type="PackedScene" uid="uid://d0e2a7xqtbka" path="res://objects/lemon_indicator.tscn" id="9_1rp43"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3q0vw"]
 atlas = ExtResource("4_bglht")
@@ -115,6 +116,7 @@ animations = [{
 radius = 5.029802
 
 [node name="MissileLauncher" type="Node2D"]
+texture_filter = 1
 script = ExtResource("1_bglht")
 missile_tracking_indicator = ExtResource("2_3q0vw")
 missile = ExtResource("3_udoe7")
@@ -140,3 +142,6 @@ bus = &"Sound Effects"
 [node name="ready" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_3q0vw")
 bus = &"Sound Effects"
+
+[node name="LemonIndicator" parent="." instance=ExtResource("9_1rp43")]
+position = Vector2(-27, 16)

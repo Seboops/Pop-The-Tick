@@ -21,7 +21,7 @@ var lastMousePositionOnPause : Vector2
 @onready var challengeTimer : Timer = $ChallengeTimer
 @onready var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 
-enum TICKS {NORMAL,TELEPORT,ARMORED,MASSIVE,SPLITTER,SPEED}
+enum TICKS {NORMAL,TELEPORT,ARMORED,MASSIVE,SPLITTER,SPEED,NORMAL_EGG}
 @export var tick_scenes : Dictionary[TICKS,PackedScene]
 @export var normalTick : PackedScene
 @export var teleportTick : PackedScene
@@ -50,7 +50,7 @@ var goldenWeight = 0.5
 @export var LoseTitle : Control
 
 var health = 5
-var gameOver = false
+var gameOver : bool = false
 
 var lemonJuice = 0
 var lemons = 0
@@ -89,8 +89,8 @@ var max_challenge_length : float  = 80
 #Shop Variables
 var yearnsForTheShop : bool = false
 var inShop = false
-var grapefruits : int
-var grapefruitsDiscovered : int
+var grapefruits : int = 5
+var grapefruitsDiscovered : int = 0
 @export var ShopObject : PackedScene
 @export var ShopSpawnLocation : Control
 #var purchaseGrapefruitCost : Array[int] = [2,5,5,100]
@@ -204,6 +204,9 @@ func load_game(path : String) -> Error:
 	ticksUntilNextRound = saveFile.get_value("Game","ticks_until_next_round")
 	return Error.OK
 
+func delete_save():
+	DirAccess.remove_absolute("user://game.sav")
+
 func save_and_exit():
 	save()
 	unpause()
@@ -223,6 +226,7 @@ func exit():
 func _gameOver():
 	gameOver = true
 	music.stop()
+	delete_save()
 	LoseTitle.process_mode = Node.PROCESS_MODE_INHERIT
 	if DebugModeHandler.enableDebug: return
 	if(SaveManager.scores[0] < ticksPopped):
@@ -335,15 +339,7 @@ func process_round_data(round_to_process : RoundData):
 		music.advance_or_reset()
 	elif round_to_process.musicChange == RoundData.MUSIC_CHANGE_TYPE.STAYS:
 		pass
-	if round_to_process.set_ticks_per_spawn_cycle_instead_of_modify:
-		ticksPerSpawnCycle = round_to_process.ticks_per_spawn_cycle_modifier
-	else:
-		ticksPerSpawnCycle += round_to_process.ticks_per_spawn_cycle_modifier
 	
-	if round_to_process.set_seconds_between_spawn_cycles_instead_of_modify:
-		spawnTimer.wait_time = round_to_process.seconds_between_spawn_cycles_modifier
-	else:
-		spawnTimer.wait_time += round_to_process.seconds_between_spawn_cycles_modifier
 	
 	if round_to_process.summonsShop:
 		_wantShop()
@@ -354,7 +350,15 @@ func process_round_tick_weights(round_to_process : RoundData):
 			tickWeights = round_to_process.tick_weight_modifiers
 		else:
 			tickWeights.merge(round_to_process.tick_weight_modifiers,true)
-		
+	if round_to_process.set_ticks_per_spawn_cycle_instead_of_modify:
+		ticksPerSpawnCycle = round_to_process.ticks_per_spawn_cycle_modifier
+	else:
+		ticksPerSpawnCycle += round_to_process.ticks_per_spawn_cycle_modifier
+	if round_to_process.set_seconds_between_spawn_cycles_instead_of_modify:
+		spawnTimer.wait_time = round_to_process.seconds_between_spawn_cycles_modifier
+	else:
+		spawnTimer.wait_time += round_to_process.seconds_between_spawn_cycles_modifier
+
 func _onTickPopped(roundID : int,lemonJuiceIncrease:int,lemonsIncrease:int,tickPositionGlobal : Vector2):
 	if gameOver: return
 	_increase_lemons(lemonsIncrease)
@@ -446,7 +450,7 @@ func _onHurtPlayer(dealDamage : int):
 	health -= 1
 	HealthBar.on_hurt()
 
-func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude : Array[TICKS] = []):
+func _spawnTick(spawnPosition : Vector2 = Vector2.INF, include : Array[TICKS] = [],amount_override : int = -1):
 	if(Game_Paused or inShop or yearnsForTheShop): return
 	
 	var tick_weights_duplicate = tickWeights.duplicate()
@@ -464,14 +468,17 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude : Array[TICKS] = 
 		#tickOptions.append(splitterTick)
 	#if(tickOptions.size() <= 0): return
 	
-	if(exclude.size() > 0):
-		for exclusionID in exclude:
-			ticks.remove_at(exclusionID)
-			tick_weights_duplicate.remove_at(exclusionID)
-	
+	if(include.size() > 0):
+		var tick_weights_included : Dictionary[TICKS,float]
+		for included_key in include:
+			tick_weights_included.set(included_key,tick_weights_duplicate.get(included_key,1))
+		tick_weights_duplicate = tick_weights_included
 	var amountOfTicks = ticksPerSpawnCycle
 	if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
 		amountOfTicks += 2
+	if amount_override > 0:
+		amountOfTicks = amount_override
+	
 	
 	for i in round(randf_range(1,amountOfTicks)):
 		
@@ -495,8 +502,8 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, exclude : Array[TICKS] = 
 		
 		#I moved this to tick code but hopefully it gets overriden for giant ticks spawning thhem.
 		if spawnPosition != Vector2.INF:
-			spawnedTick.position = spawnPosition
-			spawnedTick.oldPosition = spawnPosition
+			spawnedTick.override_spawn_location = true
+			spawnedTick.spawn_location_override = spawnPosition
 		spawnedTick.roundID = currentRound
 	
 	
@@ -623,6 +630,7 @@ func endChallengeEffects():
 	pass
 
 func _enterShop():
+	if gameOver: return
 	var shop = ShopObject.instantiate()
 	ShopSpawnLocation.add_child(shop)
 	inShop = true

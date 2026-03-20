@@ -3,6 +3,8 @@ class_name Tick
 @onready var GameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 var targetPosition := Vector2.ZERO
 var oldPosition : Vector2
+var override_spawn_location : bool
+var spawn_location_override : Vector2
 
 @export var roundID : int = 0
 var do_not_initialize_position : bool
@@ -45,6 +47,8 @@ func _enter_tree() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	if override_spawn_location:
+		position = spawn_location_override
 	targetPosition.x = round(randf_range(-100,100))
 	targetPosition.y = round(randf_range(-100,100))
 	oldPosition = position

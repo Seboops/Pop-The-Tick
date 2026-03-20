@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoundChain" load_steps=23 format=3 uid="uid://ds20yr8pi3nqa"]
+[gd_resource type="Resource" script_class="RoundChain" load_steps=29 format=3 uid="uid://ds20yr8pi3nqa"]
 
 [ext_resource type="Script" uid="uid://b4fw85nn7hp3f" path="res://Scripts/Resources/round_data.gd" id="1_pqrxa"]
 [ext_resource type="Script" uid="uid://crimu4cpxdyfe" path="res://Scripts/Resources/round_chain.gd" id="2_ko0nk"]
@@ -8,7 +8,7 @@ resource_name = "(music reset) Ticks to Reach : 0"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 7
 tick_weight_modifiers = Dictionary[int, float]({
-0: 1.0
+0: 0.0
 })
 ticks_per_spawn_cycle_modifier = 1
 set_ticks_per_spawn_cycle_instead_of_modify = true
@@ -21,6 +21,9 @@ metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 resource_name = "Ticks to Reach : 7"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 15
+tick_weight_modifiers = Dictionary[int, float]({
+0: 0.0
+})
 ticks_per_spawn_cycle_modifier = 1
 seconds_between_spawn_cycles_modifier = 1.5
 set_seconds_between_spawn_cycles_instead_of_modify = true
@@ -148,7 +151,7 @@ tick_weight_modifiers = Dictionary[int, float]({
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_2lv1q"]
-resource_name = "Ticks to Reach : 512"
+resource_name = "(shop) Ticks to Reach : 512"
 script = ExtResource("1_pqrxa")
 ticks_to_pop_until_next_round = 50
 tick_weight_modifiers = Dictionary[int, float]({
@@ -233,27 +236,104 @@ tick_weight_modifiers = Dictionary[int, float]({
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_0famt"]
-resource_name = "(shop) Ticks to Reach : 782"
+resource_name = "(music reset) (shop) Ticks to Reach : 782"
 script = ExtResource("1_pqrxa")
-ticks_to_pop_until_next_round = 200
+ticks_to_pop_until_next_round = 75
+tick_weight_modifiers = Dictionary[int, float]({
+4: 2.0,
+6: 2.0
+})
 summonsShop = true
-metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
-
-[sub_resource type="Resource" id="Resource_i3iyj"]
-resource_name = "(shop) Ticks to Reach : 982"
-script = ExtResource("1_pqrxa")
-ticks_to_pop_until_next_round = 200
-summonsShop = true
+musicChange = 1
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [sub_resource type="Resource" id="Resource_p0jdp"]
-resource_name = "(shop) Ticks to Reach : 1182"
+resource_name = "Ticks to Reach : 857"
 script = ExtResource("1_pqrxa")
-ticks_to_pop_until_next_round = 1000
+ticks_to_pop_until_next_round = 75
+tick_weight_modifiers = Dictionary[int, float]({
+3: 1.0,
+4: 1.0,
+5: 1.0,
+6: 1.0
+})
+reset_unlisted_weights = true
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_i3iyj"]
+resource_name = "Ticks to Reach : 932"
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 75
+tick_weight_modifiers = Dictionary[int, float]({
+0: 0.5,
+3: 1.0
+})
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_hel02"]
+resource_name = "Ticks to Reach : 1007"
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 50
+tick_weight_modifiers = Dictionary[int, float]({
+2: 1.0,
+6: 1.0
+})
+reset_unlisted_weights = true
+summonsShop = true
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_hj0m3"]
+resource_name = "Ticks to Reach : 1057"
+script = ExtResource("1_pqrxa")
+tick_weight_modifiers = Dictionary[int, float]({
+0: 0.0,
+1: 1.0,
+2: 1.0,
+6: 1.0
+})
+reset_unlisted_weights = true
+ticks_per_spawn_cycle_modifier = 1
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_mvmgd"]
+resource_name = "(shop) Ticks to Reach : 1058"
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 100
+tick_weight_modifiers = Dictionary[int, float]({
+3: 1.0,
+5: 2.0
+})
+summonsShop = true
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_t71vh"]
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 200
+tick_weight_modifiers = Dictionary[int, float]({
+2: 2.0,
+3: 1.0,
+4: 0.5,
+5: 2.0,
+6: 0.5
+})
+reset_unlisted_weights = true
+ticks_per_spawn_cycle_modifier = 3
+set_ticks_per_spawn_cycle_instead_of_modify = true
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_6rece"]
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 200
+summonsShop = true
+metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
+
+[sub_resource type="Resource" id="Resource_urmvv"]
+script = ExtResource("1_pqrxa")
+ticks_to_pop_until_next_round = 200
 summonsShop = true
 metadata/_custom_type_script = "uid://b4fw85nn7hp3f"
 
 [resource]
 script = ExtResource("2_ko0nk")
-rounds = Array[ExtResource("1_pqrxa")]([SubResource("Resource_t8b4m"), SubResource("Resource_pox36"), SubResource("Resource_jhja1"), SubResource("Resource_u8huq"), SubResource("Resource_840rk"), SubResource("Resource_waosp"), SubResource("Resource_xj5xx"), SubResource("Resource_ndsx2"), SubResource("Resource_makqj"), SubResource("Resource_d81cf"), SubResource("Resource_wf8sp"), SubResource("Resource_2lv1q"), SubResource("Resource_ibrpg"), SubResource("Resource_pqrxa"), SubResource("Resource_ko0nk"), SubResource("Resource_d1f38"), SubResource("Resource_vkotc"), SubResource("Resource_0famt"), SubResource("Resource_i3iyj"), SubResource("Resource_p0jdp")])
+rounds = Array[ExtResource("1_pqrxa")]([SubResource("Resource_t8b4m"), SubResource("Resource_pox36"), SubResource("Resource_jhja1"), SubResource("Resource_u8huq"), SubResource("Resource_840rk"), SubResource("Resource_waosp"), SubResource("Resource_xj5xx"), SubResource("Resource_ndsx2"), SubResource("Resource_makqj"), SubResource("Resource_d81cf"), SubResource("Resource_wf8sp"), SubResource("Resource_2lv1q"), SubResource("Resource_ibrpg"), SubResource("Resource_pqrxa"), SubResource("Resource_ko0nk"), SubResource("Resource_d1f38"), SubResource("Resource_vkotc"), SubResource("Resource_0famt"), SubResource("Resource_p0jdp"), SubResource("Resource_i3iyj"), SubResource("Resource_hel02"), SubResource("Resource_hj0m3"), SubResource("Resource_mvmgd"), SubResource("Resource_t71vh"), SubResource("Resource_6rece"), SubResource("Resource_urmvv")])
 metadata/_custom_type_script = "uid://crimu4cpxdyfe"

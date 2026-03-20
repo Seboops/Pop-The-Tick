@@ -1,0 +1,121 @@
+[gd_scene load_steps=18 format=3 uid="uid://cp060kuj7qolj"]
+
+[ext_resource type="Script" uid="uid://6gvf2lvnncd4" path="res://Ticks/tick_egg.gd" id="1_qimg5"]
+[ext_resource type="Texture2D" uid="uid://e2fogwp36lyc" path="res://Sprites/Ticks/eggs/normal_egg.png" id="2_kepmu"]
+[ext_resource type="Texture2D" uid="uid://da64ktdgk7tob" path="res://Sprites/Ticks/eggs/egg_cracks.png" id="3_2axxa"]
+[ext_resource type="Texture2D" uid="uid://2h0uablxtn86" path="res://Sprites/Ticks/eggs/egg_particles.png" id="4_fhbh8"]
+[ext_resource type="AudioStream" uid="uid://c6to0g7qdla3o" path="res://Sounds/egg_break.wav" id="5_pj8jk"]
+[ext_resource type="AudioStream" uid="uid://ci0nvhsi7jfag" path="res://Sounds/egg_crack.wav" id="6_xrf5g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3hbvo"]
+radius = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1n87l"]
+atlas = ExtResource("2_kepmu")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghpr0"]
+atlas = ExtResource("2_kepmu")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqpcu"]
+atlas = ExtResource("2_kepmu")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kp1nj"]
+atlas = ExtResource("2_kepmu")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydu44"]
+atlas = ExtResource("2_kepmu")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_urye7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1n87l")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghpr0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqpcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kp1nj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydu44")
+}],
+"loop": false,
+"name": &"die",
+"speed": 26.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urye7"]
+atlas = ExtResource("4_fhbh8")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="Curve" id="Curve_fa3vx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8439597, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.1887097, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_gb4ud"]
+curve = SubResource("Curve_fa3vx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_44odb"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 16.9
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 288.75
+initial_velocity_max = 541.04
+gravity = Vector3(0, 980, 0)
+scale_curve = SubResource("CurveTexture_gb4ud")
+
+[node name="Normal Tick Egg" type="Node2D"]
+script = ExtResource("1_qimg5")
+
+[node name="Area2D" type="Area2D" parent="."]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_3hbvo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_urye7")
+animation = &"die"
+autoplay = "default"
+frame = 3
+frame_progress = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatedSprite2D"]
+texture = ExtResource("3_2axxa")
+hframes = 5
+frame = 3
+
+[node name="explode_particles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 16
+texture = SubResource("AtlasTexture_urye7")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_44odb")
+
+[node name="break_sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_pj8jk")
+bus = &"Sound Effects"
+
+[node name="crack_sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_xrf5g")
+
+[connection signal="frame_changed" from="AnimatedSprite2D/Sprite2D" to="crack_sound" method="play"]
+[connection signal="finished" from="explode_particles" to="." method="_on_explode_particles_finished"]

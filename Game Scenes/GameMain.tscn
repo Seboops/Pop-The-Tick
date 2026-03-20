@@ -1,4 +1,4 @@
-[gd_scene load_steps=182 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=183 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://ss1wwehfv0jq" path="res://Scripts/WeaponButton.gd" id="8_3tfum"]
 [ext_resource type="Texture2D" uid="uid://cgoi83410us0n" path="res://Sprites/Weapons/Icons/FlamethrowerIcon.png" id="8_13f15"]
 [ext_resource type="PackedScene" uid="uid://blmtavxw0fdae" path="res://Ticks/massiveTick.tscn" id="8_vscd4"]
+[ext_resource type="PackedScene" uid="uid://cp060kuj7qolj" path="res://Ticks/normal_tick_egg.tscn" id="9_1n87l"]
 [ext_resource type="Texture2D" uid="uid://bx7ym2he7biku" path="res://Sprites/BigCursor.png" id="9_jlhln"]
 [ext_resource type="Texture2D" uid="uid://ck6gy40iujo1q" path="res://Sprites/Cursor.png" id="10_0o04k"]
 [ext_resource type="PackedScene" uid="uid://c837hhiuc5kbv" path="res://Ticks/speed_tick.tscn" id="10_wtc3p"]
@@ -422,19 +423,13 @@ texture_margin_bottom = 14.0
 [sub_resource type="GDScript" id="GDScript_fa3vx"]
 resource_name = "textupdater"
 script/source = "extends Control
+@onready var gameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	var gameManager = GameManagerClass.get_game_manager(self)
+func _process(_delta) -> void:
 	$ticks_popped.text = \"Ticks Popped: \" + str(gameManager.ticksPopped)
+	print(\"Ticks Popped: \" + str(gameManager.ticksPopped))
 	$\"lemons used\".text = \"Lemons Used: \" + str(gameManager.total_lemons_acquired)
 	$\"grapefruits spent\".text = \"Grapefruits Spent:\" + str(gameManager.total_grapefruits_spent)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 "
 
 [sub_resource type="GDScript" id="GDScript_l6fnw"]
@@ -1370,7 +1365,8 @@ tick_scenes = Dictionary[int, PackedScene]({
 2: ExtResource("7_gf2p4"),
 3: ExtResource("8_vscd4"),
 4: ExtResource("38_6dxic"),
-5: ExtResource("38_6dxic")
+5: ExtResource("10_wtc3p"),
+6: ExtResource("9_1n87l")
 })
 normalTick = ExtResource("5_j4cnm")
 teleportTick = ExtResource("6_wcrc6")
