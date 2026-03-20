@@ -1,4 +1,4 @@
-[gd_scene load_steps=177 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene load_steps=182 format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://duhavwy4r7266" path="res://Ticks/teleportTick.tscn" id="6_wcrc6"]
 [ext_resource type="PackedScene" uid="uid://btke4ju243jx4" path="res://Ticks/armoredTick.tscn" id="7_gf2p4"]
 [ext_resource type="BitMap" uid="uid://cvkf1bk87jno1" path="res://Sprites/CircleClickMask.BMP" id="7_n3f7v"]
-[ext_resource type="Texture2D" uid="uid://b0rn1rykqqekn" path="res://Sprites/RestartButton.png" id="7_tvhp5"]
 [ext_resource type="Script" uid="uid://ss1wwehfv0jq" path="res://Scripts/WeaponButton.gd" id="8_3tfum"]
 [ext_resource type="Texture2D" uid="uid://cgoi83410us0n" path="res://Sprites/Weapons/Icons/FlamethrowerIcon.png" id="8_13f15"]
 [ext_resource type="PackedScene" uid="uid://blmtavxw0fdae" path="res://Ticks/massiveTick.tscn" id="8_vscd4"]
@@ -61,20 +60,27 @@
 [ext_resource type="Script" uid="uid://d3jd4tluvck0n" path="res://Scripts/healthbar_container.gd" id="39_qq7oh"]
 [ext_resource type="Texture2D" uid="uid://bq785mrg6idsp" path="res://Sprites/UI/WeaponSelect.png" id="40_0p6ak"]
 [ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="40_2lr23"]
-[ext_resource type="Texture2D" uid="uid://f2bcr25lku4h" path="res://Sprites/Title Screen/SettingsExitDoor.png" id="40_uodqv"]
 [ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="41_fukmu"]
 [ext_resource type="Script" uid="uid://bslstoyqnlym1" path="res://Game Scenes/to_scene.gd" id="41_s1bra"]
 [ext_resource type="Script" uid="uid://b110ti8ev0s4c" path="res://Game Scenes/lemon_meter.gd" id="42_7bn6q"]
 [ext_resource type="AudioStream" uid="uid://y162anwqcdef" path="res://Sounds/WeaponButtonPress.wav" id="42_heyhj"]
 [ext_resource type="AudioStream" uid="uid://cbmmx68br501q" path="res://Sounds/WeaponSelectF#.wav" id="43_heyhj"]
 [ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://objects/lemon_sounder.tscn" id="45_8ogd6"]
+[ext_resource type="Script" uid="uid://c48377watk1i5" path="res://Game Scenes/lose_menu.gd" id="45_ykpt2"]
 [ext_resource type="Texture2D" uid="uid://dbjipgle20w0w" path="res://Sprites/lemon_splat_foreground.png" id="47_1n87l"]
 [ext_resource type="Script" uid="uid://t4xelq6g6tbb" path="res://Game Scenes/challenge_alert.gd" id="47_vvg2f"]
 [ext_resource type="Texture2D" uid="uid://3kkj2d7h2n0d" path="res://Sprites/UI/ChallengeBG.png" id="48_71nsh"]
 [ext_resource type="Texture2D" uid="uid://ydqpsr1ugq20" path="res://Sprites/lemon_splat_background.png" id="48_ghpr0"]
+[ext_resource type="Texture2D" uid="uid://mu6160n0t8rw" path="res://Sprites/UI/death_screen/death_frame.png" id="49_2addk"]
 [ext_resource type="FontFile" uid="uid://cgnr8btmr8kp5" path="res://Sprites/UI/BlackOutlineCooper.fnt" id="49_71nsh"]
 [ext_resource type="Texture2D" uid="uid://tasbn61ye8c2" path="res://Sprites/UI/ChallengeIcons/DoubleLemons.png" id="49_wlaby"]
+[ext_resource type="Theme" uid="uid://dcbfxgasl8pbf" path="res://Themes/death.tres" id="50_w4pph"]
+[ext_resource type="Texture2D" uid="uid://bode3270a8325" path="res://Sprites/UI/death_screen/death_background.png" id="50_wl62n"]
+[ext_resource type="Texture2D" uid="uid://b701ddmg1jt53" path="res://Sprites/UI/death_screen/death_clock.png" id="51_wl62n"]
 [ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="51_wlaby"]
+[ext_resource type="AudioStream" uid="uid://dqrbohbavyxw2" path="res://Songs/gameover.wav" id="53_nr85p"]
+[ext_resource type="Script" uid="uid://bo8g7r1sfg556" path="res://Game Scenes/pivot_centerer.gd" id="54_ghpr0"]
+[ext_resource type="AudioStream" uid="uid://bp5ff8sp55bck" path="res://Sounds/death_counter_clock.wav" id="55_1n87l"]
 [ext_resource type="Script" uid="uid://ba7eyss1y7uu4" path="res://Game Scenes/tutorial_text.gd" id="75_7uyc5"]
 [ext_resource type="AudioStream" uid="uid://0db6e3rdurbe" path="res://Sounds/tiss.ogg" id="76_2addk"]
 [ext_resource type="PackedScene" uid="uid://dwbga665px65k" path="res://Game Scenes/challenge_balloon.tscn" id="78_bbus3"]
@@ -406,40 +412,327 @@ func _process(_delta):
 	text = text.to_upper()
 "
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_suko0"]
-atlas = ExtResource("7_tvhp5")
-region = Rect2(0, 0, 22, 23)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ykpt2"]
+texture = ExtResource("49_2addk")
+texture_margin_left = 27.0
+texture_margin_top = 16.0
+texture_margin_right = 27.0
+texture_margin_bottom = 14.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4a8pq"]
-atlas = ExtResource("7_tvhp5")
-region = Rect2(44, 0, 22, 23)
+[sub_resource type="GDScript" id="GDScript_fa3vx"]
+resource_name = "textupdater"
+script/source = "extends Control
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1xq0j"]
-atlas = ExtResource("7_tvhp5")
-region = Rect2(22, 0, 22, 23)
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var gameManager = GameManagerClass.get_game_manager(self)
+	$ticks_popped.text = \"Ticks Popped: \" + str(gameManager.ticksPopped)
+	$\"lemons used\".text = \"Lemons Used: \" + str(gameManager.total_lemons_acquired)
+	$\"grapefruits spent\".text = \"Grapefruits Spent:\" + str(gameManager.total_grapefruits_spent)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [sub_resource type="GDScript" id="GDScript_l6fnw"]
 resource_name = "restartButton"
-script/source = "extends TextureButton
+script/source = "extends Button
 func _on_pressed():
 	get_tree().reload_current_scene()
 "
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s1bra"]
-atlas = ExtResource("40_uodqv")
-region = Rect2(0, 0, 25, 29)
+[sub_resource type="Animation" id="Animation_w4pph"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LoseTitle:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoseTitle:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PanelContainer:anchor_top")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PanelContainer:anchor_bottom")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/ticks_popped:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/lemons used:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/grapefruits spent:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7tla4"]
-atlas = ExtResource("40_uodqv")
-region = Rect2(50, 0, 25, 29)
+[sub_resource type="Animation" id="Animation_nr85p"]
+resource_name = "come_in"
+length = 2.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/LoseMusic")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("53_nr85p")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoseTitle:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(0.08537751, 1),
+"update": 0,
+"values": [Vector2(10, 10), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LoseTitle:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3333333, 0.46666667, 0.53333336),
+"transitions": PackedFloat32Array(7.4642644, 1, 1),
+"update": 0,
+"values": [0.2757620218151043, -0.2617993877991494, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PanelContainer:anchor_top")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.3, 1.4666667),
+"transitions": PackedFloat32Array(3.249006, 1),
+"update": 0,
+"values": [-1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PanelContainer:anchor_bottom")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.3, 1.4666667),
+"transitions": PackedFloat32Array(3.249006, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AnimationPlayer")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"count", -1, 1.0, false],
+"method": &"play"
+}]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1luel"]
-atlas = ExtResource("40_uodqv")
-region = Rect2(25, 0, 25, 29)
+[sub_resource type="Animation" id="Animation_ghpr0"]
+resource_name = "count"
+length = 10.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/LoseMusic")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("55_1n87l")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("55_1n87l")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("55_1n87l")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("55_1n87l")
+}],
+"times": PackedFloat32Array(2, 3.9999666, 5.9999666, 8)
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/ticks_popped:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2.8999667, 2.9999669, 3.099967),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(2, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/lemons used:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(4.899967, 4.9999666, 5.099967),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(2, 1), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/grapefruits spent:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(6.899967, 6.9999666, 7.099967),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(2, 1), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LoseTitle:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(10, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LoseTitle:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(9),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_frpc2"]
-atlas = ExtResource("40_uodqv")
-region = Rect2(75, 0, 25, 29)
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1n87l"]
+_data = {
+&"RESET": SubResource("Animation_w4pph"),
+&"come_in": SubResource("Animation_nr85p"),
+&"count": SubResource("Animation_ghpr0")
+}
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gvwq7"]
 atlas = ExtResource("2_b4xhj")
@@ -1321,6 +1614,7 @@ stream = ExtResource("5_n0t46")
 bus = &"Sound Effects"
 
 [node name="Lose Stuff" type="Control" parent="UI/OverlayUI/Control"]
+process_mode = 4
 z_index = 3
 layout_mode = 1
 anchors_preset = 15
@@ -1329,8 +1623,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+script = ExtResource("45_ykpt2")
 
 [node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff"]
+z_index = 2
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -1344,6 +1640,7 @@ offset_right = 184.5
 offset_bottom = 36.5
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(184.5, 36.5)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 size_flags_stretch_ratio = 11.45
@@ -1370,44 +1667,141 @@ text = "TICKS POPPED: 100"
 label_settings = SubResource("LabelSettings_hhpop")
 script = SubResource("GDScript_wkewg")
 
-[node name="restartButton" type="TextureButton" parent="UI/OverlayUI/Control/Lose Stuff"]
-texture_filter = 1
+[node name="PanelContainer" type="Panel" parent="UI/OverlayUI/Control/Lose Stuff"]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -22.0
-offset_top = -23.0
-grow_horizontal = 0
-grow_vertical = 0
-size_flags_horizontal = 8
+offset_left = 8.0
+offset_top = 35.0
+offset_right = -8.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ykpt2")
+
+[node name="bricks" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 7.0
+offset_right = -10.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("50_wl62n")
+stretch_mode = 1
+
+[node name="clock" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10.0
+offset_top = -2.0
+offset_right = 10.0
+offset_bottom = 18.0
+grow_horizontal = 2
+texture = ExtResource("51_wl62n")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 14.0
+offset_right = -19.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("50_w4pph")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("50_w4pph")
+
+[node name="text" type="Control" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 56.215)
+layout_mode = 2
+script = SubResource("GDScript_fa3vx")
+
+[node name="ticks_popped" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 16.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1)
+pivot_offset = Vector2(502, 8)
+text = "Ticks Popped: 19085"
+horizontal_alignment = 1
+script = ExtResource("54_ghpr0")
+
+[node name="lemons used" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 19.0
+offset_bottom = 35.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1)
+pivot_offset = Vector2(502, 8)
+text = "Lemons Used:45678"
+horizontal_alignment = 1
+script = ExtResource("54_ghpr0")
+
+[node name="grapefruits spent" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 35.0
+offset_bottom = 51.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1)
+pivot_offset = Vector2(502, 8)
+text = "Grapefruits Spent: 91011"
+horizontal_alignment = 1
+script = ExtResource("54_ghpr0")
+
+[node name="visible_after_count" type="VBoxContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="restartButton" type="Button" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count"]
+texture_filter = 1
+layout_mode = 2
 size_flags_vertical = 8
-texture_normal = SubResource("AtlasTexture_suko0")
-texture_pressed = SubResource("AtlasTexture_4a8pq")
-texture_hover = SubResource("AtlasTexture_1xq0j")
+text = "Restart"
 script = SubResource("GDScript_l6fnw")
 
-[node name="ExitButton" type="TextureButton" parent="UI/OverlayUI/Control/Lose Stuff"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -27.0
-offset_top = -55.0
-offset_right = -2.0
-offset_bottom = -26.0
-grow_horizontal = 0
-grow_vertical = 0
-texture_normal = SubResource("AtlasTexture_s1bra")
-texture_pressed = SubResource("AtlasTexture_7tla4")
-texture_hover = SubResource("AtlasTexture_1luel")
-texture_focused = SubResource("AtlasTexture_frpc2")
+[node name="ExitButton" type="Button" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count"]
+layout_mode = 2
+text = "To Title"
 script = ExtResource("41_s1bra")
 scenePath = "res://Game Scenes/Title.tscn"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/Lose Stuff"]
+libraries = {
+&"": SubResource("AnimationLibrary_1n87l")
+}
+autoplay = "RESET"
+
+[node name="LoseMusic" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/Lose Stuff/AnimationPlayer"]
+bus = &"Music"
 
 [node name="WeaponButtonContainerContainer" type="Control" parent="UI/OverlayUI/Control"]
 process_mode = 4
@@ -2080,8 +2474,8 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="onPlayed" from="GameManager/LemonSounder" to="GameManager" method="_on_lemon_sounder_started_sound"]
 [connection signal="finished" from="DynamicMusic" to="DynamicMusic" method="AfterResolve"]
 [connection signal="timeout" from="DynamicMusic/ResetMusicLevelTimer" to="DynamicMusic" method="AfterResolve"]
-[connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/restartButton" to="UI/OverlayUI/Control/Lose Stuff/restartButton" method="_on_pressed"]
-[connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/ExitButton" to="UI/OverlayUI/Control/Lose Stuff/ExitButton" method="switch_to_scene"]
+[connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count/restartButton" to="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count/restartButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count/ExitButton" to="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count/ExitButton" method="switch_to_scene"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" to="GameManager" method="_on_hammer_button_pressed"]
 [connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" method="_switchWeapon"]

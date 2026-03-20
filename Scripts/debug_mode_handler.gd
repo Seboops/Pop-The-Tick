@@ -4,6 +4,7 @@ var debugDefaultConfigFile : ConfigFile
 const debugDefaultPath : String = "user://debDef.whatisthisthingandwhyisitwearingascienceteamuniform"
 var autoDebug : bool = false
 
+var starting_green_slot : WeaponInfoClass.WEAPON_TYPES = WeaponInfoClass.WEAPON_TYPES.NOTHING
 var enableDebug := false
 var invincible = false
 var lemonsStartOutWith := 0

@@ -1,0 +1,127 @@
+[gd_resource type="Theme" load_steps=25 format=3 uid="uid://dcbfxgasl8pbf"]
+
+[ext_resource type="Texture2D" uid="uid://dkk3k7dqpj8aq" path="res://Sprites/UI/death_screen/death_button_selected.png" id="1_c1oe6"]
+[ext_resource type="Texture2D" uid="uid://dwi154btock8q" path="res://Sprites/UI/death_screen/death_button_hover.png" id="2_13t3u"]
+[ext_resource type="Texture2D" uid="uid://de167sgvy1cho" path="res://Sprites/UI/death_screen/death_button.png" id="3_t6krg"]
+[ext_resource type="Texture2D" uid="uid://b0na2idfungas" path="res://Sprites/UI/death_screen/death_button_pressed.png" id="4_iqlxj"]
+[ext_resource type="FontFile" uid="uid://hd8np32rumns" path="res://BirchLeaf.otf" id="5_vo0ew"]
+[ext_resource type="Texture2D" uid="uid://b3mx53oyt8aat" path="res://Sprites/UI/death_screen/death_scrollbar.png" id="6_0ii7b"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sqpcu"]
+texture = ExtResource("1_c1oe6")
+texture_margin_left = 5.0
+texture_margin_top = 4.0
+texture_margin_right = 5.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4gatk"]
+texture = ExtResource("2_13t3u")
+texture_margin_left = 5.0
+texture_margin_top = 4.0
+texture_margin_right = 5.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7pkrr"]
+texture = ExtResource("3_t6krg")
+texture_margin_left = 5.0
+texture_margin_top = 4.0
+texture_margin_right = 5.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dk8us"]
+texture = ExtResource("4_iqlxj")
+texture_margin_left = 5.0
+texture_margin_top = 7.0
+texture_margin_right = 5.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_44odb"]
+load_path = "res://.godot/imported/death_scrollbar.png-3d6e82541cc00d1178ef23583e7f2cd3.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqpcu"]
+atlas = SubResource("CompressedTexture2D_44odb")
+region = Rect2(0, 0, 6, 6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8bycb"]
+content_margin_left = 6.0
+texture = SubResource("AtlasTexture_sqpcu")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gb4ud"]
+load_path = "res://.godot/imported/death_scrollbar.png-3d6e82541cc00d1178ef23583e7f2cd3.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydu44"]
+atlas = SubResource("CompressedTexture2D_gb4ud")
+region = Rect2(0, 12, 6, 6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_urye7"]
+content_margin_left = 6.0
+texture = SubResource("AtlasTexture_ydu44")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lod4s"]
+load_path = "res://.godot/imported/death_scrollbar.png-3d6e82541cc00d1178ef23583e7f2cd3.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2bpj"]
+atlas = SubResource("CompressedTexture2D_lod4s")
+region = Rect2(0, 24, 6, 6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1gyee"]
+content_margin_left = 6.0
+texture = SubResource("AtlasTexture_g2bpj")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kp1nj"]
+atlas = ExtResource("6_0ii7b")
+region = Rect2(0, 6, 6, 6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ydu44"]
+content_margin_left = 6.0
+texture = SubResource("AtlasTexture_kp1nj")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pdb4l"]
+load_path = "res://.godot/imported/death_scrollbar.png-3d6e82541cc00d1178ef23583e7f2cd3.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8var"]
+atlas = SubResource("CompressedTexture2D_pdb4l")
+region = Rect2(0, 18, 6, 6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8bb1t"]
+content_margin_left = 6.0
+texture = SubResource("AtlasTexture_g8var")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[resource]
+default_font = ExtResource("5_vo0ew")
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/styles/focus = SubResource("StyleBoxTexture_sqpcu")
+Button/styles/hover = SubResource("StyleBoxTexture_4gatk")
+Button/styles/normal = SubResource("StyleBoxTexture_7pkrr")
+Button/styles/pressed = SubResource("StyleBoxTexture_dk8us")
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/fonts/font = ExtResource("5_vo0ew")
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_8bycb")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_urye7")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_1gyee")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_ydu44")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxTexture_8bb1t")

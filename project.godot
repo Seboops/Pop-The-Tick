@@ -45,7 +45,9 @@ mouse_cursor/custom_image="res://Sprites/BigCursor.png"
 
 [editor]
 
-movie_writer/movie_file="C:/Users/slsch/Documents/Pop the Tick Website/Movie/movie.png"
+movie_writer/video_quality=0.25
+movie_writer/movie_file="C:/Users/slsch/Documents/Pop the Tick Website/Movie/movie.ogv"
+movie_writer/fps=24
 
 [global_group]
 

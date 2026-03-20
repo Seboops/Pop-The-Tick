@@ -29,3 +29,8 @@ res://objects/WeaponInfo.tscn
 res://Ticks/normalTick.tscn
 res://Scripts/Resources/round_data.gd
 res://Weapons/rocket_missile.tscn
+res://Game Scenes/DebugMenu.tscn
+res://Scripts/debug_mode_handler.gd
+res://Game Scenes/lose_menu.gd
+res://Game Scenes/origin_centerer.gd
+res://Themes/death.tres

@@ -21,6 +21,11 @@ var replacing_level : WeaponInfoClass.WEAPON_LEVELS
 var initialized : bool = false
 
 func _ready():
+	if DebugModeHandler.enableDebug and DebugModeHandler.starting_green_slot != WeaponInfoClass.WEAPON_TYPES.NOTHING:
+		if level_two_weapons.size() > 0:
+			level_two_weapons.set(0,DebugModeHandler.starting_green_slot)
+		else:
+			level_two_weapons.append(DebugModeHandler.starting_green_slot)
 	update_slots()
 	initialized = true
 

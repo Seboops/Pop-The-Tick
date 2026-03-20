@@ -1,13 +1,16 @@
-[gd_scene load_steps=110 format=3 uid="uid://dhyxj74pynfah"]
+[gd_scene load_steps=115 format=3 uid="uid://dhyxj74pynfah"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_6y3uc"]
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="1_hiivs"]
 [ext_resource type="Script" uid="uid://bcksi3a5kut5s" path="res://Scripts/LoadGame.gd" id="3_03p7o"]
+[ext_resource type="Texture2D" uid="uid://he4mmwr823bj" path="res://Sprites/Weapons/Icons/green_weapon_slot.png" id="4_5wwbw"]
 [ext_resource type="PackedScene" uid="uid://by3jb11lb040q" path="res://Game Scenes/GameMain.tscn" id="4_fh84x"]
 [ext_resource type="Texture2D" uid="uid://bbrxy5s7gukmu" path="res://Sprites/Ticks/ArmoredTick.png" id="5_7lswn"]
+[ext_resource type="Texture2D" uid="uid://ghoajjs7jvrj" path="res://Sprites/Weapons/Icons/PopperIcon.png" id="5_a1j5q"]
 [ext_resource type="Texture2D" uid="uid://d0pmpfbcheudc" path="res://Sprites/Ticks/Tick.png" id="5_ekns3"]
 [ext_resource type="Texture2D" uid="uid://cah43oagxkkk5" path="res://Sprites/NavigationArrows.png" id="6_0q0ud"]
 [ext_resource type="Texture2D" uid="uid://c4uq8vkltbud1" path="res://Sprites/Ticks/TeleportTick.png" id="6_tansk"]
+[ext_resource type="AudioStream" uid="uid://bt5uh4by3m0ci" path="res://Sounds/button_click.ogg" id="7_1e7um"]
 [ext_resource type="Texture2D" uid="uid://cxa0cudiergnb" path="res://Sprites/Ticks/EyeBigTick.png" id="8_8elgh"]
 [ext_resource type="Texture2D" uid="uid://dfvtg4t7kyt7i" path="res://Sprites/Ticks/SplitterTick.png" id="9_q6g0p"]
 [ext_resource type="Texture2D" uid="uid://cbrv5iutl5s6r" path="res://Sprites/Ticks/GoldenTick.png" id="10_21s5v"]
@@ -84,6 +87,66 @@ func _process(delta: float) -> void:
 func _on_pressed() -> void:
 	DebugModeHandler.infiniteLemons = !DebugModeHandler.infiniteLemons
 "
+
+[sub_resource type="GDScript" id="GDScript_1e7um"]
+resource_name = "debug_menu_weapon_slot"
+script/source = "extends TextureRect
+
+func cycle_right():
+	var found_valid = false
+	var did_change = false
+	for i in WeaponInfoClass.WEAPON_TYPES.values():
+		if found_valid:
+			DebugModeHandler.starting_green_slot = i
+			did_change = true
+			break
+		if i == DebugModeHandler.starting_green_slot:
+			found_valid = true
+	if !did_change:
+		DebugModeHandler.starting_green_slot = WeaponInfoClass.WEAPON_TYPES.values()[0]
+	
+	if WeaponInfo.weapon_data.has(DebugModeHandler.starting_green_slot):
+		$button.texture = WeaponInfo.weapon_data[DebugModeHandler.starting_green_slot].wbt_normal
+	else:
+		$button.texture = null
+	$AudioStreamPlayer.play()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e7um"]
+atlas = ExtResource("5_a1j5q")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjlap"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(0, 16, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6atwq"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(18, 16, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfkxa"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(9, 16, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rga20"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(9, 16, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8aj5"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(0, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfh4j"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(18, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fitd1"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(9, 0, 9, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us8fs"]
+atlas = ExtResource("6_0q0ud")
+region = Rect2(9, 0, 9, 16)
 
 [sub_resource type="GDScript" id="GDScript_akncg"]
 resource_name = "always_shop"
@@ -405,38 +468,6 @@ func increase_ten() -> void:
 func increase_hundred() -> void:
 	DebugModeHandler.poppedTicks += 100
 "
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e8aj5"]
-atlas = ExtResource("6_0q0ud")
-region = Rect2(0, 0, 9, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kfh4j"]
-atlas = ExtResource("6_0q0ud")
-region = Rect2(18, 0, 9, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fitd1"]
-atlas = ExtResource("6_0q0ud")
-region = Rect2(9, 0, 9, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_us8fs"]
-atlas = ExtResource("6_0q0ud")
-region = Rect2(9, 0, 9, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rjlap"]
-atlas = ExtResource("6_0q0ud")
-region = Rect2(0, 16, 9, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6atwq"]
-atlas = ExtResource("6_0q0ud")
-region = Rect2(18, 16, 9, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lfkxa"]
-atlas = ExtResource("6_0q0ud")
-region = Rect2(9, 16, 9, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rga20"]
-atlas = ExtResource("6_0q0ud")
-region = Rect2(9, 16, 9, 16)
 
 [sub_resource type="GDScript" id="GDScript_brvfb"]
 resource_name = "WeightsEditor"
@@ -785,6 +816,66 @@ theme_override_font_sizes/font_size = 32
 text = "infinite Lemons: Disabled"
 flat = true
 script = SubResource("GDScript_aan8j")
+
+[node name="Weapon Slot" type="TextureRect" parent="CanvasLayer/Title"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 79.0
+offset_right = 56.0
+offset_bottom = 113.0
+texture = ExtResource("4_5wwbw")
+script = SubResource("GDScript_1e7um")
+
+[node name="button" type="TextureRect" parent="CanvasLayer/Title/Weapon Slot"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_1e7um")
+
+[node name="RightButton" type="TextureButton" parent="CanvasLayer/Title/Weapon Slot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -8.0
+offset_right = 9.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_rjlap")
+texture_pressed = SubResource("AtlasTexture_6atwq")
+texture_hover = SubResource("AtlasTexture_lfkxa")
+texture_focused = SubResource("AtlasTexture_rga20")
+
+[node name="LeftButton" type="TextureButton" parent="CanvasLayer/Title/Weapon Slot"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -8.0
+offset_bottom = 8.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_e8aj5")
+texture_pressed = SubResource("AtlasTexture_kfh4j")
+texture_hover = SubResource("AtlasTexture_fitd1")
+texture_focused = SubResource("AtlasTexture_us8fs")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Title/Weapon Slot"]
+stream = ExtResource("7_1e7um")
 
 [node name="AlwaysShop" type="Button" parent="CanvasLayer/Title"]
 texture_filter = 1
@@ -1527,6 +1618,7 @@ autoplay = true
 bus = &"Music"
 
 [connection signal="pressed" from="CanvasLayer/Title/InfiniteLemonsToggle" to="CanvasLayer/Title/InfiniteLemonsToggle" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Title/Weapon Slot/RightButton" to="CanvasLayer/Title/Weapon Slot" method="cycle_right"]
 [connection signal="pressed" from="CanvasLayer/Title/AlwaysShop" to="CanvasLayer/Title/AlwaysShop" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/10 Second Challenge Delay" to="CanvasLayer/Title/10 Second Challenge Delay" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/Title/FastGrowTicksToggle" to="CanvasLayer/Title/FastGrowTicksToggle" method="_on_pressed"]

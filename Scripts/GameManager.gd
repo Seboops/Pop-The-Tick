@@ -5,7 +5,9 @@ extends Node
 static var load_on_start : bool = false
 var save_path : String = "user://game.sav"
 
-var ticksPopped = 0
+var ticksPopped : int = 0
+var total_lemons_acquired : int = 0
+var total_grapefruits_spent : int = 0
 var ticksCountedForRoundAdvance = 0
 @export var roundChain : RoundChain
 var currentRound : int = 0
@@ -159,6 +161,8 @@ func save() -> Error:
 	saveFile.set_value("Player","level_one_weapons",weapon_slots.level_one_weapons)
 	saveFile.set_value("Player","level_two_weapons",weapon_slots.level_two_weapons)
 	saveFile.set_value("Player","health",health)
+	saveFile.set_value("Player","total_lemons_acquired",total_lemons_acquired)
+	saveFile.set_value("Player","total_grapefruits_spent",total_grapefruits_spent)
 	saveFile.set_value("Game","round_id",currentRound)
 	saveFile.set_value("Game","music_level",music.GetLevel())
 	saveFile.set_value("Game","ticks_until_next_round",ticksUntilNextRound)
@@ -179,6 +183,8 @@ func load_game(path : String) -> Error:
 	#for i in saveFile.get_value("Ticks","amount_of_ticks", _get_alive_ticks()):
 		#_spawnTick()
 	ticksPopped = saveFile.get_value("Ticks","ticks_popped", ticksPopped)
+	total_lemons_acquired = saveFile.get_value("Player","total_lemons_acquired",0)
+	total_grapefruits_spent = saveFile.get_value("Player","total_grapefruits_spent",0)
 	lemons = saveFile.get_value("Player","lemons", lemons)
 	lemonJuice = saveFile.get_value("Player","lemon_juice", lemonJuice)
 	lemon_meter.juice = lemonJuice
@@ -216,6 +222,8 @@ func exit():
 
 func _gameOver():
 	gameOver = true
+	music.stop()
+	LoseTitle.process_mode = Node.PROCESS_MODE_INHERIT
 	if DebugModeHandler.enableDebug: return
 	if(SaveManager.scores[0] < ticksPopped):
 		SaveManager._save_score(0,ticksPopped)
@@ -413,6 +421,7 @@ func _increase_lemons(amount : int,fromShop : bool = false):
 		if lemons < 0:
 			lemons = 0
 		return
+	total_lemons_acquired += 1
 	#var sfx : AudioStreamPlayer = LemonSounder.instantiate()
 	#add_child.call_deferred(sfx)
 	#sfx.amount = amount
@@ -425,6 +434,7 @@ func _increase_lemons(amount : int,fromShop : bool = false):
 	display_tutorial(TutorialSet.TUTORIAL_IDS.EARNING_LEMONS)
 
 func decrease_grapefruits(amount : int):
+	total_grapefruits_spent -= min(grapefruits,amount)
 	grapefruits = max(0,grapefruits - amount)
 func _on_lemon_sounder_started_sound():
 	lemons += 1
