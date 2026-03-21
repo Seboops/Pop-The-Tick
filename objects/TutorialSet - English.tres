@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="TutorialSet" load_steps=12 format=3 uid="uid://g2r4nnd848e6"]
+[gd_resource type="Resource" script_class="TutorialSet" format=3 uid="uid://g2r4nnd848e6"]
 
 [ext_resource type="Script" uid="uid://bty3wonhntcft" path="res://Scripts/Resources/tutorial_set.gd" id="1_yykwd"]
 [ext_resource type="Script" uid="uid://lhr2lpbxh30l" path="res://Scripts/Resources/tutorial_data.gd" id="2_jmhdf"]

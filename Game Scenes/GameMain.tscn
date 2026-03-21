@@ -1,4 +1,4 @@
-[gd_scene load_steps=183 format=3 uid="uid://by3jb11lb040q"]
+[gd_scene format=3 uid="uid://by3jb11lb040q"]
 
 [ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
 [ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
@@ -1344,15 +1344,15 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pgyee"]
 normal = Vector2(-1, 0)
 
-[node name="Node2D2" type="Node2D"]
+[node name="Node2D2" type="Node2D" unique_id=1458119662]
 texture_filter = 1
 
-[node name="MainSoundSpawner" type="Node" parent="."]
+[node name="MainSoundSpawner" type="Node" parent="." unique_id=550833199]
 unique_name_in_owner = true
 script = ExtResource("16_t2066")
 metadata/_custom_type_script = "uid://cmh505seonhp1"
 
-[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "SmallTutorialText", "weapon_container", "weapon_tutorial_text", "splat_directory", "pause_button", "pause_menu", "ShopSpawnLocation", "weapon_slots", "tutorial_display")]
+[node name="GameManager" type="Node" parent="." unique_id=1924602490 node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "SmallTutorialText", "weapon_container", "weapon_tutorial_text", "splat_directory", "pause_button", "pause_menu", "ShopSpawnLocation", "weapon_slots", "tutorial_display")]
 unique_name_in_owner = true
 process_mode = 3
 process_priority = 1
@@ -1406,64 +1406,64 @@ cursor_hotspots = Dictionary[int, Vector2]({
 tutorial_set = ExtResource("19_0s2yx")
 tutorial_display = NodePath("../UI/Tutorial")
 
-[node name="SpawnTimer" type="Timer" parent="GameManager"]
+[node name="SpawnTimer" type="Timer" parent="GameManager" unique_id=1642151345]
 wait_time = 4.0
 autostart = true
 
-[node name="ChallengeTimer" type="Timer" parent="GameManager"]
+[node name="ChallengeTimer" type="Timer" parent="GameManager" unique_id=1298169255]
 process_mode = 1
 one_shot = true
 
-[node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager"]
+[node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager" unique_id=698752007]
 stream = ExtResource("11_5g5wn")
 bus = &"Sound Effects"
 
-[node name="LemonSounder" parent="GameManager" instance=ExtResource("45_8ogd6")]
+[node name="LemonSounder" parent="GameManager" unique_id=381493618 instance=ExtResource("45_8ogd6")]
 volume_db = 1.0
 autoplay = false
 bus = &"Sound Effects"
 amount = 0
 permanent = true
 
-[node name="LemonJuiceSounder" type="Node" parent="GameManager"]
+[node name="LemonJuiceSounder" type="Node" parent="GameManager" unique_id=1316600594]
 script = ExtResource("21_pox36")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=449910141]
 stream = ExtResource("22_bbus3")
 bus = &"Sound Effects"
 
-[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=300688898]
 stream = ExtResource("23_wtc3p")
 bus = &"Sound Effects"
 
-[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=1591243137]
 stream = ExtResource("24_7bn6q")
 bus = &"Sound Effects"
 
-[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=1873802325]
 stream = ExtResource("25_bbus3")
 bus = &"Sound Effects"
 
-[node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder"]
+[node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=809735323]
 stream = ExtResource("26_wtc3p")
 bus = &"Sound Effects"
 
-[node name="DynamicMusic" type="AudioStreamPlayer" parent="."]
+[node name="DynamicMusic" type="AudioStreamPlayer" parent="." unique_id=1624691664]
 stream = SubResource("AudioStreamInteractive_w8pl3")
 autoplay = true
 bus = &"Music"
 script = ExtResource("19_jcssb")
 
-[node name="ResetMusicLevelTimer" type="Timer" parent="DynamicMusic"]
+[node name="ResetMusicLevelTimer" type="Timer" parent="DynamicMusic" unique_id=383709962]
 wait_time = 2.0
 
-[node name="UI" type="Node" parent="."]
+[node name="UI" type="Node" parent="." unique_id=786718463]
 process_mode = 3
 
-[node name="CanvasLayer" type="CanvasLayer" parent="UI"]
+[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=957138032]
 layer = -128
 
-[node name="TableTop" type="TextureRect" parent="UI/CanvasLayer" groups=["TableTop"]]
+[node name="TableTop" type="TextureRect" parent="UI/CanvasLayer" unique_id=784179091 groups=["TableTop"]]
 show_behind_parent = true
 z_index = -2
 z_as_relative = false
@@ -1482,10 +1482,10 @@ texture = ExtResource("1_kwq1v")
 stretch_mode = 1
 script = ExtResource("31_0p6ak")
 
-[node name="OverlayUI" type="CanvasLayer" parent="UI"]
+[node name="OverlayUI" type="CanvasLayer" parent="UI" unique_id=624072996]
 auto_translate_mode = 1
 
-[node name="Control" type="Control" parent="UI/OverlayUI"]
+[node name="Control" type="Control" parent="UI/OverlayUI" unique_id=461183488]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
@@ -1498,7 +1498,7 @@ size_flags_vertical = 3
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="ShopNotification" type="Label" parent="UI/OverlayUI/Control"]
+[node name="ShopNotification" type="Label" parent="UI/OverlayUI/Control" unique_id=1799854359]
 z_index = 1
 texture_filter = 3
 layout_mode = 1
@@ -1521,7 +1521,7 @@ horizontal_alignment = 1
 justification_flags = 160
 script = SubResource("GDScript_v6dd8")
 
-[node name="LemonMeterContainer" type="Control" parent="UI/OverlayUI/Control"]
+[node name="LemonMeterContainer" type="Control" parent="UI/OverlayUI/Control" unique_id=585105122]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -1533,12 +1533,10 @@ pivot_offset = Vector2(40, 0)
 mouse_filter = 1
 script = ExtResource("42_7bn6q")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/LemonMeterContainer"]
-libraries = {
-&"": SubResource("AnimationLibrary_wdo02")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/LemonMeterContainer" unique_id=1690091470]
+libraries/ = SubResource("AnimationLibrary_wdo02")
 
-[node name="Label" type="Label" parent="UI/OverlayUI/Control/LemonMeterContainer"]
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/LemonMeterContainer" unique_id=1326339488]
 z_index = 2
 texture_filter = 3
 layout_mode = 1
@@ -1559,7 +1557,7 @@ text = "100,000,000
 label_settings = SubResource("LabelSettings_vlbth")
 justification_flags = 160
 
-[node name="LemonMeter" type="Sprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer"]
+[node name="LemonMeter" type="Sprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer" unique_id=741772846]
 texture_filter = 1
 position = Vector2(14, 17)
 texture = ExtResource("2_n5m4i")
@@ -1568,7 +1566,7 @@ offset = Vector2(-21, -17)
 hframes = 6
 frame = 5
 
-[node name="LemonSplatF" type="AnimatedSprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer/LemonMeter"]
+[node name="LemonSplatF" type="AnimatedSprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer/LemonMeter" unique_id=1202007674]
 position = Vector2(6, 4)
 sprite_frames = SubResource("SpriteFrames_sqpcu")
 animation = &"splat"
@@ -1576,7 +1574,7 @@ autoplay = "empty"
 frame = 7
 frame_progress = 1.0
 
-[node name="LemonSplatB" type="AnimatedSprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer/LemonMeter"]
+[node name="LemonSplatB" type="AnimatedSprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer/LemonMeter" unique_id=1217155703]
 z_index = -1
 position = Vector2(-1, -2)
 sprite_frames = SubResource("SpriteFrames_kp1nj")
@@ -1585,7 +1583,7 @@ autoplay = "empty"
 frame = 8
 frame_progress = 1.0
 
-[node name="HealthbarContainer" type="Control" parent="UI/OverlayUI/Control"]
+[node name="HealthbarContainer" type="Control" parent="UI/OverlayUI/Control" unique_id=565724934]
 layout_mode = 1
 anchors_preset = 0
 offset_left = 8.0
@@ -1595,7 +1593,7 @@ offset_bottom = 48.0
 mouse_filter = 1
 script = ExtResource("39_qq7oh")
 
-[node name="Healthbar" type="Sprite2D" parent="UI/OverlayUI/Control/HealthbarContainer"]
+[node name="Healthbar" type="Sprite2D" parent="UI/OverlayUI/Control/HealthbarContainer" unique_id=1754922283]
 z_index = 5
 texture_filter = 1
 texture = ExtResource("2_oy1tl")
@@ -1604,12 +1602,12 @@ hframes = 5
 frame = 4
 region_rect = Rect2(0, 0, 32, 33)
 
-[node name="HurtSound" type="AudioStreamPlayer2D" parent="UI/OverlayUI/Control/HealthbarContainer/Healthbar"]
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="UI/OverlayUI/Control/HealthbarContainer/Healthbar" unique_id=1402744739]
 position = Vector2(240, 0)
 stream = ExtResource("5_n0t46")
 bus = &"Sound Effects"
 
-[node name="Lose Stuff" type="Control" parent="UI/OverlayUI/Control"]
+[node name="Lose Stuff" type="Control" parent="UI/OverlayUI/Control" unique_id=1191436388]
 process_mode = 4
 z_index = 3
 layout_mode = 1
@@ -1621,7 +1619,7 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("45_ykpt2")
 
-[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff"]
+[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff" unique_id=175987017]
 z_index = 2
 texture_filter = 1
 layout_mode = 1
@@ -1643,7 +1641,7 @@ size_flags_stretch_ratio = 11.45
 texture = ExtResource("3_75ou1")
 stretch_mode = 5
 
-[node name="TickPopCounter" type="Label" parent="UI/OverlayUI/Control/Lose Stuff"]
+[node name="TickPopCounter" type="Label" parent="UI/OverlayUI/Control/Lose Stuff" unique_id=236650950]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 3
@@ -1663,7 +1661,7 @@ text = "TICKS POPPED: 100"
 label_settings = SubResource("LabelSettings_hhpop")
 script = SubResource("GDScript_wkewg")
 
-[node name="PanelContainer" type="Panel" parent="UI/OverlayUI/Control/Lose Stuff"]
+[node name="PanelContainer" type="Panel" parent="UI/OverlayUI/Control/Lose Stuff" unique_id=1856183712]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1676,7 +1674,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ykpt2")
 
-[node name="bricks" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer"]
+[node name="bricks" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer" unique_id=621591153]
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
@@ -1691,7 +1689,7 @@ grow_vertical = 2
 texture = ExtResource("50_wl62n")
 stretch_mode = 1
 
-[node name="clock" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer"]
+[node name="clock" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer" unique_id=1958531229]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -1703,7 +1701,7 @@ offset_bottom = 18.0
 grow_horizontal = 2
 texture = ExtResource("51_wl62n")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer" unique_id=1059084797]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1716,7 +1714,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("50_w4pph")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer" unique_id=1389093796]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -1725,17 +1723,17 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer" unique_id=693538196]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("50_w4pph")
 
-[node name="text" type="Control" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+[node name="text" type="Control" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1315656234]
 custom_minimum_size = Vector2(0, 56.215)
 layout_mode = 2
 script = SubResource("GDScript_fa3vx")
 
-[node name="ticks_popped" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text"]
+[node name="ticks_popped" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text" unique_id=1605048253]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1747,7 +1745,7 @@ text = "Ticks Popped: 19085"
 horizontal_alignment = 1
 script = ExtResource("54_ghpr0")
 
-[node name="lemons used" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text"]
+[node name="lemons used" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text" unique_id=1468023330]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1760,7 +1758,7 @@ text = "Lemons Used:45678"
 horizontal_alignment = 1
 script = ExtResource("54_ghpr0")
 
-[node name="grapefruits spent" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text"]
+[node name="grapefruits spent" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text" unique_id=282420236]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1773,33 +1771,31 @@ text = "Grapefruits Spent: 91011"
 horizontal_alignment = 1
 script = ExtResource("54_ghpr0")
 
-[node name="visible_after_count" type="VBoxContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+[node name="visible_after_count" type="VBoxContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1842513826]
 visible = false
 layout_mode = 2
 
-[node name="restartButton" type="Button" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count"]
+[node name="restartButton" type="Button" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count" unique_id=1958354924]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 8
 text = "Restart"
 script = SubResource("GDScript_l6fnw")
 
-[node name="ExitButton" type="Button" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count"]
+[node name="ExitButton" type="Button" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count" unique_id=2113359213]
 layout_mode = 2
 text = "To Title"
 script = ExtResource("41_s1bra")
 scenePath = "res://Game Scenes/Title.tscn"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/Lose Stuff"]
-libraries = {
-&"": SubResource("AnimationLibrary_1n87l")
-}
-autoplay = "RESET"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/Lose Stuff" unique_id=462696690]
+libraries/ = SubResource("AnimationLibrary_1n87l")
+autoplay = &"RESET"
 
-[node name="LoseMusic" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/Lose Stuff/AnimationPlayer"]
+[node name="LoseMusic" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/Lose Stuff/AnimationPlayer" unique_id=1676082121]
 bus = &"Music"
 
-[node name="WeaponButtonContainerContainer" type="Control" parent="UI/OverlayUI/Control"]
+[node name="WeaponButtonContainerContainer" type="Control" parent="UI/OverlayUI/Control" unique_id=1707047708]
 process_mode = 4
 visible = false
 layout_mode = 1
@@ -1812,19 +1808,19 @@ grow_horizontal = 0
 mouse_filter = 1
 script = ExtResource("39_0rgux")
 
-[node name="WeaponPress" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+[node name="WeaponPress" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer" unique_id=1993495152]
 stream = ExtResource("42_heyhj")
 bus = &"Sound Effects"
 
-[node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+[node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer" unique_id=1023734460]
 stream = ExtResource("43_heyhj")
 pitch_scale = 1.08
 bus = &"Sound Effects"
 
-[node name="SelectionIndicator" type="Control" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+[node name="SelectionIndicator" type="Control" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer" unique_id=664890395]
 anchors_preset = 0
 
-[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/SelectionIndicator"]
+[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/SelectionIndicator" unique_id=511008800]
 z_index = 1
 layout_mode = 1
 anchors_preset = -1
@@ -1838,7 +1834,7 @@ texture = ExtResource("40_0p6ak")
 stretch_mode = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer" unique_id=1897978782]
 layout_direction = 3
 layout_mode = 1
 anchors_preset = 1
@@ -1849,7 +1845,7 @@ offset_right = 127.0
 offset_bottom = 30.0
 grow_horizontal = 0
 
-[node name="PopperButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
+[node name="PopperButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=833926030]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1861,7 +1857,7 @@ texture_click_mask = ExtResource("7_n3f7v")
 script = ExtResource("8_3tfum")
 weapon = ExtResource("11_xym2i")
 
-[node name="HammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
+[node name="HammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=1142933562]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1875,7 +1871,7 @@ script = ExtResource("8_3tfum")
 weapon = ExtResource("20_ott56")
 lemonRequirement = 2
 
-[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton"]
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" unique_id=1352022135]
 layout_mode = 0
 offset_left = 1.0
 offset_right = 24.0
@@ -1885,7 +1881,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RubberHammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
+[node name="RubberHammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=718906280]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1901,7 +1897,7 @@ tutorial_text = "Hold down the button to bounce higher and higher!"
 lemonRequirement = 3
 lemonsForPreview = 2
 
-[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton"]
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" unique_id=2103881225]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1919,7 +1915,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FlamethrowerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
+[node name="FlamethrowerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=287895921]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -1936,7 +1932,7 @@ lemonRequirement = 18
 lemonsForPreview = 4
 increaseMultiplier = 1.2
 
-[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton"]
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton" unique_id=622206241]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1954,7 +1950,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LaserCannonButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" node_paths=PackedStringArray("one_shot_label_to_remove", "one_shot_removal_particle")]
+[node name="LaserCannonButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=66734573 node_paths=PackedStringArray("one_shot_label_to_remove", "one_shot_removal_particle")]
 texture_filter = 1
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_go6qq")
@@ -1974,7 +1970,7 @@ remove_one_shot_upgrade_ID = 3
 one_shot_label_to_remove = NodePath("TextureRect")
 one_shot_removal_particle = NodePath("RemoveLabel")
 
-[node name="TextureRect" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton"]
+[node name="TextureRect" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" unique_id=1172031589]
 layout_mode = 0
 offset_left = -6.0
 offset_top = 20.0
@@ -1983,7 +1979,7 @@ offset_bottom = 28.0
 texture = ExtResource("37_t1gdd")
 stretch_mode = 2
 
-[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton"]
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" unique_id=111570197]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2001,7 +1997,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" unique_id=279878687]
 position = Vector2(12, 16)
 amount = 3
 texture = ExtResource("39_jcssb")
@@ -2012,7 +2008,7 @@ spread = 56.11
 gravity = Vector2(0, -10)
 scale_amount_curve = SubResource("Curve_w8pl3")
 
-[node name="RemoveLabel" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton"]
+[node name="RemoveLabel" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" unique_id=469706916]
 position = Vector2(24, 23)
 emitting = false
 amount = 1
@@ -2028,7 +2024,7 @@ linear_accel_max = 0.65
 angle_max = 560.8
 angle_curve = SubResource("Curve_v6dd8")
 
-[node name="FusionGunButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
+[node name="FusionGunButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=1442632773]
 texture_filter = 1
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_myk64")
@@ -2044,7 +2040,7 @@ lemonRequirement = 2
 isDisabled = true
 removed_from_game = true
 
-[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton"]
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton" unique_id=1223985151]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2062,7 +2058,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton" unique_id=1012505811]
 position = Vector2(12, 16)
 amount = 3
 texture = ExtResource("39_jcssb")
@@ -2073,7 +2069,7 @@ spread = 56.11
 gravity = Vector2(0, -10)
 scale_amount_curve = SubResource("Curve_w8pl3")
 
-[node name="AeroNeedleButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer"]
+[node name="AeroNeedleButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=2104650100]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 4
@@ -2088,7 +2084,7 @@ weapon = ExtResource("41_fukmu")
 tutorial_text = "Instantly attack, but don't miss! It will break."
 isDisabled = true
 
-[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton"]
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" unique_id=908027872]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2106,7 +2102,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" unique_id=1193176627]
 position = Vector2(12, 16)
 amount = 3
 texture = ExtResource("39_jcssb")
@@ -2117,7 +2113,7 @@ spread = 56.11
 gravity = Vector2(0, -10)
 scale_amount_curve = SubResource("Curve_w8pl3")
 
-[node name="TutorialText" type="Label" parent="UI/OverlayUI/Control"]
+[node name="TutorialText" type="Label" parent="UI/OverlayUI/Control" unique_id=966401551]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -2131,11 +2127,11 @@ autowrap_mode = 2
 visible_characters_behavior = 1
 script = ExtResource("75_7uyc5")
 
-[node name="click" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/TutorialText"]
+[node name="click" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/TutorialText" unique_id=882547702]
 stream = ExtResource("76_2addk")
 bus = &"Sound Effects"
 
-[node name="WeaponSlots" type="Control" parent="UI/OverlayUI/Control"]
+[node name="WeaponSlots" type="Control" parent="UI/OverlayUI/Control" unique_id=139169796]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -2148,7 +2144,7 @@ grow_horizontal = 0
 script = ExtResource("78_gb4ud")
 weapon_slot_object = ExtResource("79_fa3vx")
 
-[node name="Slot Levels" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots"]
+[node name="Slot Levels" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots" unique_id=703747349]
 layout_direction = 3
 layout_mode = 1
 anchors_preset = 4
@@ -2161,23 +2157,23 @@ grow_vertical = 2
 theme_override_constants/separation = 3
 alignment = 2
 
-[node name="Level1" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels"]
+[node name="Level1" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels" unique_id=1165023451]
 layout_direction = 3
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 3
 
-[node name="DefaultSlot" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels/Level1" instance=ExtResource("79_fa3vx")]
+[node name="DefaultSlot" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels/Level1" unique_id=1950996707 instance=ExtResource("79_fa3vx")]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Level2" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels"]
+[node name="Level2" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels" unique_id=2120434892]
 layout_direction = 3
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 3
 
-[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponSlots"]
+[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponSlots" unique_id=1745813537]
 layout_mode = 0
 offset_left = 2.0
 offset_top = -1.0
@@ -2187,10 +2183,10 @@ pivot_offset = Vector2(16, 16)
 mouse_filter = 2
 texture = ExtResource("40_0p6ak")
 
-[node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponSlots"]
+[node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponSlots" unique_id=234718377]
 stream = ExtResource("43_heyhj")
 
-[node name="ChallengeAlert" type="Control" parent="UI/OverlayUI/Control"]
+[node name="ChallengeAlert" type="Control" parent="UI/OverlayUI/Control" unique_id=617332373]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -2208,7 +2204,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("47_vvg2f")
 
-[node name="Splat" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeAlert"]
+[node name="Splat" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeAlert" unique_id=1927637553]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -2226,7 +2222,7 @@ pivot_offset = Vector2(115.5, 60)
 mouse_filter = 2
 texture = ExtResource("48_71nsh")
 
-[node name="Label" type="Label" parent="UI/OverlayUI/Control/ChallengeAlert"]
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/ChallengeAlert" unique_id=256620028]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2248,7 +2244,7 @@ text = "CHALLENGE!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Icon" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeAlert"]
+[node name="Icon" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeAlert" unique_id=826355922]
 layout_mode = 0
 offset_right = 48.0
 offset_bottom = 44.0
@@ -2256,13 +2252,11 @@ pivot_offset = Vector2(24, 21.9999)
 mouse_filter = 2
 texture = ExtResource("49_wlaby")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/ChallengeAlert"]
-libraries = {
-&"": SubResource("AnimationLibrary_unlah")
-}
-autoplay = "pop_in"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/ChallengeAlert" unique_id=2033583114]
+libraries/ = SubResource("AnimationLibrary_unlah")
+autoplay = &"pop_in"
 
-[node name="ChallengeDisplay" type="Control" parent="UI/OverlayUI/Control"]
+[node name="ChallengeDisplay" type="Control" parent="UI/OverlayUI/Control" unique_id=1302634099]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -2276,7 +2270,7 @@ offset_bottom = -7.0
 grow_vertical = 0
 scale = Vector2(0.95, 0.95)
 
-[node name="Icon" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeDisplay"]
+[node name="Icon" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeDisplay" unique_id=270059801]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 68.0
@@ -2284,7 +2278,7 @@ offset_bottom = 44.0
 pivot_offset = Vector2(23.8976, 21.5366)
 texture = ExtResource("49_wlaby")
 
-[node name="Exclamation" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeDisplay"]
+[node name="Exclamation" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeDisplay" unique_id=343450305]
 layout_mode = 0
 offset_left = 14.7368
 offset_top = 16.8421
@@ -2293,14 +2287,12 @@ offset_bottom = 41.842102
 pivot_offset = Vector2(8.42305, 12.3849)
 texture = ExtResource("51_wlaby")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/ChallengeDisplay"]
-libraries = {
-&"": SubResource("AnimationLibrary_l0yc8")
-}
-autoplay = "appear"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/ChallengeDisplay" unique_id=866137384]
+libraries/ = SubResource("AnimationLibrary_l0yc8")
+autoplay = &"appear"
 next/appear = &"inbetween"
 
-[node name="PauseButton" type="TextureButton" parent="UI/OverlayUI/Control" node_paths=PackedStringArray("pause_menu")]
+[node name="PauseButton" type="TextureButton" parent="UI/OverlayUI/Control" unique_id=375231330 node_paths=PackedStringArray("pause_menu")]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -2316,7 +2308,7 @@ texture_focused = SubResource("AtlasTexture_2addk")
 script = SubResource("GDScript_wdo02")
 pause_menu = NodePath("../PauseMenu")
 
-[node name="PauseMenu" type="Panel" parent="UI/OverlayUI/Control"]
+[node name="PauseMenu" type="Panel" parent="UI/OverlayUI/Control" unique_id=1082397253]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -2332,7 +2324,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("80_wdo02")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/PauseMenu"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/PauseMenu" unique_id=565490822]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2344,39 +2336,39 @@ offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="_Pause Menu_" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer"]
+[node name="_Pause Menu_" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=540283577]
 layout_mode = 2
 text = "~Pause Menu~"
 label_settings = SubResource("LabelSettings_wdo02")
 horizontal_alignment = 1
 
-[node name="Save and Quit To Title" type="Button" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer"]
+[node name="Save and Quit To Title" type="Button" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=1227633363]
 layout_mode = 2
 text = "To Title"
 
-[node name="Music Volume" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer"]
+[node name="Music Volume" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=1020772791]
 layout_mode = 2
 text = "Music Volume"
 
-[node name="MusicSlider" type="HSlider" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer"]
+[node name="MusicSlider" type="HSlider" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=1861787274]
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 value = 1.0
 script = SubResource("GDScript_2addk")
 
-[node name="Music Volume2" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer"]
+[node name="Music Volume2" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=898090973]
 layout_mode = 2
 text = "SFX Volume"
 
-[node name="MusicSlider2" type="HSlider" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer"]
+[node name="MusicSlider2" type="HSlider" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=156135548]
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 value = 1.0
 script = SubResource("GDScript_wl62n")
 
-[node name="Tutorial" type="CanvasLayer" parent="UI" node_paths=PackedStringArray("icon", "label")]
+[node name="Tutorial" type="CanvasLayer" parent="UI" unique_id=969959944 node_paths=PackedStringArray("icon", "label")]
 process_mode = 3
 visible = false
 script = ExtResource("81_x85fe")
@@ -2384,7 +2376,7 @@ icon = NodePath("ColorRect/Tutorial Icons/Tutorial Icon")
 label = NodePath("ColorRect/Tutorial Icons/Label")
 metadata/_custom_type_script = "uid://crepe4ld8j6dt"
 
-[node name="ColorRect" type="ColorRect" parent="UI/Tutorial"]
+[node name="ColorRect" type="ColorRect" parent="UI/Tutorial" unique_id=2070151231]
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2393,7 +2385,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.56078434)
 
-[node name="Tutorial Icons" type="VBoxContainer" parent="UI/Tutorial/ColorRect"]
+[node name="Tutorial Icons" type="VBoxContainer" parent="UI/Tutorial/ColorRect" unique_id=917056299]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2406,12 +2398,12 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Tutorial Icon" type="TextureRect" parent="UI/Tutorial/ColorRect/Tutorial Icons"]
+[node name="Tutorial Icon" type="TextureRect" parent="UI/Tutorial/ColorRect/Tutorial Icons" unique_id=1314703053]
 layout_mode = 2
 texture = ExtResource("2_n5m4i")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/Tutorial/ColorRect/Tutorial Icons"]
+[node name="Label" type="Label" parent="UI/Tutorial/ColorRect/Tutorial Icons" unique_id=1549483650]
 layout_mode = 2
 text = "EVERY TIME YOU USE THE POPPER,
 YOU LOSE SOME OF THE JUICE IN THE LEMON IN THE TOP-RIGHT. EVERY TIME YOU POP A TICK, YOU GAIN SOME JUICE IN THE LEMON. IF YOU POP TWO OR MORE TICKS IN ONE SHOT, YOU GAIN MORE JUICE THAN YOU LOST. TRY TO GO FOR COMBOS, AND FILL UP THE LEMON!"
@@ -2419,7 +2411,7 @@ label_settings = SubResource("LabelSettings_0s2yx")
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Escape to unpause" type="Button" parent="UI/Tutorial/ColorRect/Tutorial Icons"]
+[node name="Escape to unpause" type="Button" parent="UI/Tutorial/ColorRect/Tutorial Icons" unique_id=262485316]
 custom_minimum_size = Vector2(0, 18.645)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9098039, 0.41568628, 0.4509804, 1)
@@ -2431,37 +2423,37 @@ text = "<PRESS ESCAPE TO UNPAUSE>"
 flat = true
 autowrap_mode = 2
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2076222981]
 script = ExtResource("28_vju87")
 
-[node name="Splats" type="Node2D" parent="."]
+[node name="Splats" type="Node2D" parent="." unique_id=1566418385]
 
-[node name="Ticks_Only_SpawnLocation" type="Node2D" parent="."]
+[node name="Ticks_Only_SpawnLocation" type="Node2D" parent="." unique_id=704336343]
 
-[node name="Tick" parent="Ticks_Only_SpawnLocation" instance=ExtResource("5_j4cnm")]
+[node name="Tick" parent="Ticks_Only_SpawnLocation" unique_id=1781460523 instance=ExtResource("5_j4cnm")]
 roundID = -1
 
-[node name="WeaponContainer" type="Node2D" parent="."]
+[node name="WeaponContainer" type="Node2D" parent="." unique_id=1841739566]
 
-[node name="Popper" parent="WeaponContainer" instance=ExtResource("11_xym2i")]
+[node name="Popper" parent="WeaponContainer" unique_id=1149400415 instance=ExtResource("11_xym2i")]
 
-[node name="LaserBoundaries" type="Area2D" parent="."]
+[node name="LaserBoundaries" type="Area2D" parent="." unique_id=1689035704]
 collision_layer = 2
 collision_mask = 2
 
-[node name="TopBoundary" type="CollisionShape2D" parent="LaserBoundaries"]
+[node name="TopBoundary" type="CollisionShape2D" parent="LaserBoundaries" unique_id=1027153424]
 position = Vector2(0, -96)
 shape = SubResource("WorldBoundaryShape2D_fygvp")
 
-[node name="BottomBoundary" type="CollisionShape2D" parent="LaserBoundaries"]
+[node name="BottomBoundary" type="CollisionShape2D" parent="LaserBoundaries" unique_id=1154645215]
 position = Vector2(-4, 100)
 shape = SubResource("WorldBoundaryShape2D_61rdf")
 
-[node name="LeftBoundary" type="CollisionShape2D" parent="LaserBoundaries"]
+[node name="LeftBoundary" type="CollisionShape2D" parent="LaserBoundaries" unique_id=715872578]
 position = Vector2(-144, 0)
 shape = SubResource("WorldBoundaryShape2D_jbopp")
 
-[node name="Right Boundary" type="CollisionShape2D" parent="LaserBoundaries"]
+[node name="Right Boundary" type="CollisionShape2D" parent="LaserBoundaries" unique_id=1781947874]
 position = Vector2(144, 0)
 shape = SubResource("WorldBoundaryShape2D_pgyee")
 

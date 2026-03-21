@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=14 format=3 uid="uid://c1kh5xh2ifsvy"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://c1kh5xh2ifsvy"]
 
 [ext_resource type="Texture2D" uid="uid://p13nvvcahftq" path="res://Sprites/Ticks/Tick5x.png" id="1_nltwf"]
 

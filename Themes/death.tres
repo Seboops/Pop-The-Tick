@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=25 format=3 uid="uid://dcbfxgasl8pbf"]
+[gd_resource type="Theme" format=3 uid="uid://dcbfxgasl8pbf"]
 
 [ext_resource type="Texture2D" uid="uid://dkk3k7dqpj8aq" path="res://Sprites/UI/death_screen/death_button_selected.png" id="1_c1oe6"]
 [ext_resource type="Texture2D" uid="uid://dwi154btock8q" path="res://Sprites/UI/death_screen/death_button_hover.png" id="2_13t3u"]

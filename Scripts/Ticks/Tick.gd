@@ -47,6 +47,10 @@ func _enter_tree() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	instantiatedFire = fireObject.instantiate()
+	instantiatedFire.visible = false
+	instantiatedFire.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(instantiatedFire)
 	if override_spawn_location:
 		position = spawn_location_override
 	targetPosition.x = round(randf_range(-100,100))
@@ -118,15 +122,19 @@ func _overeat():
 
 func _onFlamed(chainAmount : int) -> void:
 	if dead: return
+	var area = $Area2D
+	if area:
+		if area is Area2D:
+			area.set_collision_layer_value(3,false)
 	if fireChainsLeft < chainAmount:
 		fireChainsLeft = chainAmount
 	for table_top in get_tree().get_nodes_in_group("TableTop"):
 		if table_top is TableTop:
 			var tex : Image = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
 			table_top.stampImageWithoutRotation(tex,global_position,scale/5)
-	if !flaming:
-		instantiatedFire = fireObject.instantiate()
-		add_child(instantiatedFire)
+	if !flaming and instantiatedFire:
+		instantiatedFire.process_mode = Node.PROCESS_MODE_INHERIT
+		instantiatedFire.visible = true
 	flaming = true
 
 func _move(delta):

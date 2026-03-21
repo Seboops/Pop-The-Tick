@@ -8,14 +8,8 @@ res://table_stain.gdshader
 res://Themes/death.tres
 res://palette_swap_4.gdshader
 res://shaders/tutorial_background.gdshader
-res://Scripts/GameManager.gd
-res://Ticks/tick_egg.gd
-res://Weapons/missile_launcher.tscn
-res://Ticks/normal_tick_egg.tscn
-res://Weapons/remote_bomb_planter.tscn
-res://Game Scenes/remote_bomb_planter.gd
-res://Weapons/remote_bomb.tscn
-res://Game Scenes/remote_bomb.gd
 res://Game Scenes/table_top.gd
-res://Scripts/debug_mode_handler.gd
-res://Game Scenes/DebugMenu.tscn
+res://Ticks/teleportTick.tscn
+res://Scripts/Ticks/Tick.gd
+res://Game Scenes/table_top_stamp_data.gd
+res://Scripts/GameManager.gd

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoundChain" load_steps=29 format=3 uid="uid://ds20yr8pi3nqa"]
+[gd_resource type="Resource" script_class="RoundChain" format=3 uid="uid://ds20yr8pi3nqa"]
 
 [ext_resource type="Script" uid="uid://b4fw85nn7hp3f" path="res://Scripts/Resources/round_data.gd" id="1_pqrxa"]
 [ext_resource type="Script" uid="uid://crimu4cpxdyfe" path="res://Scripts/Resources/round_chain.gd" id="2_ko0nk"]

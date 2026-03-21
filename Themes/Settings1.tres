@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=91 format=3 uid="uid://c13ld36fg7tx1"]
+[gd_resource type="Theme" format=3 uid="uid://c13ld36fg7tx1"]
 
 [ext_resource type="FontFile" uid="uid://b6661ldgi4ckp" path="res://KimsBitHand.ttf" id="1_mepum"]
 [ext_resource type="Texture2D" uid="uid://w1kuugpnio5c" path="res://Sprites/Title Screen/SettingsCheckbox2.png" id="2_i6ipy"]

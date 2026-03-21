@@ -8,12 +8,16 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Pop The Tick!"
 config/description="It's the Simply Sensationally Satisfying Squashing making your parents sick, it's Pop the Tick!"
 run/main_scene="uid://ot00pkqsient"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 boot_splash/bg_color=Color(0.2509804, 0.2, 0.3254902, 1)
 boot_splash/use_filter=false
 boot_splash/image="uid://duwvpe67ho62g"

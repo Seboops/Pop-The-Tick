@@ -483,12 +483,10 @@ func _spawnTick(spawnPosition : Vector2 = Vector2.INF, include : Array[TICKS] = 
 	for i in round(randf_range(1,amountOfTicks)):
 		
 		#var chosenTick = tickOptions.pick_random()
-		print(ticks.values())
 		var chosenTick = ticks[
 		tick_weights_duplicate.keys()[ rng.rand_weighted(tick_weights_duplicate.values()) ]
 		]
 		
-		print(tick_weights_duplicate.values())
 		
 		#Challenge Overrides
 		if challengeEffect == CHALLENGE_EFFECTS.TELEPORT_ONLY:
