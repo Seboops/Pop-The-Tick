@@ -43,6 +43,7 @@ func _fire(delta):
 				#print((1-pow(1-targetSuccessProbabilityPerSecond,delta))) #this is just for debugging it doesn't count in the "these two lines"
 				if randf_range(0,1) <= (1-pow(1-targetSuccessProbabilityPerSecond,delta)): #Delta here represents 1/1/delta because it's trying to be a square root, showing how many times per second this function will happen.
 					tick.get_parent()._onFlamed(chainAmount)
+				break
 			
 
 func _startFire():

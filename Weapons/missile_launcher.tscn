@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://dhcnu6dy8a7lt"]
+[gd_scene format=3 uid="uid://dhcnu6dy8a7lt"]
 
 [ext_resource type="Script" uid="uid://chy0wbcx8ai5q" path="res://Game Scenes/missile_launcher.gd" id="1_bglht"]
 [ext_resource type="PackedScene" uid="uid://cb7k7f5leitkk" path="res://Weapons/missile_tracking_indicator.tscn" id="2_3q0vw"]
@@ -115,33 +115,33 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_nr85p"]
 radius = 5.029802
 
-[node name="MissileLauncher" type="Node2D"]
+[node name="MissileLauncher" type="Node2D" unique_id=1420736090]
 texture_filter = 1
 script = ExtResource("1_bglht")
 missile_tracking_indicator = ExtResource("2_3q0vw")
 missile = ExtResource("3_udoe7")
 metadata/_custom_type_script = "uid://0pvirhkp05l"
 
-[node name="Remote" type="AnimatedSprite2D" parent="."]
+[node name="Remote" type="AnimatedSprite2D" parent="." unique_id=253530169]
 sprite_frames = SubResource("SpriteFrames_udoe7")
 autoplay = "default"
 frame_progress = 0.59183466
 
-[node name="Area2D" type="Area2D" parent="Remote"]
+[node name="Area2D" type="Area2D" parent="Remote" unique_id=1588915718]
 scale = Vector2(9.18, 9.18)
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Remote/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Remote/Area2D" unique_id=1208247621]
 shape = SubResource("CircleShape2D_nr85p")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="LemonIndicator" parent="Remote" unique_id=1183600149 instance=ExtResource("9_1rp43")]
+position = Vector2(-27, 16)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=515465771]
 stream = ExtResource("5_3q0vw")
 max_polyphony = 8
 bus = &"Sound Effects"
 
-[node name="ready" type="AudioStreamPlayer" parent="."]
+[node name="ready" type="AudioStreamPlayer" parent="." unique_id=2009152207]
 stream = ExtResource("6_3q0vw")
 bus = &"Sound Effects"
-
-[node name="LemonIndicator" parent="." instance=ExtResource("9_1rp43")]
-position = Vector2(-27, 16)

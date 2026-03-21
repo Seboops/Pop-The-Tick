@@ -58,7 +58,7 @@ movie_writer/fps=24
 MenagerieErodeNavigation="For Menagerie. Add to Polygon2Ds that will make holes in Navigation"
 TableTop=""
 "Detonate on Remote Bomb Detonation"="any nodes in this group will have their detonate() function called when the remote bomb detonates."
-"Prevents Missile Launcher"=""
+"Missiles (for missile launcher)"=""
 
 [input]
 

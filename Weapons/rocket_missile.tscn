@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b66nj6j5rlbem"]
+[gd_scene format=3 uid="uid://b66nj6j5rlbem"]
 
 [ext_resource type="Script" uid="uid://dtv803ov6xyex" path="res://Game Scenes/rocket.gd" id="1_a0d8d"]
 [ext_resource type="Script" uid="uid://se2o53de6me1" path="res://Scripts/noise_generator.gd" id="2_jxmis"]
@@ -61,24 +61,24 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_44odb"]
 radius = 13.038404
 
-[node name="Rocket_Missile" type="Node2D" groups=["Prevents Missile Launcher"]]
+[node name="Rocket_Missile" type="Node2D" unique_id=1283144539 groups=["Missiles (for missile launcher)"]]
 texture_filter = 1
 script = ExtResource("1_a0d8d")
 metadata/_custom_type_script = "uid://0pvirhkp05l"
 
-[node name="NoiseGenerator" type="AudioStreamPlayer" parent="."]
+[node name="NoiseGenerator" type="AudioStreamPlayer" parent="." unique_id=666720567]
 stream = SubResource("AudioStreamGenerator_3hbvo")
 volume_db = -12.0
 script = ExtResource("2_jxmis")
 pulse_hz = 30000.0
 metadata/_custom_type_script = "uid://se2o53de6me1"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1019719930]
 position = Vector2(0, -24)
 texture = ExtResource("3_8aa5m")
 hframes = 3
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=522252474]
 emitting = false
 amount = 24
 texture = ExtResource("4_cg5xq")
@@ -95,18 +95,22 @@ scale_amount_min = 0.1
 scale_amount_max = 0.3
 scale_amount_curve = SubResource("Curve_gb4ud")
 
-[node name="explosion" type="AnimatedSprite2D" parent="."]
+[node name="explosion" type="AnimatedSprite2D" parent="." unique_id=101875655]
 sprite_frames = SubResource("SpriteFrames_sqpcu")
 animation = &"empty"
 autoplay = "empty"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1733368887]
 stream = ExtResource("6_udc2a")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1934684071]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1793081129]
 shape = SubResource("CircleShape2D_44odb")
 
+[node name="Timer" type="Timer" parent="." unique_id=675295373]
+one_shot = true
+
 [connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]
+[connection signal="timeout" from="Timer" to="NoiseGenerator" method="noise_play"]

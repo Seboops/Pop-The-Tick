@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://dmewdaos7mbi7"]
+[gd_scene format=3 uid="uid://dmewdaos7mbi7"]
 
 [ext_resource type="Script" uid="uid://0nyrpecxuwew" path="res://Scripts/Flamethrower.gd" id="1_n0ftk"]
 [ext_resource type="PackedScene" uid="uid://d0e2a7xqtbka" path="res://objects/lemon_indicator.tscn" id="2_3bycu"]
@@ -154,14 +154,14 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gfdy1"]
 height = 56.0
 
-[node name="Flamethrower" type="Node2D"]
+[node name="Flamethrower" type="Node2D" unique_id=830148415]
 process_priority = 10
 script = ExtResource("1_n0ftk")
 
-[node name="LemonIndicator" parent="." instance=ExtResource("2_3bycu")]
+[node name="LemonIndicator" parent="." unique_id=1872901564 instance=ExtResource("2_3bycu")]
 position = Vector2(19, 49)
 
-[node name="Body" type="AnimatedSprite2D" parent="."]
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=1543398657]
 z_index = 2
 texture_filter = 1
 position = Vector2(3, 25)
@@ -169,7 +169,7 @@ sprite_frames = SubResource("SpriteFrames_pwyex")
 animation = &"charge"
 autoplay = "idle"
 
-[node name="Fire" type="AnimatedSprite2D" parent="."]
+[node name="Fire" type="AnimatedSprite2D" parent="." unique_id=1957352412]
 z_index = 1
 texture_filter = 1
 position = Vector2(0, -1)
@@ -180,37 +180,37 @@ frame = 2
 frame_progress = 1.0
 offset = Vector2(0, -19.5)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=705345223]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=742858316]
 position = Vector2(1, -19)
 shape = SubResource("CapsuleShape2D_gfdy1")
 
-[node name="ChargeTime" type="Timer" parent="."]
+[node name="ChargeTime" type="Timer" parent="." unique_id=462042647]
 wait_time = 2.7
 one_shot = true
 
-[node name="Cooldown" type="Timer" parent="."]
+[node name="Cooldown" type="Timer" parent="." unique_id=1958103905]
 wait_time = 2.7
 one_shot = true
 
-[node name="Continuous" type="AudioStreamPlayer" parent="."]
+[node name="Continuous" type="AudioStreamPlayer" parent="." unique_id=190907880]
 stream = ExtResource("5_mj17c")
 bus = &"Sound Effects"
 
-[node name="End" type="AudioStreamPlayer" parent="."]
+[node name="End" type="AudioStreamPlayer" parent="." unique_id=1308224781]
 stream = ExtResource("6_yi6uc")
 bus = &"Sound Effects"
 
-[node name="Start" type="AudioStreamPlayer" parent="."]
+[node name="Start" type="AudioStreamPlayer" parent="." unique_id=2139423127]
 stream = ExtResource("4_a7mir")
 bus = &"Sound Effects"
 
-[node name="StartSoundTimout" type="Timer" parent="."]
+[node name="StartSoundTimout" type="Timer" parent="." unique_id=282990416]
 wait_time = 3.5
 one_shot = true
 
-[node name="LemonDepleteTimer" type="Timer" parent="."]
+[node name="LemonDepleteTimer" type="Timer" parent="." unique_id=1880003276]
 autostart = true
 
 [connection signal="animation_finished" from="Fire" to="." method="_on_fire_animation_finished"]

@@ -20,13 +20,11 @@ func _ready():
 	sample_hz = stream.mix_rate
 	playback = (stream as AudioStreamGenerator).instantiate_playback()
 func _process(_delta: float) -> void:
-	if stream.get_length() - get_playback_position() < 0.2 and playing:
+	if stream.get_length() - get_playback_position() < 0.07 and playing:
 		fill_buffer()
 func fill_buffer():
 	var increment = pulse_hz / sample_hz
 	var frames_available = playback.get_frames_available()
-	
-	
 	
 	for i in range(frames_available):
 		playback.push_frame(Vector2.ONE * move_toward(last_peak,target_peak,phase))
@@ -34,7 +32,7 @@ func fill_buffer():
 		if phase > 1:
 			last_peak = target_peak
 			target_peak = randf_range(-1,1)
-		phase = fmod(phase, 1.0)
+		#phase = fmod(phase, 1.0)
 func noise_play():
 	play()
 	playback = get_stream_playback()

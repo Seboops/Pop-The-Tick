@@ -9,7 +9,10 @@ res://Themes/death.tres
 res://palette_swap_4.gdshader
 res://shaders/tutorial_background.gdshader
 res://Game Scenes/table_top.gd
-res://Ticks/teleportTick.tscn
-res://Scripts/Ticks/Tick.gd
-res://Game Scenes/table_top_stamp_data.gd
-res://Scripts/GameManager.gd
+res://Weapons/flamethrower.tscn
+res://Scripts/Flamethrower.gd
+res://Weapons/rocket_missile.tscn
+res://Game Scenes/rocket.gd
+res://Weapons/missile_launcher.tscn
+res://Game Scenes/missile_launcher.gd
+res://Scripts/noise_generator.gd

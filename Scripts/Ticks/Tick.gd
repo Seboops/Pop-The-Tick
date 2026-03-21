@@ -131,7 +131,7 @@ func _onFlamed(chainAmount : int) -> void:
 	for table_top in get_tree().get_nodes_in_group("TableTop"):
 		if table_top is TableTop:
 			var tex : Image = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
-			table_top.stampImageWithoutRotation(tex,global_position,scale/5)
+			table_top.stampImageWithoutRotation.call_deferred(tex,global_position,scale/5)
 	if !flaming and instantiatedFire:
 		instantiatedFire.process_mode = Node.PROCESS_MODE_INHERIT
 		instantiatedFire.visible = true
@@ -194,9 +194,9 @@ func stain():
 	for table_top in get_tree().get_nodes_in_group("TableTop"):
 		if table_top is TableTop:
 			var tex : Texture2D = stainTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
-			table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
+			table_top.stampImage.call_deferred(tex.get_image(),global_position,global_rotation,scale/5)
 func stainOvereat():
 	for table_top in get_tree().get_nodes_in_group("TableTop"):
 		if table_top is TableTop:
 			var tex : Texture2D = stainTextureOvereat #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
-			table_top.stampImage(tex.get_image(),global_position,global_rotation,scale/5)
+			table_top.stampImage.call_deferred(tex.get_image(),global_position,global_rotation,scale/5)

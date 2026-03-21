@@ -3,34 +3,37 @@ class_name TableTop
 @onready var shaderMat : ShaderMaterial = material
 var imageForTable : Image
 var timeCount : float
-var draw_thread : Thread
-var stamp_mutex : Mutex
+#var draw_thread : Thread
+#var stamp_mutex : Mutex
 
 var stamp_tasks : Array[TableTopStampData]
-var exit_thread = false
+#var exit_thread = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	draw_thread = Thread.new()
-	stamp_mutex = Mutex.new()
-	if !draw_thread.is_started():
-		draw_thread.start(stamping_thread)
+	#draw_thread = Thread.new()
+	#stamp_mutex = Mutex.new()
+	#if !draw_thread.is_started():
+		#draw_thread.start(stamping_thread)
 	init_image()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+#func _process(_delta: float) -> void:
 	#shaderMat.set_shader_parameter("stainOffset",size / 2)
-	if Vector2i(ceil(size)) != imageForTable.get_size():
-		var originalImage : Image = Image.new()
-		originalImage.copy_from(imageForTable)
-		imageForTable = Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
-		imageForTable.blit_rect(originalImage,Rect2i(Vector2i.ZERO,originalImage.get_size()), (imageForTable.get_size()*0.5) - (originalImage.get_size()*0.5))
-		shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
-	shaderMat.set_shader_parameter("transparent_background",SettingsManager.transparent_background)
+	
+
+	
 	#imageForTable.fill(Color(0,0,0,0))
 	#imageForTable.set_pixelv(get_global_mouse_position().clamp(Vector2.ZERO,size - Vector2.ONE),Color.RED)
 	#timeCount += delta * PI
 	#timeCount = fmod(timeCount,2*PI)
 	#var rotatedPicture = rotate_image(stampPicture,timeCount)
+
+func update_image_size():
+	var originalImage : Image = Image.new()
+	originalImage.copy_from(imageForTable)
+	imageForTable = Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
+	imageForTable.blit_rect(originalImage,Rect2i(Vector2i.ZERO,originalImage.get_size()), (imageForTable.get_size()*0.5) - (originalImage.get_size()*0.5))
+	shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
 
 func init_image():
 	imageForTable = Image.create_empty(ceil(size.x),ceil(size.y),false,Image.FORMAT_RGBA8)
@@ -83,10 +86,10 @@ func verticalSkew(image : Image, angle_radians : float) -> Image:
 	return cloneImg.get_region(cloneImg.get_used_rect())
 
 func stampImage(inputImage : Image, inputGlobalPosition : Vector2, inputRotation : float, inputScale : Vector2):
-	stamp_mutex.lock()
-	stamp_tasks.append(TableTopStampData.new(inputImage,inputGlobalPosition,inputRotation,inputScale,true))
-	stamp_mutex.unlock()
-	#_actually_stamp_image(inputImage,inputGlobalPosition,inputRotation,inputScale)
+	#stamp_mutex.lock()
+	#stamp_tasks.append(TableTopStampData.new(inputImage,inputGlobalPosition,inputRotation,inputScale,true))
+	#stamp_mutex.unlock()
+	_actually_stamp_image(inputImage,inputGlobalPosition,inputRotation,inputScale)
 func _actually_stamp_image(inputImage : Image, inputGlobalPosition : Vector2, inputRotation : float, inputScale : Vector2):
 	var rotatedPicture = rotate_image(inputImage,inputRotation)
 	var targetSize : Vector2 = Vector2(rotatedPicture.get_size()) * inputScale
@@ -97,10 +100,10 @@ func _actually_stamp_image(inputImage : Image, inputGlobalPosition : Vector2, in
 	shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
 
 func stampImageWithoutRotation(inputImage : Image, inputGlobalPosition : Vector2, inputScale : Vector2):
-	stamp_mutex.lock()
-	stamp_tasks.append(TableTopStampData.new(inputImage,inputGlobalPosition,0,inputScale,false))
-	stamp_mutex.unlock()
-	#_actually_stamp_image_without_rotation(inputImage,inputGlobalPosition,inputScale)
+	#stamp_mutex.lock()
+	#stamp_tasks.append(TableTopStampData.new(inputImage,inputGlobalPosition,0,inputScale,false))
+	#stamp_mutex.unlock()
+	_actually_stamp_image_without_rotation(inputImage,inputGlobalPosition,inputScale)
 func _actually_stamp_image_without_rotation(inputImage : Image, inputGlobalPosition : Vector2, inputScale : Vector2):
 	var targetSize : Vector2 = Vector2(inputImage.get_size()) * inputScale
 	var inputCanvasPosition = (inputGlobalPosition + size/2) - global_position
@@ -111,22 +114,23 @@ func _actually_stamp_image_without_rotation(inputImage : Image, inputGlobalPosit
 	imageForTable.blend_rect(imageCopy,Rect2i(Vector2.ZERO,inputImage.get_size()),inputCanvasPosition - imageCopy.get_size()*0.5)
 	shaderMat.set_shader_parameter("stainTexture",ImageTexture.create_from_image(imageForTable))
 
-func stamping_thread():
-	while true:
-		stamp_mutex.lock()
-		if exit_thread:
-			stamp_mutex.unlock()
-			return
-		if stamp_tasks.size()>0:
-			var current_stamp_task : TableTopStampData = stamp_tasks.pop_back()
-			if current_stamp_task:
-				if current_stamp_task.should_rotate:
-					_actually_stamp_image.call_deferred(current_stamp_task.image,current_stamp_task.position,current_stamp_task.rotation,current_stamp_task.scale)
-					print("stamping an image")
-				else:
-					_actually_stamp_image_without_rotation.call_deferred(current_stamp_task.image,current_stamp_task.position,current_stamp_task.scale)
-					print("stamping an image without rotation")
-		stamp_mutex.unlock()
+#func stamping_thread():
+	#while true:
+		#stamp_mutex.lock()
+		#if exit_thread:
+			#stamp_mutex.unlock()
+			#return
+		#if stamp_tasks.size()>0:
+			#var current_stamp_task : TableTopStampData = stamp_tasks.pop_back()
+			#if current_stamp_task:
+				#if current_stamp_task.should_rotate:
+					#_actually_stamp_image.call_deferred(current_stamp_task.image,current_stamp_task.position,current_stamp_task.rotation,current_stamp_task.scale)
+					#print("stamping an image")
+				#else:
+					#_actually_stamp_image_without_rotation.call_deferred(current_stamp_task.image,current_stamp_task.position,current_stamp_task.scale)
+					#print("stamping an image without rotation")
+		#stamp_mutex.unlock()
 func _exit_tree() -> void:
-	exit_thread = true
-	draw_thread.wait_to_finish()
+	pass
+	#exit_thread = true
+	#draw_thread.wait_to_finish()

@@ -150,6 +150,23 @@ Vector2i(4, 0): {
 }
 }
 
+[sub_resource type="GDScript" id="GDScript_1n87l"]
+resource_name = "TableTopFixer"
+script/source = "extends CanvasLayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if Vector2i(ceil($TableTop.size)) != $TableTop.imageForTable.get_size():
+		$TableTop.update_image_size()
+	$TableTop.shaderMat.set_shader_parameter(\"transparent_background\",SettingsManager.transparent_background)
+"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uq5ty"]
 shader = ExtResource("31_snht3")
 shader_parameter/stainOffset = Vector2(0, 0)
@@ -1462,8 +1479,12 @@ process_mode = 3
 
 [node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=957138032]
 layer = -128
+script = SubResource("GDScript_1n87l")
 
 [node name="TableTop" type="TextureRect" parent="UI/CanvasLayer" unique_id=784179091 groups=["TableTop"]]
+process_thread_group = 2
+process_thread_group_order = 1
+process_thread_messages = 1
 show_behind_parent = true
 z_index = -2
 z_as_relative = false

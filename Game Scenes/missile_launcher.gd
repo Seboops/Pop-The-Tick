@@ -3,6 +3,7 @@ extends Weapon
 @export var missile : PackedScene
 @onready var remote_sprite : AnimatedSprite2D = $Remote
 var tick_areas_detected : Array[Area2D]
+var missile_objects : Array[Rocket]
 var tracking_indicators : Array[MissileTrackingIndicator]
 var max_ticks : int = 4
 var cooldown_for_detect : float = 0 
@@ -11,9 +12,13 @@ var lemon_cost_per_rocket : int = 1
 
 var tracked_any_ticks : bool = false
 var allow_targeting : bool = false
+
+@export var missile_group : StringName = "Missiles (for missile launcher)"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	for potential_rocket in get_tree().get_nodes_in_group(missile_group):
+		if potential_rocket is Rocket:
+			missile_objects.append(potential_rocket)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,7 +28,13 @@ func _process(delta: float) -> void:
 	var couldnt_target = false
 	if !allow_targeting:
 		couldnt_target = true
-	allow_targeting = get_tree().get_nodes_in_group("Prevents Missile Launcher").size() <= 0
+	allow_targeting = true
+	var active_rockets = 0
+	for i in get_tree().get_nodes_in_group(missile_group):
+		if i.visible:
+			active_rockets += 1
+	if active_rockets >= max_ticks + GameManager.upgradeLevels[UpgradeInfoClass.UPGRADES.MISSILE_LAUNCHER_MORE_TARGETS]:
+		allow_targeting = false
 	if allow_targeting and couldnt_target:
 		$ready.play()
 	if mouseDown and allow_targeting:
@@ -32,7 +43,21 @@ func _process(delta: float) -> void:
 			if cooldown_for_detect <= 0 and tick_areas_detected.size() < max_ticks + GameManager.upgradeLevels[UpgradeInfoClass.UPGRADES.MISSILE_LAUNCHER_MORE_TARGETS] and !tick_areas_detected.has(tick) and lemon_cost_per_rocket<GameManager.lemons :
 				tracked_any_ticks = true
 				GameManager._increase_lemons(-lemon_cost_per_rocket)
+				
 				tick_areas_detected.append(tick)
+				if missile_objects.size() < tick_areas_detected.size():
+					var missile_inst = missile.instantiate()
+					if missile_inst is Rocket:
+						get_tree().root.add_child.call_deferred(missile_inst)
+						missile_inst.visible = false
+						missile_inst.process_mode = Node.PROCESS_MODE_DISABLED
+						if tick:
+							missile_inst.target = tick
+						missile_objects.append(missile_inst)
+					else:
+						missile_inst.queue_free()
+						missile_objects.append(null)
+						assert(false,"MISSILE OBJECT IS NOT A MISSILE. THIS WILL CAUSE ISSUES")
 				$AudioStreamPlayer.play()
 				var instantiated_tracking_indicator = missile_tracking_indicator.instantiate()
 				if instantiated_tracking_indicator is MissileTrackingIndicator:
@@ -54,14 +79,14 @@ func _process(delta: float) -> void:
 			for indicator in tracking_indicators:
 				indicator.remove = true
 		tracking_indicators.clear()
+		var rocket_id : int = 0
 		for tick in tick_areas_detected:
-			var missile_inst = missile.instantiate()
-			if missile_inst is Rocket:
-				get_tree().root.add_child.call_deferred(missile_inst)
-				if tick:
-					missile_inst.target = tick
-			else:
-				missile_inst.queue_free()
+			if tick:
+				missile_objects[rocket_id].target = tick
+				missile_objects[rocket_id].visible = true
+				missile_objects[rocket_id].process_mode = Node.PROCESS_MODE_INHERIT
+				missile_objects[rocket_id].reset()
+			rocket_id += 1
 		tick_areas_detected.clear()
 		if GameManager.lemons <=0: _switch_weapon()
 func _switch_weapon(newWeapon = get_default_weapon()):

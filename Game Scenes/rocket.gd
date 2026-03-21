@@ -10,11 +10,17 @@ var target_position : Vector2 = Vector2.ZERO
 var exploded : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	pass
+
+func reset():
 	if target: target_position = target.global_position
 	global_position = Vector2(target_position.x,starting_height)
 	starting_position = global_position
 	set_noise()
-	$NoiseGenerator.noise_play()
+	$Timer.start(randf_range(0.05,0.15))
+	exploded = false
+	$Sprite2D.visible = true
+	$explosion.animation = "empty"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -41,4 +47,5 @@ func set_noise():
 
 
 func _on_cpu_particles_2d_finished() -> void:
-	queue_free()
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
