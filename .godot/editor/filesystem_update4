@@ -16,3 +16,5 @@ res://Game Scenes/rocket.gd
 res://Weapons/missile_launcher.tscn
 res://Game Scenes/missile_launcher.gd
 res://Scripts/noise_generator.gd
+res://Scripts/Ticks/Tick.gd
+res://Ticks/normalTick.tscn

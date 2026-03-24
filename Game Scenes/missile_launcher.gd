@@ -33,7 +33,8 @@ func _process(delta: float) -> void:
 	for i in get_tree().get_nodes_in_group(missile_group):
 		if i.visible:
 			active_rockets += 1
-	if active_rockets >= max_ticks + GameManager.upgradeLevels[UpgradeInfoClass.UPGRADES.MISSILE_LAUNCHER_MORE_TARGETS]:
+	#add support for this later
+	if active_rockets >= 1:#max_ticks + GameManager.upgradeLevels[UpgradeInfoClass.UPGRADES.MISSILE_LAUNCHER_MORE_TARGETS]:
 		allow_targeting = false
 	if allow_targeting and couldnt_target:
 		$ready.play()
@@ -86,7 +87,6 @@ func _process(delta: float) -> void:
 				missile_objects[rocket_id].visible = true
 				missile_objects[rocket_id].process_mode = Node.PROCESS_MODE_INHERIT
 				missile_objects[rocket_id].reset()
-			rocket_id += 1
 		tick_areas_detected.clear()
 		if GameManager.lemons <=0: _switch_weapon()
 func _switch_weapon(newWeapon = get_default_weapon()):

@@ -89,7 +89,7 @@ func stampImage(inputImage : Image, inputGlobalPosition : Vector2, inputRotation
 	#stamp_mutex.lock()
 	#stamp_tasks.append(TableTopStampData.new(inputImage,inputGlobalPosition,inputRotation,inputScale,true))
 	#stamp_mutex.unlock()
-	_actually_stamp_image(inputImage,inputGlobalPosition,inputRotation,inputScale)
+	await _actually_stamp_image(inputImage,inputGlobalPosition,inputRotation,inputScale)
 func _actually_stamp_image(inputImage : Image, inputGlobalPosition : Vector2, inputRotation : float, inputScale : Vector2):
 	var rotatedPicture = rotate_image(inputImage,inputRotation)
 	var targetSize : Vector2 = Vector2(rotatedPicture.get_size()) * inputScale
@@ -103,7 +103,7 @@ func stampImageWithoutRotation(inputImage : Image, inputGlobalPosition : Vector2
 	#stamp_mutex.lock()
 	#stamp_tasks.append(TableTopStampData.new(inputImage,inputGlobalPosition,0,inputScale,false))
 	#stamp_mutex.unlock()
-	_actually_stamp_image_without_rotation(inputImage,inputGlobalPosition,inputScale)
+	await _actually_stamp_image_without_rotation(inputImage,inputGlobalPosition,inputScale)
 func _actually_stamp_image_without_rotation(inputImage : Image, inputGlobalPosition : Vector2, inputScale : Vector2):
 	var targetSize : Vector2 = Vector2(inputImage.get_size()) * inputScale
 	var inputCanvasPosition = (inputGlobalPosition + size/2) - global_position

@@ -28,6 +28,7 @@ func fill_buffer():
 	
 	for i in range(frames_available):
 		playback.push_frame(Vector2.ONE * move_toward(last_peak,target_peak,phase))
+		playback.push_frames
 		phase += increment
 		if phase > 1:
 			last_peak = target_peak

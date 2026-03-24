@@ -16,6 +16,7 @@ func reset():
 	if target: target_position = target.global_position
 	global_position = Vector2(target_position.x,starting_height)
 	starting_position = global_position
+	$NoiseGenerator.play()
 	set_noise()
 	$Timer.start(randf_range(0.05,0.15))
 	exploded = false
@@ -31,7 +32,7 @@ func _process(delta: float) -> void:
 	var progress = 1-((target_position.y - global_position.y)/(target_position.y - starting_position.y) )
 	global_position.x = lerp(starting_position.x,target_position.x,progress)
 	if is_equal_approx(progress,1):
-		$NoiseGenerator.noise_stop()
+		$NoiseGenerator.stop()
 		$Sprite2D.visible = false
 		if !exploded:
 			$CPUParticles2D.emitting = true
@@ -43,7 +44,7 @@ func _process(delta: float) -> void:
 		global_rotation = (last_position - global_position).angle() + PI/2
 		last_position = global_position
 func set_noise():
-	$NoiseGenerator.pulse_hz = 5000 + abs(global_position.y - target_position.y)*10
+	$NoiseGenerator.pitch_scale = abs(global_position.y - target_position.y)/-starting_height + 0.1
 
 
 func _on_cpu_particles_2d_finished() -> void:

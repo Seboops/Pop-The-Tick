@@ -70,6 +70,7 @@ func _checkDamage(lemonJuiceIncrease = 1, lemonsIncrease = 0):
 
 func die(lemonJuiceIncrease = 1, lemonsIncrease = 0):
 	if instantiatedFire:
+		instantiatedFire.visible = false
 		instantiatedFire.queue_free()
 	dead=true
 	GameManager._onTickPopped(roundID,lemonJuiceIncrease,lemonsIncrease,global_position)
@@ -122,16 +123,19 @@ func _overeat():
 
 func _onFlamed(chainAmount : int) -> void:
 	if dead: return
+	#if flaming: return
 	var area = $Area2D
-	if area:
-		if area is Area2D:
-			area.set_collision_layer_value(3,false)
+	#if area:
+		#if area is Area2D:
+			#print("disabling layer 3")
+			#area.set_collision_layer_value(3,false)
 	if fireChainsLeft < chainAmount:
 		fireChainsLeft = chainAmount
-	for table_top in get_tree().get_nodes_in_group("TableTop"):
-		if table_top is TableTop:
-			var tex : Image = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
-			table_top.stampImageWithoutRotation.call_deferred(tex,global_position,scale/5)
+	if flaming:
+		for table_top in get_tree().get_nodes_in_group("TableTop"):
+			if table_top is TableTop:
+				var tex : Image = burnTexture #tick_animated_sprite.sprite_frames.get_frame_texture(tick_animated_sprite.animation,tick_animated_sprite.frame)
+				table_top.stampImageWithoutRotation.call_deferred(tex,global_position,scale/5)
 	if !flaming and instantiatedFire:
 		instantiatedFire.process_mode = Node.PROCESS_MODE_INHERIT
 		instantiatedFire.visible = true
@@ -144,17 +148,12 @@ func _move(delta):
 		targetPosition.y = randf_range(-spawnRange.y,spawnRange.y)
 		oldPosition = position
 		moveProgress = 0
-	
-	
-	var newPosition = position
-	newPosition.x = lerpf(oldPosition.x,targetPosition.x,moveProgress)
-	newPosition.y = lerpf(oldPosition.y,targetPosition.y,moveProgress)
-	moveProgress += (moveSpeed * delta) * speedMultiplier * moveSpeedStaticMultiplierForChallenge
-	position = newPosition
+	position = lerp(oldPosition,targetPosition,moveProgress)
+	moveProgress += moveSpeed * delta * speedMultiplier * moveSpeedStaticMultiplierForChallenge
 	
 	#moveSpeed = 1.5 - (scale.x/70)
 	if instantiatedFire: instantiatedFire.global_rotation = 0
-	rotation_degrees = rad_to_deg(position.angle_to_point(get_global_mouse_position())) + 180
+	rotation = position.angle_to_point(get_global_mouse_position()) + PI
 
 func _postProcess(delta):
 	pass
@@ -178,8 +177,12 @@ func _flame_ticks_in_area(area :Area2D, sound : AudioStreamPlayer):
 			if tick.get_parent():
 				if(tick.get_parent().dead == false):
 					tick.get_parent()._onFlamed(fireChainsLeft - 1)
+					if tick.get_parent() is Tick:
+						if tick.get_parent().fireChainsLeft < fireChainsLeft -1:
+							tick.get_parent().fireChainsLeft = fireChainsLeft - 1
 					if(sound):
 						sound.play()
+					break
 
 func _splat():
 	if !(GameManager.inChallenge and GameManager.challengeEffect == GameManager.CHALLENGE_EFFECTS.SPLATS):

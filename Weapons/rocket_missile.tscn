@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://b66nj6j5rlbem"]
 
 [ext_resource type="Script" uid="uid://dtv803ov6xyex" path="res://Game Scenes/rocket.gd" id="1_a0d8d"]
-[ext_resource type="Script" uid="uid://se2o53de6me1" path="res://Scripts/noise_generator.gd" id="2_jxmis"]
+[ext_resource type="AudioStream" uid="uid://koiftub2ngnn" path="res://Sounds/noise.ogg" id="2_a0d8d"]
 [ext_resource type="Texture2D" uid="uid://bbtiy57c4vker" path="res://Sprites/Weapons/Rocket.png" id="3_8aa5m"]
 [ext_resource type="Texture2D" uid="uid://qidcb5p52fkc" path="res://Sprites/Particles/ScorchMarks_texture.png" id="4_cg5xq"]
 [ext_resource type="Texture2D" uid="uid://dsfrmoc4lkoaw" path="res://Sprites/Weapons/explosion_1.png" id="5_incko"]
 [ext_resource type="AudioStream" uid="uid://wn4s38x7xi26" path="res://Sounds/fusion_gun_backfire.ogg" id="6_udc2a"]
-
-[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_3hbvo"]
-buffer_length = 0.1
 
 [sub_resource type="Curve" id="Curve_gb4ud"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.9206815, 0.0, 0, 0]
@@ -66,12 +63,11 @@ texture_filter = 1
 script = ExtResource("1_a0d8d")
 metadata/_custom_type_script = "uid://0pvirhkp05l"
 
-[node name="NoiseGenerator" type="AudioStreamPlayer" parent="." unique_id=666720567]
-stream = SubResource("AudioStreamGenerator_3hbvo")
+[node name="NoiseGenerator" type="AudioStreamPlayer" parent="." unique_id=2142462688]
+stream = ExtResource("2_a0d8d")
 volume_db = -12.0
-script = ExtResource("2_jxmis")
-pulse_hz = 30000.0
-metadata/_custom_type_script = "uid://se2o53de6me1"
+autoplay = true
+bus = &"Sound Effects"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1019719930]
 position = Vector2(0, -24)
@@ -112,5 +108,5 @@ shape = SubResource("CircleShape2D_44odb")
 [node name="Timer" type="Timer" parent="." unique_id=675295373]
 one_shot = true
 
-[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_cpu_particles_2d_finished"]
 [connection signal="timeout" from="Timer" to="NoiseGenerator" method="noise_play"]
