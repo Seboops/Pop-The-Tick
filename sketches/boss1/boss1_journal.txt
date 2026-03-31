@@ -4,3 +4,16 @@ I sketched out an idea I came up with for a boss in pop the tick. I had been thi
 -LEGS
 I coded out the leg function today. I was originally considering making the leg code inside the boss script, but I'm glad I decided to give each leg its own script. It makes it easier to handle. Getting the legs to connect between the body and the target point was pretty easy once I had the trigonometry all planned out (and they say you don't use this stuff in real life). I got caught up in complications when I tried to make the targets move when the leg origins move. I was trying to do this whole thing with checking if the angle between the origin and the target was within an angle range, and if the legs were too far apart or too close, and also the angles had to be different depending on if the legs were on the right or the left... it was getting really complicated. I was talking to someone and an idea popped into my head (rubber duck debugging moment) to just check if the legs moved too far away from the "natural point" where the legs reset to. Add in some compensation if the tick is moving faster (which, now that I think about it, might get complicated if the tick is going to fast? It didn't seem to cause any trouble in my testing though, so I think it's fine), add in some smoothing so the legs don't instantly snap between the new targets (the smoothing also needs to be faster based on the velocity), and bam, you've got some creepy-crawly, pretty cool giant tick legs. I'd never made any dynamic legs or anything like that at all until today, so that's pretty cool. The legs work basically entirely on global position, so they work pretty well with rotation as well. I imagine scaling will have little-to-no effect because of that, though. Haven't tested that. The tick body is still a big old circle (the same circle used in the popper's timing ring). No phase, health, or really any boss logic done yet, that's for another day. Still pretty cool. I can't use this leg logic for normal ticks, though, that probably would be *way* too resource-intensive. I'm already getting some issues when there are a lot of ticks on-screen, no reason to make it even worse. (Although, it might be worth testing to see if it's actually all that bad. If it's not too bad, it might be worth the performance loss!)
 
+
+
+
+3/30/2026
+-LEGS
+I added the new legs to the massive tick that isn't a boss. Not sure how well I like it, but that might just be because it's new.
+I also made the legs work better regardless of their length, where there was a lot of "hard-coded" stuff in last time. 
+-GRAPHICS
+I added a body, face, and eyes to the boss. I kinda threw them together pretty quickly, but it's mostly ovals anyway. 
+-EYES
+The eyes have some framework put in place with the colliders and blinking animations, but the only functionality that is actually added is with rotation and the prevention thereof of the various parts, and also the eye-tracking.
+-AI
+The enemy AI technically has some changes. It does move, but it just follows the cursor around. No phases or anything, and definitely no lime functionality.

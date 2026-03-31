@@ -91,9 +91,18 @@
 [ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="80_wdo02"]
 [ext_resource type="Script" uid="uid://crepe4ld8j6dt" path="res://Game Scenes/tutorial_displayer.gd" id="81_x85fe"]
 [ext_resource type="Script" uid="uid://bqwnormpijnqn" path="res://Game Scenes/spiral_eyes.gd" id="91_fa3vx"]
-[ext_resource type="Texture2D" uid="uid://8w42vqcnrxrj" path="res://Sprites/Ring_R128_TH16.png" id="91_ghpr0"]
+[ext_resource type="Texture2D" uid="uid://bcf5yt7hlvmys" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_body.png" id="92_44odb"]
+[ext_resource type="Texture2D" uid="uid://dl6bd7laoksd7" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_face.png" id="93_dpbfv"]
 [ext_resource type="Script" uid="uid://5pej3iou727g" path="res://Scripts/Ticks/spiral_eyes_leg.gd" id="93_gb4ud"]
-[ext_resource type="PackedScene" uid="uid://bunj7g3pu6ej1" path="res://objects/spiral_eyes_leg_line.tscn" id="94_gb4ud"]
+[ext_resource type="Script" uid="uid://oihs77ti2mf4" path="res://Scripts/rotation_locker.gd" id="94_gb4ud"]
+[ext_resource type="Texture2D" uid="uid://c8x1aojpik1l" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyebase.png" id="94_rxrqd"]
+[ext_resource type="Texture2D" uid="uid://bsgkx50tvchfc" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyemask.png" id="95_iccpk"]
+[ext_resource type="Texture2D" uid="uid://denspw0h4y4hc" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_iris.png" id="96_sqpcu"]
+[ext_resource type="Script" uid="uid://gs06fxllgwff" path="res://Game Scenes/sprite_2d.gd" id="97_4gatk"]
+[ext_resource type="Texture2D" uid="uid://bkpqvx8qs7c6a" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_spirals.png" id="98_7pkrr"]
+[ext_resource type="Script" uid="uid://dre64m6q4bhhh" path="res://Game Scenes/spiral_eyes_spirals.gd" id="99_dk8us"]
+[ext_resource type="Texture2D" uid="uid://vn2o4s8ql5hv" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyelid.png" id="101_8bycb"]
+[ext_resource type="PackedScene" uid="uid://bunj7g3pu6ej1" path="res://objects/spiral_eyes_leg_line.tscn" id="102_dk8us"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
 clip_count = 5
@@ -1354,6 +1363,141 @@ font_color = Color(0.1254902, 0.8392157, 0.78039217, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8bycb"]
+radius = 21.0
+
+[sub_resource type="Animation" id="Animation_kmbge"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D/1:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StaticBody2D/2:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StaticBody2D/3:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StaticBody2D/4:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_1eu48"]
+resource_name = "blink"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 3, 2, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D/1:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StaticBody2D/2:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StaticBody2D/3:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StaticBody2D/4:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a1ef0"]
+_data = {
+&"RESET": SubResource("Animation_kmbge"),
+&"blink": SubResource("Animation_1eu48")
+}
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
 normal = Vector2(0, 1)
 
@@ -2458,100 +2602,185 @@ script = ExtResource("28_vju87")
 position = Vector2(-88, 29)
 
 [node name="SpiralEyes" type="Node2D" parent="." unique_id=1025177298]
-position = Vector2(205, -128)
+position = Vector2(156, -20)
 script = ExtResource("91_fa3vx")
 
-[node name="Sprite2D" type="Sprite2D" parent="SpiralEyes" unique_id=36387648]
-scale = Vector2(1.5022342, 1.5022342)
-texture = ExtResource("91_ghpr0")
+[node name="body" type="Sprite2D" parent="SpiralEyes" unique_id=36387648]
+texture = ExtResource("92_44odb")
+
+[node name="face" type="Sprite2D" parent="SpiralEyes" unique_id=988643995]
+position = Vector2(0, 81)
+texture = ExtResource("93_dpbfv")
+
+[node name="RightEye" type="Sprite2D" parent="SpiralEyes/face" unique_id=950991197]
+position = Vector2(-47, -14)
+texture = ExtResource("101_8bycb")
+hframes = 5
+frame = 4
+
+[node name="StaticBody2D" type="StaticBody2D" parent="SpiralEyes/face/RightEye" unique_id=1035048924]
+
+[node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/StaticBody2D" unique_id=1546792728]
+polygon = PackedVector2Array(-17, -1, -7, -3, 7, -3, 17, -1, 17, 1, 7, 3, -7, 3, -17, 1)
+
+[node name="2" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/StaticBody2D" unique_id=1204685143]
+polygon = PackedVector2Array(-19, -2, -12, -8, 0, -12, 12, -8, 19, -2, 19, 2, 12, 8, 0, 12, -12, 8, -19, 2)
+
+[node name="3" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/StaticBody2D" unique_id=599378604]
+polygon = PackedVector2Array(-20, -2, -16, -9, -13, -12, -2, -17, 2, -17, 13, -12, 17, -8, 20, -2, 20, 2, 17, 8, 13, 12, 2, 17, -2, 17, -13, 12, -17, 8, -20, 2)
+
+[node name="4" type="CollisionShape2D" parent="SpiralEyes/face/RightEye/StaticBody2D" unique_id=1804918028]
+shape = SubResource("CircleShape2D_8bycb")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpiralEyes/face/RightEye" unique_id=1042605131]
+libraries/ = SubResource("AnimationLibrary_a1ef0")
+
+[node name="base" type="Sprite2D" parent="SpiralEyes/face/RightEye" unique_id=254975121]
+show_behind_parent = true
+texture = ExtResource("94_rxrqd")
+script = ExtResource("94_gb4ud")
+
+[node name="clip" type="Sprite2D" parent="SpiralEyes/face/RightEye/base" unique_id=974970589]
+clip_children = 1
+texture = ExtResource("95_iccpk")
+
+[node name="iris" type="Sprite2D" parent="SpiralEyes/face/RightEye/base/clip" unique_id=932676540]
+position = Vector2(1, 0)
+texture = ExtResource("96_sqpcu")
+script = ExtResource("97_4gatk")
+
+[node name="spirals" type="Sprite2D" parent="SpiralEyes/face/RightEye/base/clip/iris" unique_id=823735919]
+show_behind_parent = true
+texture = ExtResource("98_7pkrr")
+script = ExtResource("99_dk8us")
+
+[node name="LeftEye" type="Sprite2D" parent="SpiralEyes/face" unique_id=2094586263]
+position = Vector2(47, -14)
+texture = ExtResource("101_8bycb")
+hframes = 5
+frame = 4
+
+[node name="StaticBody2D" type="StaticBody2D" parent="SpiralEyes/face/LeftEye" unique_id=835390247]
+
+[node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/StaticBody2D" unique_id=1311428106]
+polygon = PackedVector2Array(-17, -1, -7, -3, 7, -3, 17, -1, 17, 1, 7, 3, -7, 3, -17, 1)
+
+[node name="2" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/StaticBody2D" unique_id=611379526]
+polygon = PackedVector2Array(-19, -2, -12, -8, 0, -12, 12, -8, 19, -2, 19, 2, 12, 8, 0, 12, -12, 8, -19, 2)
+
+[node name="3" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/StaticBody2D" unique_id=1098098632]
+polygon = PackedVector2Array(-20, -2, -16, -9, -13, -12, -2, -17, 2, -17, 13, -12, 17, -8, 20, -2, 20, 2, 17, 8, 13, 12, 2, 17, -2, 17, -13, 12, -17, 8, -20, 2)
+
+[node name="4" type="CollisionShape2D" parent="SpiralEyes/face/LeftEye/StaticBody2D" unique_id=1924041270]
+shape = SubResource("CircleShape2D_8bycb")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpiralEyes/face/LeftEye" unique_id=1978920768]
+libraries/ = SubResource("AnimationLibrary_a1ef0")
+
+[node name="base" type="Sprite2D" parent="SpiralEyes/face/LeftEye" unique_id=810328211]
+show_behind_parent = true
+texture = ExtResource("94_rxrqd")
+script = ExtResource("94_gb4ud")
+
+[node name="clip" type="Sprite2D" parent="SpiralEyes/face/LeftEye/base" unique_id=687221729]
+clip_children = 1
+texture = ExtResource("95_iccpk")
+
+[node name="iris" type="Sprite2D" parent="SpiralEyes/face/LeftEye/base/clip" unique_id=1811472912]
+position = Vector2(1, 0)
+texture = ExtResource("96_sqpcu")
+script = ExtResource("97_4gatk")
+
+[node name="spirals" type="Sprite2D" parent="SpiralEyes/face/LeftEye/base/clip/iris" unique_id=1249848496]
+show_behind_parent = true
+texture = ExtResource("98_7pkrr")
+script = ExtResource("99_dk8us")
 
 [node name="Leg R1" type="Node2D" parent="SpiralEyes" unique_id=607364316]
 position = Vector2(-72, 60)
 script = ExtResource("93_gb4ud")
-global_target_position = Vector2(105.118484, -22.512081)
+global_target_position = Vector2(60.269386, 70.295425)
 leg_segment_length = 50.0
 normal = 2.335
-flip_direction = null
 
-[node name="Line2D" parent="SpiralEyes/Leg R1" unique_id=2036220710 instance=ExtResource("94_gb4ud")]
-points = PackedVector2Array(0, 0, -49.99585, 0.64423245, -27.881516, 45.487923)
+[node name="Line2D" parent="SpiralEyes/Leg R1" unique_id=2036220710 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -48.195827, -13.310228, -23.730614, 30.295425)
 
 [node name="Leg R2" type="Node2D" parent="SpiralEyes" unique_id=1566606424]
 position = Vector2(-92, 24)
 script = ExtResource("93_gb4ud")
-global_target_position = Vector2(65.46813, -79.268326)
+global_target_position = Vector2(26.441647, 10.646076)
 leg_segment_length = 50.0
 normal = 2.89
-flip_direction = null
 
-[node name="Line2D" parent="SpiralEyes/Leg R2" unique_id=50730618 instance=ExtResource("94_gb4ud")]
-points = PackedVector2Array(0, 0, -43.252182, -25.084833, -47.531868, 24.731674)
+[node name="Line2D" parent="SpiralEyes/Leg R2" unique_id=50730618 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -26.832863, -42.190014, -37.558353, 6.646076)
 
 [node name="Leg R3" type="Node2D" parent="SpiralEyes" unique_id=672121519]
 position = Vector2(-88, -36)
 script = ExtResource("93_gb4ud")
-global_target_position = Vector2(64.04584, -172.06471)
+global_target_position = Vector2(-0.46271133, -53.472046)
 leg_segment_length = 50.0
 normal = 3.52
-flip_direction = null
 
-[node name="Line2D" parent="SpiralEyes/Leg R3" unique_id=795802743 instance=ExtResource("94_gb4ud")]
-points = PackedVector2Array(0, 0, -20.12012, -45.773144, -52.954163, -8.064713)
+[node name="Line2D" parent="SpiralEyes/Leg R3" unique_id=795802743 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -35.575333, -35.13397, -68.46271, 2.527954)
 
 [node name="Leg R4" type="Node2D" parent="SpiralEyes" unique_id=19908314]
 position = Vector2(-56, -76)
 script = ExtResource("93_gb4ud")
-global_target_position = Vector2(86.7682, -215.92622)
+global_target_position = Vector2(69.31782, -158.84012)
 leg_segment_length = 50.0
 normal = 4.0
-flip_direction = null
 
-[node name="Line2D" parent="SpiralEyes/Leg R4" unique_id=1086525004 instance=ExtResource("94_gb4ud")]
-points = PackedVector2Array(0, 0, -23.83543, -43.95307, -62.231796, -11.926224)
+[node name="Line2D" parent="SpiralEyes/Leg R4" unique_id=1086525004 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 16.776203, -47.10158, -30.682182, -62.84012)
 
 [node name="Leg L1" type="Node2D" parent="SpiralEyes" unique_id=1746785102]
 position = Vector2(72, 60)
 script = ExtResource("93_gb4ud")
-global_target_position = Vector2(303.36588, -18.999374)
+global_target_position = Vector2(273.4509, 70.30951)
 leg_segment_length = 50.0
 normal = 0.807
 flip_direction = true
 
-[node name="Line2D" parent="SpiralEyes/Leg L1" unique_id=1349015267 instance=ExtResource("94_gb4ud")]
-points = PackedVector2Array(0, 0, 49.76761, 4.815118, 26.365875, 49.000626)
+[node name="Line2D" parent="SpiralEyes/Leg L1" unique_id=1349015267 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 45.960712, -19.68789, 45.450897, 30.30951)
 
 [node name="Leg L2" type="Node2D" parent="SpiralEyes" unique_id=1593962034]
 position = Vector2(92, 24)
 script = ExtResource("93_gb4ud")
-global_target_position = Vector2(350.55722, -102.69953)
+global_target_position = Vector2(307.28827, 10.665806)
 leg_segment_length = 50.0
 normal = 0.252
 flip_direction = true
 
-[node name="Line2D" parent="SpiralEyes/Leg L2" unique_id=348546723 instance=ExtResource("94_gb4ud")]
-points = PackedVector2Array(0, 0, 27.803474, -41.55679, 53.55722, 1.3004684)
+[node name="Line2D" parent="SpiralEyes/Leg L2" unique_id=348546723 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 34.127296, -36.542133, 59.28827, 6.665802)
 
 [node name="Leg L3" type="Node2D" parent="SpiralEyes" unique_id=1650298339]
 position = Vector2(88, -35.999992)
 script = ExtResource("93_gb4ud")
-global_target_position = Vector2(337.02737, -194.55112)
+global_target_position = Vector2(292.4702, -61.45311)
 leg_segment_length = 50.0
 normal = -0.378
 flip_direction = true
 
-[node name="Line2D" parent="SpiralEyes/Leg L3" unique_id=1968411996 instance=ExtResource("94_gb4ud")]
-points = PackedVector2Array(0, 0, -2.0527632, -49.957844, 44.027374, -30.551117)
+[node name="Line2D" parent="SpiralEyes/Leg L3" unique_id=1968411996 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 19.355196, -46.101807, 48.470215, -5.4531174)
 
 [node name="Leg L4" type="Node2D" parent="SpiralEyes" unique_id=612533021]
 position = Vector2(56, -76)
 script = ExtResource("93_gb4ud")
-global_target_position = Vector2(280.39236, -255.2806)
+global_target_position = Vector2(241.56, -118.26414)
 leg_segment_length = 50.0
 normal = -0.858
 flip_direction = true
 
-[node name="Line2D" parent="SpiralEyes/Leg L4" unique_id=133542893 instance=ExtResource("94_gb4ud")]
-points = PackedVector2Array(0, 0, -29.416344, -40.43116, 19.392365, -51.280594)
+[node name="Line2D" parent="SpiralEyes/Leg L4" unique_id=133542893 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -13.165733, -48.2355, 29.559998, -22.264137)
 
 [node name="Ticks_Only_SpawnLocation" type="Node2D" parent="." unique_id=704336343]
 

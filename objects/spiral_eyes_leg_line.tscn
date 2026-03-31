@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://oihs77ti2mf4" path="res://Scripts/rotation_locker.gd" id="1_3y8id"]
 
 [sub_resource type="Curve" id="Curve_fa3vx"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.11284053), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="Line2D" type="Line2D" unique_id=2036220710]
-points = PackedVector2Array(0, 0, -48.42391, 12.454931, -36.536926, 61.021385)
+points = PackedVector2Array(0, 0, -48.42391, 12.454931, -33, 61)
 width_curve = SubResource("Curve_fa3vx")
-default_color = Color(0.2568699, 0.25686994, 0.25686994, 1)
+default_color = Color(0.023529412, 0.023529412, 0.03137255, 1)
 joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+sharp_limit = 0.0
 script = ExtResource("1_3y8id")
