@@ -1,3 +1,5 @@
+Area2D
+AudioStreamPlayer2D
 CollisionShape2D
 Sprite2D
 AnimationPlayer
@@ -10,6 +12,3 @@ Line2D
 AudioStreamPlayer
 Timer
 Node
-TextureRect
-AudioStreamPlayer2D
-AudioListener2D

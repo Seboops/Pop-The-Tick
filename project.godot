@@ -127,9 +127,9 @@ Weapon10={
 
 [layer_names]
 
-2d_physics/layer_1="NavigationCarving"
-2d_physics/layer_2="Ticks Collision"
-2d_physics/layer_3="Object Scanning"
+2d_physics/layer_1="Poppables (NavigationCarving)"
+2d_physics/layer_2="? (Ticks Collision)"
+2d_physics/layer_3="Flammables (Object Scanning)"
 
 [rendering]
 

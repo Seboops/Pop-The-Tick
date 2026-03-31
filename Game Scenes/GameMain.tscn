@@ -97,6 +97,8 @@
 [ext_resource type="Script" uid="uid://oihs77ti2mf4" path="res://Scripts/rotation_locker.gd" id="94_gb4ud"]
 [ext_resource type="Texture2D" uid="uid://c8x1aojpik1l" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyebase.png" id="94_rxrqd"]
 [ext_resource type="Texture2D" uid="uid://bsgkx50tvchfc" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyemask.png" id="95_iccpk"]
+[ext_resource type="Script" uid="uid://dllkv82nfxta6" path="res://Game Scenes/spiral_eyes_eye.gd" id="95_kmbge"]
+[ext_resource type="AudioStream" uid="uid://2sbccemia6ff" path="res://Sounds/Splatter.ogg" id="96_1eu48"]
 [ext_resource type="Texture2D" uid="uid://denspw0h4y4hc" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_iris.png" id="96_sqpcu"]
 [ext_resource type="Script" uid="uid://gs06fxllgwff" path="res://Game Scenes/sprite_2d.gd" id="97_4gatk"]
 [ext_resource type="Texture2D" uid="uid://bkpqvx8qs7c6a" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_spirals.png" id="98_7pkrr"]
@@ -1383,54 +1385,56 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("StaticBody2D/1:disabled")
+tracks/1/path = NodePath("Area2D/1:disabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("StaticBody2D/2:disabled")
+tracks/2/path = NodePath("Area2D/2:disabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("StaticBody2D/3:disabled")
+tracks/3/path = NodePath("Area2D/3:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("StaticBody2D/4:disabled")
+tracks/4/path = NodePath("Area2D/4:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_1eu48"]
 resource_name = "blink"
+length = 3.0
+step = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1438,58 +1442,58 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [4, 3, 2, 1, 0]
+"values": [4, 3, 2, 1, 0, 1, 2, 3, 4]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("StaticBody2D/1:disabled")
+tracks/1/path = NodePath("Area2D/1:disabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.75, 1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.75, 1, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [false, true, false]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("StaticBody2D/2:disabled")
+tracks/2/path = NodePath("Area2D/2:disabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.5, 0.75, 1.25, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [false, true, true, false]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("StaticBody2D/3:disabled")
+tracks/3/path = NodePath("Area2D/3:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.25, 0.5),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.25, 0.5, 1.5, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [false, true, true, false]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("StaticBody2D/4:disabled")
+tracks/4/path = NodePath("Area2D/4:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.26666668),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.26666668, 1.7333333, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [false, true, true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_a1ef0"]
@@ -2617,21 +2621,29 @@ position = Vector2(-47, -14)
 texture = ExtResource("101_8bycb")
 hframes = 5
 frame = 4
+script = ExtResource("95_kmbge")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="SpiralEyes/face/RightEye" unique_id=1035048924]
+[node name="Pop Sound" type="AudioStreamPlayer2D" parent="SpiralEyes/face/RightEye" unique_id=1866405704]
+stream = ExtResource("96_1eu48")
 
-[node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/StaticBody2D" unique_id=1546792728]
+[node name="Area2D" type="Area2D" parent="SpiralEyes/face/RightEye" unique_id=928149317]
+visible = false
+collision_mask = 0
+
+[node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/Area2D" unique_id=1546792728]
 polygon = PackedVector2Array(-17, -1, -7, -3, 7, -3, 17, -1, 17, 1, 7, 3, -7, 3, -17, 1)
-
-[node name="2" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/StaticBody2D" unique_id=1204685143]
-polygon = PackedVector2Array(-19, -2, -12, -8, 0, -12, 12, -8, 19, -2, 19, 2, 12, 8, 0, 12, -12, 8, -19, 2)
-
-[node name="3" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/StaticBody2D" unique_id=599378604]
-polygon = PackedVector2Array(-20, -2, -16, -9, -13, -12, -2, -17, 2, -17, 13, -12, 17, -8, 20, -2, 20, 2, 17, 8, 13, 12, 2, 17, -2, 17, -13, 12, -17, 8, -20, 2)
-
-[node name="4" type="CollisionShape2D" parent="SpiralEyes/face/RightEye/StaticBody2D" unique_id=1804918028]
-shape = SubResource("CircleShape2D_8bycb")
 disabled = true
+
+[node name="2" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/Area2D" unique_id=1204685143]
+polygon = PackedVector2Array(-19, -2, -12, -8, 0, -12, 12, -8, 19, -2, 19, 2, 12, 8, 0, 12, -12, 8, -19, 2)
+disabled = true
+
+[node name="3" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/Area2D" unique_id=599378604]
+polygon = PackedVector2Array(-20, -2, -16, -9, -13, -12, -2, -17, 2, -17, 13, -12, 17, -8, 20, -2, 20, 2, 17, 8, 13, 12, 2, 17, -2, 17, -13, 12, -17, 8, -20, 2)
+disabled = true
+
+[node name="4" type="CollisionShape2D" parent="SpiralEyes/face/RightEye/Area2D" unique_id=1804918028]
+shape = SubResource("CircleShape2D_8bycb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="SpiralEyes/face/RightEye" unique_id=1042605131]
 libraries/ = SubResource("AnimationLibrary_a1ef0")
@@ -2660,21 +2672,27 @@ position = Vector2(47, -14)
 texture = ExtResource("101_8bycb")
 hframes = 5
 frame = 4
+script = ExtResource("95_kmbge")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="SpiralEyes/face/LeftEye" unique_id=835390247]
+[node name="Pop Sound" type="AudioStreamPlayer2D" parent="SpiralEyes/face/LeftEye" unique_id=1034875678]
+stream = ExtResource("96_1eu48")
 
-[node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/StaticBody2D" unique_id=1311428106]
+[node name="Area2D" type="Area2D" parent="SpiralEyes/face/LeftEye" unique_id=242741148]
+
+[node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=1311428106]
 polygon = PackedVector2Array(-17, -1, -7, -3, 7, -3, 17, -1, 17, 1, 7, 3, -7, 3, -17, 1)
-
-[node name="2" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/StaticBody2D" unique_id=611379526]
-polygon = PackedVector2Array(-19, -2, -12, -8, 0, -12, 12, -8, 19, -2, 19, 2, 12, 8, 0, 12, -12, 8, -19, 2)
-
-[node name="3" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/StaticBody2D" unique_id=1098098632]
-polygon = PackedVector2Array(-20, -2, -16, -9, -13, -12, -2, -17, 2, -17, 13, -12, 17, -8, 20, -2, 20, 2, 17, 8, 13, 12, 2, 17, -2, 17, -13, 12, -17, 8, -20, 2)
-
-[node name="4" type="CollisionShape2D" parent="SpiralEyes/face/LeftEye/StaticBody2D" unique_id=1924041270]
-shape = SubResource("CircleShape2D_8bycb")
 disabled = true
+
+[node name="2" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=611379526]
+polygon = PackedVector2Array(-19, -2, -12, -8, 0, -12, 12, -8, 19, -2, 19, 2, 12, 8, 0, 12, -12, 8, -19, 2)
+disabled = true
+
+[node name="3" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=1098098632]
+polygon = PackedVector2Array(-20, -2, -16, -9, -13, -12, -2, -17, 2, -17, 13, -12, 17, -8, 20, -2, 20, 2, 17, 8, 13, 12, 2, 17, -2, 17, -13, 12, -17, 8, -20, 2)
+disabled = true
+
+[node name="4" type="CollisionShape2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=1924041270]
+shape = SubResource("CircleShape2D_8bycb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="SpiralEyes/face/LeftEye" unique_id=1978920768]
 libraries/ = SubResource("AnimationLibrary_a1ef0")
