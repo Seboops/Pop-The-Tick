@@ -12,13 +12,12 @@ var target_mix_0to1 : float = 1
 @onready var last_global_position : Vector2 = global_position
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var converter : float = leg_segment_length/50
 	if target_node:
 		global_target_position = target_node.global_position
 	var possible_target_position : Vector2 = global_position + Vector2.from_angle(global_rotation + normal)*leg_segment_length*1.5
 	
-	if (global_target_position - global_position).length() > 1.75*leg_segment_length or (possible_target_position - global_target_position).length() > leg_segment_length or always_reset_to_tangent:             
-		var compensated_position : Vector2 = global_position + Vector2.from_angle(global_rotation + normal)*leg_segment_length + ((global_position - last_global_position).normalized()*(leg_segment_length/2))
+	if (global_target_position - global_position).length() > 1.75*leg_segment_length or (possible_target_position - global_target_position).length() > leg_segment_length*1.3 or always_reset_to_tangent:             
+		var compensated_position : Vector2 = global_position + Vector2.from_angle(global_rotation + normal)*leg_segment_length + ((global_position - last_global_position).normalized()*(leg_segment_length*0.6))
 		last_target = global_target_position
 		target_mix_0to1 = 0
 		global_target_position = compensated_position

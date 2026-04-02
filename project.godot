@@ -59,6 +59,7 @@ MenagerieErodeNavigation="For Menagerie. Add to Polygon2Ds that will make holes 
 TableTop=""
 "Detonate on Remote Bomb Detonation"="any nodes in this group will have their detonate() function called when the remote bomb detonates."
 "Missiles (for missile launcher)"=""
+"Boss Target"="(Mainly used for the lime object) Will be targeted by boss"
 
 [input]
 

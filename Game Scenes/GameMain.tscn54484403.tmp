@@ -1,0 +1,2968 @@
+[gd_scene format=3 uid="uid://by3jb11lb040q"]
+
+[ext_resource type="Texture2D" uid="uid://dfonhiy5jgqng" path="res://Sprites/TableOutline.png" id="1_kwq1v"]
+[ext_resource type="FontFile" uid="uid://fkvcguochjbs" path="res://ThaleahFat.ttf" id="2_6x8gx"]
+[ext_resource type="Texture2D" uid="uid://ghoajjs7jvrj" path="res://Sprites/Weapons/Icons/PopperIcon.png" id="2_b4xhj"]
+[ext_resource type="Texture2D" uid="uid://jkat7tybbcpi" path="res://Sprites/LemonMeter.png" id="2_n5m4i"]
+[ext_resource type="Texture2D" uid="uid://csejkdbygh8u6" path="res://Sprites/Lime.png" id="2_oy1tl"]
+[ext_resource type="Texture2D" uid="uid://brhqx2u0ug6qp" path="res://Sprites/DeathTitle.png" id="3_75ou1"]
+[ext_resource type="Resource" uid="uid://ds20yr8pi3nqa" path="res://Saved Resources/MainFirstRoundChain.tres" id="3_frpc2"]
+[ext_resource type="Script" uid="uid://dcdcak6xrkpog" path="res://Scripts/GameManager.gd" id="4_ge0pv"]
+[ext_resource type="PackedScene" uid="uid://b6qe70sytshr6" path="res://Ticks/normalTick.tscn" id="5_j4cnm"]
+[ext_resource type="AudioStream" uid="uid://dm5r20q7ruo4" path="res://Sounds/Splatter.wav" id="5_n0t46"]
+[ext_resource type="PackedScene" uid="uid://duhavwy4r7266" path="res://Ticks/teleportTick.tscn" id="6_wcrc6"]
+[ext_resource type="PackedScene" uid="uid://btke4ju243jx4" path="res://Ticks/armoredTick.tscn" id="7_gf2p4"]
+[ext_resource type="BitMap" uid="uid://cvkf1bk87jno1" path="res://Sprites/CircleClickMask.BMP" id="7_n3f7v"]
+[ext_resource type="Script" uid="uid://ss1wwehfv0jq" path="res://Scripts/WeaponButton.gd" id="8_3tfum"]
+[ext_resource type="Texture2D" uid="uid://cgoi83410us0n" path="res://Sprites/Weapons/Icons/FlamethrowerIcon.png" id="8_13f15"]
+[ext_resource type="PackedScene" uid="uid://blmtavxw0fdae" path="res://Ticks/massiveTick.tscn" id="8_vscd4"]
+[ext_resource type="PackedScene" uid="uid://cp060kuj7qolj" path="res://Ticks/normal_tick_egg.tscn" id="9_1n87l"]
+[ext_resource type="Texture2D" uid="uid://bx7ym2he7biku" path="res://Sprites/BigCursor.png" id="9_jlhln"]
+[ext_resource type="Texture2D" uid="uid://ck6gy40iujo1q" path="res://Sprites/Cursor.png" id="10_0o04k"]
+[ext_resource type="PackedScene" uid="uid://c837hhiuc5kbv" path="res://Ticks/speed_tick.tscn" id="10_wtc3p"]
+[ext_resource type="AudioStream" uid="uid://dqdrpk8vbw0ou" path="res://Sounds/goldTickGot.wav" id="11_5g5wn"]
+[ext_resource type="PackedScene" uid="uid://yp3gajjrfax0" path="res://Weapons/popper.tscn" id="11_xym2i"]
+[ext_resource type="PackedScene" uid="uid://dmewdaos7mbi7" path="res://Weapons/flamethrower.tscn" id="12_gmf7o"]
+[ext_resource type="Texture2D" uid="uid://bhe75tepu5j38" path="res://Sprites/Weapons/Icons/HammerIcon.png" id="13_dcokg"]
+[ext_resource type="Texture2D" uid="uid://t2h1b0doo1wu" path="res://Sprites/UI/ChallengeIcons/FastGrow.png" id="13_n2ske"]
+[ext_resource type="Texture2D" uid="uid://qpatmdtigm41" path="res://Sprites/Weapons/Icons/RubberHammerIcon.png" id="13_ub6ib"]
+[ext_resource type="AudioStream" uid="uid://b5jsajqjuf2s2" path="res://Songs/THIS IS POP THE TICK!/Swingless/This Is Pop The Tick Synchronized Stream.tres" id="13_w8pl3"]
+[ext_resource type="Texture2D" uid="uid://bg8ndrbwa0yry" path="res://Sprites/UI/ChallengeIcons/TeleportOnly.png" id="14_t2066"]
+[ext_resource type="AudioStream" uid="uid://c4baf8bpk738p" path="res://Songs/Torrential Terror/Torrential Terror Intro.ogg" id="15_unlah"]
+[ext_resource type="PackedScene" uid="uid://bg00q770hhqdx" path="res://objects/shop.tscn" id="16_08p1n"]
+[ext_resource type="AudioStream" uid="uid://dkxyawvt4wuvs" path="res://Songs/Torrential Terror/Torrential Terror.ogg" id="16_l0yc8"]
+[ext_resource type="Script" uid="uid://cmh505seonhp1" path="res://Scripts/SfxSpawner.gd" id="16_t2066"]
+[ext_resource type="Texture2D" uid="uid://b0ro13dmbgexf" path="res://Sprites/Weapons/Icons/LaserCannonIcon.png" id="17_eya4y"]
+[ext_resource type="AudioStream" uid="uid://blcbicflg2fqk" path="res://Songs/Torrential Terror/Torrential Terror Outro.ogg" id="17_n2ske"]
+[ext_resource type="AudioStream" uid="uid://ckosv85qxmjk2" path="res://Songs/THIS IS POP THE TICK!/Swingless/Resolution.ogg" id="18_0sckc"]
+[ext_resource type="Texture2D" uid="uid://efjtic5gqi5o" path="res://Sprites/UI/ChallengeIcons/splat_challenge.png" id="18_wl62n"]
+[ext_resource type="Resource" uid="uid://g2r4nnd848e6" path="res://objects/TutorialSet - English.tres" id="19_0s2yx"]
+[ext_resource type="Texture2D" uid="uid://4sehryuqyqq3" path="res://Sprites/Weapons/Icons/FusionGunIcon.png" id="19_au6pd"]
+[ext_resource type="Script" uid="uid://doxpmdp3f5urf" path="res://Game Scenes/EvolvingMusic.gd" id="19_jcssb"]
+[ext_resource type="PackedScene" uid="uid://dvmg14he51qn8" path="res://Weapons/hammer.tscn" id="20_ott56"]
+[ext_resource type="Script" uid="uid://dd2fysedfp18k" path="res://Game Scenes/LemonJuiceSounder.gd" id="21_pox36"]
+[ext_resource type="AudioStream" uid="uid://c3wfpsyid6cfo" path="res://Sounds/Lemon Juice/LemonJuice1.wav" id="22_bbus3"]
+[ext_resource type="PackedScene" uid="uid://buvgyo4uf4s8x" path="res://Weapons/rubberhammer.tscn" id="23_evrdk"]
+[ext_resource type="AudioStream" uid="uid://dwi6pk3h1l7i6" path="res://Sounds/Lemon Juice/LemonJuice3.wav" id="23_wtc3p"]
+[ext_resource type="AudioStream" uid="uid://cuirt8qqwq7ga" path="res://Sounds/Lemon Juice/LemonJuice5.wav" id="24_7bn6q"]
+[ext_resource type="PackedScene" uid="uid://h5xa8p12w0n8" path="res://Weapons/laser_cannon.tscn" id="24_rri1o"]
+[ext_resource type="AudioStream" uid="uid://vxmb4n77pull" path="res://Sounds/Lemon Juice/LemonJuice6.wav" id="25_bbus3"]
+[ext_resource type="PackedScene" uid="uid://b4hh8bo1smael" path="res://Weapons/fusion_gun.tscn" id="26_bm88s"]
+[ext_resource type="PackedScene" uid="uid://c7luxergjkvge" path="res://Ticks/goldenTick.tscn" id="26_qq2te"]
+[ext_resource type="AudioStream" uid="uid://nwbh5lw13w8m" path="res://Sounds/Lemon Juice/LemonJuice9.wav" id="26_wtc3p"]
+[ext_resource type="Script" uid="uid://cjrdr5vevctt2" path="res://Scripts/CameraManager.gd" id="28_vju87"]
+[ext_resource type="Script" uid="uid://daofi6bk5fict" path="res://Game Scenes/table_top.gd" id="31_0p6ak"]
+[ext_resource type="Shader" uid="uid://brnd4olrs834u" path="res://table_stain.gdshader" id="31_snht3"]
+[ext_resource type="FontFile" uid="uid://8d6hrjcppc1m" path="res://Sprites/UI/Golfinho font 8x7 accent outline.fnt" id="32_v6dd8"]
+[ext_resource type="Texture2D" uid="uid://i1xe2b0kyi2x" path="res://Sprites/Weapons/1xTag.png" id="37_t1gdd"]
+[ext_resource type="PackedScene" uid="uid://cfn422rddvnex" path="res://Ticks/splitterTick.tscn" id="38_6dxic"]
+[ext_resource type="Script" uid="uid://bjhejbun1p674" path="res://Game Scenes/weaponSelectFromKeys.gd" id="39_0rgux"]
+[ext_resource type="Texture2D" uid="uid://ben06rpt5jywn" path="res://Sprites/sparkle.png" id="39_jcssb"]
+[ext_resource type="Script" uid="uid://d3jd4tluvck0n" path="res://Scripts/healthbar_container.gd" id="39_qq7oh"]
+[ext_resource type="Texture2D" uid="uid://bq785mrg6idsp" path="res://Sprites/UI/WeaponSelect.png" id="40_0p6ak"]
+[ext_resource type="Texture2D" uid="uid://be53sv3qqf61p" path="res://Sprites/Weapons/Icons/AeroNeedle.png" id="40_2lr23"]
+[ext_resource type="PackedScene" uid="uid://snml3dygwahj" path="res://Weapons/AeroNeedle.tscn" id="41_fukmu"]
+[ext_resource type="Script" uid="uid://bslstoyqnlym1" path="res://Game Scenes/to_scene.gd" id="41_s1bra"]
+[ext_resource type="Script" uid="uid://b110ti8ev0s4c" path="res://Game Scenes/lemon_meter.gd" id="42_7bn6q"]
+[ext_resource type="AudioStream" uid="uid://y162anwqcdef" path="res://Sounds/WeaponButtonPress.wav" id="42_heyhj"]
+[ext_resource type="AudioStream" uid="uid://cbmmx68br501q" path="res://Sounds/WeaponSelectF#.wav" id="43_heyhj"]
+[ext_resource type="PackedScene" uid="uid://bq020870plner" path="res://objects/lemon_sounder.tscn" id="45_8ogd6"]
+[ext_resource type="Script" uid="uid://c48377watk1i5" path="res://Game Scenes/lose_menu.gd" id="45_ykpt2"]
+[ext_resource type="Texture2D" uid="uid://dbjipgle20w0w" path="res://Sprites/lemon_splat_foreground.png" id="47_1n87l"]
+[ext_resource type="Script" uid="uid://t4xelq6g6tbb" path="res://Game Scenes/challenge_alert.gd" id="47_vvg2f"]
+[ext_resource type="Texture2D" uid="uid://3kkj2d7h2n0d" path="res://Sprites/UI/ChallengeBG.png" id="48_71nsh"]
+[ext_resource type="Texture2D" uid="uid://ydqpsr1ugq20" path="res://Sprites/lemon_splat_background.png" id="48_ghpr0"]
+[ext_resource type="Texture2D" uid="uid://mu6160n0t8rw" path="res://Sprites/UI/death_screen/death_frame.png" id="49_2addk"]
+[ext_resource type="FontFile" uid="uid://cgnr8btmr8kp5" path="res://Sprites/UI/BlackOutlineCooper.fnt" id="49_71nsh"]
+[ext_resource type="Texture2D" uid="uid://tasbn61ye8c2" path="res://Sprites/UI/ChallengeIcons/DoubleLemons.png" id="49_wlaby"]
+[ext_resource type="Theme" uid="uid://dcbfxgasl8pbf" path="res://Themes/death.tres" id="50_w4pph"]
+[ext_resource type="Texture2D" uid="uid://bode3270a8325" path="res://Sprites/UI/death_screen/death_background.png" id="50_wl62n"]
+[ext_resource type="Texture2D" uid="uid://b701ddmg1jt53" path="res://Sprites/UI/death_screen/death_clock.png" id="51_wl62n"]
+[ext_resource type="Texture2D" uid="uid://bq3s2pnww57kk" path="res://Sprites/UI/ChallengeExclamation.png" id="51_wlaby"]
+[ext_resource type="AudioStream" uid="uid://dqrbohbavyxw2" path="res://Songs/gameover.wav" id="53_nr85p"]
+[ext_resource type="Script" uid="uid://bo8g7r1sfg556" path="res://Game Scenes/pivot_centerer.gd" id="54_ghpr0"]
+[ext_resource type="AudioStream" uid="uid://bp5ff8sp55bck" path="res://Sounds/death_counter_clock.wav" id="55_1n87l"]
+[ext_resource type="Script" uid="uid://ba7eyss1y7uu4" path="res://Game Scenes/tutorial_text.gd" id="75_7uyc5"]
+[ext_resource type="AudioStream" uid="uid://0db6e3rdurbe" path="res://Sounds/tiss.ogg" id="76_2addk"]
+[ext_resource type="PackedScene" uid="uid://dwbga665px65k" path="res://Game Scenes/challenge_balloon.tscn" id="78_bbus3"]
+[ext_resource type="Script" uid="uid://cgq562r4prvyn" path="res://Game Scenes/weapon_slots_container.gd" id="78_gb4ud"]
+[ext_resource type="Texture2D" uid="uid://bx46mthjd6qft" path="res://Sprites/UI/Pause.png" id="79_7bn6q"]
+[ext_resource type="PackedScene" uid="uid://b4vyv7r4b8m4q" path="res://objects/weapon_slot.tscn" id="79_fa3vx"]
+[ext_resource type="Theme" uid="uid://c13ld36fg7tx1" path="res://Themes/Settings1.tres" id="80_wdo02"]
+[ext_resource type="Script" uid="uid://crepe4ld8j6dt" path="res://Game Scenes/tutorial_displayer.gd" id="81_x85fe"]
+[ext_resource type="Script" uid="uid://bqwnormpijnqn" path="res://Game Scenes/spiral_eyes.gd" id="91_fa3vx"]
+[ext_resource type="Texture2D" uid="uid://bcf5yt7hlvmys" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_body.png" id="92_44odb"]
+[ext_resource type="Texture2D" uid="uid://dl6bd7laoksd7" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_face.png" id="93_dpbfv"]
+[ext_resource type="Script" uid="uid://5pej3iou727g" path="res://Scripts/Ticks/spiral_eyes_leg.gd" id="93_gb4ud"]
+[ext_resource type="Script" uid="uid://oihs77ti2mf4" path="res://Scripts/rotation_locker.gd" id="94_gb4ud"]
+[ext_resource type="Texture2D" uid="uid://c8x1aojpik1l" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyebase.png" id="94_rxrqd"]
+[ext_resource type="Texture2D" uid="uid://bsgkx50tvchfc" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyemask.png" id="95_iccpk"]
+[ext_resource type="Script" uid="uid://dllkv82nfxta6" path="res://Game Scenes/spiral_eyes_eye.gd" id="95_kmbge"]
+[ext_resource type="AudioStream" uid="uid://2sbccemia6ff" path="res://Sounds/Splatter.ogg" id="96_1eu48"]
+[ext_resource type="Texture2D" uid="uid://denspw0h4y4hc" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_iris.png" id="96_sqpcu"]
+[ext_resource type="Script" uid="uid://gs06fxllgwff" path="res://Game Scenes/sprite_2d.gd" id="97_4gatk"]
+[ext_resource type="Texture2D" uid="uid://bkpqvx8qs7c6a" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_spirals.png" id="98_7pkrr"]
+[ext_resource type="Script" uid="uid://dre64m6q4bhhh" path="res://Game Scenes/spiral_eyes_spirals.gd" id="99_dk8us"]
+[ext_resource type="Texture2D" uid="uid://vn2o4s8ql5hv" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyelid.png" id="101_8bycb"]
+[ext_resource type="PackedScene" uid="uid://bunj7g3pu6ej1" path="res://objects/spiral_eyes_leg_line.tscn" id="102_dk8us"]
+[ext_resource type="Script" uid="uid://c8a6kplgdi27b" path="res://Game Scenes/spiral_eyes_antenna.gd" id="104_e6h4w"]
+[ext_resource type="Texture2D" uid="uid://cfp2bpvpvbeqn" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_antenna_ball.png" id="105_kp1nj"]
+[ext_resource type="Script" uid="uid://c553r55gar0ws" path="res://Game Scenes/lime_rope.gd" id="108_kp1nj"]
+[ext_resource type="Texture2D" uid="uid://ccm88i6hon78a" path="res://Sprites/lime_rope.png" id="109_ydu44"]
+[ext_resource type="Script" uid="uid://dnwf1osu1nl01" path="res://Game Scenes/pop_relay.gd" id="110_lod4s"]
+[ext_resource type="Texture2D" uid="uid://discmpfdyy7a2" path="res://Sprites/rope_end.png" id="110_urye7"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
+clip_count = 5
+clip_0/name = &"SyncStream"
+clip_0/stream = ExtResource("13_w8pl3")
+clip_0/auto_advance = 0
+clip_1/name = &"Resolution"
+clip_1/stream = ExtResource("18_0sckc")
+clip_1/auto_advance = 1
+clip_1/next_clip = 0
+clip_2/name = &"BattleIntro"
+clip_2/stream = ExtResource("15_unlah")
+clip_2/auto_advance = 1
+clip_2/next_clip = 3
+clip_3/name = &"Battle"
+clip_3/stream = ExtResource("16_l0yc8")
+clip_3/auto_advance = 0
+clip_4/name = &"BattleOutro"
+clip_4/stream = ExtResource("17_n2ske")
+clip_4/auto_advance = 1
+clip_4/next_clip = 0
+_transitions = {
+Vector2i(0, 1): {
+"fade_beats": 1.0,
+"fade_mode": 0,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(0, 2): {
+"fade_beats": 1.0,
+"fade_mode": 0,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(1, 0): {
+"fade_beats": 1.0,
+"fade_mode": 0,
+"from_time": 3,
+"to_time": 1
+},
+Vector2i(2, 3): {
+"fade_beats": 1.0,
+"fade_mode": 0,
+"from_time": 3,
+"to_time": 1
+},
+Vector2i(3, 4): {
+"fade_beats": 1.0,
+"fade_mode": 0,
+"from_time": 2,
+"to_time": 1
+},
+Vector2i(4, 0): {
+"fade_beats": 1.0,
+"fade_mode": 0,
+"from_time": 3,
+"to_time": 1
+}
+}
+
+[sub_resource type="GDScript" id="GDScript_1n87l"]
+resource_name = "TableTopFixer"
+script/source = "extends CanvasLayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if Vector2i(ceil($TableTop.size)) != $TableTop.imageForTable.get_size():
+		$TableTop.update_image_size()
+	$TableTop.shaderMat.set_shader_parameter(\"transparent_background\",SettingsManager.transparent_background)
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uq5ty"]
+shader = ExtResource("31_snht3")
+shader_parameter/stainOffset = Vector2(0, 0)
+shader_parameter/transparent_background = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_vlbth"]
+font = ExtResource("32_v6dd8")
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="GDScript" id="GDScript_v6dd8"]
+resource_name = "ShopNotification"
+script/source = "extends Label
+@onready var GameManager = %GameManager
+
+func _process(_delta: float) -> void:
+	if GameManager.yearnsForTheShop and not GameManager.inShop and not GameManager.gameOver:
+		visible = true
+		text = \"SHOP INCOMING!
+		KILL TICKS:\" + str(GameManager._get_alive_ticks())
+	else:
+		visible = false
+"
+
+[sub_resource type="Animation" id="Animation_7bn6q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LemonMeter:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LemonMeter:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wtc3p"]
+resource_name = "increase"
+length = 0.1563
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LemonMeter:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.052078124, 0.10417187, 0.15625),
+"transitions": PackedFloat32Array(1.2311445, 2.5491216, 0.48296815, 0.48296815),
+"update": 0,
+"values": [0.0, 0.12217304763960309, -0.12217304763960309, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LemonMeter:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0781, 0.15625),
+"transitions": PackedFloat32Array(4.924576, 2.0705297, 0.48296815),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0781),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_lemons_update"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wdo02"]
+_data = {
+&"RESET": SubResource("Animation_7bn6q"),
+&"increase": SubResource("Animation_wtc3p")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hbvo"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(0, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fa3vx"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(54, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb4ud"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(108, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44odb"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(162, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpbfv"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(216, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxrqd"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(270, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iccpk"]
+atlas = ExtResource("47_1n87l")
+region = Rect2(324, 0, 54, 49)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sqpcu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hbvo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fa3vx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gb4ud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44odb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpbfv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxrqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iccpk")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"splat",
+"speed": 48.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gatk"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pkrr"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk8us"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bycb"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmbge"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(288, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1eu48"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(360, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1ef0"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(432, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6h4w"]
+atlas = ExtResource("48_ghpr0")
+region = Rect2(504, 0, 72, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kp1nj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gatk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pkrr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk8us")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bycb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmbge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1eu48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1ef0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6h4w")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"splat",
+"speed": 48.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hhpop"]
+font = ExtResource("32_v6dd8")
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_wkewg"]
+resource_name = "EndGameTickCounterScript"
+script/source = "extends Label
+@onready var GameManager = get_tree().current_scene.get_node(\"GameManager\")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta):
+	text = \"Ticks Popped:\" + str(GameManager.ticksPopped)
+	text = text.to_upper()
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ykpt2"]
+texture = ExtResource("49_2addk")
+texture_margin_left = 27.0
+texture_margin_top = 16.0
+texture_margin_right = 27.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="GDScript" id="GDScript_fa3vx"]
+resource_name = "textupdater"
+script/source = "extends Control
+@onready var gameManager : GameManagerClass = GameManagerClass.get_game_manager(self)
+
+func _process(_delta) -> void:
+	$ticks_popped.text = \"Ticks Popped: \" + str(gameManager.ticksPopped)
+	print(\"Ticks Popped: \" + str(gameManager.ticksPopped))
+	$\"lemons used\".text = \"Lemons Used: \" + str(gameManager.total_lemons_acquired)
+	$\"grapefruits spent\".text = \"Grapefruits Spent:\" + str(gameManager.total_grapefruits_spent)
+"
+
+[sub_resource type="GDScript" id="GDScript_l6fnw"]
+resource_name = "restartButton"
+script/source = "extends Button
+func _on_pressed():
+	get_tree().reload_current_scene()
+"
+
+[sub_resource type="Animation" id="Animation_w4pph"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LoseTitle:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoseTitle:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PanelContainer:anchor_top")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PanelContainer:anchor_bottom")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/ticks_popped:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/lemons used:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/grapefruits spent:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_nr85p"]
+resource_name = "come_in"
+length = 2.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/LoseMusic")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("53_nr85p")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoseTitle:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(0.08537751, 1),
+"update": 0,
+"values": [Vector2(10, 10), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LoseTitle:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3333333, 0.46666667, 0.53333336),
+"transitions": PackedFloat32Array(7.4642644, 1, 1),
+"update": 0,
+"values": [0.2757620218151043, -0.2617993877991494, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PanelContainer:anchor_top")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.3, 1.4666667),
+"transitions": PackedFloat32Array(3.249006, 1),
+"update": 0,
+"values": [-1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PanelContainer:anchor_bottom")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.3, 1.4666667),
+"transitions": PackedFloat32Array(3.249006, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AnimationPlayer")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"count", -1, 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ghpr0"]
+resource_name = "count"
+length = 10.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/LoseMusic")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("55_1n87l")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("55_1n87l")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("55_1n87l")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("55_1n87l")
+}],
+"times": PackedFloat32Array(2, 3.9999666, 5.9999666, 8)
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/ticks_popped:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2.8999667, 2.9999669, 3.099967),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(2, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/lemons used:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(4.899967, 4.9999666, 5.099967),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(2, 1), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text/grapefruits spent:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(6.899967, 6.9999666, 7.099967),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 1), Vector2(2, 1), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LoseTitle:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(10, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LoseTitle:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(9),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1n87l"]
+_data = {
+&"RESET": SubResource("Animation_w4pph"),
+&"come_in": SubResource("Animation_nr85p"),
+&"count": SubResource("Animation_ghpr0")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvwq7"]
+atlas = ExtResource("2_b4xhj")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydtxe"]
+atlas = ExtResource("2_b4xhj")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnvcr"]
+atlas = ExtResource("2_b4xhj")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqbqk"]
+atlas = ExtResource("2_b4xhj")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4xht"]
+atlas = ExtResource("13_dcokg")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1gdd"]
+atlas = ExtResource("13_dcokg")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xn8s"]
+atlas = ExtResource("13_dcokg")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fukmu"]
+atlas = ExtResource("13_dcokg")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgixf"]
+atlas = ExtResource("13_dcokg")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj4y1"]
+atlas = ExtResource("13_ub6ib")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g5wn"]
+atlas = ExtResource("13_ub6ib")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwsrq"]
+atlas = ExtResource("13_ub6ib")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6q63"]
+atlas = ExtResource("13_ub6ib")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adnfy"]
+atlas = ExtResource("13_ub6ib")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34n1y"]
+atlas = ExtResource("8_13f15")
+region = Rect2(0, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdrl7"]
+atlas = ExtResource("8_13f15")
+region = Rect2(48, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7s5by"]
+atlas = ExtResource("8_13f15")
+region = Rect2(24, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aecfy"]
+atlas = ExtResource("8_13f15")
+region = Rect2(72, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfig5"]
+atlas = ExtResource("8_13f15")
+region = Rect2(96, 0, 24, 26)
+margin = Rect2(0, 0, 0, -1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_go6qq"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(0, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prens"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(48, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1siwd"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(24, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbaa4"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(96, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngtex"]
+atlas = ExtResource("17_eya4y")
+region = Rect2(72, 0, 24, 30)
+margin = Rect2(0, 1, 0, 0)
+
+[sub_resource type="Curve" id="Curve_w8pl3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.842657, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.47407, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_v6dd8"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.4, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myk64"]
+atlas = ExtResource("19_au6pd")
+region = Rect2(0, 0, 24, 26)
+margin = Rect2(0, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_it21r"]
+atlas = ExtResource("19_au6pd")
+region = Rect2(48, 0, 24, 26)
+margin = Rect2(0, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lr23"]
+atlas = ExtResource("19_au6pd")
+region = Rect2(24, 0, 24, 26)
+margin = Rect2(0, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ogd6"]
+atlas = ExtResource("19_au6pd")
+region = Rect2(96, 0, 24, 26)
+margin = Rect2(0, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nd3ak"]
+atlas = ExtResource("19_au6pd")
+region = Rect2(72, 0, 24, 26)
+margin = Rect2(0, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcssb"]
+atlas = ExtResource("40_2lr23")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8pl3"]
+atlas = ExtResource("40_2lr23")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o41y2"]
+atlas = ExtResource("40_2lr23")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhaem"]
+atlas = ExtResource("40_2lr23")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvg2f"]
+atlas = ExtResource("40_2lr23")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2addk"]
+line_spacing = 0.0
+font = ExtResource("32_v6dd8")
+font_size = 4
+font_color = Color(0.6117647, 0.85882354, 0.2627451, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_wlaby"]
+base_font = ExtResource("49_71nsh")
+spacing_glyph = -3
+
+[sub_resource type="Animation" id="Animation_gyo6h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Splat:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3.21242, 3.21242)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Icon:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Icon:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../ChallengeDisplay/Icon:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../ChallengeDisplay/Icon:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(20, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../ChallengeDisplay/Exclamation:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(14.7368, 16.8421)]
+}
+
+[sub_resource type="Animation" id="Animation_31432"]
+resource_name = "pop_in"
+length = 1.8667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Splat:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 1.7, 1.86667),
+"transitions": PackedFloat32Array(1, 0.5, 0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.166667, 1.7, 1.76667, 1.86667),
+"transitions": PackedFloat32Array(1, 2, 0.5, 0.5, 2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(2.5, 2.5), Vector2(2, 2), Vector2(2, 2), Vector2(2.5, 2.5), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.333333, 0.4333, 1.4333, 1.53333, 1.86667),
+"transitions": PackedFloat32Array(5.27803, 1, 0.0915055, 1, 0.43, 5.27803),
+"update": 0,
+"values": [-0.785398, 0.549779, 0.0, 0.0, 0.549779, -0.785398]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Icon:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.333333, 0.433333, 1.43333, 1.53333, 1.86667),
+"transitions": PackedFloat32Array(2, 1, 1, 1, 1, 2),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(83.92, 43.705), Vector2(70, 30), Vector2(70, 30), Vector2(83.92, 43.705), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Icon:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.333333, 0.433333, 1.43333, 1.53333, 1.86667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_unlah"]
+_data = {
+&"RESET": SubResource("Animation_gyo6h"),
+&"pop_in": SubResource("Animation_31432")
+}
+
+[sub_resource type="Animation" id="Animation_unlah"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(20, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Exclamation:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Exclamation:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Exclamation:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(14.7368, 16.8421)]
+}
+
+[sub_resource type="Animation" id="Animation_wlaby"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.633333),
+"transitions": PackedFloat32Array(-2, 8.28211),
+"update": 0,
+"values": [Vector2(-14.61, 17.86), Vector2(20, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.633333),
+"transitions": PackedFloat32Array(0.366022, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.633333),
+"transitions": PackedFloat32Array(-4.14106, 1),
+"update": 0,
+"values": [-12.5664, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Exclamation:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.7, 1),
+"transitions": PackedFloat32Array(1, -2, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.414, 1.414), Vector2(1.304, 1.304), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Exclamation:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5, 0.6, 0.7, 1),
+"transitions": PackedFloat32Array(9.18958, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.0610865, 0.349066, -0.342085, 0.349066, -0.342085, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Exclamation:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-5, 30), Vector2(14.7368, 16.8421)]
+}
+
+[sub_resource type="Animation" id="Animation_2x6s5"]
+resource_name = "inbetween"
+length = 3.75
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../ChallengeDisplay/Icon:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.5, 2.25, 3),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 0.0872665, -0.0523599, 0.0349066, -0.139626]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ChallengeDisplay/Icon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4, 1.1, 1.9, 2.63333, 3.43333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(25, -5), Vector2(22, -3), Vector2(17.093, -5.209), Vector2(20, 0), Vector2(20, 3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../ChallengeDisplay/Exclamation:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.46875, 0.9375, 1.40625, 1.9, 2.36875, 2.8375, 3.30625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15, 17), Vector2(18, 14), Vector2(21, 17), Vector2(18, 20), Vector2(15, 17), Vector2(18, 14), Vector2(21, 17), Vector2(18, 20)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l0yc8"]
+_data = {
+&"RESET": SubResource("Animation_unlah"),
+&"appear": SubResource("Animation_wlaby"),
+&"inbetween": SubResource("Animation_2x6s5")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdo02"]
+atlas = ExtResource("79_7bn6q")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x85fe"]
+load_path = "res://.godot/imported/Pause.png-ea6aef157df878de5e2ed3f4a704f3da.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s2yx"]
+atlas = SubResource("CompressedTexture2D_x85fe")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7uyc5"]
+load_path = "res://.godot/imported/Pause.png-ea6aef157df878de5e2ed3f4a704f3da.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2addk"]
+atlas = SubResource("CompressedTexture2D_7uyc5")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="GDScript" id="GDScript_wdo02"]
+resource_name = "PauseButton"
+script/source = "extends TextureButton
+@export var pause_menu : Control
+
+
+
+func _on_pressed() -> void:
+	%GameManager.toggle_pause()
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_wdo02"]
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_2addk"]
+resource_name = "MusicSlider"
+script/source = "extends HSlider
+
+func _ready() -> void:
+	value = SettingsManager.musicVolume
+
+func _on_drag_ended(value_set_to: bool) -> void:
+	SettingsManager.musicVolume = value
+"
+
+[sub_resource type="GDScript" id="GDScript_wl62n"]
+resource_name = "SFXSlider"
+script/source = "extends HSlider
+
+func _ready() -> void:
+	value = SettingsManager.sfxVolume
+
+func _on_drag_ended(value_set_to: bool) -> void:
+	SettingsManager.sfxVolume = value
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_0s2yx"]
+font = ExtResource("32_v6dd8")
+font_size = 8
+font_color = Color(0.1254902, 0.8392157, 0.78039217, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8bycb"]
+radius = 21.0
+
+[sub_resource type="Animation" id="Animation_kmbge"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/1:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area2D/2:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Area2D/3:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Area2D/4:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_1eu48"]
+resource_name = "blink"
+length = 2.0
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 3, 2, 1, 0, 1, 2, 3, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/1:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75, 1, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area2D/2:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5, 0.75, 1.25, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Area2D/3:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.25, 0.5, 1.5, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Area2D/4:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 1.7333333, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a1ef0"]
+_data = {
+&"RESET": SubResource("Animation_kmbge"),
+&"blink": SubResource("Animation_1eu48")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydu44"]
+atlas = ExtResource("105_kp1nj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urye7"]
+atlas = ExtResource("105_kp1nj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lod4s"]
+atlas = ExtResource("105_kp1nj")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2bpj"]
+atlas = ExtResource("105_kp1nj")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1gyee"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydu44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urye7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lod4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2bpj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2bpj"]
+radius = 15.219255
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_61rdf"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jbopp"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pgyee"]
+normal = Vector2(-1, 0)
+
+[node name="Node2D2" type="Node2D" unique_id=1458119662]
+texture_filter = 1
+
+[node name="MainSoundSpawner" type="Node" parent="." unique_id=550833199]
+unique_name_in_owner = true
+script = ExtResource("16_t2066")
+metadata/_custom_type_script = "uid://cmh505seonhp1"
+
+[node name="GameManager" type="Node" parent="." unique_id=1924602490 node_paths=PackedStringArray("music", "tickSpawnDirectory", "HealthBar", "LoseTitle", "lemon_meter", "LemonCounter", "weaponButtonContainer", "SmallTutorialText", "weapon_container", "weapon_tutorial_text", "splat_directory", "pause_button", "pause_menu", "ShopSpawnLocation", "weapon_slots", "tutorial_display")]
+unique_name_in_owner = true
+process_mode = 3
+process_priority = 1
+script = ExtResource("4_ge0pv")
+roundChain = ExtResource("3_frpc2")
+music = NodePath("../DynamicMusic")
+tick_scenes = Dictionary[int, PackedScene]({
+0: ExtResource("5_j4cnm"),
+1: ExtResource("6_wcrc6"),
+2: ExtResource("7_gf2p4"),
+3: ExtResource("8_vscd4"),
+4: ExtResource("38_6dxic"),
+5: ExtResource("10_wtc3p"),
+6: ExtResource("9_1n87l")
+})
+normalTick = ExtResource("5_j4cnm")
+teleportTick = ExtResource("6_wcrc6")
+armoredTick = ExtResource("7_gf2p4")
+massiveTick = ExtResource("8_vscd4")
+goldenTick = ExtResource("26_qq2te")
+splitterTick = ExtResource("38_6dxic")
+speedTick = ExtResource("10_wtc3p")
+tickSpawnDirectory = NodePath("../Ticks_Only_SpawnLocation")
+HealthBar = NodePath("../UI/OverlayUI/Control/HealthbarContainer")
+LoseTitle = NodePath("../UI/OverlayUI/Control/Lose Stuff")
+lemon_meter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer")
+LemonCounter = NodePath("../UI/OverlayUI/Control/LemonMeterContainer/Label")
+LemonSounder = ExtResource("45_8ogd6")
+popper = ExtResource("11_xym2i")
+weaponButtonContainer = NodePath("../UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer")
+SmallTutorialText = NodePath("../UI/OverlayUI/Control/TutorialText")
+weapon_container = NodePath("../WeaponContainer")
+weapon_tutorial_text = NodePath("../UI/OverlayUI/Control/TutorialText")
+splat_directory = NodePath("../Splats")
+title_path = "res://Game Scenes/Title.tscn"
+challengeBalloon = ExtResource("78_bbus3")
+challengeIcons = Array[Texture2D]([null, ExtResource("13_n2ske"), ExtResource("14_t2066"), ExtResource("18_wl62n")])
+pause_button = NodePath("../UI/OverlayUI/Control/PauseButton")
+pause_menu = NodePath("../UI/OverlayUI/Control/PauseMenu")
+ShopObject = ExtResource("16_08p1n")
+ShopSpawnLocation = NodePath("../UI/OverlayUI/Control")
+weapon_slots = NodePath("../UI/OverlayUI/Control/WeaponSlots")
+mouse_cursor_textures = Dictionary[int, Texture2D]({
+0: ExtResource("9_jlhln"),
+1: ExtResource("10_0o04k")
+})
+cursor_hotspots = Dictionary[int, Vector2]({
+0: Vector2(0, 0),
+1: Vector2(0, 0)
+})
+tutorial_set = ExtResource("19_0s2yx")
+tutorial_display = NodePath("../UI/Tutorial")
+
+[node name="SpawnTimer" type="Timer" parent="GameManager" unique_id=1642151345]
+wait_time = 4.0
+autostart = true
+
+[node name="ChallengeTimer" type="Timer" parent="GameManager" unique_id=1298169255]
+process_mode = 1
+one_shot = true
+
+[node name="GoldenTickSound" type="AudioStreamPlayer" parent="GameManager" unique_id=698752007]
+stream = ExtResource("11_5g5wn")
+bus = &"Sound Effects"
+
+[node name="LemonSounder" parent="GameManager" unique_id=381493618 instance=ExtResource("45_8ogd6")]
+volume_db = 1.0
+autoplay = false
+bus = &"Sound Effects"
+amount = 0
+permanent = true
+
+[node name="LemonJuiceSounder" type="Node" parent="GameManager" unique_id=1316600594]
+script = ExtResource("21_pox36")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=449910141]
+stream = ExtResource("22_bbus3")
+bus = &"Sound Effects"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=300688898]
+stream = ExtResource("23_wtc3p")
+bus = &"Sound Effects"
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=1591243137]
+stream = ExtResource("24_7bn6q")
+bus = &"Sound Effects"
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=1873802325]
+stream = ExtResource("25_bbus3")
+bus = &"Sound Effects"
+
+[node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="GameManager/LemonJuiceSounder" unique_id=809735323]
+stream = ExtResource("26_wtc3p")
+bus = &"Sound Effects"
+
+[node name="DynamicMusic" type="AudioStreamPlayer" parent="." unique_id=1624691664]
+stream = SubResource("AudioStreamInteractive_w8pl3")
+autoplay = true
+bus = &"Music"
+script = ExtResource("19_jcssb")
+
+[node name="ResetMusicLevelTimer" type="Timer" parent="DynamicMusic" unique_id=383709962]
+wait_time = 2.0
+
+[node name="UI" type="Node" parent="." unique_id=786718463]
+process_mode = 3
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=957138032]
+layer = -128
+script = SubResource("GDScript_1n87l")
+
+[node name="TableTop" type="TextureRect" parent="UI/CanvasLayer" unique_id=784179091 groups=["TableTop"]]
+process_thread_group = 2
+process_thread_group_order = 1
+process_thread_messages = 1
+show_behind_parent = true
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_uq5ty")
+use_parent_material = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_kwq1v")
+stretch_mode = 1
+script = ExtResource("31_0p6ak")
+
+[node name="OverlayUI" type="CanvasLayer" parent="UI" unique_id=624072996]
+auto_translate_mode = 1
+
+[node name="Control" type="Control" parent="UI/OverlayUI" unique_id=461183488]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ShopNotification" type="Label" parent="UI/OverlayUI/Control" unique_id=1799854359]
+z_index = 1
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -35.0
+offset_right = -1.0
+offset_bottom = 5.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("32_v6dd8")
+text = "SHOP INCOMING!
+KILL TICKS:100"
+label_settings = SubResource("LabelSettings_vlbth")
+horizontal_alignment = 1
+justification_flags = 160
+script = SubResource("GDScript_v6dd8")
+
+[node name="LemonMeterContainer" type="Control" parent="UI/OverlayUI/Control" unique_id=585105122]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_bottom = 32.0
+grow_horizontal = 0
+pivot_offset = Vector2(40, 0)
+mouse_filter = 1
+script = ExtResource("42_7bn6q")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/LemonMeterContainer" unique_id=1690091470]
+libraries/ = SubResource("AnimationLibrary_wdo02")
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/LemonMeterContainer" unique_id=1326339488]
+z_index = 2
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -39.0
+offset_top = -6.0
+offset_right = -3.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("32_v6dd8")
+text = "100,000,000
+"
+label_settings = SubResource("LabelSettings_vlbth")
+justification_flags = 160
+
+[node name="LemonMeter" type="Sprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer" unique_id=741772846]
+texture_filter = 1
+position = Vector2(14, 17)
+texture = ExtResource("2_n5m4i")
+centered = false
+offset = Vector2(-21, -17)
+hframes = 6
+frame = 5
+
+[node name="LemonSplatF" type="AnimatedSprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer/LemonMeter" unique_id=1202007674]
+position = Vector2(6, 4)
+sprite_frames = SubResource("SpriteFrames_sqpcu")
+animation = &"splat"
+autoplay = "empty"
+frame = 7
+frame_progress = 1.0
+
+[node name="LemonSplatB" type="AnimatedSprite2D" parent="UI/OverlayUI/Control/LemonMeterContainer/LemonMeter" unique_id=1217155703]
+z_index = -1
+position = Vector2(-1, -2)
+sprite_frames = SubResource("SpriteFrames_kp1nj")
+animation = &"splat"
+autoplay = "empty"
+frame = 8
+frame_progress = 1.0
+
+[node name="HealthbarContainer" type="Control" parent="UI/OverlayUI/Control" unique_id=565724934]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 1
+script = ExtResource("39_qq7oh")
+
+[node name="Healthbar" type="Sprite2D" parent="UI/OverlayUI/Control/HealthbarContainer" unique_id=1754922283]
+z_index = 5
+texture_filter = 1
+texture = ExtResource("2_oy1tl")
+centered = false
+hframes = 5
+frame = 4
+region_rect = Rect2(0, 0, 32, 33)
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="UI/OverlayUI/Control/HealthbarContainer/Healthbar" unique_id=1402744739]
+position = Vector2(240, 0)
+stream = ExtResource("5_n0t46")
+bus = &"Sound Effects"
+
+[node name="Lose Stuff" type="Control" parent="UI/OverlayUI/Control" unique_id=1191436388]
+process_mode = 4
+visible = false
+z_index = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("45_ykpt2")
+
+[node name="LoseTitle" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff" unique_id=175987017]
+z_index = 2
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.5
+offset_top = -36.5
+offset_right = 184.5
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(184.5, 36.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 11.45
+texture = ExtResource("3_75ou1")
+stretch_mode = 5
+
+[node name="TickPopCounter" type="Label" parent="UI/OverlayUI/Control/Lose Stuff" unique_id=236650950]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -16.0
+offset_right = -23.0
+offset_bottom = -1.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "TICKS POPPED: 100"
+label_settings = SubResource("LabelSettings_hhpop")
+script = SubResource("GDScript_wkewg")
+
+[node name="PanelContainer" type="Panel" parent="UI/OverlayUI/Control/Lose Stuff" unique_id=1856183712]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 35.0
+offset_right = -8.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ykpt2")
+
+[node name="bricks" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer" unique_id=621591153]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 7.0
+offset_right = -10.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("50_wl62n")
+stretch_mode = 1
+
+[node name="clock" type="TextureRect" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer" unique_id=1958531229]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10.0
+offset_top = -2.0
+offset_right = 10.0
+offset_bottom = 18.0
+grow_horizontal = 2
+texture = ExtResource("51_wl62n")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer" unique_id=1059084797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 14.0
+offset_right = -19.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("50_w4pph")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer" unique_id=1389093796]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer" unique_id=693538196]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("50_w4pph")
+
+[node name="text" type="Control" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1315656234]
+custom_minimum_size = Vector2(0, 56.215)
+layout_mode = 2
+script = SubResource("GDScript_fa3vx")
+
+[node name="ticks_popped" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text" unique_id=1605048253]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 16.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1)
+pivot_offset = Vector2(502, 8)
+text = "Ticks Popped: 19085"
+horizontal_alignment = 1
+script = ExtResource("54_ghpr0")
+
+[node name="lemons used" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text" unique_id=1468023330]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 19.0
+offset_bottom = 35.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1)
+pivot_offset = Vector2(502, 8)
+text = "Lemons Used:45678"
+horizontal_alignment = 1
+script = ExtResource("54_ghpr0")
+
+[node name="grapefruits spent" type="Label" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/text" unique_id=282420236]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 35.0
+offset_bottom = 51.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1)
+pivot_offset = Vector2(502, 8)
+text = "Grapefruits Spent: 91011"
+horizontal_alignment = 1
+script = ExtResource("54_ghpr0")
+
+[node name="visible_after_count" type="VBoxContainer" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1842513826]
+visible = false
+layout_mode = 2
+
+[node name="restartButton" type="Button" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count" unique_id=1958354924]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 8
+text = "Restart"
+script = SubResource("GDScript_l6fnw")
+
+[node name="ExitButton" type="Button" parent="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count" unique_id=2113359213]
+layout_mode = 2
+text = "To Title"
+script = ExtResource("41_s1bra")
+scenePath = "res://Game Scenes/Title.tscn"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/Lose Stuff" unique_id=462696690]
+libraries/ = SubResource("AnimationLibrary_1n87l")
+autoplay = &"RESET"
+
+[node name="LoseMusic" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/Lose Stuff/AnimationPlayer" unique_id=1676082121]
+bus = &"Music"
+
+[node name="WeaponButtonContainerContainer" type="Control" parent="UI/OverlayUI/Control" unique_id=1707047708]
+process_mode = 4
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 160.0
+grow_horizontal = 0
+mouse_filter = 1
+script = ExtResource("39_0rgux")
+
+[node name="WeaponPress" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer" unique_id=1993495152]
+stream = ExtResource("42_heyhj")
+bus = &"Sound Effects"
+
+[node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer" unique_id=1023734460]
+stream = ExtResource("43_heyhj")
+pitch_scale = 1.08
+bus = &"Sound Effects"
+
+[node name="SelectionIndicator" type="Control" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer" unique_id=664890395]
+anchors_preset = 0
+
+[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/SelectionIndicator" unique_id=511008800]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.00625
+anchor_bottom = -0.00625
+offset_top = 19.25
+offset_right = 24.0
+offset_bottom = 35.25
+pivot_offset = Vector2(12, -3)
+texture = ExtResource("40_0p6ak")
+stretch_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer" unique_id=1897978782]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_right = 127.0
+offset_bottom = 30.0
+grow_horizontal = 0
+
+[node name="PopperButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=833926030]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_gvwq7")
+texture_pressed = SubResource("AtlasTexture_ydtxe")
+texture_hover = SubResource("AtlasTexture_rnvcr")
+texture_focused = SubResource("AtlasTexture_tqbqk")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("11_xym2i")
+
+[node name="HammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=1142933562]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_k4xht")
+texture_pressed = SubResource("AtlasTexture_t1gdd")
+texture_hover = SubResource("AtlasTexture_6xn8s")
+texture_disabled = SubResource("AtlasTexture_fukmu")
+texture_focused = SubResource("AtlasTexture_tgixf")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("20_ott56")
+lemonRequirement = 2
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" unique_id=1352022135]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 24.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("2_6x8gx")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RubberHammerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=718906280]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_xj4y1")
+texture_pressed = SubResource("AtlasTexture_5g5wn")
+texture_hover = SubResource("AtlasTexture_vwsrq")
+texture_disabled = SubResource("AtlasTexture_e6q63")
+texture_focused = SubResource("AtlasTexture_adnfy")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("23_evrdk")
+tutorial_text = "Hold down the button to bounce higher and higher!"
+lemonRequirement = 3
+lemonsForPreview = 2
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" unique_id=2103881225]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.5
+offset_top = -11.5
+offset_right = 11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6x8gx")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlamethrowerButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=287895921]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_34n1y")
+texture_pressed = SubResource("AtlasTexture_gdrl7")
+texture_hover = SubResource("AtlasTexture_7s5by")
+texture_disabled = SubResource("AtlasTexture_aecfy")
+texture_focused = SubResource("AtlasTexture_lfig5")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("12_gmf7o")
+tutorial_text = "Hold down the button to charge up a flame attack"
+lemonRequirement = 18
+lemonsForPreview = 4
+increaseMultiplier = 1.2
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton" unique_id=622206241]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.5
+offset_top = -11.5
+offset_right = 11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6x8gx")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LaserCannonButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=66734573 node_paths=PackedStringArray("one_shot_label_to_remove", "one_shot_removal_particle")]
+texture_filter = 1
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_go6qq")
+texture_pressed = SubResource("AtlasTexture_prens")
+texture_hover = SubResource("AtlasTexture_1siwd")
+texture_disabled = SubResource("AtlasTexture_jbaa4")
+texture_focused = SubResource("AtlasTexture_ngtex")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("24_rri1o")
+tutorial_text = "The more you charge, the more the laser bounces"
+lemonRequirement = 14
+one_shot = true
+isDisabled = true
+remove_one_shot_on_upgrade = true
+remove_one_shot_upgrade_ID = 3
+one_shot_label_to_remove = NodePath("TextureRect")
+one_shot_removal_particle = NodePath("RemoveLabel")
+
+[node name="TextureRect" type="TextureRect" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" unique_id=1172031589]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 20.0
+offset_right = 7.0
+offset_bottom = 28.0
+texture = ExtResource("37_t1gdd")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" unique_id=111570197]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.5
+offset_top = -11.5
+offset_right = 11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6x8gx")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" unique_id=279878687]
+position = Vector2(12, 16)
+amount = 3
+texture = ExtResource("39_jcssb")
+lifetime = 1.9
+emission_shape = 1
+emission_sphere_radius = 23.12
+spread = 56.11
+gravity = Vector2(0, -10)
+scale_amount_curve = SubResource("Curve_w8pl3")
+
+[node name="RemoveLabel" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" unique_id=469706916]
+position = Vector2(24, 23)
+emitting = false
+amount = 1
+texture = ExtResource("37_t1gdd")
+lifetime = 2.0
+one_shot = true
+direction = Vector2(0, 10)
+spread = 0.0
+gravity = Vector2(119.98, -245)
+initial_velocity_min = 191.78
+initial_velocity_max = 191.78
+linear_accel_max = 0.65
+angle_max = 560.8
+angle_curve = SubResource("Curve_v6dd8")
+
+[node name="FusionGunButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=1442632773]
+texture_filter = 1
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_myk64")
+texture_pressed = SubResource("AtlasTexture_it21r")
+texture_hover = SubResource("AtlasTexture_2lr23")
+texture_disabled = SubResource("AtlasTexture_8ogd6")
+texture_focused = SubResource("AtlasTexture_nd3ak")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("26_bm88s")
+tutorial_text = "Hold down the button to randomly zap ticks and turn them into lemons."
+lemonRequirement = 2
+isDisabled = true
+removed_from_game = true
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton" unique_id=1223985151]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.5
+offset_top = -11.5
+offset_right = 11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6x8gx")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton" unique_id=1012505811]
+position = Vector2(12, 16)
+amount = 3
+texture = ExtResource("39_jcssb")
+lifetime = 1.9
+emission_shape = 1
+emission_sphere_radius = 23.12
+spread = 56.11
+gravity = Vector2(0, -10)
+scale_amount_curve = SubResource("Curve_w8pl3")
+
+[node name="AeroNeedleButton" type="TextureButton" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer" unique_id=2104650100]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_jcssb")
+texture_pressed = SubResource("AtlasTexture_w8pl3")
+texture_hover = SubResource("AtlasTexture_o41y2")
+texture_disabled = SubResource("AtlasTexture_qhaem")
+texture_focused = SubResource("AtlasTexture_vvg2f")
+texture_click_mask = ExtResource("7_n3f7v")
+script = ExtResource("8_3tfum")
+weapon = ExtResource("41_fukmu")
+tutorial_text = "Instantly attack, but don't miss! It will break."
+isDisabled = true
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" unique_id=908027872]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.5
+offset_top = -11.5
+offset_right = 11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6x8gx")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" unique_id=1193176627]
+position = Vector2(12, 16)
+amount = 3
+texture = ExtResource("39_jcssb")
+lifetime = 1.9
+emission_shape = 1
+emission_sphere_radius = 23.12
+spread = 56.11
+gravity = Vector2(0, -10)
+scale_amount_curve = SubResource("Curve_w8pl3")
+
+[node name="TutorialText" type="Label" parent="UI/OverlayUI/Control" unique_id=966401551]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 37.0
+offset_bottom = 60.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_2addk")
+autowrap_mode = 2
+visible_characters_behavior = 1
+script = ExtResource("75_7uyc5")
+
+[node name="click" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/TutorialText" unique_id=882547702]
+stream = ExtResource("76_2addk")
+bus = &"Sound Effects"
+
+[node name="WeaponSlots" type="Control" parent="UI/OverlayUI/Control" unique_id=139169796]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -79.0
+offset_top = 1.0
+offset_right = -43.0
+offset_bottom = 33.0
+grow_horizontal = 0
+script = ExtResource("78_gb4ud")
+weapon_slot_object = ExtResource("79_fa3vx")
+
+[node name="Slot Levels" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots" unique_id=703747349]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -17.0
+offset_right = 68.0
+offset_bottom = 17.0
+grow_vertical = 2
+theme_override_constants/separation = 3
+alignment = 2
+
+[node name="Level1" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels" unique_id=1165023451]
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="DefaultSlot" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels/Level1" unique_id=1950996707 instance=ExtResource("79_fa3vx")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Level2" type="HBoxContainer" parent="UI/OverlayUI/Control/WeaponSlots/Slot Levels" unique_id=2120434892]
+layout_direction = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="SelectionIndicator" type="TextureRect" parent="UI/OverlayUI/Control/WeaponSlots" unique_id=1745813537]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 36.0
+offset_bottom = 33.0
+pivot_offset = Vector2(16, 16)
+mouse_filter = 2
+texture = ExtResource("40_0p6ak")
+
+[node name="WeaponSelectSound" type="AudioStreamPlayer" parent="UI/OverlayUI/Control/WeaponSlots" unique_id=234718377]
+stream = ExtResource("43_heyhj")
+
+[node name="ChallengeAlert" type="Control" parent="UI/OverlayUI/Control" unique_id=617332373]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("47_vvg2f")
+
+[node name="Splat" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeAlert" unique_id=1927637553]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.5
+offset_top = -60.0
+offset_right = 115.5
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(115.5, 60)
+mouse_filter = 2
+texture = ExtResource("48_71nsh")
+
+[node name="Label" type="Label" parent="UI/OverlayUI/Control/ChallengeAlert" unique_id=256620028]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.7788
+offset_top = -13.8002
+offset_right = 64.2212
+offset_bottom = 2.19985
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.261799
+scale = Vector2(3.21242, 3.21242)
+pivot_offset = Vector2(66.5, 7.99999)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("FontVariation_wlaby")
+text = "CHALLENGE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeAlert" unique_id=826355922]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 44.0
+pivot_offset = Vector2(24, 21.9999)
+mouse_filter = 2
+texture = ExtResource("49_wlaby")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/ChallengeAlert" unique_id=2033583114]
+libraries/ = SubResource("AnimationLibrary_unlah")
+autoplay = &"pop_in"
+
+[node name="ChallengeDisplay" type="Control" parent="UI/OverlayUI/Control" unique_id=1302634099]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -51.0
+offset_right = 57.0
+offset_bottom = -7.0
+grow_vertical = 0
+scale = Vector2(0.95, 0.95)
+
+[node name="Icon" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeDisplay" unique_id=270059801]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 68.0
+offset_bottom = 44.0
+pivot_offset = Vector2(23.8976, 21.5366)
+texture = ExtResource("49_wlaby")
+
+[node name="Exclamation" type="TextureRect" parent="UI/OverlayUI/Control/ChallengeDisplay" unique_id=343450305]
+layout_mode = 0
+offset_left = 14.7368
+offset_top = 16.8421
+offset_right = 31.736801
+offset_bottom = 41.842102
+pivot_offset = Vector2(8.42305, 12.3849)
+texture = ExtResource("51_wlaby")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/OverlayUI/Control/ChallengeDisplay" unique_id=866137384]
+libraries/ = SubResource("AnimationLibrary_l0yc8")
+autoplay = &"appear"
+next/appear = &"inbetween"
+
+[node name="PauseButton" type="TextureButton" parent="UI/OverlayUI/Control" unique_id=375231330 node_paths=PackedStringArray("pause_menu")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -27.0
+offset_right = 28.0
+offset_bottom = -3.0
+grow_vertical = 0
+texture_normal = SubResource("AtlasTexture_wdo02")
+texture_pressed = SubResource("AtlasTexture_0s2yx")
+texture_focused = SubResource("AtlasTexture_2addk")
+script = SubResource("GDScript_wdo02")
+pause_menu = NodePath("../PauseMenu")
+
+[node name="PauseMenu" type="Panel" parent="UI/OverlayUI/Control" unique_id=1082397253]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -83.0
+offset_right = 90.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("80_wdo02")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/OverlayUI/Control/PauseMenu" unique_id=565490822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 15.0
+offset_right = -9.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="_Pause Menu_" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=540283577]
+layout_mode = 2
+text = "~Pause Menu~"
+label_settings = SubResource("LabelSettings_wdo02")
+horizontal_alignment = 1
+
+[node name="Save and Quit To Title" type="Button" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=1227633363]
+layout_mode = 2
+text = "To Title"
+
+[node name="Music Volume" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=1020772791]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=1861787274]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = SubResource("GDScript_2addk")
+
+[node name="Music Volume2" type="Label" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=898090973]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="MusicSlider2" type="HSlider" parent="UI/OverlayUI/Control/PauseMenu/VBoxContainer" unique_id=156135548]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = SubResource("GDScript_wl62n")
+
+[node name="Tutorial" type="CanvasLayer" parent="UI" unique_id=969959944 node_paths=PackedStringArray("icon", "label")]
+process_mode = 3
+visible = false
+script = ExtResource("81_x85fe")
+icon = NodePath("ColorRect/Tutorial Icons/Tutorial Icon")
+label = NodePath("ColorRect/Tutorial Icons/Label")
+metadata/_custom_type_script = "uid://crepe4ld8j6dt"
+
+[node name="ColorRect" type="ColorRect" parent="UI/Tutorial" unique_id=2070151231]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.56078434)
+
+[node name="Tutorial Icons" type="VBoxContainer" parent="UI/Tutorial/ColorRect" unique_id=917056299]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Tutorial Icon" type="TextureRect" parent="UI/Tutorial/ColorRect/Tutorial Icons" unique_id=1314703053]
+layout_mode = 2
+texture = ExtResource("2_n5m4i")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/Tutorial/ColorRect/Tutorial Icons" unique_id=1549483650]
+layout_mode = 2
+text = "EVERY TIME YOU USE THE POPPER,
+YOU LOSE SOME OF THE JUICE IN THE LEMON IN THE TOP-RIGHT. EVERY TIME YOU POP A TICK, YOU GAIN SOME JUICE IN THE LEMON. IF YOU POP TWO OR MORE TICKS IN ONE SHOT, YOU GAIN MORE JUICE THAN YOU LOST. TRY TO GO FOR COMBOS, AND FILL UP THE LEMON!"
+label_settings = SubResource("LabelSettings_0s2yx")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Escape to unpause" type="Button" parent="UI/Tutorial/ColorRect/Tutorial Icons" unique_id=262485316]
+custom_minimum_size = Vector2(0, 18.645)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.41568628, 0.4509804, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("32_v6dd8")
+theme_override_font_sizes/font_size = 8
+text = "<PRESS ESCAPE TO UNPAUSE>"
+flat = true
+autowrap_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2076222981]
+script = ExtResource("28_vju87")
+
+[node name="Splats" type="Node2D" parent="." unique_id=1566418385]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1908669429]
+position = Vector2(-88, 29)
+
+[node name="SpiralEyes" type="Node2D" parent="." unique_id=1025177298]
+position = Vector2(-3, -127)
+script = ExtResource("91_fa3vx")
+
+[node name="body" type="Sprite2D" parent="SpiralEyes" unique_id=36387648]
+texture = ExtResource("92_44odb")
+
+[node name="Legs" type="Node2D" parent="SpiralEyes" unique_id=2035833978]
+
+[node name="Leg R1" type="Node2D" parent="SpiralEyes/Legs" unique_id=607364316]
+position = Vector2(-72, 60)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(-100.11128, -36.36382)
+leg_segment_length = 50.0
+normal = 2.335
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg R1" unique_id=2036220710 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -48.062134, -13.785188, -25.111282, 30.63618)
+
+[node name="Leg R2" type="Node2D" parent="SpiralEyes/Legs" unique_id=1566606424]
+position = Vector2(-92, 24)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(-143.42586, -112.552666)
+leg_segment_length = 50.0
+normal = 2.89
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg R2" unique_id=50730618 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -15.79715, -47.438908, -48.425858, -9.552666)
+
+[node name="Leg R3" type="Node2D" parent="SpiralEyes/Legs" unique_id=672121519]
+position = Vector2(-88, -36)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(-157.29552, -127.88845)
+leg_segment_length = 50.0
+normal = 3.52
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg R3" unique_id=795802743 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -48.621326, -11.660477, -66.29552, 35.11155)
+
+[node name="Leg R4" type="Node2D" parent="SpiralEyes/Legs" unique_id=19908314]
+position = Vector2(-56, -76)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(-91.68218, -253.84012)
+leg_segment_length = 50.0
+normal = 4.0
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg R4" unique_id=1086525004 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 17.16707, -46.960533, -32.682182, -50.84012)
+
+[node name="Leg L1" type="Node2D" parent="SpiralEyes/Legs" unique_id=1746785102]
+position = Vector2(72, 60)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(101.58341, -28.889229)
+leg_segment_length = 50.0
+normal = 0.807
+flip_direction = true
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg L1" unique_id=1349015267 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 49.172886, -9.056904, 32.583412, 38.11077)
+
+[node name="Leg L2" type="Node2D" parent="SpiralEyes/Legs" unique_id=1593962034]
+position = Vector2(92, 24)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(137.42078, -108.532936)
+leg_segment_length = 50.0
+normal = 0.252
+flip_direction = true
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg L2" unique_id=348546723 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 19.253698, -46.144287, 48.420776, -5.532936)
+
+[node name="Leg L3" type="Node2D" parent="SpiralEyes/Legs" unique_id=1650298339]
+position = Vector2(88, -36)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(131.47023, -196.45313)
+leg_segment_length = 50.0
+normal = -0.378
+flip_direction = true
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg L3" unique_id=1968411996 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -0.71419054, -49.994896, 46.47023, -33.453125)
+
+[node name="Leg L4" type="Node2D" parent="SpiralEyes/Legs" unique_id=612533021]
+position = Vector2(56, -76)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(94.184425, -243.28731)
+leg_segment_length = 50.0
+normal = -0.858
+flip_direction = true
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg L4" unique_id=133542893 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -7.9858937, -49.358135, 41.184425, -40.287308)
+
+[node name="face" type="Sprite2D" parent="SpiralEyes" unique_id=988643995]
+position = Vector2(0, 81)
+texture = ExtResource("93_dpbfv")
+
+[node name="RightEye" type="Sprite2D" parent="SpiralEyes/face" unique_id=950991197]
+position = Vector2(-47, -14)
+texture = ExtResource("101_8bycb")
+hframes = 5
+frame = 4
+script = ExtResource("95_kmbge")
+
+[node name="Pop Sound" type="AudioStreamPlayer2D" parent="SpiralEyes/face/RightEye" unique_id=1866405704]
+stream = ExtResource("96_1eu48")
+
+[node name="Area2D" type="Area2D" parent="SpiralEyes/face/RightEye" unique_id=928149317]
+visible = false
+collision_mask = 0
+
+[node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/Area2D" unique_id=1546792728]
+polygon = PackedVector2Array(-17, -1, -7, -3, 7, -3, 17, -1, 17, 1, 7, 3, -7, 3, -17, 1)
+disabled = true
+
+[node name="2" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/Area2D" unique_id=1204685143]
+polygon = PackedVector2Array(-19, -2, -12, -8, 0, -12, 12, -8, 19, -2, 19, 2, 12, 8, 0, 12, -12, 8, -19, 2)
+disabled = true
+
+[node name="3" type="CollisionPolygon2D" parent="SpiralEyes/face/RightEye/Area2D" unique_id=599378604]
+polygon = PackedVector2Array(-20, -2, -16, -9, -13, -12, -2, -17, 2, -17, 13, -12, 17, -8, 20, -2, 20, 2, 17, 8, 13, 12, 2, 17, -2, 17, -13, 12, -17, 8, -20, 2)
+disabled = true
+
+[node name="4" type="CollisionShape2D" parent="SpiralEyes/face/RightEye/Area2D" unique_id=1804918028]
+shape = SubResource("CircleShape2D_8bycb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpiralEyes/face/RightEye" unique_id=1042605131]
+libraries/ = SubResource("AnimationLibrary_a1ef0")
+
+[node name="base" type="Sprite2D" parent="SpiralEyes/face/RightEye" unique_id=254975121]
+show_behind_parent = true
+texture = ExtResource("94_rxrqd")
+script = ExtResource("94_gb4ud")
+
+[node name="clip" type="Sprite2D" parent="SpiralEyes/face/RightEye/base" unique_id=974970589]
+clip_children = 1
+texture = ExtResource("95_iccpk")
+
+[node name="iris" type="Sprite2D" parent="SpiralEyes/face/RightEye/base/clip" unique_id=932676540]
+position = Vector2(1, 0)
+texture = ExtResource("96_sqpcu")
+script = ExtResource("97_4gatk")
+
+[node name="spirals" type="Sprite2D" parent="SpiralEyes/face/RightEye/base/clip/iris" unique_id=823735919]
+show_behind_parent = true
+texture = ExtResource("98_7pkrr")
+script = ExtResource("99_dk8us")
+
+[node name="LeftEye" type="Sprite2D" parent="SpiralEyes/face" unique_id=2094586263]
+position = Vector2(47, -14)
+texture = ExtResource("101_8bycb")
+hframes = 5
+frame = 4
+script = ExtResource("95_kmbge")
+
+[node name="Pop Sound" type="AudioStreamPlayer2D" parent="SpiralEyes/face/LeftEye" unique_id=1034875678]
+stream = ExtResource("96_1eu48")
+
+[node name="Area2D" type="Area2D" parent="SpiralEyes/face/LeftEye" unique_id=242741148]
+visible = false
+
+[node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=1311428106]
+polygon = PackedVector2Array(-17, -1, -7, -3, 7, -3, 17, -1, 17, 1, 7, 3, -7, 3, -17, 1)
+disabled = true
+
+[node name="2" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=611379526]
+polygon = PackedVector2Array(-19, -2, -12, -8, 0, -12, 12, -8, 19, -2, 19, 2, 12, 8, 0, 12, -12, 8, -19, 2)
+disabled = true
+
+[node name="3" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=1098098632]
+polygon = PackedVector2Array(-20, -2, -16, -9, -13, -12, -2, -17, 2, -17, 13, -12, 17, -8, 20, -2, 20, 2, 17, 8, 13, 12, 2, 17, -2, 17, -13, 12, -17, 8, -20, 2)
+disabled = true
+
+[node name="4" type="CollisionShape2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=1924041270]
+shape = SubResource("CircleShape2D_8bycb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpiralEyes/face/LeftEye" unique_id=1978920768]
+libraries/ = SubResource("AnimationLibrary_a1ef0")
+
+[node name="base" type="Sprite2D" parent="SpiralEyes/face/LeftEye" unique_id=810328211]
+show_behind_parent = true
+texture = ExtResource("94_rxrqd")
+script = ExtResource("94_gb4ud")
+
+[node name="clip" type="Sprite2D" parent="SpiralEyes/face/LeftEye/base" unique_id=687221729]
+clip_children = 1
+texture = ExtResource("95_iccpk")
+
+[node name="iris" type="Sprite2D" parent="SpiralEyes/face/LeftEye/base/clip" unique_id=1811472912]
+position = Vector2(1, 0)
+texture = ExtResource("96_sqpcu")
+script = ExtResource("97_4gatk")
+
+[node name="spirals" type="Sprite2D" parent="SpiralEyes/face/LeftEye/base/clip/iris" unique_id=1249848496]
+show_behind_parent = true
+texture = ExtResource("98_7pkrr")
+script = ExtResource("99_dk8us")
+
+[node name="LeftAntenna" type="Node2D" parent="SpiralEyes/face" unique_id=1975155772]
+position = Vector2(26, -29)
+script = ExtResource("104_e6h4w")
+offset_angle_radians = 0.8
+
+[node name="Line2D" type="Line2D" parent="SpiralEyes/face/LeftAntenna" unique_id=276269458]
+points = PackedVector2Array(0, 0, -5, -12, -7, -46, 15, -60)
+width = 5.0
+default_color = Color(0, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="AntennaBall" type="AnimatedSprite2D" parent="SpiralEyes/face/LeftAntenna" unique_id=1357014522]
+position = Vector2(18, -65)
+sprite_frames = SubResource("SpriteFrames_1gyee")
+autoplay = "default"
+frame_progress = 0.0907932
+
+[node name="RightAntenna" type="Node2D" parent="SpiralEyes/face" unique_id=1060168994]
+position = Vector2(-26, -29)
+script = ExtResource("104_e6h4w")
+flip_direction = true
+offset_angle_radians = -0.8
+
+[node name="Line2D" type="Line2D" parent="SpiralEyes/face/RightAntenna" unique_id=1019638176]
+points = PackedVector2Array(0, 0, -5, -12, -7, -46, 15, -60)
+width = 5.0
+default_color = Color(0, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="AntennaBall" type="AnimatedSprite2D" parent="SpiralEyes/face/RightAntenna" unique_id=410196455]
+position = Vector2(18, -65)
+sprite_frames = SubResource("SpriteFrames_1gyee")
+autoplay = "default"
+frame_progress = 0.04491604
+
+[node name="LimeRope" type="Node2D" parent="." unique_id=1379759331]
+script = ExtResource("108_kp1nj")
+lime_velocity = Vector2(-42.752636, 47.132122)
+
+[node name="Line2D" type="Line2D" parent="LimeRope" unique_id=2016536325]
+texture_repeat = 2
+points = PackedVector2Array(-53.6081, -119.76755, -48.13726, -121.17676, -46.280247, -121.91939, -44.546032, -122.915634, -42.98198, -124.162125, -41.634853, -125.64038, -40.544876, -127.31727, -39.740112, -129.14821, -39.232815, -131.0828, -39.018837, -133.07132, -39.080067, -135.07039, -39.388954, -137.04639, -39.91354, -138.97636, -40.621742, -140.84677, -41.484188, -142.65126, -42.475582, -144.38824, -43.574997, -146.05896, -44.76553, -147.66602, -46.033726, -149.21252, -47.36892, -150.70157, -48.762638, -152.13599, -50.208115, -153.51823, -51.699886, -154.85039, -53.233494, -156.13416, -54.805244, -157.37093, -56.412033, -158.56183, -58.05122, -159.70772, -59.720543, -160.80925, -61.41803, -161.86685, -63.141968, -162.88078, -64.89085, -163.85104, -66.663345, -164.77747, -68.45829, -165.6596, -70.27466, -166.49675, -72.11152, -167.28792, -73.96803, -168.0318, -75.84341, -168.72676, -77.73687, -169.3708, -79.64763, -169.96158, -81.57481, -170.49637, -83.517395, -170.97214, -85.47419, -171.3856, -87.44373, -171.7333, -89.424255, -172.01173, -91.413635, -172.21753, -93.40939, -172.34775, -95.40871, -172.40009, -97.40852, -172.37329, -99.40572, -172.26752, -101.397354, -172.08472)
+width = 8.0
+texture = ExtResource("109_ydu44")
+texture_mode = 1
+
+[node name="lime" type="Sprite2D" parent="LimeRope" unique_id=2086634757 groups=["Boss Target"]]
+position = Vector2(-101.397354, -172.08472)
+rotation = -1.1243715
+texture = ExtResource("2_oy1tl")
+hframes = 5
+frame = 4
+script = ExtResource("110_lod4s")
+
+[node name="Area2D" type="Area2D" parent="LimeRope/lime" unique_id=1536104462]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimeRope/lime/Area2D" unique_id=2034176464]
+shape = SubResource("CircleShape2D_g2bpj")
+
+[node name="rope_end" type="Sprite2D" parent="LimeRope" unique_id=159128341]
+position = Vector2(-53.6081, -119.76755)
+texture = ExtResource("110_urye7")
+
+[node name="Ticks_Only_SpawnLocation" type="Node2D" parent="." unique_id=704336343]
+
+[node name="Tick" parent="Ticks_Only_SpawnLocation" unique_id=1781460523 instance=ExtResource("5_j4cnm")]
+roundID = -1
+
+[node name="WeaponContainer" type="Node2D" parent="." unique_id=1841739566]
+
+[node name="Popper" parent="WeaponContainer" unique_id=1149400415 instance=ExtResource("11_xym2i")]
+
+[node name="LaserBoundaries" type="Area2D" parent="." unique_id=1689035704]
+collision_layer = 2
+collision_mask = 2
+
+[node name="TopBoundary" type="CollisionShape2D" parent="LaserBoundaries" unique_id=1027153424]
+position = Vector2(0, -96)
+shape = SubResource("WorldBoundaryShape2D_fygvp")
+
+[node name="BottomBoundary" type="CollisionShape2D" parent="LaserBoundaries" unique_id=1154645215]
+position = Vector2(-4, 100)
+shape = SubResource("WorldBoundaryShape2D_61rdf")
+
+[node name="LeftBoundary" type="CollisionShape2D" parent="LaserBoundaries" unique_id=715872578]
+position = Vector2(-144, 0)
+shape = SubResource("WorldBoundaryShape2D_jbopp")
+
+[node name="Right Boundary" type="CollisionShape2D" parent="LaserBoundaries" unique_id=1781947874]
+position = Vector2(144, 0)
+shape = SubResource("WorldBoundaryShape2D_pgyee")
+
+[connection signal="timeout" from="GameManager/SpawnTimer" to="GameManager" method="_spawnTick"]
+[connection signal="timeout" from="GameManager/ChallengeTimer" to="GameManager" method="_on_challenge_timer_timeout"]
+[connection signal="onPlayed" from="GameManager/LemonSounder" to="GameManager" method="_on_lemon_sounder_started_sound"]
+[connection signal="finished" from="DynamicMusic" to="DynamicMusic" method="AfterResolve"]
+[connection signal="timeout" from="DynamicMusic/ResetMusicLevelTimer" to="DynamicMusic" method="AfterResolve"]
+[connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count/restartButton" to="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count/restartButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count/ExitButton" to="UI/OverlayUI/Control/Lose Stuff/PanelContainer/ScrollContainer/MarginContainer/VBoxContainer/visible_after_count/ExitButton" method="switch_to_scene"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/PopperButton" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" to="GameManager" method="_on_hammer_button_pressed"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/HammerButton" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/RubberHammerButton" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FlamethrowerButton" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/LaserCannonButton" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/FusionGunButton" method="_switchWeapon"]
+[connection signal="pressed" from="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" to="UI/OverlayUI/Control/WeaponButtonContainerContainer/HBoxContainer/AeroNeedleButton" method="_switchWeapon"]
+[connection signal="animation_finished" from="UI/OverlayUI/Control/ChallengeAlert/AnimationPlayer" to="UI/OverlayUI/Control/ChallengeAlert" method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="UI/OverlayUI/Control/PauseButton" to="UI/OverlayUI/Control/PauseButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/Save and Quit To Title" to="GameManager" method="exit"]
+[connection signal="drag_ended" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider" to="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider" method="_on_drag_ended"]
+[connection signal="drag_ended" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider2" to="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
+[connection signal="pressed" from="UI/Tutorial/ColorRect/Tutorial Icons/Escape to unpause" to="GameManager" method="unpause"]
+[connection signal="on_pop_signal" from="LimeRope/lime" to="LimeRope" method="_on_lime_on_pop_signal"]

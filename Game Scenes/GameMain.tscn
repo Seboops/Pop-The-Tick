@@ -105,6 +105,12 @@
 [ext_resource type="Script" uid="uid://dre64m6q4bhhh" path="res://Game Scenes/spiral_eyes_spirals.gd" id="99_dk8us"]
 [ext_resource type="Texture2D" uid="uid://vn2o4s8ql5hv" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_eyelid.png" id="101_8bycb"]
 [ext_resource type="PackedScene" uid="uid://bunj7g3pu6ej1" path="res://objects/spiral_eyes_leg_line.tscn" id="102_dk8us"]
+[ext_resource type="Script" uid="uid://c8a6kplgdi27b" path="res://Game Scenes/spiral_eyes_antenna.gd" id="104_e6h4w"]
+[ext_resource type="Texture2D" uid="uid://cfp2bpvpvbeqn" path="res://Sprites/Ticks/bosses/spiral_eyes/spiral_eyes_antenna_ball.png" id="105_kp1nj"]
+[ext_resource type="Script" uid="uid://c553r55gar0ws" path="res://Game Scenes/lime_rope.gd" id="108_kp1nj"]
+[ext_resource type="Texture2D" uid="uid://ccm88i6hon78a" path="res://Sprites/lime_rope.png" id="109_ydu44"]
+[ext_resource type="Script" uid="uid://dnwf1osu1nl01" path="res://Game Scenes/pop_relay.gd" id="110_lod4s"]
+[ext_resource type="Texture2D" uid="uid://discmpfdyy7a2" path="res://Sprites/rope_end.png" id="110_urye7"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_w8pl3"]
 clip_count = 5
@@ -1433,7 +1439,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_1eu48"]
 resource_name = "blink"
-length = 3.0
+length = 2.0
 step = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1501,6 +1507,45 @@ _data = {
 &"RESET": SubResource("Animation_kmbge"),
 &"blink": SubResource("Animation_1eu48")
 }
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydu44"]
+atlas = ExtResource("105_kp1nj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urye7"]
+atlas = ExtResource("105_kp1nj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lod4s"]
+atlas = ExtResource("105_kp1nj")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2bpj"]
+atlas = ExtResource("105_kp1nj")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1gyee"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydu44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urye7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lod4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2bpj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2bpj"]
+radius = 15.219255
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fygvp"]
 normal = Vector2(0, 1)
@@ -2606,11 +2651,97 @@ script = ExtResource("28_vju87")
 position = Vector2(-88, 29)
 
 [node name="SpiralEyes" type="Node2D" parent="." unique_id=1025177298]
-position = Vector2(156, -20)
+position = Vector2(-3, -127)
 script = ExtResource("91_fa3vx")
 
 [node name="body" type="Sprite2D" parent="SpiralEyes" unique_id=36387648]
 texture = ExtResource("92_44odb")
+
+[node name="Legs" type="Node2D" parent="SpiralEyes" unique_id=2035833978]
+
+[node name="Leg R1" type="Node2D" parent="SpiralEyes/Legs" unique_id=607364316]
+position = Vector2(-72, 60)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(-100.11128, -36.36382)
+leg_segment_length = 50.0
+normal = 2.335
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg R1" unique_id=2036220710 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -48.062134, -13.785188, -25.111282, 30.63618)
+
+[node name="Leg R2" type="Node2D" parent="SpiralEyes/Legs" unique_id=1566606424]
+position = Vector2(-92, 24)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(-143.42586, -112.552666)
+leg_segment_length = 50.0
+normal = 2.89
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg R2" unique_id=50730618 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -15.79715, -47.438908, -48.425858, -9.552666)
+
+[node name="Leg R3" type="Node2D" parent="SpiralEyes/Legs" unique_id=672121519]
+position = Vector2(-88, -36)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(-157.29552, -127.88845)
+leg_segment_length = 50.0
+normal = 3.52
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg R3" unique_id=795802743 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -48.621326, -11.660477, -66.29552, 35.11155)
+
+[node name="Leg R4" type="Node2D" parent="SpiralEyes/Legs" unique_id=19908314]
+position = Vector2(-56, -76)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(-91.68218, -253.84012)
+leg_segment_length = 50.0
+normal = 4.0
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg R4" unique_id=1086525004 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 17.16707, -46.960533, -32.682182, -50.84012)
+
+[node name="Leg L1" type="Node2D" parent="SpiralEyes/Legs" unique_id=1746785102]
+position = Vector2(72, 60)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(101.58341, -28.889229)
+leg_segment_length = 50.0
+normal = 0.807
+flip_direction = true
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg L1" unique_id=1349015267 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 49.172886, -9.056904, 32.583412, 38.11077)
+
+[node name="Leg L2" type="Node2D" parent="SpiralEyes/Legs" unique_id=1593962034]
+position = Vector2(92, 24)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(137.42078, -108.532936)
+leg_segment_length = 50.0
+normal = 0.252
+flip_direction = true
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg L2" unique_id=348546723 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, 19.253698, -46.144287, 48.420776, -5.532936)
+
+[node name="Leg L3" type="Node2D" parent="SpiralEyes/Legs" unique_id=1650298339]
+position = Vector2(88, -36)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(131.47023, -196.45313)
+leg_segment_length = 50.0
+normal = -0.378
+flip_direction = true
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg L3" unique_id=1968411996 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -0.71419054, -49.994896, 46.47023, -33.453125)
+
+[node name="Leg L4" type="Node2D" parent="SpiralEyes/Legs" unique_id=612533021]
+position = Vector2(56, -76)
+script = ExtResource("93_gb4ud")
+global_target_position = Vector2(94.184425, -243.28731)
+leg_segment_length = 50.0
+normal = -0.858
+flip_direction = true
+
+[node name="Line2D" parent="SpiralEyes/Legs/Leg L4" unique_id=133542893 instance=ExtResource("102_dk8us")]
+points = PackedVector2Array(0, 0, -7.9858937, -49.358135, 41.184425, -40.287308)
 
 [node name="face" type="Sprite2D" parent="SpiralEyes" unique_id=988643995]
 position = Vector2(0, 81)
@@ -2678,6 +2809,7 @@ script = ExtResource("95_kmbge")
 stream = ExtResource("96_1eu48")
 
 [node name="Area2D" type="Area2D" parent="SpiralEyes/face/LeftEye" unique_id=242741148]
+visible = false
 
 [node name="1" type="CollisionPolygon2D" parent="SpiralEyes/face/LeftEye/Area2D" unique_id=1311428106]
 polygon = PackedVector2Array(-17, -1, -7, -3, 7, -3, 17, -1, 17, 1, 7, 3, -7, 3, -17, 1)
@@ -2716,89 +2848,72 @@ show_behind_parent = true
 texture = ExtResource("98_7pkrr")
 script = ExtResource("99_dk8us")
 
-[node name="Leg R1" type="Node2D" parent="SpiralEyes" unique_id=607364316]
-position = Vector2(-72, 60)
-script = ExtResource("93_gb4ud")
-global_target_position = Vector2(60.269386, 70.295425)
-leg_segment_length = 50.0
-normal = 2.335
+[node name="LeftAntenna" type="Node2D" parent="SpiralEyes/face" unique_id=1975155772]
+position = Vector2(26, -29)
+script = ExtResource("104_e6h4w")
+offset_angle_radians = 0.8
 
-[node name="Line2D" parent="SpiralEyes/Leg R1" unique_id=2036220710 instance=ExtResource("102_dk8us")]
-points = PackedVector2Array(0, 0, -48.195827, -13.310228, -23.730614, 30.295425)
+[node name="Line2D" type="Line2D" parent="SpiralEyes/face/LeftAntenna" unique_id=276269458]
+points = PackedVector2Array(0, 0, -5, -12, -7, -46, 15, -60)
+width = 5.0
+default_color = Color(0, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
-[node name="Leg R2" type="Node2D" parent="SpiralEyes" unique_id=1566606424]
-position = Vector2(-92, 24)
-script = ExtResource("93_gb4ud")
-global_target_position = Vector2(26.441647, 10.646076)
-leg_segment_length = 50.0
-normal = 2.89
+[node name="AntennaBall" type="AnimatedSprite2D" parent="SpiralEyes/face/LeftAntenna" unique_id=1357014522]
+position = Vector2(18, -65)
+sprite_frames = SubResource("SpriteFrames_1gyee")
+autoplay = "default"
+frame_progress = 0.0907932
 
-[node name="Line2D" parent="SpiralEyes/Leg R2" unique_id=50730618 instance=ExtResource("102_dk8us")]
-points = PackedVector2Array(0, 0, -26.832863, -42.190014, -37.558353, 6.646076)
-
-[node name="Leg R3" type="Node2D" parent="SpiralEyes" unique_id=672121519]
-position = Vector2(-88, -36)
-script = ExtResource("93_gb4ud")
-global_target_position = Vector2(-0.46271133, -53.472046)
-leg_segment_length = 50.0
-normal = 3.52
-
-[node name="Line2D" parent="SpiralEyes/Leg R3" unique_id=795802743 instance=ExtResource("102_dk8us")]
-points = PackedVector2Array(0, 0, -35.575333, -35.13397, -68.46271, 2.527954)
-
-[node name="Leg R4" type="Node2D" parent="SpiralEyes" unique_id=19908314]
-position = Vector2(-56, -76)
-script = ExtResource("93_gb4ud")
-global_target_position = Vector2(69.31782, -158.84012)
-leg_segment_length = 50.0
-normal = 4.0
-
-[node name="Line2D" parent="SpiralEyes/Leg R4" unique_id=1086525004 instance=ExtResource("102_dk8us")]
-points = PackedVector2Array(0, 0, 16.776203, -47.10158, -30.682182, -62.84012)
-
-[node name="Leg L1" type="Node2D" parent="SpiralEyes" unique_id=1746785102]
-position = Vector2(72, 60)
-script = ExtResource("93_gb4ud")
-global_target_position = Vector2(273.4509, 70.30951)
-leg_segment_length = 50.0
-normal = 0.807
+[node name="RightAntenna" type="Node2D" parent="SpiralEyes/face" unique_id=1060168994]
+position = Vector2(-26, -29)
+script = ExtResource("104_e6h4w")
 flip_direction = true
+offset_angle_radians = -0.8
 
-[node name="Line2D" parent="SpiralEyes/Leg L1" unique_id=1349015267 instance=ExtResource("102_dk8us")]
-points = PackedVector2Array(0, 0, 45.960712, -19.68789, 45.450897, 30.30951)
+[node name="Line2D" type="Line2D" parent="SpiralEyes/face/RightAntenna" unique_id=1019638176]
+points = PackedVector2Array(0, 0, -5, -12, -7, -46, 15, -60)
+width = 5.0
+default_color = Color(0, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
-[node name="Leg L2" type="Node2D" parent="SpiralEyes" unique_id=1593962034]
-position = Vector2(92, 24)
-script = ExtResource("93_gb4ud")
-global_target_position = Vector2(307.28827, 10.665806)
-leg_segment_length = 50.0
-normal = 0.252
-flip_direction = true
+[node name="AntennaBall" type="AnimatedSprite2D" parent="SpiralEyes/face/RightAntenna" unique_id=410196455]
+position = Vector2(18, -65)
+sprite_frames = SubResource("SpriteFrames_1gyee")
+autoplay = "default"
+frame_progress = 0.04491604
 
-[node name="Line2D" parent="SpiralEyes/Leg L2" unique_id=348546723 instance=ExtResource("102_dk8us")]
-points = PackedVector2Array(0, 0, 34.127296, -36.542133, 59.28827, 6.665802)
+[node name="LimeRope" type="Node2D" parent="." unique_id=1379759331]
+script = ExtResource("108_kp1nj")
+lime_velocity = Vector2(-42.752636, 47.132122)
 
-[node name="Leg L3" type="Node2D" parent="SpiralEyes" unique_id=1650298339]
-position = Vector2(88, -35.999992)
-script = ExtResource("93_gb4ud")
-global_target_position = Vector2(292.4702, -61.45311)
-leg_segment_length = 50.0
-normal = -0.378
-flip_direction = true
+[node name="Line2D" type="Line2D" parent="LimeRope" unique_id=2016536325]
+texture_repeat = 2
+points = PackedVector2Array(-53.6081, -119.76755, -48.13726, -121.17676, -46.280247, -121.91939, -44.546032, -122.915634, -42.98198, -124.162125, -41.634853, -125.64038, -40.544876, -127.31727, -39.740112, -129.14821, -39.232815, -131.0828, -39.018837, -133.07132, -39.080067, -135.07039, -39.388954, -137.04639, -39.91354, -138.97636, -40.621742, -140.84677, -41.484188, -142.65126, -42.475582, -144.38824, -43.574997, -146.05896, -44.76553, -147.66602, -46.033726, -149.21252, -47.36892, -150.70157, -48.762638, -152.13599, -50.208115, -153.51823, -51.699886, -154.85039, -53.233494, -156.13416, -54.805244, -157.37093, -56.412033, -158.56183, -58.05122, -159.70772, -59.720543, -160.80925, -61.41803, -161.86685, -63.141968, -162.88078, -64.89085, -163.85104, -66.663345, -164.77747, -68.45829, -165.6596, -70.27466, -166.49675, -72.11152, -167.28792, -73.96803, -168.0318, -75.84341, -168.72676, -77.73687, -169.3708, -79.64763, -169.96158, -81.57481, -170.49637, -83.517395, -170.97214, -85.47419, -171.3856, -87.44373, -171.7333, -89.424255, -172.01173, -91.413635, -172.21753, -93.40939, -172.34775, -95.40871, -172.40009, -97.40852, -172.37329, -99.40572, -172.26752, -101.397354, -172.08472)
+width = 8.0
+texture = ExtResource("109_ydu44")
+texture_mode = 1
 
-[node name="Line2D" parent="SpiralEyes/Leg L3" unique_id=1968411996 instance=ExtResource("102_dk8us")]
-points = PackedVector2Array(0, 0, 19.355196, -46.101807, 48.470215, -5.4531174)
+[node name="lime" type="Sprite2D" parent="LimeRope" unique_id=2086634757 groups=["Boss Target"]]
+position = Vector2(-101.397354, -172.08472)
+rotation = -1.1243715
+texture = ExtResource("2_oy1tl")
+hframes = 5
+frame = 4
+script = ExtResource("110_lod4s")
 
-[node name="Leg L4" type="Node2D" parent="SpiralEyes" unique_id=612533021]
-position = Vector2(56, -76)
-script = ExtResource("93_gb4ud")
-global_target_position = Vector2(241.56, -118.26414)
-leg_segment_length = 50.0
-normal = -0.858
-flip_direction = true
+[node name="Area2D" type="Area2D" parent="LimeRope/lime" unique_id=1536104462]
 
-[node name="Line2D" parent="SpiralEyes/Leg L4" unique_id=133542893 instance=ExtResource("102_dk8us")]
-points = PackedVector2Array(0, 0, -13.165733, -48.2355, 29.559998, -22.264137)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimeRope/lime/Area2D" unique_id=2034176464]
+shape = SubResource("CircleShape2D_g2bpj")
+
+[node name="rope_end" type="Sprite2D" parent="LimeRope" unique_id=159128341]
+position = Vector2(-53.6081, -119.76755)
+texture = ExtResource("110_urye7")
 
 [node name="Ticks_Only_SpawnLocation" type="Node2D" parent="." unique_id=704336343]
 
@@ -2850,3 +2965,4 @@ shape = SubResource("WorldBoundaryShape2D_pgyee")
 [connection signal="drag_ended" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider" to="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider" method="_on_drag_ended"]
 [connection signal="drag_ended" from="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider2" to="UI/OverlayUI/Control/PauseMenu/VBoxContainer/MusicSlider2" method="_on_drag_ended"]
 [connection signal="pressed" from="UI/Tutorial/ColorRect/Tutorial Icons/Escape to unpause" to="GameManager" method="unpause"]
+[connection signal="on_pop_signal" from="LimeRope/lime" to="LimeRope" method="_on_lime_on_pop_signal"]

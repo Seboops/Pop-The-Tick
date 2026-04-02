@@ -49,7 +49,7 @@ var goldenWeight = 0.5
 @export var HealthBar : LimeHealthBar
 @export var LoseTitle : Control
 
-var health = 5
+var health = 4
 var gameOver : bool = false
 
 var lemonJuice = 0
