@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bay3xe6hoyq8p"]
+
+[ext_resource type="ArrayMesh" uid="uid://ds2ituyu8ugei" path="res://3D Models/jukebox_knob.obj" id="1_uhxub"]
+
+[node name="Node3D" type="Node3D" unique_id=919471986]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=377991331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28232265, 0, 0)
+mesh = ExtResource("1_uhxub")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=267701704]
+transform = Transform3D(-0.9818728, 0, 0.18954107, 0, 1, 0, -0.18954107, 0, -0.9818728, -1.2400763, 0, -6.9020753)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=379858845]
+transform = Transform3D(-0.9899053, 0, -0.1417306, -0.10154607, 0.69761544, 0.70923984, 0.09887346, 0.71647245, -0.69057316, 0.15452468, 1.0172774, -3.2144933)

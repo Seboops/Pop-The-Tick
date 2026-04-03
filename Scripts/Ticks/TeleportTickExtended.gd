@@ -16,6 +16,7 @@ func _teleportOut():
 	
 	if($Area2D):
 		$Area2D.set_process(false)
+		$Area2D.monitorable = false
 	
 	teleported = true
 	$TeleportTime.start(randf_range(3,5))
@@ -27,6 +28,8 @@ func _teleportIn():
 	
 	if($Area2D):
 		$Area2D.set_process(true)
+		$Area2D.monitorable = true
+		
 	
 	teleported = false
 	

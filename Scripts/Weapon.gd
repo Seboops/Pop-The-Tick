@@ -8,7 +8,7 @@ var combo_indicator : PackedScene = load("res://objects/combo_indicator.tscn")
 func _ready():
 	pass # Replace with function body.
 
-func _kill_ticks_in_area(area :Area2D, sound : AudioStreamPlayer,damage : int = 1,lemonJuiceIncrease : int = 1,lemonsIncrease : int = 0):
+static func _kill_ticks_in_area(area :Area2D, sound : AudioStreamPlayer,damage : int = 1,lemonJuiceIncrease : int = 1,lemonsIncrease : int = 0):
 	for tick in area.get_overlapping_areas():
 		if(tick != null):
 			if(tick.get_parent().dead == false):

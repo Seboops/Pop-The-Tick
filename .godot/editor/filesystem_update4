@@ -1,4 +1,4 @@
-res://Game Scenes/GameMain.tscn
+res://Game Scenes/jukebox.tscn
 res://palette_swap_4.gdshader
 res://Saved Resources/MainFirstRoundChain.tres
 res://SpriteFrame Assets/Tick.tres
@@ -8,5 +8,13 @@ res://objects/TutorialSet - English.tres
 res://table_stain.gdshader
 res://Themes/death.tres
 res://shaders/tutorial_background.gdshader
-res://Game Scenes/lime_rope.gd
-res://Scripts/GameManager.gd
+res://Game Scenes/GameMain.tscn
+res://Game Scenes/spiral_eyes.gd
+res://Scripts/Ticks/TeleportTick.gd
+res://Ticks/teleportTick.tscn
+res://Scripts/Ticks/TeleportTickExtended.gd
+res://Game Scenes/deleteme'.tscn
+res://Game Scenes/record.gd
+res://Game Scenes/jukebox_camera.gd
+res://Game Scenes/jukebox_album_wheel.gd
+res://Game Scenes/spiral_eyes_spirals.gd

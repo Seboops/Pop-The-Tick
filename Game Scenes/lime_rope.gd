@@ -8,9 +8,10 @@ var lime_global_position : Vector2 = Vector2.ZERO
 @onready var last_global_mouse_position : Vector2 = get_global_mouse_position()
 @onready var GameManager = GameManagerClass.get_game_manager(self)
 var remainder_damage : float = 0
-const dead = false ## dummy value so it's poppable
+var hurt_cooldown : float = 0
+
 const number_of_segments : int = 50
-const length_of_segments : float = 2
+const length_of_segments : float = 1
 
 
 # Called when the node enters the scene tree for the first time.
@@ -20,6 +21,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if hurt_cooldown >= 0:
+		lime.dead = true
+		hurt_cooldown -= delta
+	else:
+		lime.dead = false
 	position = Vector2.ZERO
 	rope_end.global_position = get_global_mouse_position()
 	for i in number_of_segments - line.points.size():
@@ -58,7 +64,9 @@ func _process(delta: float) -> void:
 	lime.frame = clamp(GameManager.health,0,lime.hframes-1)
 
 func _on_lime_on_pop_signal(lemonJuiceIncrease: int, lemonsIncrease: int, damage: float) -> void:
-	remainder_damage += damage
-	var floor_damage = floor(remainder_damage)
-	remainder_damage -= floor_damage
-	GameManager._onHurtPlayer(floor_damage)
+	if hurt_cooldown < 0:
+		remainder_damage += damage
+		var floor_damage = floor(remainder_damage)
+		remainder_damage -= floor_damage
+		GameManager._onHurtPlayer(floor_damage)
+		hurt_cooldown = 0.5

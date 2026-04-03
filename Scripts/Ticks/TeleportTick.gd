@@ -46,7 +46,6 @@ func _teleportOut():
 
 func _teleportIn():
 	if(dead): return
-	
 	$AnimatedSprite2D.play_backwards("teleport")
 	print("releport")
 	

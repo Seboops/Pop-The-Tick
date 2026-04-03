@@ -53,6 +53,10 @@ movie_writer/video_quality=0.25
 movie_writer/movie_file="C:/Users/slsch/Documents/Pop the Tick Website/Movie/movie.ogv"
 movie_writer/fps=24
 
+[filesystem]
+
+import/blender/enabled=false
+
 [global_group]
 
 MenagerieErodeNavigation="For Menagerie. Add to Polygon2Ds that will make holes in Navigation"
@@ -129,8 +133,9 @@ Weapon10={
 [layer_names]
 
 2d_physics/layer_1="Poppables (NavigationCarving)"
-2d_physics/layer_2="? (Ticks Collision)"
+2d_physics/layer_2="Laser Boundaries (Ticks Collision)"
 2d_physics/layer_3="Flammables (Object Scanning)"
+2d_physics/layer_4="Lime"
 
 [rendering]
 

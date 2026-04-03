@@ -1371,6 +1371,108 @@ font_color = Color(0.1254902, 0.8392157, 0.78039217, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gyee"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(528, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctaml"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(396, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utkqp"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(264, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdb4l"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(660, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8var"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(0, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bb1t"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(132, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1x87"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(0, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvyr3"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(0, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6cml"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(132, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e33x"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(264, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8v2r"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(396, 0, 132, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mv54k"]
+atlas = ExtResource("93_dpbfv")
+region = Rect2(528, 0, 132, 76)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ctaml"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gyee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctaml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utkqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdb4l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8var")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bb1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1x87")
+}],
+"loop": false,
+"name": &"close",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvyr3")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6cml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e33x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8v2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mv54k")
+}],
+"loop": false,
+"name": &"open",
+"speed": 18.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_8bycb"]
 radius = 21.0
 
@@ -1543,6 +1645,9 @@ animations = [{
 "name": &"default",
 "speed": 12.0
 }]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lod4s"]
+radius = 36.013885
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g2bpj"]
 radius = 15.219255
@@ -2650,9 +2755,11 @@ script = ExtResource("28_vju87")
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1908669429]
 position = Vector2(-88, 29)
 
-[node name="SpiralEyes" type="Node2D" parent="." unique_id=1025177298]
+[node name="SpiralEyes" type="Node2D" parent="." unique_id=1025177298 node_paths=PackedStringArray("left_eye", "right_eye")]
 position = Vector2(-3, -127)
 script = ExtResource("91_fa3vx")
+left_eye = NodePath("face/LeftEye")
+right_eye = NodePath("face/RightEye")
 
 [node name="body" type="Sprite2D" parent="SpiralEyes" unique_id=36387648]
 texture = ExtResource("92_44odb")
@@ -2743,9 +2850,11 @@ flip_direction = true
 [node name="Line2D" parent="SpiralEyes/Legs/Leg L4" unique_id=133542893 instance=ExtResource("102_dk8us")]
 points = PackedVector2Array(0, 0, -7.9858937, -49.358135, 41.184425, -40.287308)
 
-[node name="face" type="Sprite2D" parent="SpiralEyes" unique_id=988643995]
+[node name="face" type="AnimatedSprite2D" parent="SpiralEyes" unique_id=1458594311]
 position = Vector2(0, 81)
-texture = ExtResource("93_dpbfv")
+sprite_frames = SubResource("SpriteFrames_ctaml")
+animation = &"close"
+autoplay = "default"
 
 [node name="RightEye" type="Sprite2D" parent="SpiralEyes/face" unique_id=950991197]
 position = Vector2(-47, -14)
@@ -2887,6 +2996,20 @@ sprite_frames = SubResource("SpriteFrames_1gyee")
 autoplay = "default"
 frame_progress = 0.04491604
 
+[node name="Area2D" type="Area2D" parent="SpiralEyes" unique_id=1277550088]
+position = Vector2(0, 17)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpiralEyes/Area2D" unique_id=1097079636]
+position = Vector2(-1, 80)
+scale = Vector2(1, 0.615)
+shape = SubResource("CircleShape2D_lod4s")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SpiralEyes" unique_id=1007333692]
+stream = ExtResource("96_1eu48")
+max_polyphony = 5
+
 [node name="LimeRope" type="Node2D" parent="." unique_id=1379759331]
 script = ExtResource("108_kp1nj")
 lime_velocity = Vector2(-42.752636, 47.132122)
@@ -2907,6 +3030,8 @@ frame = 4
 script = ExtResource("110_lod4s")
 
 [node name="Area2D" type="Area2D" parent="LimeRope/lime" unique_id=1536104462]
+collision_layer = 8
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LimeRope/lime/Area2D" unique_id=2034176464]
 shape = SubResource("CircleShape2D_g2bpj")
